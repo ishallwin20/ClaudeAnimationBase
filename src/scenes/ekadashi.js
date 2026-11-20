@@ -19,7 +19,7 @@ function ekPaper() {   // a mid-grey sheet (neutral under 'overlay'): fine tooth
 LOOK.finish = (c) => {
   if (!EK_FLAT) return;
   EK_PAPER = EK_PAPER || ekPaper();
-  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = .55; c.globalCompositeOperation = 'overlay';
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = window.EK_SCENE === 'tulsi' ? .55 : .22; c.globalCompositeOperation = 'overlay';
   c.fillStyle = c.createPattern(EK_PAPER, 'repeat'); c.fillRect(0, 0, W, H);
 };
 
@@ -50,76 +50,69 @@ function ekVerse(c, lines, a, y, o = {}) {
   c.restore();
 }
 
-// ---------- Shantakaram: Vishnu on Shesha ----------
-const EK_CLOTH_N = 12, EK_LOTUS_N = 10;
+// ---------- Shantakaram: Vishnu on Shesha (the Pothi style, po_cast.js) ----------
+const EK_LOTUS_N = 10, EK_SPRIG_N = 12;
+// the sprigs at the corners: a few poses, cached
+function ekSprigs(top, ph) {
+  return (c) => {
+    const s = Math.sin(ph * TAU);
+    poSprig(c, 60, top - 10, 300, .25, { sway: .08 * s, seed: 3, buds: true, bud: '#6A5C9C', leafLen: 22 });
+    poSprig(c, 120, top - 10, 200, -.15, { sway: -.06 * s, seed: 5, buds: true, bud: '#7A6AAA', leafLen: 18, n: 9 });
+    poSprig(c, 1000, top - 10, 360, -.2, { sway: -.07 * s, seed: 8, buds: true, bud: '#6A5C9C', leafLen: 24 });
+    poSprig(c, 1050, 1530, 520, Math.PI + .12, { sway: .06 * s, seed: 11, leafLen: 40, n: 11, w: 4 });   // rising from the water
+  };
+}
 function ekVishnuScene(c, t, o = {}) {
-  const L = o.len || 15, LP = TAU / L, wake = o.wake ?? 1, e = easeOut(wake), n = k => ekPer(L, k), top = o.top || 0;
-  const looped = (t, draw) => { const u = t / L; draw(t, 1 - u); draw(t - L, u); };
-  ptDraw(c, ptLayer('ek_sea' + top, [0, top, PT_W, PT_H - top], c2 => ekSea(c2, top), { seed: 5 }));
-  // the water: glints drifting along the swells, and rings spreading from the coils
-  looped(t, (tt, k) => {
-    for (let i = 0; i < 46; i++) {
-      const h = hash(i * 3.1), yy = EK_HZ + 20 + Math.pow(hash(i * 5.7), 1.3) * (PT_H - EK_HZ - 40), sp = 8 + h * 14;
-      const x = ((hash(i) * 1300 + tt * sp) % 1300 + 1300) % 1300 - 110, a = (.25 + .35 * Math.pow(.5 + .5 * Math.sin(tt * (.8 + h) + i), 3)) * k;
-      limb(c, [[x - 18 - h * 20, yy], [x, yy - 1], [x + 18 + h * 20, yy]], [1, 2.4, 1], `rgba(255,252,240,${a})`, false);
-    }
-  });
-  for (let i = 0; i < 3; i++) {
-    const q = frac(t / L * n(2) + i / 3), rx = 470 + q * 160, ry = 74 + q * 30;
-    c.save(); c.strokeStyle = `rgba(255,255,250,${.32 * (1 - q) * Math.min(1, q * 6)})`; c.lineWidth = 3;
-    c.beginPath(); c.ellipse(590, 1612, rx, ry, 0, 0, Math.PI); c.stroke(); c.restore();
-  }
-  // two egrets crossing the dawn sky
-  for (let i = 0; i < (o.birds === false ? 0 : 2); i++) {
-    const q = frac(t / L + i * .5), x = -120 + q * 1340, y = 760 + i * 70 - Math.sin(q * Math.PI) * 50 + (top < 0 ? -200 * i : 0), fl = Math.sin(t * TAU * n(22) / L + i * 2);
-    c.save(); c.translate(x, y); c.scale(1.3 - i * .35, 1.3 - i * .35);
-    c.fillStyle = 'rgba(250,246,238,.92)'; c.strokeStyle = 'rgba(120,96,80,.5)'; c.lineWidth = 1.2;
-    const wing = sd => { c.beginPath(); c.moveTo(-6, 0); c.quadraticCurveTo(-20, sd * (14 + fl * 22) - 10, -46, sd * (6 + fl * 28) - 14); c.quadraticCurveTo(-24, sd * 6 - 2, 8, 2); c.closePath(); c.fill(); c.stroke(); };
-    wing(-1); ellipse(c, 0, 0, 24, 6, 'rgba(250,246,238,.95)'); limb(c, [[20, -2], [30, -10], [38, -8]], [5, 4, 3], 'rgba(250,246,238,.95)'); limb(c, [[38, -8], [50, -6]], [2.4, 1], '#E0A030', false); limb(c, [[-22, 2], [-46, 6]], [2, 1.5], '#3A2A20', false);
-    wing(1); c.restore();
-  }
+  const L = o.len || 15, LP = TAU / L, wake = o.wake ?? 1, e = easeOut(wake), n = k => ekPer(L, k), top = o.top || 0, A = PO_ANANTA;
+  // the paper
+  c.drawImage(poPaper(1080, 1920 - top, 3), 0, top);
+  // sprigs in the corners, swaying
+  const ks = Math.floor(t / L * n(1) * EK_SPRIG_N) % EK_SPRIG_N;
+  ptDraw(c, ptLayer('ek_sprig' + top + ':' + ks, [0, top, PT_W, 1920 - top], ekSprigs(top, ks / EK_SPRIG_N), { alpha: true, seed: 3 }));
+  // the group (hoods, halo, lotus, Vishnu on the coils) drawn larger about the waterline
+  const GS = 1.16; c.save(); c.translate(560, 1592); c.scale(GS, GS); c.translate(-560, -1592);
   // the hoods, swaying a little about the neck
-  const sway = Math.sin(t * n(1) * LP) * .012 + Math.sin(t * n(3) * LP + 1) * .004;
-  c.save(); c.translate(...EK_NECK); c.rotate(sway); c.translate(-EK_NECK[0], -EK_NECK[1]);
-  ptDraw(c, ptLayer('ek_hood', EK_HOOD_BOX, ekHood, { alpha: true, seed: 21, brushes: PT_BRUSHES.slice(1) }));
-  // now and then a head flicks its tongue
-  [[3, .14], [1, .47], [5, .8]].forEach(([i, at]) => {
-    const q = frac(t / L - at), fk = q < .03 ? Math.sin(q / .03 * Math.PI) : 0, tip = EK_HOOD_TIPS[i];
+  const sway = Math.sin(t * n(1) * LP) * .01 + Math.sin(t * n(3) * LP + 1) * .003;
+  c.save(); c.translate(...A.neck); c.rotate(sway); c.translate(-A.neck[0], -A.neck[1]);
+  ptDraw(c, ptLayer('ek_hood', A.hoodBox, poAnantaHood, { alpha: true, seed: 21 }));
+  [[3, .14], [1, .47], [5, .8]].forEach(([i, at]) => {   // now and then a head flicks its tongue
+    const q = frac(t / L - at), fk = q < .03 ? Math.sin(q / .03 * Math.PI) : 0, tip = A.tips[i];
     if (fk <= 0 || !tip) return;
-    const [mx, my, a] = tip, len = 30 * fk, wig = Math.sin(t * 80) * 3;
-    c.save(); c.translate(mx, my); c.rotate(a + Math.PI); c.strokeStyle = '#B81E2A'; c.lineCap = 'round'; c.lineWidth = 3;
+    const [mx, my, a] = tip, len = 26 * fk, wig = Math.sin(t * 80) * 3;
+    c.save(); c.translate(mx, my); c.rotate(a + Math.PI); c.strokeStyle = '#8E2A30'; c.lineCap = 'round'; c.lineWidth = 2.6;
     c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(wig, len * .6, 0, len); c.stroke();
-    c.lineWidth = 2; c.beginPath(); c.moveTo(0, len); c.lineTo(-6, len + 8 * fk); c.moveTo(0, len); c.lineTo(6, len + 8 * fk); c.stroke(); c.restore();
+    c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, len); c.lineTo(-5, len + 7 * fk); c.moveTo(0, len); c.lineTo(5, len + 7 * fk); c.stroke(); c.restore();
   });
   c.restore();
-  // his halo: a disc of dawn light behind his head over the hoods, a gold rim glowing round it, breathing
-  const br = .5 + .5 * Math.sin(t * n(2) * LP), [hx, hy] = EK_HALO, HR = EK_HALO_R * lerp(.85, 1, e);
-  glow(c, hx, hy, HR * 2.2, '#FFC870', (.35 + .12 * br) * lerp(.3, 1, e), 'screen');
-  c.save(); c.globalAlpha = lerp(.5, 1, e);
-  c.fillStyle = ptRad(c, hx, hy, 0, HR, [[0, '#FFFBEA'], [.55, '#FFF0C4'], [.85, '#FFD884'], [1, '#F6B24A']]);
-  c.beginPath(); c.arc(hx, hy, HR, 0, TAU); c.fill(); c.restore();
-  c.save(); c.globalCompositeOperation = 'screen'; c.strokeStyle = `rgba(255,170,70,${(.75 + .25 * br) * e})`; c.lineWidth = 6; c.shadowColor = 'rgba(255,140,40,1)'; c.shadowBlur = 26 + 10 * br;
-  c.beginPath(); c.arc(hx, hy, HR, 0, TAU); c.stroke(); c.stroke(); c.restore();
-  // the lotus from his navel (behind his arm), swaying; it opens on wake
+  // the halo: a pale disc patterned with dots, a glowing saffron ring, breathing
+  const br = .5 + .5 * Math.sin(t * n(2) * LP), [hx, hy] = A.halo, HR = A.haloR * lerp(.85, 1, e);
+  c.save(); c.globalAlpha = lerp(.4, 1, e);
+  c.fillStyle = ptRad(c, hx, hy, 0, HR, [[0, '#FFFDF4'], [.6, '#FBF3D8'], [1, '#F6DFA0']]); c.beginPath(); c.arc(hx, hy, HR, 0, TAU); c.fill();
+  for (let ring = 0; ring < 3; ring++) { const rr = HR * (.5 + ring * .15), m = 14 + ring * 6; for (let k = 0; k < m; k++) { const a = k / m * TAU + ring * .3; ellipse(c, hx + Math.cos(a) * rr, hy + Math.sin(a) * rr, 4.5, 4.5, `rgba(214,214,120,${.35 - ring * .06})`); } }
+  c.restore();
+  glow(c, hx, hy, HR * 1.5, '#FF9A40', (.25 + .1 * br) * e, 'source-over');
+  c.save(); c.strokeStyle = `rgba(232,104,40,${(.8 + .2 * br) * lerp(.3, 1, e)})`; c.lineWidth = 7; c.shadowColor = 'rgba(255,120,40,.9)'; c.shadowBlur = 22 + 10 * br;
+  c.beginPath(); c.arc(hx, hy, HR, 0, TAU); c.stroke(); c.restore();
+  c.save(); c.strokeStyle = `rgba(255,236,170,${.8 * e})`; c.lineWidth = 2; c.beginPath(); c.arc(hx, hy, HR - 6, 0, TAU); c.stroke(); c.restore();
+  // the lotus from his navel; it opens on wake
   const kl = Math.floor(t / L * n(1) * EK_LOTUS_N) % EK_LOTUS_N, bl = wake >= 1 ? 1 : Math.round(easeOut(seg(wake, .3, 1)) * 5) / 5;
-  ptDraw(c, ptLayer('ek_lotus' + kl + ':' + bl, EK_LOTUS_BOX, ekNavel(kl / EK_LOTUS_N, bl), { alpha: true, seed: 25, brushes: PT_BRUSHES.slice(2) }));
-  glow(c, EK_LOTUS[0], EK_LOTUS[1] - 10, 110, '#FFC8DA', (.25 + .1 * br) * bl, 'screen');
-  const hero = ptLayer('ek_bed', EK_BED_BOX, ekBed, { alpha: true, seed: 17, brushes: PT_BRUSHES.slice(1), k: (o.k || 1) * 2, fine: EK_BED_FINE, keep: EK_BED_KEEP });
-  ptDraw(c, hero);
-  const rim = ptRim(hero, { dx: -3, dy: -5, col: '#FFE6B0', blur: 6, key: 'ekv' });
-  ptDraw(c, rim, (.45 + .15 * br) * lerp(.2, 1, e), 'screen');
-  // lotus pads in front, bobbing
-  EK_PADS.forEach((p, i) => {
-    const dy = Math.sin(t * n(2) * LP + i * 1.9) * 4, dr = Math.sin(t * n(1) * LP + i) * .02;
-    c.save(); c.translate(p[0], p[1] + dy); c.rotate(dr); c.translate(-p[0], -p[1]);
-    ptDraw(c, ptLayer('ek_pad' + i, [p[0] - 200 * p[2], p[1] - 140 * p[2], 360 * p[2], 220 * p[2]], ekPad(i), { alpha: true, seed: 31 + i, brushes: PT_BRUSHES.slice(2) }));
+  ptDraw(c, ptLayer('ek_lotus' + kl + ':' + bl, A.lotusBox, poAnantaNavel(kl / EK_LOTUS_N, bl), { alpha: true, seed: 25 }));
+  // Vishnu on the coils, then the water over the lowest coil
+  ptDraw(c, ptLayer('ek_bed', A.bedBox, poAnantaBed, { alpha: true, seed: 17 }));
+  c.restore();
+  poWater(c, 1536, t, { len: L, h: 1920 - 1536 });
+  for (let i = 0; i < 3; i++) {   // rings spreading from the coils
+    const q = frac(t / L * n(2) + i / 3), rx = 480 + q * 160, ry = 16 + q * 14;
+    c.save(); c.strokeStyle = `rgba(232,238,234,${.4 * (1 - q) * Math.min(1, q * 6)})`; c.lineWidth = 2.4;
+    c.beginPath(); c.ellipse(566, 1544, rx, ry, 0, 0, Math.PI); c.stroke(); c.restore();
+  }
+  // lotus pads and flowers on the water, bobbing
+  [[150, 1700, 1.1, .9], [880, 1660, 1, .6], [700, 1800, .8, 0], [300, 1830, .7, 1]].forEach(([x, y, s, f], i) => {
+    const dy = Math.sin(t * n(2) * LP + i * 1.9) * 3;
+    c.save(); c.translate(x, y + dy); c.scale(s, s);
+    poPad(c, -40, 10, 90, 22, .04); poPad(c, 60, 24, 70, 16, -.05);
+    if (f) { poLine(c, [[0, 10], [2, -20], [0, -46]], PO.leaf.dk, 4); poLotus(c, 0, -40, 44 * (.6 + .4 * f), f); }
     c.restore();
-  });
-  // motes of gold light, sparkles on his rim
-  looped(t, (tt, k) => motes(c, { n: 40, seed: 4, box: [40, 700 + top * .5, 1040, 1500], r: 2.8, col: '#FFE2A0', a: .6 * k * e, vx: 6, vy: -9, t: tt }));
-  rim.pts.forEach(([x, y], i) => {
-    const rate = Math.max(1, Math.round((.3 + hash(i) * .4) * L)) / L, q = frac(t * rate + hash(i + 9));
-    twinkle(c, x, y, 8 + hash(i + 3) * 7, Math.pow(Math.max(0, Math.sin(q * Math.PI)), 6) * .45 * e, '#FFF4D0');
   });
 }
 
@@ -132,8 +125,8 @@ if (window.EK_SCENE === 'vishnu') SHOTS.push({
       text(c, 'शान्ताकारं', 540, 430, '96px "Tiro Devanagari Sanskrit"', '#5A1E1A');
       text(c, 'Vishnu’s dhyana mantra', 540, 540, '42px Marcellus', '#7A3A22', { spacing: 2 });
       text(c, 'for Ekadashi', 540, 600, '500 34px Poppins', '#9A5A36', { spacing: 3 });
-    } else ekVerse(c, ...ekPadaAt(t, DUR, EK_PADA), 490);
-    text(c, '@therishikatha', 540, 1745, '500 26px Poppins', 'rgba(255,255,255,.55)', { spacing: 1 });
+    } else ekVerse(c, ...ekPadaAt(t, DUR, EK_PADA), 470, { col: '#2A1C1A' });
+    text(c, '@therishikatha', 540, 1745, '500 26px Poppins', 'rgba(240,244,240,.7)', { spacing: 1 });
   }
 });
 
@@ -206,3 +199,4 @@ if (window.EK_SCENE === 'tulsi') SHOTS.push({
   }
 });
 LOOK.bloom = .2; LOOK.vignette = .3; LOOK.grain = .04;
+if (window.EK_SCENE === 'vishnu') { LOOK.bloom = .06; LOOK.vignette = .06; LOOK.grain = .03; }

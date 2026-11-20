@@ -27,3 +27,11 @@ under a paper texture (`ekPaper()`, overlay). No audio (music is added on Instag
 `studio_wall_ek.html`, `node tools/wallpack.mjs --batch=7` → out/wallpapers7/ (01-vishnu-shantakaram: halo rises and the
 lotus opens; 02-tulsi-shaligram: the diyas catch one by one).
 Render: `node render.mjs --clip --fps=30 --audio=none [--page=tulsi.html] --out=…`.
+
+## v2 (20 Nov, owner's note: "Vishnu looks mechanical, the left hand comes to the front; copy example 1's style")
+The Vishnu reel is redrawn in a new style, **Pothi** (POTHI_GUIDE.md: `src/pothi.js`, `src/po_cast.js`): silhouettes
+with soft inner shading, no outlines, muted pigments, plain laid paper, a teal water band, sprigs in the corners.
+The pose is still our own Anantashayana: he lies on his back on the coils with his head raised on his far hand, the
+face in profile, the far knee drawn up with the pitambar falling from it, and the near arm along his side with the
+hand on his thigh. The hoods form a fan whose heads bow toward him. The halo is a pale dotted disc with a saffron
+ring, and the navel lotus is crimson. Re-rendered: the reel, the cover and wallpaper pack 01. Tulsi is unchanged.
