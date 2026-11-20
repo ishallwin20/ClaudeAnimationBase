@@ -67,6 +67,9 @@ const WALLS6 = [
 const WALLS7 = [
   ['01-vishnu-shantakaram', 'ek_vishnu'],   // the halo rises behind him and the lotus from his navel opens
   ['02-tulsi-shaligram', 'ek_tulsi'],       // the diyas catch one by one
+  ['03-hanuman-udaan', 'po_hanuman'],      // Pothi: he flies on over the sea, scarf and dhoti streaming, clouds drifting past
+  ['04-ardhanarishvara', 'po_ardha'],       // Pothi: the Ganga flows from the jata, the damaru swings, petals fall
+  ['05-kaliya-mardan', 'po_kaliya'],        // Pothi: Krishna dances on Kaliya's hoods, the hood dips under each step
 ].map(([f, l]) => [f, l, [l + '_wake', 1.5], 'studio_wall_ek.html']);
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const B3 = String(args.batch) === '3', B4 = String(args.batch) === '4', B5 = String(args.batch) === '5', B6 = String(args.batch) === '6', B7 = String(args.batch) === '7', LIST = B7 ? WALLS7 : B6 ? WALLS6 : B5 ? WALLS5 : B4 ? WALLS4 : B3 ? WALLS3 : WALLS;
