@@ -1,10 +1,11 @@
 // kanha_pastel.js: "Kanha and the butterfly", an 8 s seamless Pastel cinemagraph.
 // Bal Krishna lies on his tummy, chin in his fists, feet swinging, beside a sleeping calf and a pot of butter. His eyes
 // follow a butterfly; it lands on his nose (he goes cross-eyed), he giggles, it flutters off and comes round again.
-// Under the picture: Bhagavad Gita 9.22 ("yoga-kshemam vahamy aham").
+// Under the picture: Bhagavad Gita 9.22 in Devanagari, then in English. The art sits ART_UP px higher than it was
+// drawn, to leave room for the four lines.
 const KF = { x: 605, y: 968, s: 1 };            // Kanha's face centre on screen
 const NOSE = [KF.x + 2, KF.y + 40];             // where the butterfly perches (its body centre)
-const LOOP = 8;
+const LOOP = 8, ART_UP = 120;
 
 // the butterfly's path: [t, x, y], cyclic over LOOP; two equal keys in a row = perched
 const BF = [[0, 430, 690], [.9, 330, 780], [1.8, 390, 610], [2.6, 520, 630], [3.1, 610, 800], [3.5, ...NOSE], [4.95, ...NOSE], [5.4, 680, 880], [6.1, 790, 730], [6.9, 660, 600], [7.5, 530, 630]];
@@ -34,14 +35,16 @@ function kpPage(c) {
 }
 
 SHOTS.push({ a: 0, b: LOOP, draw(c, u, t) {
+  c.fillStyle = PA.page; c.fillRect(0, 0, W, H);
+  c.save(); c.translate(0, -ART_UP);
   kpPage(c);
   // the calf asleep, and its z's drifting up
-  const calf = { x: 178, y: 1258, s: .9 };
+  const calf = { x: 118, y: 1258, s: .86 };
   paCalf(c, calf.x, calf.y, calf.s, { t, part: 'body' });
   for (let i = 0; i < 3; i++) {
     const f = frac(t / (LOOP / 2) + i / 3), a = Math.sin(f * Math.PI);
     c.save(); c.globalAlpha = a * .85; c.font = `${30 + f * 22}px "Caveat Brush"`; c.fillStyle = '#2E8B7E'; c.textAlign = 'center';
-    c.fillText('z', 300 - f * 60 + Math.sin(f * 6) * 10, 1060 - f * 150); c.restore();
+    c.fillText('z', 318 - f * 50 + Math.sin(f * 6) * 10, 1110 - f * 150); c.restore();
   }
   // where the butterfly is, and what Kanha does about it
   const [bx, by] = bfAt(t), perch = ease(seg(t, 3.25, 3.5)) * (1 - ease(seg(t, 4.95, 5.2)));
@@ -57,7 +60,9 @@ SHOTS.push({ a: 0, b: LOOP, draw(c, u, t) {
   const v = [bfAt(t + .03), bfAt(t - .03)], vx = v[0][0] - v[1][0], vy = v[0][1] - v[1][1];
   const flap = lerp(frac(t * 7), .2 + .2 * Math.sin(t * 3.2), perch), rot = lerp(clamp(vx / 40, -.5, .5) + Math.sin(t * 9) * .08, 0, perch);
   paButterfly(c, bx, by + (1 - perch) * Math.sin(t * 14) * 4, lerp(1.15, .8, perch), flap, rot);
-  // the line under the picture
-  paLine(c, 'I carry what you lack, | and keep safe what you have.', 530, 1392, 52);
-  paLine(c, 'Bhagavad Gita 9.22', 530, 1478, 32, { italic: true, col: '#6E6670' });
+  c.restore();
+  // the shloka under the picture, then its meaning
+  paLine(c, 'अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते । | तेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम् ॥', 525, 1232, 42, { font: 'Tiro Devanagari Sanskrit', weight: 400, lh: 1.45, maxW: 790 });
+  paLine(c, 'To those who worship Me, thinking of no other, ever devoted, | I carry what they lack, and keep safe what they have.', 525, 1362, 34, { lh: 1.32, maxW: 800, col: '#3A3440' });
+  paLine(c, 'Bhagavad Gita 9.22', 525, 1446, 28, { italic: true, col: '#6E6670' });
 } });

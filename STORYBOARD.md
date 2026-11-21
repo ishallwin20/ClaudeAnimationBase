@@ -6,13 +6,19 @@ sleeping calf, one serif line under the picture). The composition is our own.
 
 | t (s) | what happens |
 |---|---|
-| 0–2.6 | Kanha lies on his tummy, chin in his fists, feet swinging; a butterfly circles his peacock feather and his eyes follow it (blink at 1.5). The calf sleeps beside him (z's); a pot of butter on the right. |
+| 0–2.6 | Kanha lies on his tummy, chin in his fists, feet swinging; a butterfly circles his peacock feather and his eyes follow it (blink at 1.5). The calf sleeps against his elbow (z's); a pot of butter on the right. |
 | 2.6–3.5 | The butterfly swoops down and lands on his nose. |
 | 3.5–4.5 | He goes cross-eyed, brows up, mouth a little "o". |
 | 4.5–5.6 | He giggles (happy eyes, grin, a shake); the butterfly takes off. |
 | 5.6–8 | It loops round to where it started (blink at 7.1); seamless loop. |
 
-Line under the picture: "I carry what you lack, and keep safe what you have." (Bhagavad Gita 9.22).
+Under the picture: the shloka in Devanagari (अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते । तेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम् ॥), then
+"To those who worship Me, thinking of no other, ever devoted, I carry what they lack, and keep safe what they have."
+and "Bhagavad Gita 9.22". The art is drawn 120 px higher to make room (`ART_UP`).
+
+The calf (owner, 21 Nov: "doesn't look like a calf") was redrawn as a desi calf in side view: legs folded, chin on
+the ground, a long head with a dark nose pad, ears out sideways, horn buds, hooves, a tufted tail, brown patches, a
+bell on a red cord; a short deep body and a big head.
 No audio (music is added on Instagram), no card.
 
 ## Facts used

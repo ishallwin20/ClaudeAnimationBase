@@ -192,11 +192,12 @@ function paGrass(c, x0, x1, y, col = '#1F6E63', o = {}) {
 }
 
 // ---------- lettering ----------
-// paLine(c, text, x, y, size, o): the serif line under the picture. | breaks lines; o.col, o.italic, o.lh, o.weight
+// paLine(c, text, x, y, size, o): the serif line under the picture. | breaks lines; o.col, o.italic, o.lh, o.weight,
+// o.font, o.maxW (a longer line is scaled down to fit)
 function paLine(c, txt, x, y, size, o = {}) {
   const lines = txt.split('|').map(s => s.trim()), lh = (o.lh || 1.28) * size;
   c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = o.col || PA.text; c.globalAlpha *= o.alpha ?? 1;
   c.font = `${o.italic ? 'italic ' : ''}${o.weight || 500} ${size}px "${o.font || PA.font}"`;
-  lines.forEach((l, i) => c.fillText(l, x, y + (i - (lines.length - 1) / 2) * lh));
+  lines.forEach((l, i) => { const w = c.measureText(l).width, k = o.maxW && w > o.maxW ? o.maxW / w : 1; c.save(); c.translate(x, y + (i - (lines.length - 1) / 2) * lh); c.scale(k, k); c.fillText(l, 0, 0); c.restore(); });
   c.restore();
 }

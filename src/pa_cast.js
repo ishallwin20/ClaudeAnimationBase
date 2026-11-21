@@ -4,7 +4,8 @@
 //   paKanha   Bal Krishna lying on his tummy, chin in his fists, feet swinging up behind his head (origin: his face's
 //             centre). o: t, look ([x, y] or { l, r } per eye), blink, happy, mouth ('smile' 'o' 'grin'), tilt, legs [a, b]
 //             (each leg's lean in rad), feather (sway), giggle (0..1)
-//   paCalf    a cream calf asleep, lying, its chin on the ground facing right (origin: the ground under its middle). o: t
+//   paCalf    a desi calf asleep in side view, legs folded, chin on the ground facing right (origin: the ground under
+//             its middle). o: t, part ('body' / 'head')
 //   paMatki   a clay pot of butter, overflowing (origin: the ground under it)
 //   paButterfly(c, x, y, s, flap, rot)  a little butterfly; flap 0..1 (wings open … edge on)
 const PA_SKIN = { col: '#7083CF', dk: '#4753A3', lt: '#A3B4EC' };
@@ -160,48 +161,74 @@ function paKanha(c, x, y, s, o = {}) {
 }
 
 // ---------- the calf, asleep ----------
+// A desi calf in side view, lying with its legs folded and its chin stretched out on the ground, facing right: a long
+// head with a dark nose pad, an ear sticking out sideways, horn buds, hooves, a tufted tail, brown patches on cream,
+// a bell on a red cord. Origin: the ground under its middle.
+const PA_CALF = { col: '#F1E2C6', dk: '#C4A27A', lt: '#FFF8EA', patch: '#B9744A', hoof: '#4A3A36', nose: '#6E5552' };
 function paCalfBody() {
-  return paBake('calf', [-210, -230, 440, 250], c => {
-    const C = { col: '#EED9B6', dk: '#C29C6E', lt: '#FFF4E0' };
-    c.save(); c.filter = 'blur(9px)'; c.fillStyle = 'rgba(120,90,110,.2)'; c.beginPath(); c.ellipse(10, 2, 210, 22, 0, 0, TAU); c.fill(); c.restore();
-    // the tail, curled round the haunch
-    paStroke(c, [[-150, -40], [-185, -20], [-170, 4], [-120, 6]], 10, C.dk, .7); paEll(c, -116, 4, 14, 9, '#A57E55', { edge: 3, blot: 0 });
-    // the haunch and the folded hind leg
-    paEll(c, -60, -100, 150, 98, C.col, { ...C, edge: 11, top: .12, shade: [1.2, .3], hi: [-80, -150, 80, .5], seed: 91 });
-    paEll(c, -110, -34, 64, 30, C.col, { ...C, edge: 8, seed: 92, line: [C.dk, 2, .35] });
-    // the shoulder and the front leg tucked under
-    paEll(c, 60, -86, 96, 84, C.col, { ...C, edge: 10, shade: [1, .3], seed: 93 });
-    paEll(c, 70, -22, 70, 26, C.col, { ...C, edge: 8, seed: 94, line: [C.dk, 2, .35] });
-    paEll(c, 130, -16, 16, 13, '#8C6B4E', { edge: 3, blot: 0, seed: 95 });
-    // a soft tan patch on the back
-    paEll(c, -30, -150, 60, 34, '#D6AE7E', { alpha: .55, edge: 0, blot: .5, gran: .2, rot: -.2, seed: 96 });
+  return paBake('calf2', [-215, -190, 420, 205], c => {
+    const C = PA_CALF, P = { dk: C.dk, lt: C.lt };
+    c.save(); c.filter = 'blur(9px)'; c.fillStyle = 'rgba(120,90,110,.2)'; c.beginPath(); c.ellipse(10, 2, 205, 20, 0, 0, TAU); c.fill(); c.restore();
+    // the tail, lying along the ground, with its dark tuft
+    paStroke(c, [[-160, -96], [-182, -60], [-176, -20], [-140, -6]], 9, C.dk, .85, { taper: .4 });
+    paEll(c, -128, -6, 20, 9, '#7A5A44', { edge: 3, blot: 0, rot: .1, seed: 131 });
+    // the far legs folded under (just their hooves show)
+    paEll(c, 150, -10, 14, 9, C.hoof, { edge: 2, blot: 0, seed: 132 });
+    // the barrel: a long body, the back rising to the hip and the withers
+    const body = sbPoly([[-170, -70], [-160, -122], [-118, -140], [-40, -128], [40, -134], [96, -142], [128, -112], [120, -40], [70, -16], [-60, -14], [-150, -26]], { n: 8, jit: 1 });
+    paWash(c, body, C.col, { ...P, edge: 11, shade: [1.4, .3], hi: [-30, -120, 110, .45], seed: 133 });
+    // brown patches
+    c.save(); sbPath(c, body); c.clip();
+    paWash(c, sbPoly([[-160, -120], [-118, -142], [-60, -130], [-66, -96], [-110, -82], [-158, -92]], { n: 7 }), C.patch, { dk: '#8C4F2E', lt: '#D49A6E', edge: 6, alpha: .85, seed: 134 });
+    paWash(c, sbPoly([[10, -132], [60, -138], [74, -108], [40, -90], [8, -104]], { n: 7 }), C.patch, { dk: '#8C4F2E', lt: '#D49A6E', edge: 5, alpha: .85, seed: 135 });
+    c.restore();
+    // the near hind leg folded: a round haunch, the shin tucked forward along the ground, a hoof
+    paEll(c, -104, -66, 58, 48, C.col, { ...P, edge: 9, shade: [1.2, .3], seed: 136, line: [C.dk, 2, .35] });
+    paWash(c, paTube([[-96, -26], [-50, -16], [-8, -12]], [30, 24, 20]), C.col, { ...P, edge: 6, seed: 137 });
+    paEll(c, 0, -12, 13, 10, C.hoof, { edge: 2, blot: 0, rot: -.2, seed: 138 });
+    // the near foreleg folded under the chest: the knee forward, the hoof tucked back
+    paWash(c, paTube([[70, -40], [112, -22], [84, -10]], [34, 28, 22]), C.col, { ...P, edge: 6, seed: 139, line: [C.dk, 2, .35] });
+    paEll(c, 76, -9, 12, 9, C.hoof, { edge: 2, blot: 0, seed: 140 });
+    // the neck, reaching forward and down toward the head on the ground
+    paPoly(c, [[86, -142], [140, -116], [180, -84], [196, -40], [150, -24], [110, -40], [96, -90]], C.col, { ...P, edge: 9, shade: [1.2, .25], seed: 141 });
   });
 }
 function paCalfHead() {
-  return paBake('calfhead', [40, -210, 230, 210], c => {
-    const C = { col: '#F2DFBE', dk: '#C29C6E', lt: '#FFF6E6' };
-    // the far ear, then the head resting on the ground, then the near ear flopping back
-    paEll(c, 168, -150, 40, 18, C.col, { ...C, rot: -.7, edge: 6, seed: 101 });
-    paEll(c, 150, -92, 80, 66, C.col, { ...C, rot: .35, edge: 11, hi: [140, -120, 60, .5], shade: [1.3, .25], seed: 102 });
-    paEll(c, 212, -52, 46, 36, '#EBB8A4', { dk: '#B97C6C', lt: '#F8D9CC', rot: .3, edge: 7, seed: 103 });
-    for (const [nx, ny] of [[222, -60], [238, -44]]) paEll(c, nx, ny, 5, 7, '#7A4B45', { edge: 0, blot: 0, gran: 0, rot: .4 });
-    paStroke(c, [[198, -28], [214, -22], [230, -26]], 2.6, '#7A4B45', .55);
-    paEll(c, 90, -128, 54, 22, C.col, { ...C, rot: -.35, edge: 7, seed: 105, line: [C.dk, 2, .4] });
-    paEll(c, 92, -126, 34, 11, '#EBB0A6', { rot: -.35, alpha: .7, edge: 0, blot: 0, gran: .1 });
-    // the closed eyes, content
-    paStroke(c, [[126, -100], [140, -92], [156, -98]], 3.6, '#3A2C2A', .9, { taper: .4 }); paStroke(c, [[126, -100], [120, -104]], 2.4, '#3A2C2A', .8);
-    paStroke(c, [[174, -94], [186, -88], [198, -92]], 3.2, '#3A2C2A', .8, { taper: .4 });
-    paBlush(c, 152, -70, 22, '#E99AA4', .45);
-    // a tuft on the forehead
-    paStroke(c, [[150, -148], [160, -136], [156, -124]], 6, C.lt, .8);
+  return paBake('calfhead2', [100, -170, 200, 175], c => {
+    const C = PA_CALF, P = { dk: C.dk, lt: C.lt };
+    // the far ear behind
+    paEll(c, 160, -122, 34, 12, C.col, { ...P, rot: .12, edge: 5, seed: 151 });
+    // the head in profile, chin on the ground: a broad forehead tapering to the muzzle
+    const head = sbPoly([[150, -112], [184, -122], [214, -104], [248, -72], [276, -46], [282, -24], [262, -10], [214, -8], [176, -18], [150, -46], [142, -84]], { n: 8, jit: .8 });
+    paWash(c, head, C.col, { ...P, edge: 10, shade: [.9, .25], hi: [186, -92, 50, .5], seed: 152 });
+    // a brown patch round the eye and ear, like a Gir calf's
+    c.save(); sbPath(c, head); c.clip(); paEll(c, 168, -86, 36, 30, C.patch, { dk: '#8C4F2E', lt: '#D49A6E', edge: 5, alpha: .8, rot: .3, seed: 153 }); c.restore();
+    // the nose pad and nostril
+    paWash(c, sbBlob(268, -32, 17, 18, { rot: .4, wob: .04, seed: 154 }), C.nose, { dk: '#3E2E2C', lt: '#9A7F7A', edge: 4, blot: .5, seed: 154 });
+    paStroke(c, [[270, -38], [276, -30], [272, -24]], 3.5, '#2E2222', .8, { taper: .3 });
+    paStroke(c, [[246, -14], [262, -12]], 2.4, '#5A4440', .5);
+    // horn buds
+    paEll(c, 166, -118, 8, 9, '#D8C2A0', { dk: '#9E8466', edge: 3, blot: 0, rot: -.4, seed: 155 });
+    // the near ear, sticking out sideways and back, pink inside
+    paEll(c, 140, -100, 40, 15, C.col, { ...P, rot: .32, edge: 6, seed: 156, line: [C.dk, 2, .4] });
+    paEll(c, 138, -98, 28, 8, '#EDB4A8', { rot: .32, alpha: .75, edge: 0, blot: 0, gran: .1 });
+    // the closed eye with long lashes, content
+    paStroke(c, [[194, -80], [206, -72], [220, -78]], 3.6, '#2E2222', .9, { taper: .35 });
+    for (const [lx, ly, ex, ey] of [[198, -76, 194, -66], [206, -73, 205, -62], [214, -75, 217, -65]]) paStroke(c, [[lx, ly], [ex, ey]], 2, '#2E2222', .75, { taper: .5 });
+    paBlush(c, 222, -54, 18, '#E99AA4', .4);
+    // a red cord and a brass bell at the throat
+    paStroke(c, [[150, -36], [168, -16], [184, -8]], 5, '#C2413B', .9, { taper: .2 });
+    paEll(c, 168, -4, 11, 12, '#D9A23C', { dk: '#9A6A1E', lt: '#F6D27A', edge: 3, blot: 0, hi: [164, -8, 6, .8], seed: 157 });
+    paStroke(c, [[162, 4], [174, 4]], 2.4, '#7A5214', .7);
   });
 }
 // o.part: 'body' or 'head' to draw one (so a head can lie over someone's cloth), else both
 function paCalf(c, x, y, s, o = {}) {
   const t = o.t || 0, br = Math.sin(t * Math.PI / 2) * .5 + .5;
   paAt(c, x, y, s, () => {
-    if (o.part !== 'head') about(c, 0, 0, 0, 1, 1 + br * .018, () => paPut(c, paCalfBody()));
-    if (o.part !== 'body') { c.save(); c.translate(0, -br * 2); paPut(c, paCalfHead()); c.restore(); }
+    // a calf's proportions: the body short and deep, the head big
+    if (o.part !== 'head') about(c, 120, 0, 0, .86, 1.16 * (1 + br * .02), () => paPut(c, paCalfBody()));
+    if (o.part !== 'body') { c.save(); c.translate(0, -br * 2); about(c, 150, -20, 0, 1.28, 1.28, () => paPut(c, paCalfHead())); c.restore(); }
   });
 }
 
