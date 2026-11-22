@@ -101,7 +101,7 @@
     ...R_S, small('COMMENT BELOW · SWAMIYE SHARANAM AYYAPPA', R_S, 32),
   ];
   // the series marks: the part pill and the source line show in the opening only, then fade out
-  const MARKS = C0 + 3.4;
+  const MARKS = B0 + 5.0;
   const caps = t => {
     for (const [txt, y, t0, life, size, color] of CAPS) caption(txt, y, t - t0, { life, size, color });
     if (t < MARKS && t > B0) { ayPill(3, (1 - seg(t, MARKS - .3, MARKS)) * clamp((t - B0) * 4)); aySource('BHOOTHANATHOPAKHYANAM · CH. 1 & 6', t - B0 - .3, MARKS - B0 - .3); }
@@ -118,7 +118,7 @@
     if (f < .2) hearts(350, 1330, t, -1.2, 'hA', 3, 16, 1.8);
     const ao = { ...AY, pose: 'stand', eyes: n > 0 && f < 0 ? 'normal' : 'happy', mouth: f > 0 ? 'smile' : n > 0 ? 'flat' : 'smile', blush: .45, hx: -.35, lookX: -.8, bellSwing: bellSw(t, [FOLD + .3]),
       shake: n > 0 && n < .9 ? .14 * Math.sin(n * 14) : 0,
-      ...(f > 0 ? NAMASTE : n > 0 ? { handR: [3.6, -10.6], bendR: -1, handShapeR: 'open' } : {}) };
+      ...(f > 0 ? NAMASTE : n > 0 ? { handR: [4.6, -8.2], bendR: 1, handShapeR: 'open', handAR: -HALF_PI + .15 } : {}) };
     ayyappa(770, 1840, 27, ao);
     const [bx, by] = bkChest(770, 1840, 27, ao);
     ting(bx, by + 40, t, FOLD + .3, 'tgA', 70);

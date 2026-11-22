@@ -22,7 +22,7 @@ the bell", the stroke, her vanishing, the ask); the hook's picture comes back fo
 | t | shot | caption |
 |---|---|---|
 | 0–4.8 | warm ground: Leela (freed, red and gold) with folded hands and hearts, Manikanta beside her (frame 0 finished); 1.2 he raises a palm and shakes his head; 2.8 he folds his hands, she smiles: ting | AYYAPPA REFUSED / TO MARRY HER. / SO SHE BECAME / **HIS SISTER.** |
-| 4.8–9.6 | 5.8 poof: she is Mahishi, buffalo-faced, roaring; he jumps "!", then fists on hips (pill "AYYAPPA · PART 3" and "BHOOTHANATHOPAKHYANAM · CH. 1 & 6" till 13.0) | THE STRANGE PART? / SHE WAS THE DEMON / **HE WAS BORN TO KILL.** |
+| 4.8–9.6 | 5.8 poof: she is Mahishi, buffalo-faced, roaring; he jumps "!", then fists on hips (pill "AYYAPPA · PART 3" and "BHOOTHANATHOPAKHYANAM · CH. 1 & 6" for 5 s, till 9.8) | THE STRANGE PART? / SHE WAS THE DEMON / **HE WAS BORN TO KILL.** |
 | 9.6–14.2 | flashback (sepia hermitage, a hut, a tree): Leela in pink with a flower in her hair, Datta, young, in saffron; hearts | IN A PAST LIFE / SHE WAS LEELA, WIFE OF / **THE SAGE DATTATREYA.** |
 | 14.2–19.0 | Datta walks off; 15.3 Leela darts in front, arms wide, crying, talking; he "!" | WHEN HE LEFT FOR TAPAS, / SHE BLOCKED HIS WAY: / **"I AM YOUR MAHISHI!"** (small: (MAHISHI = QUEEN)) |
 | 19.0–24.4 | Datta points; 20.3 a zap, a poof: buffalo horns grow on Leela, "!?", hands to her head; 22.7 she points back angrily, he "O" | BUT "MAHISHI" ALSO MEANS / A SHE-BUFFALO. HE SAID: / **"THEN BE BORN AS ONE!"** (small at 22.7: SHE CURSED HIM RIGHT BACK.) |
