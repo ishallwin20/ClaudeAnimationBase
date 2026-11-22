@@ -39,7 +39,7 @@
   const DT = { boilKey: 'dat', seed: 63 };
   const MH = { boilKey: 'mhi', seed: 41 };
   const BELLHAND = { handR: [.75, -5.7], bendR: -1, handShapeR: 'point' };
-  const NAMASTE = { handL: [-.35, -8.4], handR: [.35, -8.4], bendL: 1, bendR: -1, handShapeL: 'open', handShapeR: 'open' };
+  const NAMASTE = { pray: true };
   // Mahishi lying on her back after the throw: her feet at x, her head to the left, on the ground gy (u: her unit).
   // The top of her belly is at [x - 11u, gy - 8u]; o.sq squashes her (a stomp).
   const lie = (x, gy, u, o = {}) => {
