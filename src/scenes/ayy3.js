@@ -38,7 +38,7 @@
   const LE = { boilKey: 'lee', seed: 61 };
   const DT = { boilKey: 'dat', seed: 63 };
   const MH = { boilKey: 'mhi', seed: 41 };
-  const BELLHAND = { handR: [.75, -5.7], bendR: -1, handShapeR: 'point' };
+  const BELLHAND = { handR: [1.1, -5.2], bendR: 1, handShapeR: 'point', handAR: -Math.PI / 2 - .55 };
   const NAMASTE = { pray: true };
   // Mahishi lying on her back after the throw: her feet at x, her head to the left, on the ground gy (u: her unit).
   // The top of her belly is at [x - 11u, gy - 8u]; o.sq squashes her (a stomp).
@@ -61,7 +61,7 @@
   const danceOpts = (t, t0) => {
     const g = t - t0, ph = ((g % STOMP) + STOMP) % STOMP / STOMP, n = Math.floor(g / STOMP), side = n % 2 ? 1 : -1;
     return { dy: -.9 * Math.sin(ph * Math.PI), rot: side * .1 * Math.sin(ph * Math.PI), wiggle: side * .6,
-      handL: [-4.4, -8.2 - 2.6 * (side < 0 ? Math.sin(ph * Math.PI) : 0)], handR: [4.4, -8.2 - 2.6 * (side > 0 ? Math.sin(ph * Math.PI) : 0)], bendL: 1, bendR: -1,
+      handL: [-4.4, -8.2 - 2.6 * (side < 0 ? Math.sin(ph * Math.PI) : 0)], handR: [4.4, -8.2 - 2.6 * (side > 0 ? Math.sin(ph * Math.PI) : 0)], bendL: 1, bendR: 1,
       handShapeL: 'open', handShapeR: 'open', eyes: 'happy', mouth: 'grin', stomp: ph < .12 && g > 0, stompAge: ph * STOMP, n };
   };
   const dust = (x, y, age, key, s = 1) => { if (age < 0 || age > .5) return; boilSeed(key); for (let i = 0; i < 6; i++) { const k = age / .5; paint(ellPts(x + (i - 2.5) * 40 * s * (1 + k * 1.6), y - k * 30 * s, 26 * s * (1 - k), 14 * s * (1 - k), 8), { wash: '#E8C8A8', washOp: 210, ink: null }); } };
@@ -138,7 +138,7 @@
     if (m > 0) poof(350, 1460, 280, m / .7, 'pfB', ['#E8D8F0', '#A49CC0']);
     const ao = { ...AY, pose: 'stand', eyes: m > 0 ? (m < 1.6 ? 'wide' : 'normal') : 'happy', mouth: m > 0 ? (m < 1.6 ? 'O' : 'smile') : 'smile', blush: m > 1.6 ? 0 : .45, hx: -.35, lookX: -.8,
       dy: hop(m - .1, .5, 10, 3), emote: m > 0 && m < 1.6 ? '!' : null, emoteK: popk(t, MORPH + .1, 5), emoteAge: m,
-      ...(m > 1.6 ? { handL: [-2.6, -4.6], handR: [2.6, -4.6], bendL: 1, bendR: -1, handShapeL: 'fist', handShapeR: 'fist', brows: -.6 } : {}) };
+      ...(m > 1.6 ? { handL: [-2.6, -4.6], handR: [2.6, -4.6], bendL: 1, bendR: 1, handShapeL: 'fist', handShapeR: 'fist', brows: -.6 } : {}) };
     ayyappa(770, 1840, 27, ao);
     camEnd();
     caps(t);
@@ -169,7 +169,7 @@
     if (b > -.35) {
       const k = clamp((b + .35) / .35), lx = lerp(-100, 380, easeOut(k));
       leela(lx, 1840, 19, { ...LE, eyes: b > .2 ? 'squeeze' : 'wide', mouth: b > .2 ? talk(t, BLK + .2, BLK + 2.6, 'open', 'O') : 'O', hx: .4, lookX: .8, blush: .3,
-        handL: [-6.2, -18.4 + Math.sin(t * 7) * .4], handR: [6.2, -18.4 - Math.sin(t * 7) * .4], bendL: -1, bendR: 1, dy: b > 0 && b < .5 ? -.3 * Math.sin(b * 6) : 0 });
+        handL: [-6.2, -18.4 + Math.sin(t * 7) * .4], handR: [6.2, -18.4 - Math.sin(t * 7) * .4], bendL: 1, bendR: 1, dy: b > 0 && b < .5 ? -.3 * Math.sin(b * 6) : 0 });
       if (b > .2) { boilSeed('tearsD'); tears(lx - 18, 1840 - 19 * 20.1 + 20, t, 'trD', .6); }
     }
     camEnd();
@@ -189,7 +189,7 @@
     if (z > 0 && z < .5) { boilSeed('zap' + Math.floor(t * 20)); const x0 = 720 - 6.8 * 17 - 10, y0 = 1840 - 17.6 * 17; inkLine([[x0, y0], [x0 - 70, y0 + 30], [x0 - 130, y0 - 10], [x0 - 200, y0 + 20], [430, 1840 - 19 * 21]], 4, '#FFE38A', 'ink', 0); }
     if (z > .1) poof(380, 1840 - 19 * 21, 160, (z - .1) / .6, 'pfE', ['#E8D8F0', '#A49CC0']);
     leela(380, 1840, 19, { ...LE, horns: hk, eyes: bc > 0 ? 'angry' : z > 0 ? 'wide' : 'sad', mouth: bc > 0 ? talk(t, BACKC, BACKC + 1.2, 'frown', 'open') : z > 0 ? 'O' : 'frown', hx: .4, lookX: .8,
-      handL: z > .6 && bc < 0 ? [-2.9, -21.8] : undefined, handR: bc > 0 ? [6.4, -17.8] : z > .6 ? [2.9, -21.8] : undefined, bendL: -1, bendR: bc > 0 ? 1 : -1,
+      handL: z > .6 && bc < 0 ? [-2.9, -21.8] : undefined, handR: bc > 0 ? [6.4, -17.8] : z > .6 ? [2.9, -21.8] : undefined, bendL: 1, bendR: 1,
       emote: z > .5 && bc < 0 ? '!?' : null, emoteK: popk(t, ZAP + .5, 5), emoteAge: z - .5 });
     camEnd();
     a3Flashback(1);
@@ -261,7 +261,7 @@
     camBegin(540, 1250, 1.0 + .006 * lt);
     a3Heaven(t, 'hvI');
     const ao = { ...AY, pose: 'stand', eyes: g > 0 ? 'happy' : 'normal', mouth: g > 0 ? 'grin' : 'smile', blush: .4, brows: g > 0 ? 0 : -.5,
-      ...(g > 0 && th < .2 ? { handL: [-2.9, -12.4], handR: [2.9, -12.4], bendL: 1, bendR: -1, handShapeL: 'fist', handShapeR: 'fist' } : { handL: [-2.6, -4.6], handR: [2.6, -4.6], bendL: 1, bendR: -1, handShapeL: 'fist', handShapeR: 'fist' }) };
+      ...(g > 0 && th < .2 ? { handL: [-2.9, -12.4], handR: [2.9, -12.4], bendL: 1, bendR: 1, handShapeL: 'fist', handShapeR: 'fist' } : { handL: [-2.6, -4.6], handR: [2.6, -4.6], bendL: 1, bendR: 1, handShapeL: 'fist', handShapeR: 'fist' }) };
     const [hx, hy] = bkHead(540, 1840, 22, ao), px = hx, py = hy - 112;
     if (g < 0) {   // the charge, head down, from the right
       const w = clamp((t - I0) / (GRAB - I0)), mx = lerp(1060, 690, w);
@@ -274,7 +274,7 @@
       spun(px, py, 16, a, { eyes: 'swirl', mouth: 'wobble' });
       ayyappa(540, 1840, 22, ao);
     } else {   // let go: she flies off, up and away
-      ayyappa(540, 1840, 22, { ...ao, eyes: 'happy', mouth: 'grin', handR: [3.6, -11], bendR: -1, handShapeR: 'open' });
+      ayyappa(540, 1840, 22, { ...ao, eyes: 'happy', mouth: 'grin', handR: [3.6, -11], bendR: 1, handShapeR: 'open' });
       const k = th / .7;
       if (k < 1) { push(); translate(px + k * 700, py - k * 500); rotate(k * 12); scale(1 - k * .85); mahishi(0, 355, 16, { ...MH, noShadow: true, eyes: 'swirl', mouth: 'wobble' }); pop(); }
       else { boilSeed('twI'); paint(starPts(px + 700, py - 500, 26 * (1 + Math.sin(t * 20) * .3), .35, 4), { wash: '#FFFFFF', ink: null }); }
@@ -299,7 +299,7 @@
       const [bx, by] = bellyTop(X, GY, U);
       if (h > 0) {
         const fall = clamp(h / .3), ay = lerp(900, by, easeIn(fall));
-        ayyappa(bx, ay, 17, { ...AY, pose: 'stand', noShadow: true, bellSwing: bellSw(t, [HOPON + .3]), ...(h > .3 ? d : { eyes: 'happy', mouth: 'grin', handL: [-3, -11], handR: [3, -11], bendL: 1, bendR: -1 }) });
+        ayyappa(bx, ay, 17, { ...AY, pose: 'stand', noShadow: true, bellSwing: bellSw(t, [HOPON + .3]), ...(h > .3 ? d : { eyes: 'happy', mouth: 'grin', handL: [-3, -11], handR: [3, -11], bendL: 1, bendR: 1 }) });
         if (d && h > .3) { dust(bx, by, d.stompAge, 'duJ2' + d.n, .7); }
       }
     }
@@ -317,7 +317,7 @@
     push(); translate(6 * sq * Math.sin(t * 61), 0);
     // two villagers wobbling: "earthquake?!"
     for (let i = 0; i < 2; i++) { const x = 120 + i * 150; pilgrim(x, GY, 7.4, i + 1, { boilKey: 'vlK' + i, irumudi: false, pal: { dhoti: '#F4ECDA', dhotiDk: '#D8CCB0', dhotiLt: '#FFFFFF', shawl: '#F4ECDA', shawlDk: '#D8CCB0', border: '#C8922A' },
-      eyes: 'wide', mouth: 'scream', sweat: 1, rot: .08 * Math.sin(t * 22 + i), handL: [-3.6, -22], handR: [3.6, -22], bendL: 1, bendR: -1, emote: i === 0 ? '!?' : null, emoteK: 1, emoteAge: t - K0 }); }
+      eyes: 'wide', mouth: 'scream', sweat: 1, rot: .08 * Math.sin(t * 22 + i), handL: [-3.6, -22], handR: [3.6, -22], bendL: 1, bendR: 1, emote: i === 0 ? '!?' : null, emoteK: 1, emoteAge: t - K0 }); }
     const X = 800, U = 8.4;
     lie(X, GY, U, { eyes: 'swirl', mouth: 'wobble', sq: sq * .5 });
     const [bx, by] = bellyTop(X, GY, U);
@@ -377,7 +377,7 @@
     lie(X, GY, U, { eyes: 'closed', mouth: f > 0 ? 'flat' : 'smile', handL: [-.5, -12.8], handR: [.5, -12.8], tint: f > 0 ? '#6A6478' : undefined, tintK: f > 0 ? .5 * clamp(f) : 0 });
     if (s > -.6 && f < .3) glow(HX + 200, 1720, 300 * clamp((s + .6) * 1.2), '#FFF2C0', .7);
     const ao = { ...AY, pose: 'stand', eyes: f > .2 ? 'look' : 'closed', lookY: f > .2 ? -.8 : 0, mouth: 'smile', hx: .3, lookX: .4, blush: .4, bellSwing: bellSw(t, [STROKE + .2]),
-      ...(s > 0 && f < .2 ? { handR: [4.6, -7.8 + Math.sin(t * 6) * .5], bendR: -1, handShapeR: 'open' } : {}) };
+      ...(s > 0 && f < .2 ? { handR: [4.6, -7.8 + Math.sin(t * 6) * .5], bendR: 1, handShapeR: 'open' } : {}) };
     ayyappa(HX - 90, GY, 24, ao);
     ting(HX - 10, GY - 230, t, STROKE + .2, 'tgN', 60);
     if (f > 0) {
@@ -400,7 +400,7 @@
     const vx = 700, vy = 1600 + Math.sin(t * 1.4) * 8;
     a3VimanaBack(vx, vy, 360, t, 'vmO');
     leela(vx, vy - 10, 14, { ...LE, divine: true, noShadow: true, glowK: .5, eyes: 'happy', mouth: talk(t, O0 + .3, O0 + 3.2, 'smile'), blush: .6, hx: -.4, lookX: -.8, lookY: .5,
-      handL: [-.6, -14.6], handR: [3.2, -13.6], bendL: 1, bendR: -1 });
+      handL: [-.6, -14.6], handR: [3.2, -13.6], bendL: 1, bendR: 1 });
     a3VimanaFront(vx, vy, 360, t, 'vmO');
     hearts(vx, 1080, t, O0 + 1.0, 'hO', 3, 16, 2);
     ayyappa(280, 1840, 24, { ...AY, pose: 'stand', eyes: 'look', lookX: .8, lookY: -.8, mouth: 'smile', hx: .3, blush: .4, bellSwing: bellSw(t, []) });
