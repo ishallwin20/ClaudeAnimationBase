@@ -1,0 +1,117 @@
+{
+  "name": "dvi",
+  "defaults": {
+    "speaker": "girish_en_devotional",
+    "lang": "en-IN",
+    "pace": 1.15
+  },
+  "lines": [
+    {
+      "id": "hook",
+      "t": 0.15,
+      "caps": [
+        "There is one *GANESHA* | you can *NEVER* | stand behind."
+      ],
+      "tts": "There is one Ganesha... you can never stand behind.",
+      "hold": 0.6
+    },
+    {
+      "id": "reveal",
+      "gap": 4.2,
+      "caps": [
+        "Because he has...",
+        "*TWO FACES.*"
+      ],
+      "tts": "Because he has... two faces.",
+      "hold": 1.2
+    },
+    {
+      "id": "name",
+      "gap": 0.6,
+      "caps": [
+        "His name is | *DVIMUKHA GANAPATI.*",
+        "The *TWO-FACED* | Ganesha."
+      ],
+      "tts": "His name is Dwi Mukh Ganapati. The two-faced Ganesha.",
+      "hold": 0.8
+    },
+    {
+      "id": "secret",
+      "gap": 0.6,
+      "caps": [
+        "Some call him | a *SECRET* form.",
+        "But he was | never hidden.",
+        "Only *FORGOTTEN.*"
+      ],
+      "tts": "Some call him a secret form. But he was never hidden. Only forgotten.",
+      "hold": 0.9
+    },
+    {
+      "id": "forms",
+      "gap": 0.6,
+      "caps": [
+        "The *MUDGALA PURANA* | lists *32 FORMS* | of Ganesha,",
+        "each with | his own colour.",
+        "He is | number *27.*"
+      ],
+      "tts": "The मुद्गल पुराण lists thirty-two forms of Ganesha, each with his own colour. He is number twenty-seven.",
+      "hold": 0.9
+    },
+    {
+      "id": "verse",
+      "gap": 0.7,
+      "caps": [
+        "His verse | paints him *EXACTLY.*",
+        "Skin: | *BLUE-GREEN.*",
+        "A *RED* robe. | A crown of *GEMS.*",
+        "In his hands: | his own *TUSK,* | a *NOOSE,*",
+        "an elephant *GOAD,* | and a pot | full of *JEWELS.*"
+      ],
+      "tts": "His verse paints him exactly. Skin: blue green. A red robe. A crown of gems. In his hands: his own tusk, a noose, an elephant goad, and a pot full of jewels.",
+      "hold": 0.9
+    },
+    {
+      "id": "why",
+      "gap": 0.7,
+      "caps": [
+        "Why *TWO* faces?",
+        "The verse | doesn't say.",
+        "Devotees say | he sees | in *EVERY* direction.",
+        "No one stands | *BEHIND* him."
+      ],
+      "tts": "Why two faces? The verse doesn't say. Devotees say he sees in every direction. No one stands behind him.",
+      "hold": 0.9
+    },
+    {
+      "id": "where",
+      "gap": 0.7,
+      "caps": [
+        "Very few temples | keep him.",
+        "In *MANDSAUR,* | Madhya Pradesh,",
+        "a seven-foot Ganesha | has a face | on *EACH SIDE.*"
+      ],
+      "tts": "Very few temples keep him. In मंदसौर, Madhya Pradesh, a seven foot Ganesha has a face on each side.",
+      "hold": 0.8
+    },
+    {
+      "id": "ask",
+      "gap": 0.7,
+      "caps": [
+        "Have you ever seen | a *TWO-FACED* Ganesha?",
+        "Comment *WHERE.*",
+        "And *SEND* this | to a Bappa devotee."
+      ],
+      "tts": "Have you ever seen a two-faced Ganesha? Comment where. And send this to a Bappa devotee.",
+      "hold": 0.7
+    },
+    {
+      "id": "morya",
+      "gap": 0.4,
+      "caps": [
+        "*GANPATI BAPPA MORYA!*"
+      ],
+      "tts": "गणपति बप्पा मोरया!",
+      "hold": 1.0
+    }
+  ]
+}
