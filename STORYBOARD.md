@@ -1,6 +1,6 @@
 # "There is one GANESHA you can NEVER stand behind." (ad 108 · 3D)
 
-A 71.3 s explainer in the **3D** style about **Dvimukha Ganapati**, the two-faced Ganesha: a follower's request
+A 64.8 s explainer in the **3D** style about **Dvimukha Ganapati**, the two-faced Ganesha: a follower's request
 ("Dwi Mukhi Ganesha… tantric… very rare, gupt"). The owner, 22 Nov 2026: "lets do 3d and make it viral worthy and very good
 video and scary and all kinds of music". Researched first: the form is real and rare. The "tantric" and "gupt" claims
 have no source we could find, so the reel says only "Some call him a secret form", answers "never hidden, only
@@ -50,26 +50,26 @@ ask     Have you ever seen | a TWO-FACED Ganesha? / Comment WHERE. / And SEND th
 morya   GANPATI BAPPA MORYA!
 ```
 Spoken: "Dwi Mukh Ganapati" (whisper hears "Duimukh"; Devanagari द्विमुख came out "Dimukh"), मुद्गल पुराण, मंदसौर and
-गणपति बप्पा मोरया in Devanagari. A 4.2 s silence after the hook is the creep.
+गणपति बप्पा मोरया in Devanagari. No silence after the hook (owner, 23 Nov: "from 5 to 9 s it is all silent… make the starting fast, strong hook"): the hook is read without its pause, TWO FACES lands at 4.2 s (was 9.1), the first gaps are .3–.35 s, and the sound hits on frame 0 (a boom, a knock on NEVER, a heartbeat from the first second).
 
 ## Shots (times from the voice: src/scenes/dvi_tl.js)
-- **A 0–7.9 hook + creep.** Frame 0: the murti's dark side against the glowing doorway, the caption up. The camera
-  creeps in; a heartbeat speeds up; one diya flickers.
-- **B –10.6 the reveal.** The diya flares, light climbs a face: silver eyes glint, the sindoor tilak. On TWO: a flash,
+- **A 0–2.9 hook + push.** Frame 0: the murti's dark side against the glowing doorway, the caption up. The camera
+  is already pushing in on frame 0 and speeds up; a boom on frame 0, a knock on NEVER, a fast heartbeat; one diya flickers.
+- **B –5.5 the reveal.** The diya flares, light climbs a face: silver eyes glint, the sindoor tilak. On TWO: a flash,
   a shake, the stinger.
-- **C –14.8 the name.** A fast orbit from that face round to the other one: द्विमुख गणपति / DVIMUKHA GANAPATI.
-- **D –20.1 secret / forgotten.** Pull back out through the doorway; the lamps dim, dust thickens, the colour drains.
-- **E –27.3 the 32.** A ring of 32 niches from above, a lamp lighting at each, numbered; the others dim, the 27th glows
+- **C –9.5 the name.** A fast orbit from that face round to the other one: द्विमुख गणपति / DVIMUKHA GANAPATI.
+- **D –14.6 secret / forgotten.** Pull back out through the doorway; the lamps dim, dust thickens, the colour drains.
+- **E –21.5 the 32.** A ring of 32 niches from above, a lamp lighting at each, numbered; the others dim, the 27th glows
   teal and the camera dives to the little two-faced murti.
-- **F –39.7 the verse.** Back in the sanctum: a line of gold sweeps up the black stone and leaves the verse's colours
+- **F –33.7 the verse.** Back in the sanctum: a line of gold sweeps up the black stone and leaves the verse's colours
   (हरिनीलगात्रः); low on the red robe; up to the crown (रत्नकिरीटमाली); then each hand as it's named, the verse's first
   line over them.
-- **G –48.2 why two faces.** A slow orbit; THE VERSE IS SILENT; gold rays turn round the floor; it ends behind him, on
+- **G –42.0 why two faces.** A slow orbit; THE VERSE IS SILENT; gold rays turn round the floor; it ends behind him, on
   the other face.
-- **H –55.3 Mandsaur.** India from the sky, a pillar of light at Mandsaur; DWIMUKHI CHINTAHAR GANAPATI.
-- **I –61 the ask.** The painted murti in full lamp light: COMMENT WHERE, SEND THIS.
-- **J –64.3 Morya.** Marigold petals fall, the lamps flare, a pull back; dhol-tasha and a conch.
-- **Card –71.3.** The Navadurga card, no price.
+- **H –48.9 Mandsaur.** India from the sky, a pillar of light at Mandsaur; DWIMUKHI CHINTAHAR GANAPATI.
+- **I –54.5 the ask.** The painted murti in full lamp light: COMMENT WHERE, SEND THIS.
+- **J –57.8 Morya.** Marigold petals fall, the lamps flare, a pull back; dhol-tasha and a conch.
+- **Card –64.8.** The Navadurga card, no price.
 
 ## Files
 `src/scenes/dvi.js` (shots), `dvi_murti.js` (DVI: the two-faced murti from a signed distance field, meshed with ad 92's

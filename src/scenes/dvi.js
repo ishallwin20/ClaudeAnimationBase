@@ -55,11 +55,13 @@ function dread(c, k) {
 // ================= A · the hook: from behind, in the dark; then the creep =================
 // frame 0: the murti's dark side against the lit doorway, one flame flickering at his feet; the hook caption up
 SHOTS.push({ a: 0, b: TL.B0 + .2, draw(c, u, t) {
-  const creep = .25 * seg(t, 0, TL.A1) + .75 * R_(t, TL.A1 - .6, TL.B0 + .2);
-  const back = .45 + .15 * seg(t, TL.A1, TL.B0);
+  // the push is moving from frame 0 and speeds up into the reveal (owner, 23 Nov: no slow start)
+  const s0 = seg(t, 0, TL.B0 + .2), creep = .4 * s0 + .6 * s0 * s0;
+  const back = .45 + .15 * seg(t, 1, TL.B0);
   const ex = SET.set(t, { front: 1, door: 1, back, fill: .8, dust: .7 });
+  const [sx, sy, sr] = shakeAt(t, TL.NEVER - .02, .5);
   const p = at3(creep, [0, 1.48, -3.5], [.18, 1.56, -2.0]), sway = .03 * Math.sin(t * 1.7) * creep;
-  cam3({ pos: [p[0] + sway, p[1] + .01 * Math.sin(t * 2.3), p[2]], at: at3(creep, [0, 1.42, 0], BACK), fov: lerp(40, 34, creep) });
+  cam3({ pos: [p[0] + sway + sx, p[1] + .01 * Math.sin(t * 2.3) + sy, p[2]], at: at3(creep, [0, 1.42, 0], BACK), fov: lerp(40, 34, creep), roll: sr });
   R3(c, { exposure: ex, fx: lens(dist(BACK), 3, { contrast: 1.08, temp: -.01, lift: .015 }) });
   dread(c, .15 + .15 * creep);
   if (t < TL.A1) capBand(c, .5);

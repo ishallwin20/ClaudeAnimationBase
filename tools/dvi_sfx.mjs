@@ -28,15 +28,16 @@ const ge = (amp = 1) => tone(.45, t => 95 + 40 * Math.exp(-t * 5), { e: env.pluc
 const dhol = (amp = 1) => mixb(drum(62, amp, .5), noise(.08, { lp: 1200, e: env.pluck(40), amp: amp * .35 }));
 const tasha = (amp = 1) => mixb(noise(.07, { hp: 1800, lp: 9000, e: env.pluck(55), amp }), tone(.06, 900, { e: env.pluck(60), amp: amp * .4 }));
 
-// ================= A · horror =================
-T.at(0, drone(TL.TWOF - .35, note(31), 1), .06, 0);                                    // a sub drone (B0, ~49 Hz)
+// ================= A · horror (fast: the stinger is ~4 s in; owner, 23 Nov: no silent start) =================
+T.at(0, mixb(drum(36, 1, 1.6), thud(1), noise(.4, { lp: 700, e: env.pluck(7), amp: .6 })), .34, 0);   // a hit on frame 0
+T.at(0, drone(TL.TWOF - .35, note(31), 1), .07, 0);                                    // a sub drone (B0, ~49 Hz)
 T.at(0, wind(TL.TWOF, 0, 1.5), .05, -.3); T.at(0, wind(TL.TWOF, 2, 1.5), .05, .3);
 T.at(.05, badBell(62, 1), .09, -.2);
-T.at(TL.BEHIND0 + .6, badBell(61, .8), .07, .25);
-// a slow heartbeat from the end of the hook, speeding up to the hit; it stops half a second before
-for (let t = TL.A1 - .6, gap = 1.05; t < TL.TWOF - .55; t += gap, gap = Math.max(.42, gap * .9)) T.at(t, heart(1), .3, 0);
-T.at(TL.A1, slide(TL.TWOF - TL.A1 - .35, 140, 420, .5), .03, 0);                       // a whine rising under the creep
-T.at(TL.A1, tone(TL.TWOF - TL.A1 - .35, t => note(43) * (1 + .006 * Math.sin(t * 5)), { type: 'saw', e: env.swell(2, .1), amp: .4 }), .025, 0);
+T.at(TL.NEVER - .03, mixb(drum(42, .8, 1), clang(note(55), .3)), .14, 0);             // a knock on NEVER
+// a heartbeat from the first second, speeding up to the hit; it stops half a second before
+for (let t = .35, gap = .8; t < TL.TWOF - .55; t += gap, gap = Math.max(.34, gap * .86)) T.at(t, heart(1), .3, 0);
+T.at(.3, slide(TL.TWOF - .65, 140, 420, .5), .03, 0);                                   // a whine rising under the creep
+T.at(.3, tone(TL.TWOF - .65, t => note(43) * (1 + .006 * Math.sin(t * 5)), { type: 'saw', e: env.swell(1.5, .1), amp: .4 }), .025, 0);
 T.at(TL.TWOF - 1.25, swellUp(1.2, 1), .09, 0);
 // ================= B · the stinger =================
 T.at(TL.TWOF - .03, mixb(drum(38, 1, 1.8), thud(1.2), noise(.5, { lp: 900, e: env.pluck(6), amp: .8 })), .42, 0);

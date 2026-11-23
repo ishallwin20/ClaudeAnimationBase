@@ -12,12 +12,12 @@
       "caps": [
         "There is one *GANESHA* | you can *NEVER* | stand behind."
       ],
-      "tts": "There is one Ganesha... you can never stand behind.",
-      "hold": 0.6
+      "tts": "There is one Ganesha you can never stand behind.",
+      "hold": 0.3
     },
     {
       "id": "reveal",
-      "gap": 4.2,
+      "gap": 0.3,
       "caps": [
         "Because he has...",
         "*TWO FACES.*"
@@ -27,7 +27,7 @@
     },
     {
       "id": "name",
-      "gap": 0.6,
+      "gap": 0.35,
       "caps": [
         "His name is | *DVIMUKHA GANAPATI.*",
         "The *TWO-FACED* | Ganesha."
@@ -37,7 +37,7 @@
     },
     {
       "id": "secret",
-      "gap": 0.6,
+      "gap": 0.35,
       "caps": [
         "Some call him | a *SECRET* form.",
         "But he was | never hidden.",
@@ -48,7 +48,7 @@
     },
     {
       "id": "forms",
-      "gap": 0.6,
+      "gap": 0.35,
       "caps": [
         "The *MUDGALA PURANA* | lists *32 FORMS* | of Ganesha,",
         "each with | his own colour.",
@@ -59,7 +59,7 @@
     },
     {
       "id": "verse",
-      "gap": 0.7,
+      "gap": 0.5,
       "caps": [
         "His verse | paints him *EXACTLY.*",
         "Skin: | *BLUE-GREEN.*",
@@ -72,7 +72,7 @@
     },
     {
       "id": "why",
-      "gap": 0.7,
+      "gap": 0.5,
       "caps": [
         "Why *TWO* faces?",
         "The verse | doesn't say.",
@@ -84,7 +84,7 @@
     },
     {
       "id": "where",
-      "gap": 0.7,
+      "gap": 0.5,
       "caps": [
         "Very few temples | keep him.",
         "In *MANDSAUR,* | Madhya Pradesh,",
@@ -95,7 +95,7 @@
     },
     {
       "id": "ask",
-      "gap": 0.7,
+      "gap": 0.5,
       "caps": [
         "Have you ever seen | a *TWO-FACED* Ganesha?",
         "Comment *WHERE.*",
