@@ -1,0 +1,143 @@
+{
+  "name": "pushpak1",
+  "defaults": {
+    "speaker": "girish_en_devotional",
+    "lang": "en-IN",
+    "pace": 1.28
+  },
+  "lines": [
+    {
+      "id": "hook",
+      "t": 0.15,
+      "caps": [
+        "This is | *RAVANA'S PUSHPAK,* | built exactly as | *VALMIKI* describes it."
+      ],
+      "tts": "This is Ravana's Pushpak, built exactly as Valmiki describes it.",
+      "hold": 0.3
+    },
+    {
+      "id": "stole",
+      "gap": 0.35,
+      "caps": [
+        "And it wasn't even *HIS.* | Ravana *STOLE* it."
+      ],
+      "tts": "And it wasn't even his. Ravana stole it.",
+      "hold": 0.3
+    },
+    {
+      "id": "gold",
+      "gap": 0.4,
+      "caps": [
+        "Pillars of *GOLD.* | Arches of *CAT'S-EYE.*",
+        "Nets of *PEARLS.* | Stairs of *GOLD* | and *GEMS.*"
+      ],
+      "tts": "Pillars of gold. Arches of cat's-eye. Nets of pearls. Stairs of gold, and gems.",
+      "hold": 0.2
+    },
+    {
+      "id": "birds",
+      "gap": 0.35,
+      "caps": [
+        "*BIRDS* | of silver and coral.",
+        "*SERPENTS* of jewels. | *HORSES.*"
+      ],
+      "tts": "Birds of silver and coral. Serpents of jewels. Horses.",
+      "hold": 0.2
+    },
+    {
+      "id": "lakshmi",
+      "gap": 0.35,
+      "caps": [
+        "And at its heart, | *LAKSHMI,*",
+        "with *ELEPHANTS* | in a lotus pool."
+      ],
+      "tts": "And at its heart, Lakshmi, with elephants in a lotus pool.",
+      "hold": 0.2
+    },
+    {
+      "id": "swans",
+      "gap": 0.35,
+      "caps": [
+        "*SWANS.* | *BELLS* that sing.",
+        "*TREES* | that bear any fruit | you wish."
+      ],
+      "tts": "Swans. Bells that sing. Trees, that bear any fruit you wish.",
+      "hold": 0.3
+    },
+    {
+      "id": "big",
+      "gap": 0.45,
+      "caps": [
+        "So how *BIG* was it?",
+        "People quote | *HALF A YOJANA* by *ONE.*",
+        "That's Ravana's *PALACE.*",
+        "The Pushpak stood | *INSIDE* it."
+      ],
+      "tts": "So how big was it? People quote, half a yojana, by one. That's Ravana's palace. The Pushpak stood inside it.",
+      "hold": 0.3
+    },
+    {
+      "id": "nosize",
+      "gap": 0.4,
+      "caps": [
+        "Valmiki gives it | *NO* size at all.",
+        "It looked like a *MOUNTAIN.* | Like a *CLOUD.*"
+      ],
+      "tts": "Valmiki gives it, no size, at all. It looked like a mountain. Like a cloud.",
+      "hold": 0.2
+    },
+    {
+      "id": "army",
+      "gap": 0.35,
+      "caps": [
+        "Yet the *WHOLE ARMY* | climbed in,",
+        "monkeys, bears, rakshasas,",
+        "and sat *COMFORTABLY.*"
+      ],
+      "tts": "Yet the whole army climbed in, monkeys, bears, raakshasas, and sat comfortably.",
+      "hold": 0.2
+    },
+    {
+      "id": "shape",
+      "gap": 0.3,
+      "caps": [
+        "Because it could | *CHANGE ITS SHAPE* | at will."
+      ],
+      "tts": "Because it could change its shape, at will.",
+      "hold": 0.4
+    },
+    {
+      "id": "fly",
+      "gap": 0.4,
+      "caps": [
+        "It flew at the | *SPEED OF THOUGHT,*",
+        "steered by the *MIND.*",
+        "Never too *HOT.* | Never too *COLD.*"
+      ],
+      "tts": "It flew at the speed of thought, steered by the mind. Never too hot. Never too cold.",
+      "hold": 0.3
+    },
+    {
+      "id": "manual",
+      "gap": 0.45,
+      "caps": [
+        "And the \"ancient\" | *AIRCRAFT MANUAL,* | the *VAIMANIKA SHASTRA?*",
+        "Written down | in *1918 to 1923.*",
+        "In 1974, *IISc* engineers | studied its planes.",
+        "*NONE* could fly."
+      ],
+      "tts": "And the ancient aircraft manual, the Vaimanika Shastra? Written down, in nineteen eighteen to nineteen twenty-three. In nineteen seventy-four, I I Sc engineers studied its planes. None could fly.",
+      "hold": 0.5
+    },
+    {
+      "id": "ask",
+      "gap": 0.45,
+      "caps": [
+        "One day | with the *PUSHPAK.* | Where would you *FLY?*",
+        "*PART 2:* | how Ravana got it, | and why it *REFUSED* him."
+      ],
+      "tts": "One day with the Pushpak. Where would you fly? Part two: how Ravana got it, and why it refused him.",
+      "hold": 0.6
+    }
+  ]
+}
