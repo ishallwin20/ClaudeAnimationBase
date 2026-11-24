@@ -218,6 +218,15 @@ SHOTS.push({ a: TL.G1, b: TL.H0 + .3, xf: .25, draw(c, u, t) {
 } });
 
 // ================= H · Kanchi: the sand linga, the flood, she holds on =================
+// Parvati kneeling at the Kampa, her own arms round the sand linga (drawn between her lap and her arms)
+const KN = { x: 430, y: 1700, s: .82, lx: 560, ly: 1760, ls: 1.75 };
+function kneelHold(c, t, grow, o = {}) {
+  const toRoot = ([x, y]) => [(x - KN.x) / KN.s, (y - KN.y) / KN.s];
+  return figure(c, (f) => { f.translate(KN.x, KN.y); f.scale(KN.s, KN.s);
+    sita(f, { t, pose: 'kneel', eyes: o.eyes ?? .5, look: o.look, wind: o.wind, pal: PAL_PARVATI,
+      grip: grow > .5 ? [toRoot([KN.lx - 58, 1592 + (o.shake || 0)]), toRoot([KN.lx + 60, 1596 - (o.shake || 0)])] : null,
+      before: (g) => { g.save(); g.scale(1 / KN.s, 1 / KN.s); g.translate(-KN.x, -KN.y); g.translate(KN.lx, KN.ly); g.scale(1, grow + .001); sandLinga(g, 0, 0, KN.ls, o.linga || {}); g.restore(); } }); }, o.light || LIGHTS.fire);
+}
 const KANCHI_SKY = (c, storm) => sky(c, storm ? [[0, '#06080E'], [900, '#141A28'], [1920, '#0A0C12']] : [[0, '#1A1638'], [700, '#6A3A52'], [1200, '#E08A5A'], [1920, '#2A1A20']]);
 function kanchiSet(c, t, storm, flood, o = {}) {
   KANCHI_SKY(c, storm);
@@ -235,10 +244,7 @@ SHOTS.push({ a: TL.H0, b: TL.H1 + .2, xf: .3, draw(c, u, t) {
   const cm = { z: lerp(1, 1.08, k), fx: 600, fy: 1500 };
   plane(c, cm, .3, (c) => kanchiSet(c, t, false, 0));
   plane(c, cm, 1, (c) => {
-    figure(c, (f) => { f.translate(430, 1700); f.scale(.82, .82); sita(f, { t, pose: 'kneel', eyes: .5, look: [.4, .6], pal: PAL_PARVATI }); }, LIGHTS.fire);
-    const g = easeOut(seg(t, TL.H0, TL.SAND + .2));
-    c.save(); c.translate(560, 1760); c.scale(1, g + .001); sandLinga(c, 0, 0, 1.75); c.restore();
-    if (g > .5) holdHands(c, 560, 1600, 1.2);
+    kneelHold(c, t, easeOut(seg(t, TL.H0, TL.SAND + .2)), { look: [.4, .6] });
   });
   topTitle(c, t, TL.KANCHI - .2, TL.H1, 'KANCHI', 'on the river Kampa', { y: 520, font: '700 92px Cinzel' });
   source2(c, t, TL.H0 + .2, TL.H1, 'Arunachala Mahatmya · Purvardha 3–4', 690);
@@ -251,9 +257,7 @@ SHOTS.push({ a: TL.H1, b: TL.I0 + .3, xf: .12, draw(c, u, t) {
   plane(c, cm, .3, (c) => { kanchiSet(c, t, true, surge); bolt(c, 860, -40, 700, 1100, 7 + Math.floor(t * 3), fl); flash(c, fl * .35, '#BFD4FF'); });
   const lvl = lerp(1900, 1600, surge * (1 - calm * .7));
   plane(c, cm, 1, (c) => {
-    figure(c, (f) => { f.translate(430, 1700); f.scale(.82, .82); sita(f, { t, pose: 'kneel', eyes: .2, wind: 1, pal: PAL_PARVATI }); }, { ...LT.storm, tint: ['#0A0C16', .62 - .3 * fl], rim: { ...LT.storm.rim, a: .7 + fl } });
-    sandLinga(c, 560, 1760, 1.75, { col: '#8E7A60', sh: '#5A4A38', lt: '#B8A080' });
-    holdHands(c, 560, 1600 + Math.sin(t * 17) * 2 * surge, 1.2, { skin: '#5A4A50', sh: '#2A2430' });
+    kneelHold(c, t, 1, { eyes: .2, wind: 1, shake: Math.sin(t * 17) * 3 * surge, linga: { col: '#8E7A60', sh: '#5A4A38', lt: '#B8A080' }, light: { ...LT.storm, tint: ['#0A0C16', .62 - .3 * fl], rim: { ...LT.storm.rim, a: .7 + fl } } });
     flood2(c, t, lvl, surge * (1 - calm * .6), { col: '#16222E' });
     spray2(c, t, 520, lvl - 10, surge * (1 - calm)); spray2(c, t, 640, lvl - 20, surge * (1 - calm) * .8);
   });
