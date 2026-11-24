@@ -1,0 +1,146 @@
+{
+  "name": "deepathoon",
+  "defaults": {
+    "speaker": "girish_en_devotional",
+    "lang": "en-IN",
+    "pace": 1.24
+  },
+  "lines": [
+    {
+      "id": "hook",
+      "t": 0.15,
+      "caps": [
+        "The *SUPREME COURT* said | this lamp could be *LIT.*",
+        "It stayed *DARK.*"
+      ],
+      "tts": "The Supreme Court said this lamp could be lit... It stayed dark.",
+      "hold": 0.5
+    },
+    {
+      "id": "place",
+      "gap": 0.35,
+      "caps": [
+        "This is *THIRUPARANKUNDRAM,* | in Madurai.",
+        "The *FIRST* of *MURUGAN'S* | six abodes."
+      ],
+      "tts": "This is तिरुप्परंकुंड्रम, in Madurai. The first of Murugan's six abodes.",
+      "hold": 0.3
+    },
+    {
+      "id": "two",
+      "gap": 0.3,
+      "caps": [
+        "Every *KARTHIGAI DEEPAM,* | the lamp is lit here,",
+        "at the *DEEPA MANDAPAM.*",
+        "But on another peak | stands a stone pillar:",
+        "the *DEEPATHOON.*"
+      ],
+      "tts": "Every Karthigai Deepam, the lamp is lit here, at the दीप मंडपम. But on another peak, stands a stone pillar... the दीपथून.",
+      "hold": 0.4
+    },
+    {
+      "id": "hc",
+      "gap": 0.3,
+      "caps": [
+        "In *DECEMBER 2025,* | the *HIGH COURT* ordered:",
+        "light it on the pillar.",
+        "In January, | two more judges *AGREED.*"
+      ],
+      "tts": "In December twenty twenty-five, the High Court ordered: light it on the pillar. In January, two more judges agreed.",
+      "hold": 0.3
+    },
+    {
+      "id": "hrce",
+      "gap": 0.35,
+      "caps": [
+        "And who argued *AGAINST* it?",
+        "The temple's *OWN* administration,",
+        "run by the state's | *HR&CE* department.",
+        "It told the court: | it's *NOT* a temple lamp pillar."
+      ],
+      "tts": "And who argued against it? The temple's own administration... run by the state's H R and C E department. It told the court: it's not a temple lamp pillar.",
+      "hold": 0.6
+    },
+    {
+      "id": "sc",
+      "gap": 0.35,
+      "caps": [
+        "On *NOVEMBER 20,* | the *SUPREME COURT* allowed it.",
+        "*ONE TIME.* | A small temple team. | No crowds."
+      ],
+      "tts": "On November twentieth, the Supreme Court allowed it. One time. A small temple team. No crowds.",
+      "hold": 0.3
+    },
+    {
+      "id": "review",
+      "gap": 0.3,
+      "caps": [
+        "The *TVK* government | asked the court | to *REVIEW* it."
+      ],
+      "tts": "The T V K government asked the court to review it.",
+      "hold": 0.3
+    },
+    {
+      "id": "warn",
+      "gap": 0.3,
+      "caps": [
+        "On Deepam day, | the High Court said:",
+        "*CRITICISE* the order. | Don't *DEFY* it."
+      ],
+      "tts": "On Deepam day, the High Court said: criticise the order. Don't defy it.",
+      "hold": 0.4
+    },
+    {
+      "id": "police",
+      "gap": 0.3,
+      "caps": [
+        "Then: *5,600* police.",
+        "Prohibitory orders.",
+        "*HUNDREDS* detained, | including the BJP's state president."
+      ],
+      "tts": "Then: five thousand six hundred police. Prohibitory orders. Hundreds detained, including the BJP's state president.",
+      "hold": 0.4
+    },
+    {
+      "id": "lit",
+      "gap": 0.3,
+      "caps": [
+        "The lamp was lit | at the *MANDAPAM,* as usual.",
+        "The *DEEPATHOON* | stayed *DARK.*"
+      ],
+      "tts": "The lamp was lit at the mandapam, as usual... The दीपथून stayed dark.",
+      "hold": 0.5
+    },
+    {
+      "id": "govt",
+      "gap": 0.35,
+      "caps": [
+        "The government says: | that's been the spot | for *150 YEARS,*",
+        "and changing it | risks the peace."
+      ],
+      "tts": "The government says: that's been the spot for a hundred and fifty years, and changing it risks the peace.",
+      "hold": 0.3
+    },
+    {
+      "id": "next",
+      "gap": 0.3,
+      "caps": [
+        "Now the Collector must | *REPORT* to the Supreme Court."
+      ],
+      "tts": "Now the Collector must report to the Supreme Court.",
+      "hold": 0.5
+    },
+    {
+      "id": "ask",
+      "gap": 0.35,
+      "caps": [
+        "So who should decide | where a temple | lights its lamp?",
+        "The *GOVERNMENT*…",
+        "or the *DEVOTEES?*",
+        "Tell us | in the comments."
+      ],
+      "tts": "So who should decide, where a temple lights its lamp? The government... or the devotees? Tell us in the comments.",
+      "hold": 0.6
+    }
+  ]
+}
