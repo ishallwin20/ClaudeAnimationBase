@@ -35,7 +35,7 @@
         "But on another peak | stands a stone pillar:",
         "the *DEEPATHOON.*"
       ],
-      "tts": "Every Karthigai Deepam, the lamp is lit here, at the दीप मंडपम. But on another peak, stands a stone pillar... the दीपथून.",
+      "tts": "Every Karthigai Deepam, the lamp is lit here, at the दीपा मंडपम. But on another peak, stands a stone pillar... the दीपा-थून.",
       "hold": 0.4
     },
     {
@@ -108,7 +108,7 @@
         "The lamp was lit | at the *MANDAPAM,* as usual.",
         "The *DEEPATHOON* | stayed *DARK.*"
       ],
-      "tts": "The lamp was lit at the mandapam, as usual... The दीपथून stayed dark.",
+      "tts": "The lamp was lit at the mandapam, as usual... The दीपा-थून stayed dark.",
       "hold": 0.5
     },
     {
