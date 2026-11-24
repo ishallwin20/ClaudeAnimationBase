@@ -1,0 +1,156 @@
+{
+  "name": "deepam",
+  "defaults": {
+    "speaker": "girish_en_devotional",
+    "lang": "en-IN",
+    "pace": 1.28
+  },
+  "lines": [
+    {
+      "id": "hook",
+      "t": 0.15,
+      "caps": [
+        "*RIGHT NOW,* | a *FIRE* is burning | on top of this *MOUNTAIN.*"
+      ],
+      "tts": "Right now, a fire is burning on top of this mountain.",
+      "hold": 0.3
+    },
+    {
+      "id": "crowd",
+      "gap": 0.3,
+      "caps": [
+        "*MILLIONS* of people | are looking up at it,",
+        "from *35 KM* away."
+      ],
+      "tts": "Millions of people are looking up at it, from thirty-five kilometres away.",
+      "hold": 0.3
+    },
+    {
+      "id": "twist",
+      "gap": 0.35,
+      "caps": [
+        "But the *PURANAS* say | the fire isn't *ON* | the mountain.",
+        "The mountain | *IS* the fire."
+      ],
+      "tts": "But the Puranas say, the fire isn't on the mountain... The mountain is the fire.",
+      "hold": 0.8
+    },
+    {
+      "id": "fight",
+      "gap": 0.35,
+      "caps": [
+        "Long ago, | *BRAHMA* and *VISHNU* | fought:",
+        "*WHO* is the greatest?"
+      ],
+      "tts": "Long ago, Brahma and Vishnu fought. Who is the greatest?",
+      "hold": 0.3
+    },
+    {
+      "id": "pillar",
+      "gap": 0.3,
+      "caps": [
+        "Between them, | a *PILLAR OF FIRE* | split the sky.",
+        "*NO* beginning. | *NO* end."
+      ],
+      "tts": "Between them, a pillar of fire split the sky. No beginning... No end.",
+      "hold": 0.5
+    },
+    {
+      "id": "search",
+      "gap": 0.35,
+      "caps": [
+        "Vishnu became a *BOAR* | and dug down.",
+        "Brahma became a *SWAN* | and flew up.",
+        "For ages. | *NEITHER* found the end."
+      ],
+      "tts": "Vishnu became a boar, and dug down. Brahma became a swan, and flew up. For ages. Neither found the end.",
+      "hold": 0.5
+    },
+    {
+      "id": "cool",
+      "gap": 0.35,
+      "caps": [
+        "It was too bright | to bear.",
+        "They begged *SHIVA:* | *COOL DOWN.*"
+      ],
+      "tts": "It was too bright to bear. They begged Shiva... cool down.",
+      "hold": 0.3
+    },
+    {
+      "id": "hill",
+      "gap": 0.3,
+      "caps": [
+        "And the fire became | *ARUNACHALA,*",
+        "the *RED* mountain."
+      ],
+      "tts": "And the fire became अरुणाचल... the red mountain.",
+      "hold": 0.6
+    },
+    {
+      "id": "promise",
+      "gap": 0.35,
+      "caps": [
+        "But Shiva said:",
+        "once a year, | in the Tamil month *KARTHIGAI,*",
+        "on *KRITTIKA* night,",
+        "this fire will | *SHOW ITSELF* again."
+      ],
+      "tts": "But Shiva said: once a year, in the Tamil month Karthigai, on Krittika night, this fire will show itself again.",
+      "hold": 0.5
+    },
+    {
+      "id": "today",
+      "gap": 0.35,
+      "caps": [
+        "So every year, | at *6 PM,*",
+        "the temple below | raises its lamp,",
+        "and the *SUMMIT* answers."
+      ],
+      "tts": "So every year, at six PM, the temple below raises its lamp... and the summit answers.",
+      "hold": 0.2
+    },
+    {
+      "id": "facts",
+      "gap": 0.3,
+      "caps": [
+        "*TONNES* of ghee.",
+        "A *KILOMETRE* of cloth | for a wick.",
+        "It burns | *11 DAYS.*"
+      ],
+      "tts": "Tonnes of ghee. A kilometre of cloth for a wick. It burns eleven days.",
+      "hold": 0.3
+    },
+    {
+      "id": "arohara",
+      "gap": 0.3,
+      "caps": [
+        "And *MILLIONS* shout:",
+        "*ANNAMALAIYARUKKU | AROHARA!*"
+      ],
+      "tts": "And millions shout: अण्णामलैयारुक्कु, अरोहरा!",
+      "hold": 0.6
+    },
+    {
+      "id": "payoff",
+      "gap": 0.35,
+      "caps": [
+        "The Purana says:",
+        "just *SEEING* this mountain,",
+        "even *REMEMBERING* it, | sets you *FREE.*"
+      ],
+      "tts": "The Purana says: just seeing this mountain... even remembering it, sets you free.",
+      "hold": 0.4
+    },
+    {
+      "id": "ask",
+      "gap": 0.35,
+      "caps": [
+        "You just saw it.",
+        "*SEND* this to someone | who can't be there,",
+        "and type | *ARUNACHALA SHIVA.*"
+      ],
+      "tts": "You just saw it. Send this to someone who can't be there... and type, अरुणाचल शिव.",
+      "hold": 0.6
+    }
+  ]
+}
