@@ -116,6 +116,8 @@ const SKY_PAL = {
   blue:  { zen: '#060B26', mid: '#16245A', hor: '#5A4E86', glow: '#D86A48', stars: .55, neb: 0 },
   night: { zen: '#02040E', mid: '#081030', hor: '#1C2448', glow: '#000000', stars: 1, neb: 0 },
   dawn:  { zen: '#1A1E4A', mid: '#7A4A6A', hor: '#FF8A50', glow: '#FFB070', stars: .05, neb: 0 },
+  day:   { zen: '#2A5AA6', mid: '#6A98D4', hor: '#E8DCC8', glow: '#FFF2C8', stars: 0, neb: 0 },
+  gold:  { zen: '#24407E', mid: '#7A86B0', hor: '#FFC890', glow: '#FFD8A0', stars: 0, neb: 0 },
   void:  { zen: '#020106', mid: '#05030C', hor: '#0A0610', glow: '#000000', stars: 1, neb: 1 },
 };
 const SKY_VS = 'varying vec3 vD; void main() { vD = position; gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.); gl_Position.z = gl_Position.w * .99999; }';
