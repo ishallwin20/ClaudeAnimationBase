@@ -1,7 +1,7 @@
 // kvr_sleep.js: "Kanha vs Radha" #11, Fake sleep (Cel style; STORYBOARD.md). Kanha lies on a little white Shesha like
 // Vishnu (Bhagavata 3.8.10, 3.8.23), a snot bubble swelling, and talks in his sleep: "Shhh… Vishnu is SLEEPING." Radha
 // skips in: "KANHA! The calves are waiting!" A snore. She shakes the bed (his head flops), bangs a thali (CLANG!), blows a
-// conch (PAAAWN: Shesha's hoods jump awake; Kanha snores on), tickles his feet with his own feather (a wobbly grin, still
+// conch (PAAAWN: Shesha's hoods jump awake; Kanha snores on), tickles him with a peacock feather (a wobbly grin, still
 // "asleep"). Then, quietly: "…makhan." The bubble POPS and he springs up: "WHERE?!" "Yoga NIDRA, huh?" He tips slowly back
 // down: "…zzz." "…makhan." "WHERE?!" His eyes are never quite shut (3.8.10): he peeks at her through one eye now and then.
 // The kids and Shesha are held on threes (celKeys); the Zzz, words and the shake run at the full frame rate.
@@ -68,7 +68,7 @@ const KANHA = [
 
 // Radha: skips in, hands on hips, the shake, the thali, the conch, the feather, the idea, the whisper, deadpan, the whisper again
 const R0 = { rx: RX0, hip: [0, -112], lean: 0, head: 0, hL: [-84, -36], hR: [84, -36], eL: [-1, .5], eR: [1, .5], handL: 'open', handR: 'open',
-  eyes: 'open', look: [-1, .3], lid: 0, brow: .3, browR: .3, tilt: .2, mouth: 'smile', blush: .5, sweat: 0, talk: 0, hop: 0, feather: 1, prop: 0 };
+  eyes: 'open', look: [-1, .3], lid: 0, brow: .3, browR: .3, tilt: .2, mouth: 'smile', blush: .5, sweat: 0, talk: 0, hop: 0, feather: 0, prop: 0 };
 const HIPS = { hL: [-66, -46], hR: [66, -46], eL: [-1, -.2], eR: [1, -.2] };
 const SHOVE = []; for (let i = 0; i < 8; i++) SHOVE.push([SHAKE[0] + .15 + i * .18, { hL: i % 2 ? [-150, -30] : [-128, -40], lean: i % 2 ? -.2 : -.12, tr: .08 }]);
 const RADHA = [
@@ -86,9 +86,9 @@ const RADHA = [
   [CONCH[1], { eyes: 'squeeze', squash: -.15, lean: -.05, tr: .06 }],   // PAAAWN
   [CONCH[2], { squash: 0, lean: 0, eyes: 'open', lid: .2, tr: .1 }],
   [12.3, { prop: 0, ...HIPS, eyes: 'wide', look: [-1, .3], mouth: 'o', brow: .8, browR: .8, tilt: .5, lid: 0, head: 0, tr: .12 }],   // STILL asleep?!
-  [TICKLE[0], { feather: 0, prop: 3, hL: [-120, -116], eL: [-1, .4], hR: [66, -46], eyes: 'closed', mouth: 'cat', brow: .5, browR: .5, tilt: 0, blush: .8, tr: .15 }],   // his feather out of her hair
+  [TICKLE[0], { prop: 3, hL: [-120, -116], eL: [-1, .4], hR: [66, -46], eyes: 'closed', mouth: 'cat', brow: .5, browR: .5, tilt: 0, blush: .8, tr: .15 }],   // a peacock feather from behind her back
   ...[0, 1, 2, 3, 4, 5, 6, 7].map(i => [TICKLE[1] + i * .2, { hL: i % 2 ? [-132, -128] : [-118, -108], tr: .08 }]),
-  [TICKLE[2] + .1, { prop: 0, feather: 1, ...HIPS, eyes: 'open', lid: .5, mouth: 'pout', tilt: -.8, brow: -.2, browR: -.2, blush: .5, tr: .15 }],
+  [TICKLE[2] + .1, { prop: 0, ...HIPS, eyes: 'open', lid: .5, mouth: 'pout', tilt: -.8, brow: -.2, browR: -.2, blush: .5, tr: .15 }],
   [WHISPER - .4, { eyes: 'sparkle', mouth: 'cat', lid: 0, look: [-.4, -.6], tilt: .2, brow: .6, browR: .6, head: .06, tr: .12 }],   // an idea
   [WHISPER, { hL: [-56, -168], eL: [-1, .1], eyes: 'closed', look: [-1, .3], mouth: 'smug', talk: 1, head: -.08, lean: -.04, tr: .12 }],   // "…makhan." (a whisper)
   [WHISPER + .9, { talk: 0 }],

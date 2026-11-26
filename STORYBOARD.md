@@ -14,7 +14,7 @@ does (fake sleep, awake in a second for food), the ask a tag: your family's fake
 | 7.0–8.6 | | his head flops about, still snoring; 8.0 peeks | shoves the bed: "jiggle jiggle" | jiggles |
 | 8.9–10.1 | | flinches a little at each clang, snores on | bangs a thali with a ladle: CLANG ×3 | |
 | 10.45–12.9 | | snores through it; 12.15 peeks | blows a conch: PAAAWN!!; 12.3 "!?" | every hood jumps awake, wide-eyed, sweating; a look at Kanha, a deadpan look at us |
-| 13.0–15.1 | | "hee… hee…": a wobbly grin fought down, eyes shut | pulls his feather out of her hair, tickles him | watches |
+| 13.0–15.1 | | "hee… hee…": a wobbly grin fought down, eyes shut | brings a peacock feather out from behind her back, tickles him | watches |
 | 15.2–17.0 | "…makhan." (Radha, a whisper) | sniff… sniff…, the bubble swells huge | an idea; cups a hand: the whisper | |
 | 17.1–19.3 | "WHERE?!" (Kanha) | the bubble POPS, he springs up onto the coils, sparkly eyes, looks left, right | deadpan | jolts, then deadpan |
 | 19.4–22.8 | "Yoga NIDRA, / huh?" (Radha) | caught: a sweat drop, then puppy eyes and :3 | deadpan, smug | nods |
