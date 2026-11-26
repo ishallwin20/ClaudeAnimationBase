@@ -1,6 +1,5 @@
-// config.js: project settings.
-//   duration: the video's length in seconds.
-//   bpm:      the rhythm that bounces, dances and pulse() follow. Clawd always moves to some beat; if the video has music,
-//             set this to the song's tempo, and set offset to the time in seconds of its first downbeat.
-//   w, h:     canvas size in pixels (default 1920×1080). This project is a 9:16 Instagram reel.
-const PROJECT = { duration: 11, bpm: 120, offset: 0, w: 1080, h: 1920 };
+// config.js: project settings. "Kanha vs Radha" #11, Fake sleep (Cel style, src/cel_vraj.js): Kanha "sleeps" on a little
+// Shesha like Vishnu in yoga nidra; Radha tries everything to wake him (a shake, a thali, a conch, a feather) and then
+// whispers "…makhan." A 27 s skit on a plain cream ground, handwritten lines (Kalam), no voice; SFX in assets/kvr11_sfx.wav
+// (tools/kvr11_sfx.mjs).
+const PROJECT = { duration: 27.0, w: 1080, h: 1920, audio: 'assets/kvr11_sfx.wav', fonts: ['700 76px Kalam', '700 108px Kalam', '700 120px Kalam', '400 40px Kalam', '600 30px Poppins', '600 24px Poppins'] };
