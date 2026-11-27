@@ -1,6 +1,5 @@
-// config.js: project settings.
-//   duration: the video's length in seconds.
-//   bpm:      the rhythm that bounces, dances and pulse() follow. Clawd always moves to some beat; if the video has music,
-//             set this to the song's tempo, and set offset to the time in seconds of its first downbeat.
-//   w, h:     canvas size in pixels (default 1920×1080). This project is a 9:16 Instagram reel.
-const PROJECT = { duration: 11, bpm: 120, offset: 0, w: 1080, h: 1920 };
+// config.js: project settings. "Kanha vs Radha" #12, The mirror (Cel style, src/cel_vraj.js): Kanha pulls faces at
+// "himself" in a shiny thali ("You're the most BEAUTIFUL in Vraja!"); Radha leans in until both faces are in the plate.
+// "Say that AGAIN." A 27.5 s skit on a plain cream ground, handwritten lines (Kalam), no voice; SFX in assets/kvr12_sfx.wav
+// (tools/kvr12_sfx.mjs).
+const PROJECT = { duration: 27.5, w: 1080, h: 1920, audio: 'assets/kvr12_sfx.wav', fonts: ['700 76px Kalam', '700 108px Kalam', '700 120px Kalam', '400 40px Kalam', '600 30px Poppins', '600 24px Poppins'] };
