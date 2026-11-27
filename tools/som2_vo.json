@@ -1,0 +1,205 @@
+{
+ "name": "som2",
+ "defaults": {
+  "speaker": "girish_en_devotional",
+  "lang": "en-IN",
+  "pace": 1.26
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "t": 0.15,
+   "caps": [
+    "This arrow says: *NO LAND* | from here… to the *SOUTH POLE.*"
+   ],
+   "tts": "This arrow says there is no land from here... to the South Pole.",
+   "hold": 0.2
+  },
+  {
+   "id": "checked",
+   "gap": 0.25,
+   "caps": [
+    "So we *CHECKED.*"
+   ],
+   "tts": "So we checked.",
+   "hold": 0.3
+  },
+  {
+   "id": "recap",
+   "gap": 1.5,
+   "caps": [
+    "Last time: Somnath, *BROKEN* five times, | *REBUILT* every time.",
+    "Today: *THREE QUESTIONS* | nobody answers."
+   ],
+   "tts": "Last time: Somnath, broken five times, rebuilt every time. Today: three questions nobody answers.",
+   "hold": 0.4
+  },
+  {
+   "id": "arrow1",
+   "gap": 0.4,
+   "caps": [
+    "This is the *BAAN STAMBH*, | the arrow pillar on the sea wall.",
+    "Its line says: from this sea | to the *SOUTH POLE*, | the path is *UNBROKEN.*"
+   ],
+   "tts": "This is the बाण स्तंभ, the arrow pillar on the sea wall. Its line says: from this sea to the South Pole, the path is unbroken.",
+   "hold": 0.3
+  },
+  {
+   "id": "arrow2",
+   "gap": 0.3,
+   "caps": [
+    "How old is it? | *NO RECORD* tells us."
+   ],
+   "tts": "How old is it? No record tells us.",
+   "hold": 0.5
+  },
+  {
+   "id": "arrow3",
+   "gap": 0.3,
+   "caps": [
+    "So we drew the line, *DUE SOUTH.*",
+    "*7,800 KILOMETRES* | of open ocean…"
+   ],
+   "tts": "So we drew the line, due south. Seven thousand, eight hundred kilometres of open ocean...",
+   "hold": 0.4
+  },
+  {
+   "id": "arrow4",
+   "gap": 0.2,
+   "caps": [
+    "…then *ONE ISLAND:* | *KERGUELEN*, a French island.",
+    "The line runs | *RIGHT ACROSS IT.*"
+   ],
+   "tts": "then one island: Kergelen, a French island. The line runs right across it.",
+   "hold": 0.4
+  },
+  {
+   "id": "arrow5",
+   "gap": 0.3,
+   "caps": [
+    "Then only sea, | all the way to *ANTARCTICA.*",
+    "*10,000 KM.* | And *ONE* island in the way."
+   ],
+   "tts": "Then only sea, all the way to Antarctica. Ten thousand kilometres. And one island in the way.",
+   "hold": 0.5
+  },
+  {
+   "id": "gates1",
+   "gap": 0.6,
+   "caps": [
+    "Question two. *1842:* | a British army came back from Afghanistan",
+    "with *THE GATES OF SOMNATH*, | taken from the raider's tomb in *GHAZNI.*"
+   ],
+   "tts": "Question two. Eighteen forty-two. A British army came back from Afghanistan with the gates of Somnath, taken from the raider's tomb in ग़ज़नी.",
+   "hold": 0.3
+  },
+  {
+   "id": "gates2",
+   "gap": 0.3,
+   "caps": [
+    "In India, they were checked. | *DEODAR* wood, not sandalwood.",
+    "Not Gujarati work. | *NOT SOMNATH'S GATES.*"
+   ],
+   "tts": "In India, they were checked. देवदार wood, not sandalwood. Not Gujarati work. Not Somnath's gates.",
+   "hold": 0.3
+  },
+  {
+   "id": "gates3",
+   "gap": 0.3,
+   "caps": [
+    "No old record says | any gates were taken from Somnath.",
+    "They still sit in a storeroom | in *AGRA FORT.*"
+   ],
+   "tts": "No old record says any gates were taken from Somnath. They still sit in a storeroom in Agra Fort.",
+   "hold": 0.5
+  },
+  {
+   "id": "sompura1",
+   "gap": 0.5,
+   "caps": [
+    "Question three: who built | the temple you see *TODAY?*",
+    "*PRABHASHANKAR SOMPURA*, | of the Sompura masons…",
+    "…who trace their roots | to Somnath's own town."
+   ],
+   "tts": "Question three: who built the temple you see today? प्रभाशंकर सोमपुरा, of the Sompura masons, who trace their roots to Somnath's own town.",
+   "hold": 0.3
+  },
+  {
+   "id": "sompura2",
+   "gap": 0.3,
+   "caps": [
+    "He set the old carved stones | that survived | into the *NEW WALLS.*"
+   ],
+   "tts": "He set the old carved stones that survived into the new walls.",
+   "hold": 0.3
+  },
+  {
+   "id": "sompura3",
+   "gap": 0.3,
+   "caps": [
+    "And his grandson? | He designed the *RAM MANDIR* | in *AYODHYA.*"
+   ],
+   "tts": "And his grandson? He designed the Ram Mandir in Ayodhya.",
+   "hold": 0.6
+  },
+  {
+   "id": "gov1",
+   "gap": 0.5,
+   "caps": [
+    "And in Delhi, a fight. | *MUNSHI* wanted the government's help.",
+    "*NEHRU* said no: | the government has *NOTHING* to do with it."
+   ],
+   "tts": "And in Delhi, a fight. मुंशी wanted the government's help. But Nehru said no, the government has nothing to do with it.",
+   "hold": 0.3
+  },
+  {
+   "id": "gov2",
+   "gap": 0.3,
+   "caps": [
+    "The President was invited. | Nehru wrote he *DID NOT LIKE* the idea."
+   ],
+   "tts": "The President was invited. Nehru wrote he did not like the idea.",
+   "hold": 0.3
+  },
+  {
+   "id": "gov3",
+   "gap": 0.3,
+   "caps": [
+    "*RAJENDRA PRASAD* replied: | it was built with *PRIVATE* money,",
+    "and he visited | other faiths' places of worship too.",
+    "Nehru let it go."
+   ],
+   "tts": "Rajendra Prasad replied: it was built with private money, and he visited other faiths' places of worship too. Nehru let it go.",
+   "hold": 0.4
+  },
+  {
+   "id": "gov4",
+   "gap": 0.3,
+   "caps": [
+    "At Somnath, he said: | “This *FAITH* and creative energy",
+    "are more powerful than all the weapons, | all the armies",
+    "and all the *EMPERORS* | of this world.”"
+   ],
+   "tts": "At Somnath, he said: This faith and creative energy are more powerful than all the weapons, all the armies, and all the emperors of this world.",
+   "hold": 0.6
+  },
+  {
+   "id": "ask",
+   "gap": 0.5,
+   "caps": [
+    "So: was the arrow right? | Comment *RIGHT*, or *WRONG.*"
+   ],
+   "tts": "So, was the arrow right? Comment: right, or wrong.",
+   "hold": 0.4
+  },
+  {
+   "id": "next",
+   "gap": 0.3,
+   "caps": [
+    "*NEXT:* where Shiva and Parvati | come to *VISIT THEIR SON.*"
+   ],
+   "tts": "Next: where Shiva and Parvati come to visit their son.",
+   "hold": 0.2
+  }
+ ]
+}
