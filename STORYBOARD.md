@@ -1,72 +1,78 @@
-# Ad 113 · "It stayed DARK" (Thiruparankundram Deepathoon, Karthigai Deepam 2026)
+# Ad 122 · "Worse than Ayodhya" (the Deepathoon after the Supreme Court's order of 27 Nov 2026)
 
-**Style:** 3D (real-DEM Thiruparankundram hill, night) + VO (girish_en_devotional, pace 1.24) + Lyria score + SFX, with
-the outlets' own headline screenshots on screen. 81.8 s (VO 74.1 s + the card). Built 24 Nov 2026, the night of the
-event. Branch `ad/113-books123-deepathoon`.
+**Style:** 3D (ad 113's real-DEM Thiruparankundram hill, night) + VO (girish_en_devotional, pace 1.24) + Lyria score +
+SFX, with the outlets' headline screenshots and J Sai Deepak's photos on screen. 90.8 s (VO 83.1 s + the card). Built
+28 Nov 2026, the morning of the lighting. Branch `ad/122-deepathoon-sai-deepak` (off ad 113's branch, main merged in).
+Tag **@jsd.adv** on the post (his handle is also on screen).
 
-**What it is:** a news explainer, not a retelling. The owner's angle is temple control (temples belong to devotees, not
-governments); the reel makes it with facts only. The temple's own HR&CE-run administration argued against the lamp in
-court. It ends on an open question ("Who should decide where a temple lights its lamp? The government… or the
-devotees?"), not a verdict. It gives the government's stated reason. It says nothing about the dargah or Muslims: the
-dispute shown is between devotees and the state. It does not claim the pillar belongs to the temple or that lighting it
-is an essential practice, because the Supreme Court stayed those findings and left title open.
+**What it is:** a news update to ad 113 ("It stayed DARK"). The owner asked for the case's updates, how Senior Advocate
+J Sai Deepak argued it and his punchlines, and how it should play out today. His words in quotes are verbatim from the
+reports; the rest of his case is paraphrased and attributed to him ("he said"). The state's side is given. The pillar lit
+(shots A1, H, I, J and the cover) shows what the order says should happen today, labelled "AS ORDERED". As in ad 113,
+the reel says nothing about the dargah and makes no claim about who owns the pillar.
 
 ## Beats (VO → picture)
 | t | VO | picture |
 |---|----|---------|
-| 0 | "The Supreme Court said this lamp could be lit… It stayed dark." | Frame 0 finished: the stone pillar, unlit, behind steel barricades, night, caption up. Boom on DARK. |
-| 3.6 | "This is Thiruparankundram, in Madurai. The first of Murugan's six abodes." | Drone wide of the hill over the town lights, the gopuram at the north foot, the lamp on the brow. Tamil title; "1 OF 6". |
-| 8.8 | "Every Karthigai Deepam, the lamp is lit here, at the Deepa Mandapam. But on another peak stands a stone pillar: the Deepathoon." | The mandapam's cauldron burning; whip across the hill to the pillar. Pins DEEPA MANDAPAM / DEEPATHOON. |
-| 16.7 | "In December 2025, the High Court ordered: light it on the pillar. In January, two more judges agreed." | Chip "1 DEC 2025"; TNM card (6 Jan 2026), marker on "imaginary ghost". |
-| 23.6 | "And who argued against it? The temple's own administration, run by the state's HR&CE department. It told the court: it's not a temple lamp pillar." | The gopuram over the lamp-lit street; "HR&CE" title; Siasat/PTI card (15 Dec 2025), marker on "not a temple lamp pillar, says HRCE". |
-| 32.8 | "On November 20, the Supreme Court allowed it. One time. A small temple team. No crowds." | Chip "20 NOV 2026"; SC Observer card, marker on "Deepathoon to be lit as one-time measure". |
-| 39.3 | "The TVK government asked the court to review it." | The Week card (22 Nov), marker on "seeking review". |
-| 42.1 | "On Deepam day, the High Court said: criticise the order. Don't defy it." | Bar & Bench card (24 Nov), marker on "Criticise but don't defy". |
-| 46.8 | "Then: 5,600 police. Prohibitory orders. Hundreds detained, including the BJP's state president." | Wide: red/blue police lights round the hill, torches on the path; push to the barricaded pillar. "5,600" / "SECTION 163" / "HUNDREDS". Sirens. |
-| 53.8 | "The lamp was lit at the mandapam, as usual… The Deepathoon stayed dark." | ThePrint card with the ANI photo of the lamp burning at the Uchi Pillaiyar mandapam; cut to the dark pillar. |
-| 58.4 | "The government says: that's been the spot for 150 years, and changing it risks the peace." | ThePrint/PTI "usual place" card; "150+ YEARS". |
-| 64.6 | "Now the Collector must report to the Supreme Court." | "3 DAYS": the compliance report. |
-| 67.4 | "So who should decide where a temple lights its lamp? The government… or the devotees? Tell us in the comments." | The dark pillar over the lit town; "THE GOVERNMENT…" / "…OR THE DEVOTEES?". |
-| 75.3 | | RK card (no price: "The Navadurga Set is out now · Link in bio"). |
+| 0 | "'This is worse than Ayodhya.' That's Senior Advocate J Sai Deepak, yesterday." | Frame 0 finished: The News Mill/ANI card (his face, the headline), marker on "worse than Ayodhya"; gold chip J SAI DEEPAK · @jsd.adv. |
+| 4.3 | "And today, by the Supreme Court's order, this lamp must be lit." | The pillar close; the lamp bursts alight on LIT. "TODAY · 28 NOV". |
+| 8.8 | "On Karthigai Deepam, the court had allowed it. The state didn't light it. Its reason: the temple's trustees never gave permission." | The pillar dark behind barricades, police lights; "24 NOV"; "THE TRUSTEES". |
+| 16.2 | "Sai Deepak told the court: those trustees were appointed by the government on November 13. 'The waiting for approval from trustees is itself a violation of the order.'" | His photo (Commons) over the gopuram; TRUSTEES 13 NOV / SC ORDER 20 NOV; "ITSELF A VIOLATION". |
+| 25.1 | "The order was a direction, not a mere permission. And the Collector's own report, he said, shows a premeditated plan to defy the court." | The dark pillar; "A DIRECTION"; "PREMEDITATED". |
+| 33.6 | "The state's lawyers said: the order only permitted it. They may have misunderstood. No conspiracy." | The mandapam's lamp; "THE STATE"; "MISUNDERSTOOD". |
+| 38.8 | "The judge: 'We will see whether these are real tears or crocodile tears.' 'An order of this Court is not an invitation to negotiate.'" | LiveLaw card (marker on the pull quote); The Bar Bulletin card. |
+| 47.3 | "Then the court acted. The trustees: suspended. Two former judges now run the temple." | Tribune card ("suspends temple board"); LiveLaw card with the two judges; receivers' names. |
+| 53.2 | "The CRPF guards the hill. And 13 officials, including the Chief Secretary, got contempt notices." | The hill wide with white-blue lights; "CRPF"; the 13 notices by post, "to appear in person · 15 DEC". |
+| 60.6 | "So today, the flame from Deepam day, if it's still burning, goes to the Deepathoon. And not a small team: every devotee may light it." | India TV card ("CRPF deployed… today"); "AS ORDERED"; the flame carried up the path to the pillar, devotees' lamps; the pillar lights. |
+| 69.3 | "Sai Deepak's line: 'Once an order is passed, nobody has the option to defy it.'" | The pillar burning; his photo. |
+| 74.8 | "On December 15, the officials must stand before the court in person. Will anyone actually be punished? Comment yes or no." | Both lamps burning over the town; "15 DEC"; "PUNISHED?" YES or NO. |
+| 84.3 | | RK card (no price: "The Navadurga Set is out now · Link in bio"). |
 
 ## Facts used (each with its source)
-- The Supreme Court (Justices Aravind Kumar and Vipul M. Pancholi), 20 Nov 2026, interim order: lighting at the Deepathoon
-  on 24 Nov as a one-time measure, by a small team authorised by the temple Devasthanam, no public, no processions or
-  slogans; no customary, religious or proprietary right; paras 1–140 of the HC's 6 Jan judgment stayed; title left open;
-  the Collector to file a compliance report within 3 days of Karthigai Deepam day; final hearing 2nd week of Jan 2027.
-  Supreme Court Observer, "Deepathoon to be lit as one-time measure" (Advay Vora, 20 Nov 2026); ThePrint (24 Nov).
-- The TN government filed a review petition against the order. The Week, 22 Nov 2026; ThePrint, 24 Nov 2026.
-- 24 Nov: the Madras HC Madurai Bench (Justices G.R. Swaminathan and M.D. Sumathi) restrained calls to defy the SC order
-  ("can be criticised, even if it is sharp or strident"), said a pending review is no ground to ignore it, and ordered
-  the release of anyone unlawfully detained; the Collector's counsel said 250 (Bar & Bench) / 258 (LawBeat) were
-  detained and 2 FIRs registered. Bar & Bench (S N Thyagarajan) and LawBeat, 24 Nov 2026.
-- 24 Nov: Section 163 BNSS prohibitory orders; over 5,600 police; the Deepathoon barricaded; BJP state president Nainar
-  Nagenthran detained; the lamp lit at the Deepa Mandapam near the Uchi Pillaiyar temple, not at the Deepathoon; the
-  government's case: the ritual has been at the Deepa Mandapam for over 150 years and changing it risks law and order.
-  ThePrint, "Prohibitory orders, detentions as Vijay govt defies SC order…" (Shweta Tripathi, 24 Nov 2026, 9:46 pm);
-  ThePrint/PTI, "TVK govt says deepam lit at 'usual place'…" (24 Nov 2026).
-- 1 Dec 2025: Justice G.R. Swaminathan ordered the lamp lit at the Deepathoon. 6 Jan 2026: a Division Bench (Justices
-  G. Jayachandran and K.K. Ramakrishnan) upheld it and called the state's communal-harmony claim an "imaginary ghost".
-  SC Observer case page; TNM, "Why Madras HC has allowed Karthigai Deepam at Thiruparankundram 'deepathoon'" (6 Jan 2026).
-- The HR&CE department (and the temple's executive officer) told the HC the pillar "was not a temple lamp pillar and it
-  could be a Jain structure". Siasat/PTI, "Thiruparankundram hill structure not a temple lamp pillar, says HRCE"
-  (15 Dec 2025). In Nov 2025 the temple's executive officer had restricted the lighting (SC Observer case page).
-- Thiruparankundram is counted the first of Murugan's six abodes (Arupadai Veedu). Madurai district site; Tamil Nadu Tourism.
+- Hearing, 27 Nov 2026, Justices Aravind Kumar and Vipul M. Pancholi, contempt petitions over non-compliance with the
+  20 Nov order (lamp at the Deepathoon on 24 Nov). LiveLaw, "If Anyone Attempts To Dilute Our Order, We Will Set It
+  Right" (Gursimran Kaur Bakshi, 27 Nov 2026).
+- J Sai Deepak, for contempt petitioner V. Ramasubbu (LiveLaw; LawChakra): verbatim "The waiting for approval from
+  trustees is itself a violation of the order" (LiveLaw). Paraphrased in the reel, as the reports give them: the order
+  was a specific direction, not a mere permission; the trustees were appointed on 13 Nov by the political executive
+  (LiveLaw; TNM: "a week before the SC order"); the sequence in the Collector's preliminary report shows a premeditated
+  conspiracy to defy the order (LiveLaw).
+- His remarks to ANI, 27 Nov: "This is actually worse than Ayodhya…"; "Once an order is passed, nobody has the option to
+  defy it." The News Mill (with ANI inputs), "J Sai Deepak says Deepathoon dispute worse than Ayodhya case", 27 Nov 2026.
+- The state's side: the Collector's counsel (Gopal Sankaranarayanan) said the order used "permit" and could not be carried
+  out without the trustees' authorisation; Dr A.M. Singhvi (for the HR&CE Commissioner) said the authorities may have
+  misunderstood the order and that calling it a conspiracy was wrong. LiveLaw; LawChakra; The Bar Bulletin.
+- Bench: "We will see whether these are real tears or crocodile tears" (Justice Kumar; LiveLaw, LawChakra). The order:
+  "An order of this Court is not an invitation to negotiate" (The Bar Bulletin headline; LiveLaw; TNM).
+- The order of 27 Nov: lamp to be lit at the Deepathoon on 28 Nov using the flame lit at the Uchi Pillaiyar mandapam on
+  24 Nov if still burning, or any other arrangement; every devotee permitted to light it; the Board of Trustees
+  suspended; former judges Justice S Vaidyanathan and Justice V Parthiban appointed receivers to take charge of the
+  temple's administration; CRPF to provide security; contempt notices to 13 (Chief Secretary, DGP, HR&CE Secretary,
+  HR&CE Commissioner, Madurai Collector, Madurai SP, HR&CE Joint Commissioner, temple EO, board chairman, 4 trustees),
+  to remain personally present on 15 Dec. LiveLaw, "Supreme Court Orders Lamp Lighting At Deepathoon Tomorrow; Issues
+  Contempt Notice To TN Authorities" (27 Nov 2026); The Tribune (Satya Prakash, 27 Nov); TNM (27 Nov); The Bar Bulletin
+  (Sakshi Singh, 27 Nov: 15 Dec).
+- CRPF deployed on the morning of 28 Nov. India TV (Anurag Roushan, 28 Nov 2026, 7:09 AM, photo ANI).
 
 ## Not claimed
-- That the pillar belongs to the temple, or that lighting it is an essential religious practice (both stayed by the SC).
-- Anything about the dargah, its people or the 1931 Privy Council decree.
-- An exact detention count (reports range from ~50 at the scuffle to 250/258 in court to the BJP's 750: "hundreds").
-- Positions on the hill are approximate: the pillar on the lower west peak (the Division Bench: "the lower peak of the
-  hill"), the mandapam on the north brow above the temple. The mandapam's look (white, two storeys, the terrace, the lit
-  vel sign) follows the ANI/PTI photos of 24 Nov.
+- The "stooges" remark that one search summary attributed to him: not found in any report read; not used.
+- That the lamp has been lit: at render time (morning of 28 Nov) it had not; the lit pillar is labelled "AS ORDERED".
+- Anything about the dargah, its 50 m condition or its safeguards (as in ad 113); who owns the pillar (the final hearing is still to come; LiveLaw reports the court vacated its stay on the High Court's Deepathoon findings, which the reel does not go into).
+- The 50 m distance and the lighting time (not reported).
+- Receivers' former courts differ between reports (Tribune/LiveLaw: former Madras HC judges; Bar Bulletin: Vaidyanathan a
+  former Meghalaya HC Chief Justice), so the reel says only "two former judges".
 
-## Sources (screenshots taken 24 Nov 2026, kept in assets/news113/, out of git)
-ThePrint · Bar & Bench · LawBeat · Supreme Court Observer · The Week · The News Minute · Siasat (PTI).
+## Pictures
+- J Sai Deepak at the Assam Book Fair 2023: Wikimedia Commons, "J Sai Deepak, Author and Advocate2.jpg", by
+  Ishanjyotibora, CC BY 4.0 (credited on screen).
+- Headline screenshots, 28 Nov 2026 (kept in assets/news122/, out of git): The News Mill (ANI photo), LiveLaw ×2, The
+  Bar Bulletin, The Tribune, India TV (ANI photo). Each card shows its outlet and date.
 
 ## Build
-- Ground: `node tools/terrain.mjs --name=tpk --bbox=78.050,9.860,78.090,9.895 --z=14 --res=.0001` (summit 314 m, plain ~140 m).
-- Voice: `node tools/sarvam_tts.mjs --script=tools/deepathoon_vo.json` (Devanagari for तिरुप्परंकुंड्रम, दीप मंडपम, दीपथून).
-- Score: `tools/deepathoon_score.txt`, 3 Lyria takes; take 3 used from 2.5 s (its hit lands on the crackdown).
-- Sound + mix: `node tools/deepathoon_sfx.mjs`. Video: `node render.mjs --page=studio.html --clip --out=out/deepathoon_out/deepathoon.mp4`.
-- Cover: `node render.mjs --page=cover.html --stills=0 --out=out/deepathoon_out`.
+- Voice: `node tools/sarvam_tts.mjs --script=tools/deepathoon2_vo.json` (Devanagari for दीपा-थून).
+- Score: `tools/deepathoon2_score.txt`, 2 Lyria takes; take 1 used from 0.
+- Sound + mix: `node tools/deepathoon2_sfx.mjs` (the voice is padded so the score comes back up under the card).
+- Video: `node render.mjs --page=studio.html --clip --out=out/deepathoon2_out/deepathoon2.mp4`.
+- Cover: `node render.mjs --page=cover.html --stills=0 --out=out/deepathoon2_out` (rename t0_00.png to cover.png).
+- Cards: screenshots by headless Chrome (puppeteer-core; fixed elements hidden, the h1 scrolled into view, 900 px at 2x),
+  cropped with PIL, embedded as data URIs in `src/scenes/deepathoon2_news.js`.

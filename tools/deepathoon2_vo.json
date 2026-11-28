@@ -1,0 +1,121 @@
+{
+  "name": "deepathoon2",
+  "defaults": {
+    "speaker": "girish_en_devotional",
+    "lang": "en-IN",
+    "pace": 1.24
+  },
+  "lines": [
+    {
+      "id": "hook",
+      "t": 0.15,
+      "caps": [
+        "“This is *WORSE* | than *AYODHYA.*”",
+        "Senior Advocate | *J SAI DEEPAK,* yesterday.",
+        "*TODAY,* by the Supreme Court's order, | this lamp must be *LIT.*"
+      ],
+      "tts": "This is worse than Ayodhya. That's Senior Advocate J Sai Deepak, yesterday. And today, by the Supreme Court's order, this lamp must be lit.",
+      "hold": 0.4
+    },
+    {
+      "id": "recap",
+      "gap": 0.3,
+      "caps": [
+        "On Karthigai Deepam, | the court had *ALLOWED* it.",
+        "The state | *DIDN'T* light it.",
+        "Its reason: the temple's *TRUSTEES* | never gave permission."
+      ],
+      "tts": "On Karthigai Deepam, the court had allowed it. The state didn't light it. Its reason: the temple's trustees never gave permission.",
+      "hold": 0.3
+    },
+    {
+      "id": "jsd1",
+      "gap": 0.3,
+      "caps": [
+        "Sai Deepak told the court: | those trustees were *APPOINTED*",
+        "by the government | on *NOVEMBER 13.*",
+        "“The waiting for approval | from trustees",
+        "is *ITSELF* a violation | of the order.”"
+      ],
+      "tts": "Sai Deepak told the court: those trustees were appointed by the government, on November thirteenth. The waiting for approval from trustees, is itself a violation of the order.",
+      "hold": 0.4
+    },
+    {
+      "id": "jsd2",
+      "gap": 0.3,
+      "caps": [
+        "The order was a *DIRECTION,* | not a mere permission.",
+        "And the Collector's own report, | he said,",
+        "shows a *PREMEDITATED* plan | to defy the court."
+      ],
+      "tts": "The order was a direction, not a mere permission. And the Collector's own report, he said, shows a premeditated plan to defy the court.",
+      "hold": 0.3
+    },
+    {
+      "id": "state",
+      "gap": 0.3,
+      "caps": [
+        "The state's lawyers said: | the order only *PERMITTED* it.",
+        "They may have *MISUNDERSTOOD.* | No conspiracy."
+      ],
+      "tts": "The state's lawyers said: the order only permitted it. They may have misunderstood. No conspiracy.",
+      "hold": 0.3
+    },
+    {
+      "id": "bench",
+      "gap": 0.3,
+      "caps": [
+        "The judge: | “We will see whether these are",
+        "*REAL TEARS* | or *CROCODILE TEARS.*”",
+        "“An order of this Court | is *NOT* an invitation to negotiate.”"
+      ],
+      "tts": "The judge: We will see whether these are real tears... or crocodile tears. An order of this Court is not an invitation to negotiate.",
+      "hold": 0.4
+    },
+    {
+      "id": "order",
+      "gap": 0.3,
+      "caps": [
+        "Then the court acted. | The trustees: *SUSPENDED.*",
+        "*TWO FORMER JUDGES* | now run the temple.",
+        "The *CRPF* | guards the hill.",
+        "And *13 OFFICIALS,* | including the Chief Secretary,",
+        "got *CONTEMPT* notices."
+      ],
+      "tts": "Then the court acted. The trustees: suspended. Two former judges now run the temple. The C R P F guards the hill. And thirteen officials, including the Chief Secretary, got contempt notices.",
+      "hold": 0.4
+    },
+    {
+      "id": "today",
+      "gap": 0.3,
+      "caps": [
+        "So *TODAY,* the flame | from Deepam day,",
+        "if it's still burning, | goes to the *DEEPATHOON.*",
+        "And not a small team: | *EVERY DEVOTEE* may light it."
+      ],
+      "tts": "So today, the flame from Deepam day, if it's still burning, goes to the दीपा-थून. And not a small team... every devotee may light it.",
+      "hold": 0.4
+    },
+    {
+      "id": "line",
+      "gap": 0.3,
+      "caps": [
+        "Sai Deepak's line:",
+        "“Once an order is passed, | nobody has the option | to *DEFY* it.”"
+      ],
+      "tts": "Sai Deepak's line: Once an order is passed, nobody has the option to defy it.",
+      "hold": 0.4
+    },
+    {
+      "id": "ask",
+      "gap": 0.35,
+      "caps": [
+        "On *DECEMBER 15,* | the officials must stand | before the court in person.",
+        "Will anyone | actually be *PUNISHED?*",
+        "Comment | *YES* or *NO.*"
+      ],
+      "tts": "On December fifteenth, the officials must stand before the court in person. Will anyone actually be punished? Comment yes, or no.",
+      "hold": 0.6
+    }
+  ]
+}
