@@ -38,6 +38,17 @@ first, Episode 1 a few hours later the same day.
 
 ## Format (every episode)
 3D film look (3D_GUIDE.md: matte stone, low bloom), girish VO, Lyria score under the SFX (owner, 26 Nov), 80–100 s.
+
+**The hook rule (owner, 28 Nov, after Episode 1):** Episode 1 got 8k views and an **8 s average watch**. Its hook promised
+destruction, then came a silent ident and the Moon legend; the breaking temple waited until 36 s and the "17 times?" bust
+until 93 s. From Episode 2 on:
+- Open on the episode's most dramatic picture (the temple breaking, a clash).
+- Pay the hook off within ~5 s.
+- Put no silent ident, recap or unrelated legend before the payoff.
+- Keep it under 2 minutes (~1:30–1:45).
+- What the audience loves: **politics (Congress vs BJP: facts, both sides, no verdict) and temple destruction**. The
+  purana story goes after the hook's payoff, or into its own episode.
+- End on a two-name ask (NEHRU or PRASAD).
 "The light" is the longest beat; where a temple has a lot of story too, split the episode (Part I the story and the
 look, Part II the dark and the light) rather than shortening the rebuilders.
 | beat | time | what |
@@ -69,7 +80,7 @@ line drawn along its surface and pins; land from `src/data/world_land.js`, Natur
 |---|---|---|---|---|---|
 | 0 | **Trailer** (ad 119, today) | the endless pillar of light (Vidyeshvara 6–8) | "They tried to ERASE these temples. Again and again." | Kumarapala, Ahilyabai Holkar, Ranoji Shinde, Maharaja Ranjit Singh, Sardar Patel | "We won't say their names"; three FAQ teasers |
 | 1 | **Somnath I** (ad 120, built 27 Nov, 113.5 s; Munshi/Prasad's reply moved to Ep 2) | Daksha curses the Moon to waste away; Chandra's tapas at Prabhasa; Shiva lets him wax and wane (Kotirudra 14) | 1026, 1299, 1395, 1451, 1706 (Wikipedia: Somnath temple) | Mularaja (before 997), Kumarapala (1169 inscription), Mahipala (1308), Ahilyabai (1783, a separate temple), Patel's vow (12 Nov 1947), the installation on 11 May 1951 | **Myth bust: not "17 times".** The 17 was the raider's campaigns into India; Somnath was hit five times. Ask: "Have you been to Somnath?" |
-| 2 | **Somnath II: the FAQs** (ad 121, built 27 Nov, 118.6 s: the arrow's line crosses Kerguelen, ~35 km of land, then Antarctica; RIGHT/WRONG ask) | (recap 5 s) | — | Prabhashankar Sompura, the architect who rebuilt it in the old Maru-Gurjara style | The **Baan Stambh** arrow ("no land from here to the South Pole": what it says, what we can check, its age unknown); **the 1842 "Gates of Somnath"** the British carried back from Ghazni turned out to be deodar, not sandalwood, and not Gujarati (they still sit in Agra Fort); 1951: Munshi overruled on government involvement (verify the Nehru–Prasad letters before using) |
+| 2 | **Somnath II: the fight over Somnath** (ad 121, re-cut 28 Nov, 96.6 s: Nehru vs Prasad 1951, both Congress; Advani 1990; the Sompuras → Ram Mandir; Rahul Gandhi 2017; Modi vs Congress, Jan 2026; NEHRU or PRASAD ask. The first cut, the FAQs (the arrow crosses Kerguelen, the 1842 gates), is commit c29caa6 on the branch: standalone reels) | (recap 5 s) | — | Prabhashankar Sompura, the architect who rebuilt it in the old Maru-Gurjara style | The **Baan Stambh** arrow ("no land from here to the South Pole": what it says, what we can check, its age unknown); **the 1842 "Gates of Somnath"** the British carried back from Ghazni turned out to be deodar, not sandalwood, and not Gujarati (they still sit in Agra Fort); 1951: Munshi overruled on government involvement (verify the Nehru–Prasad letters before using) |
 | 3 | **Mallikarjuna** (Srisailam) | Kartikeya leaves Kailash after the race and Ganesha's wedding; his parents follow him to Krauncha mountain as Mallika and Arjuna (Kotirudra 15) | verify the raids | the Reddi kings, Krishnadevaraya, Chhatrapati Shivaji (visited March 1677, gopuram: verify) | It's a Jyotirlinga AND a Shakti Peetha (Bhramaramba) on one hill; Shiva and Parvati visit their son on Amavasya and Purnima |
 | 4 | **Mahakal** (Ujjain) | the demon Dushana and the Brahmin's sons; Shiva bursts from the earth as Mahakala (Kotirudra 16–17); the boy Shrikar (verify chapter) | 1234–35 (the linga said thrown into a tank: verify) | Ranoji Shinde (1730s; sources say 1732–36: show "1730s") | **Dakshinamukhi**, the only Jyotirlinga facing south; Ujjain was India's **prime meridian** (Surya Siddhanta); the Bhasma Aarti; Simhastha 2028 |
 | 5 | **Omkareshwar** | Vindhya's tapas; Mandhata (Kotirudra 18) | verify | the Paramaras; the Holkars (verify) | two lingas, Omkareshwar and Amaleshwar: which is the Jyotirlinga? The island "shaped like Om" (show the real island from a DEM: let viewers judge) |
