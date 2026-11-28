@@ -12,5 +12,5 @@ SHOTS.push({ a: 0, b: 1, draw(c, u, t) {
   vsCard(c, 9, 0, 0, { y: 930, tV: 0, credit: 0 });
   band(1300, 1700, .75);
   text(c, 'WHO WAS RIGHT?', 540, 1460, '400 110px Anton', '#FFC65A', { spacing: 5, glow: ['rgba(255,150,60,.45)', 30], maxW: 980 });
-  jTag(c, 9, 0, 99, '1951 TO 2026 · THE FIGHT GOES ON', 540, 1590, { align: 'center', size: 30, col: '#C8281E' });
+  jTag(c, 9, 0, 99, '1951 · THE PM VS THE PRESIDENT', 540, 1590, { align: 'center', size: 30, col: '#C8281E' });
 } });

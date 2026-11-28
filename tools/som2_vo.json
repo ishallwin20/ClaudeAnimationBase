@@ -34,6 +34,65 @@
    "hold": 0.3
   },
   {
+   "id": "later",
+   "gap": 0.35,
+   "caps": [
+    "That fight, and its *TWIST*… | we'll get to it at the *END.*",
+    "First… | this *ARROW.*"
+   ],
+   "tts": "That fight, and its twist... we'll get to it at the end. First... this arrow.",
+   "hold": 0.2
+  },
+  {
+   "id": "arrow1",
+   "gap": 0.3,
+   "caps": [
+    "This is the *BAAN STAMBH*, | the arrow pillar on the sea wall.",
+    "Its line says: from this sea | to the *SOUTH POLE*, | the path is *UNBROKEN.*"
+   ],
+   "tts": "This is the बाण स्तंभ, the arrow pillar on the sea wall. Its line says: from this sea to the South Pole, the path is unbroken.",
+   "hold": 0.3
+  },
+  {
+   "id": "arrow3",
+   "gap": 0.3,
+   "caps": [
+    "So we drew the line, *DUE SOUTH.*",
+    "*7,800 KILOMETRES* | of open ocean…"
+   ],
+   "tts": "So we drew the line, due south. Seven thousand, eight hundred kilometres of open ocean...",
+   "hold": 0.4
+  },
+  {
+   "id": "arrow4",
+   "gap": 0.2,
+   "caps": [
+    "…then *ONE ISLAND:* | *KERGUELEN*, a French island.",
+    "The line runs | *RIGHT ACROSS IT.*"
+   ],
+   "tts": "then one island: Kergelen, a French island. The line runs right across it.",
+   "hold": 0.4
+  },
+  {
+   "id": "arrow5",
+   "gap": 0.3,
+   "caps": [
+    "Then only sea, | all the way to *ANTARCTICA.*",
+    "*10,000 KM.* | And *ONE* island in the way."
+   ],
+   "tts": "Then only sea, all the way to Antarctica. Ten thousand kilometres. And one island in the way.",
+   "hold": 0.5
+  },
+  {
+   "id": "back",
+   "gap": 0.45,
+   "caps": [
+    "Now… back to | the *FIGHT* in *DELHI.*"
+   ],
+   "tts": "Now... back to the fight in Delhi.",
+   "hold": 0.2
+  },
+  {
    "id": "gov1",
    "gap": 0.35,
    "caps": [
@@ -47,11 +106,9 @@
    "id": "gov2",
    "gap": 0.3,
    "caps": [
-    "Then the President was invited. | Nehru wrote to him:",
-    "“I confess that I *DO NOT LIKE* the idea | of your associating yourself",
-    "with a spectacular opening | of the Somnath Temple.”"
+    "The President was invited. | Nehru wrote: he *DID NOT LIKE* the idea."
    ],
-   "tts": "Then the President was invited. Nehru wrote to him: I confess that I do not like the idea of your associating yourself with a spectacular opening of the Somnath Temple.",
+   "tts": "The President was invited. Nehru wrote he did not like the idea.",
    "hold": 0.3
   },
   {
@@ -75,19 +132,8 @@
    "hold": 0.2
   },
   {
-   "id": "gov4",
-   "gap": 0.25,
-   "caps": [
-    "At Somnath, he said: | “This *FAITH* and creative energy",
-    "are more powerful than all the weapons, | all the armies",
-    "and all the *EMPERORS* | of this world.”"
-   ],
-   "tts": "At Somnath, he said: This faith and creative energy are more powerful than all the weapons, all the armies, and all the emperors of this world.",
-   "hold": 0.4
-  },
-  {
    "id": "both",
-   "gap": 0.3,
+   "gap": 1.5,
    "caps": [
     "The twist? | *BOTH* men were *CONGRESS* leaders."
    ],
@@ -113,38 +159,6 @@
    ],
    "tts": "And the man who designed today's Somnath, प्रभाशंकर सोमपुरा? His grandson designed the Ram Mandir.",
    "hold": 0.4
-  },
-  {
-   "id": "rahul",
-   "gap": 0.3,
-   "caps": [
-    "*2017:* *RAHUL GANDHI'S* name | turned up in its register | for *NON-HINDUS.*",
-    "The BJP questioned his faith. | Congress: he's a *JANEU-DHARI* Hindu."
-   ],
-   "tts": "Twenty seventeen. Rahul Gandhi's name turned up in the temple's register for non-Hindus. The BJP questioned his faith. Congress said he is a जनेऊधारी Hindu.",
-   "hold": 0.4
-  },
-  {
-   "id": "modi",
-   "gap": 0.3,
-   "caps": [
-    "*JANUARY 2026:* | a thousand years after the first raid.",
-    "PM *MODI*, who chairs the temple's trust, | said at Somnath:",
-    "“Those forces which had opposed | the reconstruction of the Somnath temple",
-    "are *STILL PRESENT.*”"
-   ],
-   "tts": "January, twenty twenty-six. A thousand years after the first raid. Prime Minister Modi, who chairs the temple's trust, said at Somnath: those forces which had opposed the reconstruction of the Somnath temple are still present.",
-   "hold": 0.3
-  },
-  {
-   "id": "cong",
-   "gap": 0.3,
-   "caps": [
-    "*CONGRESS* hit back: | Nehru opposed *GOVERNMENT MONEY*,",
-    "not the temple."
-   ],
-   "tts": "Congress hit back: Nehru opposed government money, not the temple.",
-   "hold": 0.45
   },
   {
    "id": "ask",
