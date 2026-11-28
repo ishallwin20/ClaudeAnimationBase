@@ -104,3 +104,33 @@ function askPills(c, t, tR, tW) {
     text(c, s, x, 1084, '400 72px Anton', '#FFFFFF', { pop: t - t0, spacing: 4 }); });
   text(c, 'OR', 540, 1084, '700 36px "Space Mono"', '#FFF4E4', { pop: t - tW + .2, alpha: .8 });
 }
+
+// ---------- the fight over Somnath (the re-cut, 28 Nov) ----------
+// the two men of 1951, face to face: Nehru (left) and Rajendra Prasad (right), each popping on his word; a VS badge;
+// o.stamp: CONGRESS stamped on both; o.names: false hides the names (the ask puts pills there)
+const VS_NEHRU = [150, 20, 800, 1000], VS_PRASAD = [200, 115, 420, 525];
+function vsCard(c, t, tA, tB, o = {}) {
+  const y = o.y ?? 800, w = 380, h = 475;
+  photoCard(c, PICS.nehru, VS_NEHRU, 290, y, w, h, t, tA, o.t1 ?? 1e9, { rot: -.025, credit: o.credit === 0 ? '' : 'PMO · GODL-INDIA' });
+  photoCard(c, PICS.prasad, VS_PRASAD, 790, y, w, h, t, tB, o.t1 ?? 1e9, { rot: .025, credit: o.credit === 0 ? '' : 'SIGNED PORTRAIT · 1962' });
+  if (o.names !== false) {
+    text(c, 'JAWAHARLAL NEHRU', 290, y + 300, '700 34px Cinzel', '#FFF4E4', { pop: t - tA - .1, maxW: 430, glow: ['rgba(0,0,0,.9)', 14] });
+    text(c, 'PRIME MINISTER', 290, y + 346, '700 24px "Space Mono"', '#FBE0B0', { pop: t - tA - .2, spacing: 3, glow: ['rgba(0,0,0,.9)', 12] });
+    text(c, 'RAJENDRA PRASAD', 790, y + 300, '700 34px Cinzel', '#FFF4E4', { pop: t - tB - .1, maxW: 430, glow: ['rgba(0,0,0,.9)', 14] });
+    text(c, 'PRESIDENT', 790, y + 346, '700 24px "Space Mono"', '#FBE0B0', { pop: t - tB - .2, spacing: 3, glow: ['rgba(0,0,0,.9)', 12] });
+  }
+  const tv = o.tV ?? tB + .3, k = popK(t - tv);
+  if (k > .01) { c.save(); c.translate(540, y); c.scale(k, k); c.fillStyle = '#C8281E'; c.shadowColor = 'rgba(200,40,30,.8)'; c.shadowBlur = 30; c.beginPath(); c.arc(0, 0, 64, 0, TAU); c.fill();
+    c.shadowBlur = 0; c.strokeStyle = 'rgba(255,230,200,.9)'; c.lineWidth = 4; c.beginPath(); c.arc(0, 0, 54, 0, TAU); c.stroke(); c.restore();
+    text(c, 'VS', 540, y + 4, '400 64px Anton', '#FFF4E4', { pop: t - tv, spacing: 2 }); }
+  if (o.stamp != null) { sticker(c, t, o.stamp, 'CONGRESS', 290, y + 150, { size: 50, rot: -.1, col: '#1F5FA8' }); sticker(c, t, o.stamp + .22, 'CONGRESS', 790, y + 150, { size: 50, rot: .08, col: '#1F5FA8' }); }
+}
+// the ask: two pills under the photos (one colour, no side taken)
+function choicePills(c, t, tA, tB, y = 1150) {
+  [['NEHRU', tA, 290], ['PRASAD', tB, 790]].forEach(([s, t0, x]) => { const k = popK(t - t0); if (k <= .01) return;
+    c.save(); c.translate(x, y); c.scale(k, k); c.globalAlpha = clamp(k); c.fillStyle = '#F15A24'; c.shadowColor = 'rgba(241,90,36,.7)'; c.shadowBlur = 30; c.beginPath(); c.roundRect(-180, -60, 360, 120, 60); c.fill(); c.restore();
+    text(c, s, x, y + 4, '400 70px Anton', '#FFFFFF', { pop: t - t0, spacing: 4 }); });
+  text(c, 'OR', 540, y + 4, '700 36px "Space Mono"', '#FFF4E4', { pop: t - tB + .2, alpha: .85 });
+}
+// a party chip (BJP saffron, Congress blue), as a section tag
+const PARTY = { BJP: '#F08A24', CONGRESS: '#2F80C8' };

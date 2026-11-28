@@ -10,187 +10,151 @@
    "id": "hook",
    "t": 0.15,
    "caps": [
-    "This arrow says: *NO LAND* | from here… to the *SOUTH POLE.*"
+    "Raiders broke this temple | *FIVE TIMES.*"
    ],
-   "tts": "This arrow says there is no land from here... to the South Pole.",
+   "tts": "Raiders broke this temple five times.",
+   "hold": 0.15
+  },
+  {
+   "id": "delhi",
+   "gap": 0.2,
+   "caps": [
+    "But its *BIGGEST FIGHT*… | was in *DELHI.*"
+   ],
+   "tts": "But its biggest fight... was in Delhi.",
    "hold": 0.2
   },
   {
-   "id": "checked",
+   "id": "pm",
    "gap": 0.25,
    "caps": [
-    "So we *CHECKED.*"
+    "India's *PRIME MINISTER* | did not want the *PRESIDENT* | at its opening."
    ],
-   "tts": "So we checked.",
+   "tts": "India's Prime Minister did not want the President at its opening.",
    "hold": 0.3
-  },
-  {
-   "id": "recap",
-   "gap": 1.5,
-   "caps": [
-    "Last time: Somnath, *BROKEN* five times, | *REBUILT* every time.",
-    "Today: *THREE QUESTIONS* | nobody answers."
-   ],
-   "tts": "Last time: Somnath, broken five times, rebuilt every time. Today: three questions nobody answers.",
-   "hold": 0.4
-  },
-  {
-   "id": "arrow1",
-   "gap": 0.4,
-   "caps": [
-    "This is the *BAAN STAMBH*, | the arrow pillar on the sea wall.",
-    "Its line says: from this sea | to the *SOUTH POLE*, | the path is *UNBROKEN.*"
-   ],
-   "tts": "This is the बाण स्तंभ, the arrow pillar on the sea wall. Its line says: from this sea to the South Pole, the path is unbroken.",
-   "hold": 0.3
-  },
-  {
-   "id": "arrow2",
-   "gap": 0.3,
-   "caps": [
-    "How old is it? | *NO RECORD* tells us."
-   ],
-   "tts": "How old is it? No record tells us.",
-   "hold": 0.5
-  },
-  {
-   "id": "arrow3",
-   "gap": 0.3,
-   "caps": [
-    "So we drew the line, *DUE SOUTH.*",
-    "*7,800 KILOMETRES* | of open ocean…"
-   ],
-   "tts": "So we drew the line, due south. Seven thousand, eight hundred kilometres of open ocean...",
-   "hold": 0.4
-  },
-  {
-   "id": "arrow4",
-   "gap": 0.2,
-   "caps": [
-    "…then *ONE ISLAND:* | *KERGUELEN*, a French island.",
-    "The line runs | *RIGHT ACROSS IT.*"
-   ],
-   "tts": "then one island: Kergelen, a French island. The line runs right across it.",
-   "hold": 0.4
-  },
-  {
-   "id": "arrow5",
-   "gap": 0.3,
-   "caps": [
-    "Then only sea, | all the way to *ANTARCTICA.*",
-    "*10,000 KM.* | And *ONE* island in the way."
-   ],
-   "tts": "Then only sea, all the way to Antarctica. Ten thousand kilometres. And one island in the way.",
-   "hold": 0.5
-  },
-  {
-   "id": "gates1",
-   "gap": 0.6,
-   "caps": [
-    "Question two. *1842:* | a British army came back from Afghanistan",
-    "with *THE GATES OF SOMNATH*, | taken from the raider's tomb in *GHAZNI.*"
-   ],
-   "tts": "Question two. Eighteen forty-two. A British army came back from Afghanistan with the gates of Somnath, taken from the raider's tomb in ग़ज़नी.",
-   "hold": 0.3
-  },
-  {
-   "id": "gates2",
-   "gap": 0.3,
-   "caps": [
-    "In India, they were checked. | *DEODAR* wood, not sandalwood.",
-    "Not Gujarati work. | *NOT SOMNATH'S GATES.*"
-   ],
-   "tts": "In India, they were checked. देवदार wood, not sandalwood. Not Gujarati work. Not Somnath's gates.",
-   "hold": 0.3
-  },
-  {
-   "id": "gates3",
-   "gap": 0.3,
-   "caps": [
-    "No old record says | any gates were taken from Somnath.",
-    "They still sit in a storeroom | in *AGRA FORT.*"
-   ],
-   "tts": "No old record says any gates were taken from Somnath. They still sit in a storeroom in Agra Fort.",
-   "hold": 0.5
-  },
-  {
-   "id": "sompura1",
-   "gap": 0.5,
-   "caps": [
-    "Question three: who built | the temple you see *TODAY?*",
-    "*PRABHASHANKAR SOMPURA*, | of the Sompura masons…",
-    "…who trace their roots | to Somnath's own town."
-   ],
-   "tts": "Question three: who built the temple you see today? प्रभाशंकर सोमपुरा, of the Sompura masons, who trace their roots to Somnath's own town.",
-   "hold": 0.3
-  },
-  {
-   "id": "sompura2",
-   "gap": 0.3,
-   "caps": [
-    "He set the old carved stones | that survived | into the *NEW WALLS.*"
-   ],
-   "tts": "He set the old carved stones that survived into the new walls.",
-   "hold": 0.3
-  },
-  {
-   "id": "sompura3",
-   "gap": 0.3,
-   "caps": [
-    "And his grandson? | He designed the *RAM MANDIR* | in *AYODHYA.*"
-   ],
-   "tts": "And his grandson? He designed the Ram Mandir in Ayodhya.",
-   "hold": 0.6
   },
   {
    "id": "gov1",
-   "gap": 0.5,
+   "gap": 0.35,
    "caps": [
-    "And in Delhi, a fight. | *MUNSHI* wanted the government's help.",
+    "It began with *K. M. MUNSHI*, a minister, | who wanted the government's help.",
     "*NEHRU* said no: | the government has *NOTHING* to do with it."
    ],
-   "tts": "And in Delhi, a fight. मुंशी wanted the government's help. But Nehru said no, the government has nothing to do with it.",
+   "tts": "It began with मुंशी, a minister, who wanted the government's help. But Nehru said no, the government has nothing to do with it.",
    "hold": 0.3
   },
   {
    "id": "gov2",
    "gap": 0.3,
    "caps": [
-    "The President was invited. | Nehru wrote he *DID NOT LIKE* the idea."
+    "Then the President was invited. | Nehru wrote to him:",
+    "“I confess that I *DO NOT LIKE* the idea | of your associating yourself",
+    "with a spectacular opening | of the Somnath Temple.”"
    ],
-   "tts": "The President was invited. Nehru wrote he did not like the idea.",
+   "tts": "Then the President was invited. Nehru wrote to him: I confess that I do not like the idea of your associating yourself with a spectacular opening of the Somnath Temple.",
    "hold": 0.3
   },
   {
    "id": "gov3",
    "gap": 0.3,
    "caps": [
-    "*RAJENDRA PRASAD* replied: | it was built with *PRIVATE* money,",
-    "and he visited | other faiths' places of worship too.",
-    "Nehru let it go."
+    "*RAJENDRA PRASAD* replied: | it was built *ENTIRELY*",
+    "with *PRIVATE* subscriptions.",
+    "Nehru wrote back: | “I would not like to press my point | *ANY FURTHER.*”"
    ],
-   "tts": "Rajendra Prasad replied: it was built with private money, and he visited other faiths' places of worship too. Nehru let it go.",
-   "hold": 0.4
+   "tts": "Rajendra Prasad replied: it was built entirely with private subscriptions. Nehru wrote back: I would not like to press my point any further.",
+   "hold": 0.3
+  },
+  {
+   "id": "went",
+   "gap": 0.25,
+   "caps": [
+    "*AND HE WENT.*"
+   ],
+   "tts": "And he went.",
+   "hold": 0.2
   },
   {
    "id": "gov4",
-   "gap": 0.3,
+   "gap": 0.25,
    "caps": [
     "At Somnath, he said: | “This *FAITH* and creative energy",
     "are more powerful than all the weapons, | all the armies",
     "and all the *EMPERORS* | of this world.”"
    ],
    "tts": "At Somnath, he said: This faith and creative energy are more powerful than all the weapons, all the armies, and all the emperors of this world.",
-   "hold": 0.6
+   "hold": 0.4
+  },
+  {
+   "id": "both",
+   "gap": 0.3,
+   "caps": [
+    "The twist? | *BOTH* men were *CONGRESS* leaders."
+   ],
+   "tts": "The twist? Both men were Congress leaders.",
+   "hold": 0.45
+  },
+  {
+   "id": "yatra",
+   "gap": 0.3,
+   "caps": [
+    "*1990:* the BJP's *L. K. ADVANI* | began his rath yatra for *AYODHYA*…",
+    "…right here, | at *SOMNATH.*"
+   ],
+   "tts": "Nineteen ninety. The BJP's आडवाणी began his rath yatra for Ayodhya... right here, at Somnath.",
+   "hold": 0.3
+  },
+  {
+   "id": "sompura",
+   "gap": 0.3,
+   "caps": [
+    "And the man who designed | today's Somnath, *PRABHASHANKAR SOMPURA?*",
+    "His *GRANDSON* | designed the *RAM MANDIR.*"
+   ],
+   "tts": "And the man who designed today's Somnath, प्रभाशंकर सोमपुरा? His grandson designed the Ram Mandir.",
+   "hold": 0.4
+  },
+  {
+   "id": "rahul",
+   "gap": 0.3,
+   "caps": [
+    "*2017:* *RAHUL GANDHI'S* name | turned up in its register | for *NON-HINDUS.*",
+    "The BJP questioned his faith. | Congress: he's a *JANEU-DHARI* Hindu."
+   ],
+   "tts": "Twenty seventeen. Rahul Gandhi's name turned up in the temple's register for non-Hindus. The BJP questioned his faith. Congress said he is a जनेऊधारी Hindu.",
+   "hold": 0.4
+  },
+  {
+   "id": "modi",
+   "gap": 0.3,
+   "caps": [
+    "*JANUARY 2026:* | a thousand years after the first raid.",
+    "PM *MODI*, who chairs the temple's trust, | said at Somnath:",
+    "“Those forces which had opposed | the reconstruction of the Somnath temple",
+    "are *STILL PRESENT.*”"
+   ],
+   "tts": "January, twenty twenty-six. A thousand years after the first raid. Prime Minister Modi, who chairs the temple's trust, said at Somnath: those forces which had opposed the reconstruction of the Somnath temple are still present.",
+   "hold": 0.3
+  },
+  {
+   "id": "cong",
+   "gap": 0.3,
+   "caps": [
+    "*CONGRESS* hit back: | Nehru opposed *GOVERNMENT MONEY*,",
+    "not the temple."
+   ],
+   "tts": "Congress hit back: Nehru opposed government money, not the temple.",
+   "hold": 0.45
   },
   {
    "id": "ask",
-   "gap": 0.5,
+   "gap": 0.35,
    "caps": [
-    "So: was the arrow right? | Comment *RIGHT*, or *WRONG.*"
+    "So: *NEHRU*, or *PRASAD?*",
+    "Who was right? | *COMMENT BELOW.*"
    ],
-   "tts": "So, was the arrow right? Comment: right, or wrong.",
-   "hold": 0.4
+   "tts": "So: Nehru, or Prasad? Who was right? Comment below.",
+   "hold": 0.35
   },
   {
    "id": "next",
