@@ -49,6 +49,25 @@
 //                                celScrap (bits of flowers and cloth); celPeacockFeather(c, C); on Radha P.feather (his
 //                                feather in her hair), P.wreath (a crown of flowers), P.mala (a garland like his), all 0..1,
 //                                and o.pal: CEL_RADHA_PIT (dressed in his colours: pitambar yellow, his red border, his blue)
+//   celParrot(c, x, y, s, P, o)  a chibi rose-ringed parakeet (#9), feet at (x, y) on a perch, facing us: P like a kid's face
+//                                plus beak (open), wL / wR (wings up), flap (beating), cheek (a wing on its cheek: the swoon),
+//                                fly (feet tucked, tail streaming back, dir); green feathers: celFeatherBit
+//   mangoes under a tree (#10):  P.sit on a kid (sitting on the ground, hip ≈ [0, -58]: Kanha cross-legged, the pitambar over
+//                                his lap, shins crossed in front; Radha's lehenga spread round her, toes peeping out); the hands
+//                                reach a rock's top beside them (hL / hR ≈ [∓132, -66]); celMango(c, x, y, r, o) a ripe mango
+//                                (o.rot, o.leaf); celMangoSeed(c, x, y, r, o) its licked-clean stone; celLeafPlate(c, x, y, s,
+//                                th, o) a banana leaf lying flat as a plate, turned th on the spot (half a turn swaps what sits
+//                                at its ends; o.blur when it whirls), returns its ends { a, b }; celRock(c, x, y, s) a flat grey
+//                                boulder (returns its top); celMangoTree(c, x, y, s, t, o) a mango tree (o.crown, o.fruit, o.h)
+//   fake sleep (#11):            celShesha(c, x, y, s, P, o) a little white Shesha as a bed (two coils, a fan of five hoods
+//                                with jewels, Bhagavata 3.8.23; a face on the middle hood, o.part 'back' / 'front' round a kid
+//                                lying on him: draw the kid rotated -90° about the hip at .lie); P.bubble 0..1 on a kid (a snot
+//                                bubble, asleep; P.bubblePop 0..1 its burst); celPlate (a brass thali face on), celLadle, celConch
+//   the mirror (#12):            celMirrorPlate(c, x, y, r, o) a polished brass thali held up as a mirror, face on: a brass
+//                                rim round a bright metal face that shows o.reflect(c, ri) (drawn clipped inside it, in the
+//                                plate's frame: its centre at 0, 0, ri the face's radius) under a warm tint, a darker edge
+//                                and a sweeping shine (o.shine 0..1); o.rot, o.sq (foreshortened). P.flush 0..1 on a kid:
+//                                going red, the flush rising from the chin over the whole face (Kanha's ears too)
 //   celHeart(c, x, y, r, o)      a pink heart (o.rot, o.a); celSparkle(c, x, y, r, o) a four-point twinkle;
 //   celSweat(c, x, y, k)         a sweat drop; celMark(c, x, y, k, '!' | '?' | '!?')
 //   celPuff(c, x, y, r, a)       a little cloud of dust (a hop landing)
@@ -290,7 +309,7 @@ function celKid(c, x, y, s, P, o, who) {
   const sheen = (x0, y0, rx, ry) => q => { const g = q.createRadialGradient(x0, y0, 0, x0, y0, rx); g.addColorStop(0, rgba(C.hairLt, .85)); g.addColorStop(1, rgba(C.hairLt, 0)); q.save(); q.translate(x0, y0); q.scale(1, ry / rx); q.translate(-x0, -y0); q.fillStyle = g; q.fillRect(x0 - rx, y0 - rx, rx * 2, rx * 2); q.restore(); };
 
   // the hair behind, a drawing late
-  c.save(); c.translate(hip[0], hip[1]); c.rotate(lag.lean || 0); c.translate(...NECK); c.rotate((lag.head || 0) * .85); c.scale(sx, sy); c.translate(...HC);
+  c.save(); c.translate(hip[0], hip[1]); c.rotate(lag.lean || 0); c.translate(...NECK); c.rotate((lag.head || 0) * (P.hairK ?? .85)); c.scale(sx, sy); c.translate(...HC);
   if (R) {
     celShape(c, [[-150, -150], [0, -198], [150, -150], [196, -30], [188, 90], [150, 170], [100, 214], [0, 200], [-100, 214], [-150, 170], [-188, 90], [-196, -30]], C.hair, { over: sheen(-70, -120, 150, 90) });
     // the plait behind her left shoulder (screen right), swinging, a red tassel at its end
@@ -308,20 +327,36 @@ function celKid(c, x, y, s, P, o, who) {
   }
   c.restore();
 
-  // the legs and feet (Radha's only peep out under her lehenga)
+  // the legs and feet (Radha's only peep out under her lehenga); P.sit: sitting on the ground (below)
+  const SIT = !!P.sit;
   const legs = [-1, 1].map(sd => {
     const f0 = (sd < 0 ? P.fL : P.fR) || [sd * 44, 0], f = [f0[0], f0[1] - hop], hj = Wp([sd * 30, -6]);
     const [knee, ank] = celIK(hj, [f[0], f[1] - 16], 56, 56, (sd < 0 ? P.kL : P.kR) || [sd, -.3]);
     return { sd, hj, knee, ank, f };
   });
   const foot = L => { const d = v2.norm(v2.sub(L.ank, L.knee)); celOval(c, L.ank[0] + L.sd * 8 + d[0] * 9, L.ank[1] + d[1] * 9 + 3, 34, 17, C.skin, { ...skin, rot: Math.atan2(d[1], d[0]) - Math.PI / 2 }); };
-  for (const L of legs) {
+  if (!SIT) for (const L of legs) {
     if (R) { celShape(c, celTube([v2.lerp(L.knee, L.ank, .3), L.ank], [42, 40]), C.skin, { dense: true, ...skin }); foot(L); celBand(c, L.knee, L.ank, .86, 44, 9, C.gold); }
     else { celShape(c, celTube([L.hj, L.knee, L.ank], [64, 54, 46]), C.skin, { dense: true, ...skin }); foot(L); celBand(c, L.knee, L.ank, .84, 50, 10, C.gold); }
   }
-  A.feet = legs.map(L => at(...L.f));
+  A.feet = SIT ? [at(-40, -hop), at(40, -hop)] : legs.map(L => at(...L.f));
 
-  if (!R) {
+  if (SIT && !R) {
+    // sitting cross-legged (P.sit, hip ≈ [0, -58]): the pitambar over his lap out to the knees, a red border along its
+    // edge, the front pleats falling between them; the shins crossing in front, the feet tucked under the far knees
+    const g = -hop, edgeP = [[-176, g - 24], [-160, g - 4], [-60, g - 14], [0, g - 6], [60, g - 14], [160, g - 4], [176, g - 24]];
+    const edge = q => { q.strokeStyle = C.border; q.lineWidth = 20; q.lineJoin = 'round'; q.beginPath(); through(edgeP, 4).forEach((p, i) => i ? q.lineTo(...p) : q.moveTo(...p)); q.stroke(); };
+    celShape(c, [Wp([-70, -44]), Wp([-84, 0]), [-150, g - 58], ...edgeP, [150, g - 58], Wp([84, 0]), Wp([70, -44])], C.pit, { n: 4, shade: sh(C.pitSh), lt: lt(C.pitLt), over: edge });
+    for (const sd of [-1, 1]) celLine(c, [Wp([sd * 50, -22]), [sd * 118, g - 40]], 3.2, { col: rgba(CEL.ink, .7) });
+    for (const sd of [-1, 1]) {
+      const kn = [sd * 128, g - 34], an = [-sd * 34, g - 22], d = v2.norm(v2.sub(an, kn));
+      celShape(c, celTube([kn, v2.lerp(kn, an, .5), an], [54, 48, 42]), C.skin, { dense: true, ...skin });
+      celBand(c, kn, an, .8, 46, 10, C.gold);
+      celOval(c, an[0] + d[0] * 30, an[1] + d[1] * 30 + 4, 34, 17, C.skin, { ...skin, rot: Math.atan2(d[1], d[0]) });
+    }
+    celShape(c, [Wp([-28, -40]), Wp([28, -40]), Wp([30, 30]), [0, g - 30], Wp([-30, 30])], C.pit, { n: 4, shade: sh(C.pitSh), lt: lt(C.pitLt), over: q => { q.strokeStyle = C.border; q.lineWidth = 16; q.beginPath(); q.moveTo(...Wp([-32, 26])); q.lineTo(0, g - 34); q.lineTo(...Wp([32, 26])); q.stroke(); } });
+  }
+  if (!SIT && !R) {
     // the pitambar: waist to above the knees, following the legs, a red border at the hem, the front pleats
     const hem = L => { const tp = v2.lerp(L.hj, L.knee, .78), d = v2.norm(v2.sub(L.knee, L.hj)); let q = v2.perp(d); if (q[0] * L.sd < 0) q = v2.mul(q, -1); return [v2.add(tp, v2.mul(q, 40)), v2.add(tp, v2.mul(q, -30))]; };
     const [oL, iL] = hem(legs[0]), [oR, iR] = hem(legs[1]), cr = Wp([0, 16]);
@@ -347,16 +382,23 @@ function celKid(c, x, y, s, P, o, who) {
 
   if (R) {
     // the lehenga: a bell from the waist to the ankles, its hem swinging, a gold border and gold dots
-    const fx0 = Math.min(legs[0].f[0], legs[1].f[0]), fx1 = Math.max(legs[0].f[0], legs[1].f[0]), hy = -12 - hop;
-    const sw = Math.sin(td * 2.6) * 4 - (lag.lean || 0) * 70, hl = fx0 - 76 + sw, hr = fx1 + 76 + sw;
-    const H = []; for (let i = 0; i <= 8; i++) H.push([lerp(hl, hr, i / 8), hy + (i % 2 ? 7 : -3) + Math.sin(i / 8 * Math.PI) * 6]);
+    // sitting (P.sit): the lehenga spread round her on the ground like a flower, its hem curving toward us, toes peeping out
+    const fx0 = Math.min(legs[0].f[0], legs[1].f[0]), fx1 = Math.max(legs[0].f[0], legs[1].f[0]), hy = (SIT ? -6 : -12) - hop;
+    const sw = Math.sin(td * 2.6) * 4 - (lag.lean || 0) * 70, hl = SIT ? -200 + sw * .3 : fx0 - 76 + sw, hr = SIT ? 200 + sw * .3 : fx1 + 76 + sw;
+    const H = []; for (let i = 0; i <= (SIT ? 12 : 8); i++) { const n = SIT ? 12 : 8; H.push([lerp(hl, hr, i / n), hy + (i % 2 ? 7 : -3) + Math.sin(i / n * Math.PI) * (SIT ? 16 : 6)]); }
     const border = q => {
       q.strokeStyle = C.hem || C.gold; q.lineWidth = 34; q.lineJoin = 'round'; q.beginPath(); H.forEach((p, i) => i ? q.lineTo(...p) : q.moveTo(...p)); q.stroke();
       q.strokeStyle = C.hem ? C.gold : C.red; q.lineWidth = 5; q.beginPath(); H.forEach((p, i) => i ? q.lineTo(p[0], p[1] - 19) : q.moveTo(p[0], p[1] - 19)); q.stroke();
       for (let i = 0; i < 9; i++) { const u = (i + .5) / 9, yy = lerp(-40, hy - 30, (i % 3) / 3 + .2); ellipse(q, lerp(lerp(Wp([-50, 0])[0], hl, .7), lerp(Wp([50, 0])[0], hr, .7), u), yy, 5, 5, C.dot || C.gold); }
     };
-    celShape(c, [Wp([-58, -40]), Wp([-66, -8]), [hl + 6, hy - 14], ...H, [hr - 6, hy - 14], Wp([66, -8]), Wp([58, -40])], C.lehenga, { n: 3, shade: sh(C.lehSh), lt: lt(C.lehLt), over: border });
-    for (const k of [-.5, 0, .5]) celLine(c, [Wp([k * 60, -30]), [lerp(hl, hr, .5 + k * .62), hy - 26]], 3, { col: rgba(CEL.ink, .7) });
+    const puffL = SIT ? [[-132, hy - 62], [-188, hy - 30]] : [[hl + 6, hy - 14]], puffR = SIT ? [[188, hy - 30], [132, hy - 62]] : [[hr - 6, hy - 14]];
+    celShape(c, [Wp([-58, -40]), Wp([-66, -8]), ...puffL, ...H, ...puffR, Wp([66, -8]), Wp([58, -40])], C.lehenga, { n: 3, shade: sh(C.lehSh), lt: lt(C.lehLt), over: border });
+    for (const k of SIT ? [-.75, -.32, .32, .75] : [-.5, 0, .5]) celLine(c, [Wp([k * 60, -30]), [lerp(hl, hr, .5 + k * .62), hy - 26 + (SIT ? 12 : 0)]], 3, { col: rgba(CEL.ink, .7) });
+    if (SIT) for (const sd of [-1, 1]) {
+      const fx = sd * 40, fy = hy + 14;
+      celOval(c, fx, fy, 30, 15, C.skin, { ...skin, rot: sd * .15 });
+      celLine(c, [[fx - 22, fy - 10], [fx + 22, fy - 10]], 7, { under: C.gold, taper: 0, boil: .3 });
+    }
     celLine(c, [Wp([-60, -40]), Wp([0, -34]), Wp([60, -40])], 16, { under: C.red, taper: 0 });
   } else {
     // the kardhani with little bells, and the flute tucked in at the waist
@@ -396,12 +438,18 @@ function celKid(c, x, y, s, P, o, who) {
     for (let i = 0; i <= 12; i++) { const a = Math.PI * i / 12; celOval(c, -50 * Math.cos(a), -150 + 96 * Math.sin(a), 9.5, 9.5, C.mala[i % 4], { w: 2.4, boil: .3 }); }
   }
 
+  if (P.armsFirst) arms();
   // the head
   c.save(); c.translate(...NECK); c.rotate(P.head || 0); c.scale(sx, sy); c.translate(...HC);
-  if (!R) for (const sd of [-1, 1]) { celOval(c, sd * 166, 26, 24, 32, C.skin, skin); celLine(c, [[sd * 170, 12], [sd * 162, 28], [sd * 170, 42]], 3); }
+  if (!R) for (const sd of [-1, 1]) { celOval(c, sd * 166, 26, 24, 32, C.skin, { ...skin, over: (P.flush || 0) > .5 ? q => { q.fillStyle = rgba('#EE3F5C', .78 * seg(P.flush, .5, .8)); q.fillRect(sd * 166 - 30, -10, 60, 80); } : null }); celLine(c, [[sd * 170, 12], [sd * 162, 28], [sd * 170, 42]], 3); }
   celShape(c, [[-150, -128], [-80, -160], [0, -166], [80, -160], [150, -128], [172, -30], [168, 50], [142, 112], [72, 142], [0, 148], [-72, 142], [-142, 112], [-168, 50], [-172, -30]], C.skin, {
     shade: [C.sh, 10, 12], lt: [C.lt, 6, 6],
-    over: q => { const g = q.createRadialGradient(-30, 30, 0, -30, 30, 200); g.addColorStop(0, 'rgba(255,255,255,.22)'); g.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = g; q.fillRect(-200, -200, 400, 400); },
+    over: q => {
+      const g = q.createRadialGradient(-30, 30, 0, -30, 30, 200); g.addColorStop(0, 'rgba(255,255,255,.22)'); g.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = g; q.fillRect(-200, -200, 400, 400);
+      // P.flush 0..1 (#12): going red, the flush rising from the chin up over the whole face, a soft edge on top
+      const fl = clamp(P.flush || 0);
+      if (fl > .01) { const y0 = 160 - fl * 340, f = R ? '#F04E6E' : '#EE3F5C'; const g2 = q.createLinearGradient(0, y0 - 50, 0, y0 + 40); g2.addColorStop(0, rgba(f, 0)); g2.addColorStop(1, rgba(f, R ? .62 : .78)); q.fillStyle = g2; q.fillRect(-200, y0 - 50, 400, 420); }
+    },
   });
   A.head = at(0, 0); A.mouth = at(0, 92); A.cheekL = at(-112, 72); A.cheekR = at(112, 72);
   if (R) {
@@ -483,6 +531,7 @@ function celKid(c, x, y, s, P, o, who) {
   if ((P.kajal || 0) > .02) celKajal(c, clamp(P.kajal), R ? 7 : 0);
   if ((P.cry || 0) > .02) celTears(c, clamp(P.cry), td);
   if ((P.sweat || 0) > .02) celSweat(c, -160, -60, clamp(P.sweat) * 1.4);
+  if ((P.bubble || 0) > .02 || (P.bubblePop || 0) > 0) celSnot(c, 12 + 40 * (P.bubble || .4), 70 + 18 * (P.bubble || .4), 46 * (P.bubble || 0), P.bubblePop || 0);   // #11: a snot bubble
   c.restore();   // head
 
   // playing the flute (P.flute 'play'): from just right of the lips, down across the chin toward the screen-left hand (hL),
@@ -494,8 +543,8 @@ function celKid(c, x, y, s, P, o, who) {
     A.fluteLip = at(...a); A.fluteEnd = at(...b);
   }
 
-  // the arms, last (they reach across the face)
-  for (const sd of [-1, 1]) {
+  // the arms, last (they reach across the face); P.armsFirst: before the head (lying with the head turned back upright, #11)
+  function arms() { for (const sd of [-1, 1]) {
     const S = [sd * 64, -134], T = (sd < 0 ? P.hL : P.hR) || [sd * 86, -36], [el, wr] = celIK(S, T, 50, 48, (sd < 0 ? P.eL : P.eR) || [sd, .5]);
     celShape(c, celTube([S, el, wr], [44, 38, 34]), C.skin, { dense: true, ...skin });
     if (R) { celBand(c, el, wr, .62, 36, 8, C.red); celBand(c, el, wr, .76, 36, 8, C.gold); } else celBand(c, el, wr, .74, 38, 10, C.gold);
@@ -517,7 +566,8 @@ function celKid(c, x, y, s, P, o, who) {
       if (kind === 'butter') celButter(c, hc[0] + d[0] * 6, hc[1] + d[1] * 6 - 18, 20, C, 9);
     }
     A[sd < 0 ? 'handL' : 'handR'] = at(...hc);
-  }
+  } };
+  if (!P.armsFirst) arms();
   c.restore();   // upper body
   c.restore();
   return A;
@@ -1288,4 +1338,328 @@ function celBrahma(c, x, y, s, P, o = {}) {
   for (const [px, rot] of [[-150, -1.2], [150, 1.2], [-84, -.6], [84, .6], [-26, -.15], [26, .15]]) petal(px, -10, 44, 70, rot, C.lotus);
   c.restore();
   return A;
+}
+
+// ---------- a parrot (#9: the parrot who only says "Radhe Radhe") ----------
+// A chibi rose-ringed parakeet (shuka), facing us: a big round green head with a tuft, the kids' eyes, a red hooked beak
+// that opens to talk, a black-and-pink ring round its neck like a necklace, a plump body with a yellow-green belly, two
+// long blue-green tail plumes hanging below its perch, little pink feet gripping it. About 300 px from the feet to the
+// tuft at s = 1 (the tail hangs 170 below). P like a kid's face (eyes, look, lid, brow, browR, tilt, blush, talk) plus
+// head (tilt), lean, hop, squash, beak 0..1 (open), wL / wR 0 (folded) .. 1 (spread up and out), flap 0..1 (the wings beat,
+// a new position every drawing), cheek -1 | 1 (that wing laid on its cheek, the swoon), fly 0..1 (the feet tuck up and
+// the tail streams back), dir (which way the tail streams when flying). Returns { head, beak, top, feet, tail }
+const CEL_PARROT = { body: '#5DC45A', sh: '#3C9A44', lt: '#9BE27A', belly: '#C4EC74', bellySh: '#A3D24E', wing: '#46AE4C', wingSh: '#2E8040',
+  tip: '#3E86D0', tipSh: '#2C64A8', tail: '#4FB6A8', tailSh: '#2F8C86', tail2: '#5DC45A', beak: '#E8343C', beakSh: '#B01E2A', beakLt: '#FF7F74',
+  lower: '#4A2A32', ring: '#1E1A2E', ring2: '#F48AB4', foot: '#D7A8B0', footSh: '#B08088', iris: '#1E1410', iris2: '#3E6A2A',
+  blush: '#FF8AA6', mouth: '#7A1E36', tongue: '#F27C90' };
+function celParrot(c, x, y, s, P, o = {}) {
+  const C = { ...CEL_PARROT, ...(o.pal || {}) }, td = P.td ?? o.t ?? 0, A = {};
+  celBegin(td); CEL.n = o.seed ?? 2300;
+  const land = P.land ?? 9, hit = land >= 0 ? Math.exp(-land * 10) : 0, br = Math.sin(td * TAU / 2.2), fly = clamp(P.fly || 0), dir = P.dir ?? 1;
+  const sq = clamp((P.squash || 0) + hit * .4 + br * .02, -1, 1), sx = 1 + sq * .08, sy = 1 - sq * .09;
+  c.save(); c.translate(x, y - (P.hop || 0)); c.scale(s, s);
+  const at = (px, py) => { const p = c.getTransform().transformPoint(new DOMPoint(px, py)); return [p.x, p.y]; };
+  const body = { shade: [C.sh, 6, 8], lt: [C.lt, 4, 4] };
+  c.save(); c.rotate(P.lean || 0); c.scale(sx, sy);
+  // the tail: two long plumes hanging below the perch (streaming back when it flies), swaying a drawing late
+  const sw = Math.sin(td * 2.6) * 10 + ((P.lag || P).lean || 0) * -60;
+  for (const [dx, len, col, shc] of [[10, 1, C.tail, C.tailSh], [-10, .86, C.tail2, C.sh]]) {
+    const end = [lerp(dx * 2.2 + sw, -dir * 150, fly), lerp(170 * len, 40, fly)], mid = v2.lerp([dx, -36], end, .5);
+    celShape(c, celTube([[dx, -40], [mid[0] + dx * .4, mid[1]], end], [34, 26, 10]), col, { dense: true, w: 4.5, shade: [shc, 4, 4], over: q => { q.strokeStyle = rgba(shc, .8); q.lineWidth = 3; q.beginPath(); q.moveTo(dx, -30); q.lineTo(mid[0] + dx * .4, mid[1]); q.lineTo(...end); q.stroke(); } });
+  }
+  // the feet behind the belly's front, gripping the perch (tucked up in flight)
+  const feet = () => { for (const sd of [-1, 1]) { const fy = lerp(-6, -40, fly); celOval(c, sd * 22, fy, 17, 11, C.foot, { w: 3.5, shade: [C.footSh, 2, 3] }); if (fly < .5) for (const k of [-1, 1]) celLine(c, [[sd * 22 + k * 9, fy + 4], [sd * 22 + k * 11, fy + 14]], 4.5, { taper: .3 }); } };
+  // the body: plump, a yellow-green belly with little feather scallops
+  celShape(c, [[-50, -18], [-64, -70], [-58, -120], [-32, -148], [0, -154], [32, -148], [58, -120], [64, -70], [50, -18], [0, -6]], C.body, { ...body, over: q => {
+    ellipse(q, 0, -62, 40, 52, C.belly); q.strokeStyle = rgba(C.bellySh, .9); q.lineWidth = 3;
+    for (const [bx, by] of [[-16, -88], [12, -78], [-6, -56], [20, -46], [-22, -40]]) { q.beginPath(); q.arc(bx, by, 9, .3, Math.PI - .3); q.stroke(); }
+  } });
+  feet();
+  // a wing: from the shoulder, a = 0 folded down its side, π / 2 straight out, π straight up
+  const wing = (sd, a, len = 1) => {
+    c.save(); c.translate(sd * 46, -122); c.rotate(-sd * a); c.scale(sd, len);
+    celShape(c, [[-26, 0], [-34, 34], [-26, 78], [-8, 112], [8, 116], [20, 84], [26, 36], [20, 0], [0, -10]], C.wing, { shade: [C.wingSh, 6, 6], over: q => {
+      q.fillStyle = C.tip; q.beginPath(); q.moveTo(-40, 76); q.quadraticCurveTo(0, 64, 40, 70); q.lineTo(40, 130); q.lineTo(-40, 130); q.fill();
+      q.strokeStyle = rgba(C.wingSh, .9); q.lineWidth = 3; for (const yy of [30, 52]) { q.beginPath(); q.moveTo(-26, yy); q.quadraticCurveTo(-8, yy + 12, 10, yy + 2); q.quadraticCurveTo(18, yy - 2, 24, yy + 8); q.stroke(); }
+      q.strokeStyle = rgba(C.tipSh, .9); for (const xx of [-14, 2, 16]) { q.beginPath(); q.moveTo(xx, 80); q.lineTo(xx + 2, 108); q.stroke(); }
+    } });
+    A[sd < 0 ? 'wingL' : 'wingR'] = at(0, 110);
+    c.restore();
+  };
+  const flap = clamp(P.flap || 0), beat = flap > .02 ? (CEL.d % 2 ? .6 : -1) * flap : 0;
+  const wa = sd => { const w = clamp(sd < 0 ? P.wL || 0 : P.wR || 0); return lerp(.12, 1.95, Math.max(w, flap * .7 + fly * .3)) + beat * .55; };
+  for (const sd of [-1, 1]) if (P.cheek !== sd) wing(sd, wa(sd));
+  // the head
+  c.save(); c.translate(0, -136); c.rotate(P.head || 0); c.translate(0, -74);
+  for (const [tx, tr, k] of [[-14, -.5, .8], [4, .05, 1], [20, .55, .75]]) { c.save(); c.translate(tx, -74); c.rotate(tr + Math.sin(td * 3 + tx) * .05); c.scale(k, k); celShape(c, [[-10, 6], [-12, -24], [0, -46], [12, -24], [10, 6]], C.body, { n: 4, w: 4, shade: [C.sh, 3, 3] }); c.restore(); }
+  celShape(c, [[-90, -10], [-78, -56], [-40, -82], [0, -88], [40, -82], [78, -56], [90, -10], [84, 34], [56, 66], [0, 80], [-56, 66], [-84, 34]], C.body, { shade: [C.sh, 8, 10], lt: [C.lt, 5, 5], over: q => {
+    const g = q.createRadialGradient(-24, -20, 0, -24, -20, 110); g.addColorStop(0, 'rgba(255,255,255,.22)'); g.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = g; q.fillRect(-100, -100, 200, 200);
+  } });
+  // the ring round its neck (a black line and a pink one, like a necklace)
+  celLine(c, [[-80, 40], [-44, 66], [0, 76], [44, 66], [80, 40]], 7, { taper: .5 });
+  celLine(c, [[-74, 52], [-40, 76], [0, 86], [40, 76], [74, 52]], 8, { col: C.ring2, taper: .5 });
+  // blush, eyes, brows (the kids' face, small)
+  const k = .64, bk = clamp(P.blush || 0), ev = Array.isArray(P.eyes) ? P.eyes : [P.eyes || 'open', P.eyes || 'open'];
+  for (const sd of [-1, 1]) { c.save(); c.globalAlpha = .5 + .4 * bk; ellipse(c, sd * 60, 24, (18 + 6 * bk), (9 + 3 * bk), C.blush); c.restore(); for (let i = 0; i < 3; i++) celLine(c, [[sd * 60 + (-8 + i * 7), 30], [sd * 60 + (-4 + i * 7), 20]], 2.2, { boil: .4, col: rgba(CEL.ink, .55) }); }
+  [-1, 1].forEach((sd, i) => celEye(c, sd * 42, -12, ev[i], P, C, sd, k, false));
+  for (const sd of [-1, 1]) { const raise = sd > 0 && P.browR != null ? P.browR : P.brow || 0, tl = P.tilt || 0, by = -54 - raise * 8; celLine(c, [[sd * 42 - sd * 11, by - tl * 5], [sd * 42 + sd * 11, by + tl * 5]], 4.5, { taper: .5 }); }
+  // the beak: the lower half drops open (a talk flap opens and shuts it a drawing at a time), the red hook over it
+  let op = clamp(P.beak || 0); if ((P.talk || 0) > .5) op = hash(Math.floor(CEL.d / 2) * 1.37 + 3) < .6 ? .9 : .15;
+  const dy = op * 16;
+  if (op > .05) celOval(c, 0, 36 + dy * .5, 13, 6 + dy * .6, C.mouth, { w: 3, over: q => ellipse(q, 0, 42 + dy * .7, 8, 4 + dy * .3, C.tongue) });
+  if (op > .05) celShape(c, [[-13, 30 + dy], [13, 30 + dy], [9, 42 + dy], [0, 46 + dy], [-9, 42 + dy]], C.lower, { n: 3, w: 3.5 });
+  // the upper beak: broad at the top, curving down to a hooked point
+  celShape(c, [[-24, 8], [-12, 0], [0, -2], [12, 0], [24, 8], [24, 20], [16, 32], [6, 44], [0, 56], [-6, 44], [-16, 32], [-24, 20]], C.beak, { n: 3, w: 4, shade: [C.beakSh, 5, 6], over: q => { ellipse(q, -9, 10, 7, 4.5, rgba('#FFFFFF', .75), -.3); q.strokeStyle = C.beakSh; q.lineWidth = 3; q.beginPath(); q.moveTo(-20, 16); q.quadraticCurveTo(0, 24, 20, 16); q.stroke(); } });
+  A.head = at(0, 0); A.beak = at(0, 40); A.top = at(0, -110);
+  c.restore();
+  if (P.cheek === -1 || P.cheek === 1) wing(P.cheek, Math.PI * .97, .7);
+  A.feet = at(0, 0); A.tail = at(0, 150);
+  c.restore(); c.restore();
+  return A;
+}
+// a little loose feather (flapping wings shed them), r its length, rot, col, a
+function celFeatherBit(c, x, y, r, rot = 0, col = CEL_PARROT.wing, a = 1) {
+  if (r <= 1 || a <= .02) return;
+  c.save(); c.translate(x, y); c.rotate(rot); c.globalAlpha *= a;
+  celShape(c, [[0, -r], [r * .32, -r * .4], [r * .22, r * .5], [0, r * .7], [-r * .22, r * .5], [-r * .32, -r * .4]], col, { n: 4, w: Math.max(2.4, r * .09), boil: .4, shade: [CEL_PARROT.wingSh, r * .1, 0] });
+  celLine(c, [[0, -r * .8], [0, r * .95]], Math.max(2, r * .07), { taper: .3, boil: .3 });
+  c.restore();
+}
+
+// ---------- mangoes under a mango tree (#10) ----------
+// celMango(c, x, y, r, o): a ripe mango, its middle at (x, y), r its half-length (about 1.3 r tall, r wide): golden yellow
+// going orange, a red blush on its shoulder, green round the stalk, a shine; a stalk and one leaf on top. o.rot (default a
+// little tilt), o.leaf (false: no leaf), o.a. Returns its top (the stalk) in screen px
+const CEL_MANGO = { col: '#FFC233', sh: '#EE9424', lt: '#FFE27A', blush: '#F2603A', green: '#A6C93E', stalk: '#7A4A26', leaf: '#3F9A46', leafSh: '#2C7034', leafLt: '#7FCB62' };
+function celMango(c, x, y, r, o = {}) {
+  if (r <= 1 || (o.a ?? 1) <= .02) return [x, y];
+  const C = { ...CEL_MANGO, ...(o.pal || {}) };
+  c.save(); c.translate(x, y); c.rotate(o.rot ?? .32); c.globalAlpha *= (o.a ?? 1); c.scale(r / 60, r / 60);
+  const at = (px, py) => { const p = c.getTransform().transformPoint(new DOMPoint(px, py)); return [p.x, p.y]; };
+  // the leaf first, behind the stalk
+  if (o.leaf !== false) celShape(c, [[4, -70], [34, -98], [78, -108], [104, -96], [70, -72], [30, -64]], C.leaf, { n: 4, w: 3.6, shade: [C.leafSh, 3, 5], lt: [C.leafLt, -2, -3], over: q => { q.strokeStyle = rgba(C.leafSh, .9); q.lineWidth = 2.6; q.beginPath(); q.moveTo(8, -70); q.quadraticCurveTo(50, -92, 98, -97); q.stroke(); } });
+  celShape(c, [[-6, -78], [10, -78], [22, -62], [26, -48], [44, -60], [56, -40], [60, -4], [54, 36], [34, 66], [6, 82], [-22, 78], [-46, 60], [-58, 30], [-60, -8], [-50, -46], [-28, -70]], C.col, {
+    shade: [C.sh, 8, 10], lt: [C.lt, -5, -6], w: 5,
+    over: q => {
+      let g = q.createRadialGradient(34, -46, 0, 34, -46, 70); g.addColorStop(0, rgba(C.blush, .95)); g.addColorStop(.6, rgba(C.blush, .45)); g.addColorStop(1, rgba(C.blush, 0)); q.fillStyle = g; q.fillRect(-80, -100, 160, 200);
+      g = q.createRadialGradient(4, -72, 0, 4, -72, 34); g.addColorStop(0, rgba(C.green, .9)); g.addColorStop(1, rgba(C.green, 0)); q.fillStyle = g; q.fillRect(-60, -110, 120, 90);
+      ellipse(q, -30, -26, 11, 24, 'rgba(255,255,255,.75)', .35); ellipse(q, -22, 14, 5, 7, 'rgba(255,255,255,.6)');
+      q.fillStyle = rgba(C.sh, .5); for (const [dx, dy] of [[-18, 40], [10, 52], [24, 20], [-40, 8], [36, -10]]) { q.beginPath(); q.arc(dx, dy, 2.2, 0, TAU); q.fill(); }
+    } });
+  celShape(c, celTube([[2, -76], [0, -92], [6, -104]], [11, 10, 9]), C.stalk, { dense: true, w: 3.6 });
+  const top = at(4, -100);
+  c.restore();
+  return top;
+}
+// celMangoSeed(c, x, y, r, o): the stone of an eaten mango (a guthli), licked clean: a flat pale oval with fibres all
+// round it, a shine; o.rot, o.a, o.flat (0..1: lying on the ground, squashed toward us)
+function celMangoSeed(c, x, y, r, o = {}) {
+  if (r <= 1 || (o.a ?? 1) <= .02) return;
+  c.save(); c.translate(x, y); c.rotate(o.rot ?? -.3); c.globalAlpha *= (o.a ?? 1); c.scale(r / 40, r / 40 * lerp(1, .62, clamp(o.flat || 0)));
+  for (let i = 0; i < 22; i++) { const a = i / 22 * TAU, rx = 40, ry = 56, p0 = [Math.cos(a) * rx * .9, Math.sin(a) * ry * .9], p1 = [Math.cos(a + .08) * (rx + 10 + hash(i + 3) * 6), Math.sin(a + .08) * (ry + 10 + hash(i + 7) * 6)]; celLine(c, [p0, p1], 2.6, { col: '#C9A04E', boil: .5 }); }
+  celOval(c, 0, 0, 40, 56, '#F4DC92', { w: 4.5, shade: ['#D9B45E', 6, 8], over: q => {
+    q.strokeStyle = 'rgba(201,160,78,.8)'; q.lineWidth = 2.4; for (const k of [-.5, 0, .5]) { q.beginPath(); q.moveTo(k * 30, -48); q.quadraticCurveTo(k * 40, 0, k * 30, 48); q.stroke(); }
+    ellipse(q, -14, -24, 7, 14, 'rgba(255,255,255,.8)', .3);
+  } });
+  c.restore();
+}
+// celLeafPlate(c, x, y, s, th, o): a piece of banana leaf lying flat as a plate, its middle at (x, y), about 340 × 140 px at
+// s = 1 seen from the front and a little above (o.k the squash, default .3); th turns it round on the spot (0: its long
+// way across the screen). Its two ends (u = ±o.end, default 100) are where things sit: returns { a, b } (the +u and -u
+// ends: [x, y, depth], depth -1 far .. 1 near). Spun fast (o.blur 0..1) it smears into a disc with speed lines
+function celLeafPlate(c, x, y, s = 1, th = 0, o = {}) {
+  const K = o.k ?? .3, L = 170, Wd = 66, cs = Math.cos(th), sn = Math.sin(th);
+  const P = (u, v) => [x + (u * cs - v * sn) * s, y + (u * sn + v * cs) * s * K];
+  const out = []; for (let i = 0; i < 40; i++) { const a = i / 40 * TAU, ca = Math.cos(a), sa = Math.sin(a), sq = Math.pow(Math.abs(ca), .35) * Math.sign(ca); out.push(P(sq * L * (1 - .04 * Math.sin(a * 9)), sa * Wd * (1 - .25 * ca * ca))); }
+  const blur = clamp(o.blur || 0);
+  if (blur > .02) { c.save(); c.globalAlpha *= .35 * blur; ellipse(c, x, y, L * s * 1.02, L * s * K * 1.02, '#7FCB62'); c.restore(); }
+  celShape(c, out, '#5DBA4E', { dense: true, w: 4.5, shade: ['#3F9440', 0, 6 * s], lt: ['#8FDA6E', 0, -4 * s], over: q => {
+    q.strokeStyle = 'rgba(46,120,52,.55)'; q.lineWidth = 2.4 * s;
+    for (let i = -7; i <= 7; i++) { if (!i) continue; const u = i * 22; q.beginPath(); q.moveTo(...P(u, 0)); q.lineTo(...P(u + Math.sign(i) * 16, Wd)); q.moveTo(...P(u, 0)); q.lineTo(...P(u + Math.sign(i) * 16, -Wd)); q.stroke(); }
+    q.strokeStyle = '#D6EE96'; q.lineWidth = 7 * s; q.beginPath(); q.moveTo(...P(-L * .98, 0)); q.lineTo(...P(L * .98, 0)); q.stroke();
+  } });
+  if (blur > .02) for (let i = 0; i < 3; i++) {
+    const a0 = th + i * 2.1, arc = []; for (let j = 0; j <= 10; j++) { const a = a0 + j * .09; arc.push([x + Math.cos(a) * L * 1.12 * s, y + Math.sin(a) * L * 1.12 * s * K]); }
+    celLine(c, arc, 4 * s, { col: rgba(CEL.ink, .5 * blur), taper: .9 });
+  }
+  const end = o.end ?? 100, A = P(end, 0), B = P(-end, 0);
+  return { a: [A[0], A[1], sn], b: [B[0], B[1], -sn] };
+}
+// celRock(c, x, y, s): a flat-topped grey boulder to set things on, its base's middle at (x, y), its top at y - 150 s,
+// about 350 px wide at s = 1, lumpy sides, a crack, grass at its foot; returns the top's middle
+const CEL_ROCK = { col: '#BDB3AA', sh: '#958A82', lt: '#D9D1C8', top: '#D3CABF', topLt: '#EAE3DA', crack: '#7C7068' };
+function celRock(c, x, y, s = 1, o = {}) {
+  const C = { ...CEL_ROCK, ...(o.pal || {}) };
+  c.save(); c.translate(x, y); c.scale(s, s);
+  celShape(c, [[-150, -156], [-178, -120], [-186, -70], [-172, -24], [-120, 2], [-40, 6], [50, 4], [130, 0], [176, -30], [188, -84], [176, -134], [140, -160]], C.col, { shade: [C.sh, 10, 12], lt: [C.lt, -8, -4], over: q => {
+    q.strokeStyle = rgba(C.crack, .75); q.lineWidth = 3.4; q.beginPath(); q.moveTo(-110, -128); q.lineTo(-92, -90); q.lineTo(-104, -52); q.lineTo(-86, -24); q.moveTo(100, -140); q.lineTo(118, -98); q.stroke();
+    q.fillStyle = rgba(C.crack, .3); for (const [dx, dy, r] of [[-50, -70, 14], [40, -50, 10], [140, -70, 12], [-150, -70, 9], [70, -104, 8]]) { q.beginPath(); q.ellipse(dx, dy, r, r * .6, .3, 0, TAU); q.fill(); }
+    q.fillStyle = 'rgba(120,170,90,.55)'; for (const [dx, dy] of [[-160, -40], [-130, -20], [150, -30]]) { q.beginPath(); q.ellipse(dx, dy, 16, 8, .4, 0, TAU); q.fill(); }
+  } });
+  celShape(c, [[-150, -156], [-90, -186], [0, -192], [92, -186], [140, -160], [60, -132], [-40, -130], [-120, -138]], C.top, { n: 4, w: 4.5, over: q => ellipse(q, -30, -168, 80, 12, rgba(C.topLt, .9), -.04) });
+  for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) celLine(c, [[sd * (160 + i * 16), 2], [sd * (166 + i * 18), -24 - (i % 2) * 10], [sd * (176 + i * 16), 0]], 3.4, { col: '#4F9A44', boil: .5 });
+  c.restore();
+  return [x, y - 160 * s];
+}
+// celMangoTree(c, x, y, s, t, o): a big mango tree, its trunk's foot at (x, y), the crown spreading about 900 px left of the
+// trunk and 300 right at s = 1, its underside about 860 above the foot: a dense dome of dark glossy leaves, lighter clumps,
+// mangoes hanging on long stalks (o.fruit: [[dx, dy, r], ...] from the trunk's foot), swaying a little with t; o.crown its
+// clumps ([[dx, dy, r], ...]), o.h the trunk's height × (to raise the crown)
+function celMangoTree(c, x, y, s = 1, t = 0, o = {}) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  const sway = Math.sin(t * .9) * 4, h = o.h ?? 1;
+  celShape(c, [[-46, 0], [-38, -260], [-60, -520], [-120, -760], [-80, -790], [-20, -600], [10, -760], [40, -800], [30, -540], [44, -260], [56, 0]].map(([px, py]) => [px, py * h]), '#8A5A36', { shade: ['#64401F', 10, 0], lt: ['#AE7A4E', -8, 0], over: q => {
+    q.strokeStyle = 'rgba(80,50,24,.55)'; q.lineWidth = 3; for (const [x0, y0, x1, y1] of [[-10, -40, -4, -200], [20, -120, 12, -300], [-24, -330, -40, -470]]) { q.beginPath(); q.moveTo(x0, y0); q.quadraticCurveTo(x0 + 10, (y0 + y1) / 2, x1, y1); q.stroke(); }
+  } });
+  for (const sd of [-1, 1]) celShape(c, celTube([[sd * 40, -4], [sd * 80, 6], [sd * 110, 4]], [26, 16, 6]), '#8A5A36', { dense: true, w: 4 });
+  // the fruit's stalks hang from under the crown, so draw them first
+  for (const [dx, dy, r] of o.fruit || []) {
+    const fx = dx + sway * (1 + dy / -800) * .5;
+    celLine(c, [[dx * .96, -830 * h], [fx, dy - r * 1.1]], 3.2, { col: '#5A3A1E', boil: .4 });
+    celMango(c, fx, dy, r, { rot: .1 + Math.sin(t * 1.3 + dx) * .06, leaf: false });
+  }
+  // the crown: overlapping clumps, darker at the back
+  const clump = (cx, cy, r, col, sh, lt, sd) => {
+    const P = []; for (let i = 0; i < 36; i++) { const a = i / 36 * TAU, k = 1 + .09 * Math.abs(Math.sin(a * 6 + sd)); P.push([cx + Math.cos(a) * r * k, cy + Math.sin(a) * r * .72 * k]); }
+    celShape(c, P, col, { dense: true, w: 5, shade: [sh, 8, 12], lt: [lt, -6, -8], over: q => {
+      q.fillStyle = rgba(lt, .55); for (let i = 0; i < 7; i++) { const a = hash(sd * 7 + i) * TAU, d = hash(sd * 3 + i + 1) * r * .7; q.save(); q.translate(cx + Math.cos(a) * d, cy + Math.sin(a) * d * .7 - r * .1); q.rotate(a); q.beginPath(); q.ellipse(0, 0, 16, 5, 0, 0, TAU); q.fill(); q.restore(); }
+    } });
+  };
+  const B = o.crown || [[-760, -1040, 230], [-480, -1120, 280], [-180, -1100, 280], [120, -1060, 230], [-620, -900, 200], [-320, -930, 240], [-20, -920, 220], [200, -900, 150]];
+  B.forEach(([cx, cy, r], i) => clump(cx + sway * (i % 2 ? 1 : -1) * .4, cy, r, i < 4 ? '#2E7A3E' : '#3C9248', i < 4 ? '#225E30' : '#2C7438', i < 4 ? '#4E9C56' : '#64B262', i + 1));
+  c.restore();
+}
+
+// ---------- #11 fake sleep: Shesha, the snot bubble, a thali and ladle, a conch ----------
+// celShesha(c, x, y, s, P, o): a little Shesha (Ananta) as a bed, white "like a lotus stalk" with jewels on his hoods
+// (Bhagavata 3.8.23): two coils piled up as a mattress (about ±300 px wide at s = 1, its base's middle at (x, y)), his neck
+// rising behind the bed's screen-left end to a fan of five hoods (o.hx: the fan's x, local; its middle hood ~525 px up).
+// P like a kid's face on the middle hood (eyes, look, lid, brow, tilt, blush, mouth, talk, sweat), side (the four small
+// faces: 'open' | 'happy' | 'sleep' | 'dizzy' | 'flat'), lean (the fan sways), hop (the hoods jump up), squash, tail (its tip
+// flicking 0..1). o.part 'back' (coils, neck, hoods) | 'front' (the top coil's front half and the tail, over a kid lying on
+// him) | 'all'. Returns { head, top, heads, bed (the top's middle), lie (where a lying kid's centre line sits) }
+const CEL_SHESHA = { skin: '#EEF0FF', sh: '#C3C4EC', lt: '#FFFFFF', hoodOut: '#B9BDEB', scale: '#CDD0F2', belly: '#F8DC8E', bellySh: '#E2BC5E', hood: '#FBE3A0', hoodSh: '#E8C468', gem: '#E2345A',
+  iris: '#2A1E46', iris2: '#7A62C8', blush: '#FF9AB8', mouth: '#5A1E3A', tongue: '#F04E6A' };
+function celShesha(c, x, y, s, P, o = {}) {
+  const C = { ...CEL_SHESHA, ...(o.pal || {}) }, td = P.td ?? o.t ?? 0, A = {}, body = { shade: [C.sh, 8, 10], lt: [C.lt, 4, 5] }, part = o.part || 'all';
+  celBegin(td); CEL.n = o.seed ?? 1700;
+  const land = P.land ?? 9, hit = land >= 0 ? Math.exp(-land * 10) : 0, sq = clamp((P.squash || 0) + hit * .3, -1, 1), br = Math.sin(td * TAU / 3.2);
+  c.save(); c.translate(x, y); c.scale(s, s);
+  const at = (px, py) => { const p = c.getTransform().transformPoint(new DOMPoint(px, py)); return [p.x, p.y]; };
+  const arc = (cy, rx, ry, a0, a1) => { const Q = []; for (let i = 0; i <= 10; i++) { const a = lerp(a0, a1, i / 10); Q.push([Math.cos(a) * rx, cy + Math.sin(a) * ry]); } return Q; };
+  const scales = (cy, rx, ry, w) => { for (let i = 1; i < 10; i++) { const a = lerp(.08, Math.PI - .08, i / 10); ellipse(c, Math.cos(a) * rx, cy + Math.sin(a) * ry - w * .14, 7, 4.5, rgba(C.lt, .95)); } };
+  const front = (cy, rx, ry, w) => {
+    celShape(c, celTube(arc(cy, rx, ry, -.05, Math.PI + .05), [w, w * 1.04, w * 1.06, w * 1.04, w]), C.skin, { dense: true, ...body, over: q => {
+      q.strokeStyle = C.belly; q.lineWidth = w * .16; q.lineCap = 'round'; q.beginPath(); for (let i = 2; i <= 8; i++) { const a = lerp(0, Math.PI, i / 10); q.lineTo(Math.cos(a) * rx * .985, cy + Math.sin(a) * ry + w * .32); } q.stroke();
+    } });
+    scales(cy, rx, ry, w); chev(cy, rx, ry, w);
+  };
+  const back = (cy, rx, ry, w) => { celShape(c, celTube(arc(cy, rx, ry, Math.PI * 1.03, Math.PI * 1.97), [w * .9, w * .86, w * .84, w * .86, w * .9]), C.skin, { dense: true, ...body }); };
+  const chev = (cy, rx, ry, w) => { for (let i = 1; i < 12; i++) { const a = lerp(.1, Math.PI - .1, i / 12), px = Math.cos(a) * rx, py = cy + Math.sin(a) * ry - w * .12; celLine(c, [[px - 12, py - 12], [px, py - 2], [px + 12, py - 12]], 3.2, { col: C.scale, boil: .3, taper: .2 }); } };
+  const HX = o.hx ?? -150, HY = (o.hy ?? -525) - (P.hop || 0);
+  A.bed = at(0, -196); A.lie = at(0, -265);
+  if (part !== 'front') {
+    back(-52, 300, 40, 104); front(-52, 300, 40, 104);
+    // the neck: out of the bed behind its screen-left end (the top coil's back covers its root), up behind the kid's head to the fan
+    const nb = [HX + 96, -150], nt = [HX + (P.lean || 0) * 60, HY + 120];
+    celShape(c, celTube([nb, [HX + 80, -280], [lerp(HX + 60, nt[0], .5), lerp(-380, nt[1], .5)], nt], [96, 88, 80, 76]), C.skin, { dense: true, ...body, over: q => { for (let i = 0; i < 4; i++) { const u = .2 + i * .2; ellipse(q, lerp(nb[0], nt[0], u) - 6, lerp(nb[1], nt[1], u), 22, 8, C.belly); } } });
+    back(-138, 262, 34, 92);
+    // the fan of hoods, swaying about the neck's top, squashing on a jolt
+    c.save(); c.translate(nt[0], nt[1]); c.rotate((P.lean || 0) * .5 + br * .012); c.scale(1 + sq * .08, 1 - sq * .12 + br * .008); c.translate(-nt[0], -nt[1]);
+    const hood = (hx, hy, r, rot, face) => {
+      celShape(c, celTube([nt, [lerp(nt[0], hx, .6), lerp(nt[1], hy, .6) + 10], [hx, hy + r * .4]], [70, 60, r * .8]), C.skin, { dense: true, ...body });
+      c.save(); c.translate(hx, hy); c.rotate(rot);
+      celShape(c, [[0, -r * .96], [r * .72, -r * .76], [r, -r * .12], [r * .84, r * .56], [r * .36, r * .96], [-r * .36, r * .96], [-r * .84, r * .56], [-r, -r * .12], [-r * .72, -r * .76]], C.skin, { ...body, over: q => {
+        q.strokeStyle = C.hoodOut; q.lineWidth = r * .22; q.beginPath(); q.ellipse(0, r * .1, r * .86, r * .86, 0, 0, TAU); q.stroke();
+        ellipse(q, 0, r * .18, r * .62, r * .66, C.hood);
+        for (let i = 0; i < 3; i++) celLine(q, [[-r * .42, r * (.42 + i * .17)], [0, r * (.52 + i * .17)], [r * .42, r * (.42 + i * .17)]], 2.6, { col: rgba(C.hoodSh, .9), boil: .3, taper: .3 });
+      } });
+      celShape(c, [[0, -r * 1.02], [r * .1, -r * .88], [0, -r * .74], [-r * .1, -r * .88]], C.gem, { n: 2, w: 3, boil: .3, over: q => ellipse(q, -r * .03, -r * .9, r * .03, r * .04, '#FFFFFF') });   // a jewel (3.8.23)
+      face(r); c.restore();
+      return at(hx, hy);
+    };
+    const small = r => celMiniFace(c, 0, -r * .16, r / 52, P.side || 'sleep', C.blush), heads = [];
+    const hk = o.hk ?? 1;
+    for (const sd of [-1, 1]) heads.push(hood(HX + sd * 205 * hk, HY + 95 * hk, 60 * hk, sd * .55, small));
+    for (const sd of [-1, 1]) heads.push(hood(HX + sd * 112 * hk, HY + 30 * hk, 74 * hk, sd * .28, small));
+    const MR = 96 * hk;
+    heads.splice(2, 0, hood(HX, HY, MR, 0, r => {
+      c.save(); c.translate(0, -r * .24);
+      celFace(c, P, C, { face: { ex: 70, ey: 0, my: 64, bx: 104, by: 40, k: .52 }, seed: 17 });
+      if ((P.sweat || 0) > .02) celSweat(c, -r * .95, -r * .3, clamp(P.sweat) * .8);
+      c.restore();
+    }));
+    A.head = at(HX, HY - MR * .24); A.top = at(HX, HY - MR); A.heads = heads;
+    c.restore();
+  }
+  if (part !== 'back') {
+    front(-138, 262, 34, 92);
+    // the tail: out of the lower coil's screen-right end, along the ground, its tip curling up (and flicking)
+    const fl = Math.sin(td * 9) * 10 * clamp(P.tail || 0), tip = [372 + fl * .4, -96 + fl];
+    celShape(c, celTube([[262, -30], [318, -18], [366, -40], [tip[0] + 6, tip[1] + 28], tip], [70, 50, 34, 22, 12]), C.skin, { dense: true, ...body });
+  }
+  c.restore();
+  return A;
+}
+// a snot bubble (asleep): blown from the nostril, r its radius, in head coordinates; a "pop" when it bursts
+function celSnot(c, x, y, r, pop = 0) {
+  if (pop > 0) { if (pop < 1) for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, d = r * (1 + pop * 1.4); celLine(c, [[x + Math.cos(a) * d * .7, y + Math.sin(a) * d * .7], [x + Math.cos(a) * d, y + Math.sin(a) * d]], 4 * (1 - pop), { col: '#7CC4F0', boil: .3 }); } return; }
+  if (r <= 2) return;
+  celShape(c, celEll(x, y, r, r * .96, 0, 28), 'rgba(196,232,255,.55)', { dense: true, w: Math.max(2.4, r * .06), boil: .3, over: q => {
+    ellipse(q, x - r * .38, y - r * .4, r * .22, r * .13, 'rgba(255,255,255,.95)', -.7); ellipse(q, x + r * .4, y + r * .38, r * .08, r * .08, 'rgba(255,255,255,.8)');
+  } });
+}
+// a brass plate seen face on (a thali held up to bang), (x, y) its middle, r its radius; rot tilts it, sq squashes it
+function celPlate(c, x, y, r, o = {}) {
+  c.save(); c.translate(x, y); c.rotate(o.rot || 0); c.scale(1, o.sq ?? 1);
+  celOval(c, 0, 0, r, r, '#EBB43E', { w: 4.5, shade: ['#BC8422', r * .07, r * .09], lt: ['#FFDB80', r * .04, r * .05], over: q => {
+    q.strokeStyle = 'rgba(160,100,20,.6)'; q.lineWidth = 3.5; q.beginPath(); q.arc(0, 0, r * .78, 0, TAU); q.stroke();
+    ellipse(q, -r * .36, -r * .38, r * .3, r * .1, 'rgba(255,250,220,.85)', -.75);
+  } });
+  c.restore();
+}
+// a brass ladle (a kalchhi): gripped at (x, y), pointing along rot, len long, its bowl at the far end
+function celLadle(c, x, y, len = 170, rot = 0) {
+  c.save(); c.translate(x, y); c.rotate(rot);
+  celShape(c, celTube([[-len * .15, 0], [len * .78, 0]], [13, 10]), '#D7A33A', { dense: true, w: 4, shade: ['#A87A20', 0, 4] });
+  celOval(c, len * .9, 0, len * .16, len * .13, '#EBB43E', { w: 4, shade: ['#BC8422', 4, 5], over: q => ellipse(q, len * .86, -len * .04, len * .06, len * .03, 'rgba(255,250,220,.9)', -.4) });
+  c.restore();
+}
+// a conch (shankh): its blowing end at (x, y), its body along rot, s its scale (about 170 px long at s = 1)
+function celConch(c, x, y, s = 1, rot = 0) {
+  c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s);
+  celShape(c, [[0, -7], [28, -20], [66, -40], [108, -50], [142, -40], [162, -18], [170, 0], [162, 16], [132, 36], [92, 46], [52, 32], [18, 12], [0, 7]], '#FBF5EA', { shade: ['#E2D3BC', 0, 9], lt: ['#FFFFFF', 0, -5] });
+  celShape(c, [[44, 24], [84, 40], [124, 34], [104, 22], [66, 16]], '#F6AE92', { n: 3, w: 3.5, shade: ['#E08A70', 0, 4] });
+  for (let i = 0; i < 3; i++) celLine(c, [[124 + i * 14, -40 + i * 6], [134 + i * 12, -10], [128 + i * 14, 22 - i * 4]], 3, { col: rgba(CEL.ink, .6), boil: .3 });
+  celBand(c, [0, 0], [60, -10], .12, 20, 7, '#F2B52E');
+  c.restore();
+}
+
+// ---------- #12 the mirror: a shiny thali ----------
+// celMirrorPlate(c, x, y, r, o): a polished brass thali held up as a mirror, (x, y) its centre, r its radius: a brass rim, a
+// bright metal face showing o.reflect(c, ri) (clipped inside the face, drawn in the plate's frame), a warm tint over it, a
+// darker edge, a shine band sweeping across (o.shine 0..1, its position; o.glint 0..1 a twinkle on the rim); o.rot, o.sq
+function celMirrorPlate(c, x, y, r, o = {}) {
+  const ri = r * .8;
+  c.save(); c.translate(x, y); c.rotate(o.rot || 0); c.scale(1, o.sq ?? 1);
+  celOval(c, 0, 0, r, r, '#E9B545', { w: 5, shade: ['#B9822A', r * .06, r * .08], lt: ['#FFE08A', -r * .03, -r * .04], over: q => {
+    q.strokeStyle = 'rgba(150,96,22,.5)'; q.lineWidth = 3; q.beginPath(); q.arc(0, 0, r * .9, 0, TAU); q.stroke();
+  } });
+  c.save(); c.beginPath(); c.arc(0, 0, ri, 0, TAU); c.clip();
+  let g = c.createLinearGradient(0, -ri, 0, ri); g.addColorStop(0, '#FBF6EC'); g.addColorStop(.55, '#EEE6D6'); g.addColorStop(1, '#DCCFB2');
+  c.fillStyle = g; c.fillRect(-ri, -ri, ri * 2, ri * 2);
+  if (o.reflect) { c.save(); o.reflect(c, ri); c.restore(); }
+  c.fillStyle = 'rgba(255,212,136,.16)'; c.fillRect(-ri, -ri, ri * 2, ri * 2);
+  g = c.createRadialGradient(0, 0, ri * .55, 0, 0, ri); g.addColorStop(0, 'rgba(150,100,30,0)'); g.addColorStop(1, 'rgba(150,100,30,.34)');
+  c.fillStyle = g; c.fillRect(-ri, -ri, ri * 2, ri * 2);
+  const sx = lerp(-1.6, 1.6, o.shine ?? .25) * ri;
+  c.save(); c.rotate(-.7); g = c.createLinearGradient(sx - ri * .35, 0, sx + ri * .35, 0);
+  g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.35, 'rgba(255,255,255,.32)'); g.addColorStop(.5, 'rgba(255,255,255,.5)'); g.addColorStop(.62, 'rgba(255,255,255,.2)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = g; c.fillRect(-ri * 2, -ri * 2, ri * 4, ri * 4); c.restore();
+  ellipse(c, -ri * .5, -ri * .55, ri * .2, ri * .07, 'rgba(255,255,255,.75)', -.75);
+  c.restore();
+  const E = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU; E.push([Math.cos(a) * ri, Math.sin(a) * ri]); }
+  celLine(c, E, 4, { taper: 0, boil: .4, col: rgba('#7A4C10', .85) });
+  if ((o.glint || 0) > .02) celSparkle(c, r * .62, -r * .62, r * .34 * o.glint, { rot: .2 });
+  c.restore();
 }
