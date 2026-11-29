@@ -23,6 +23,11 @@
 //           ('mane' (default) | 'bald' | 'topknot'), stache ('curl' (default) | 'thin' | 'none'), ring (default true:
 //           the gold nose ring), tusks (default true), hat(u, sw) (head space, drawn over the hair and under the face)
 //   extras: emote + emoteK + emoteAge, boilKey, noShadow, swMul, pal
+//   people: (Kumbhakarna and the modern neta in kumbhakarna.js) eyes 'bored' (heavy half-lids; lid 0..1 lowers them,
+//           default .55), mouth 'yawn' (+ mouthK: a tall open yawn with the tongue), belly 0..1 (a big round belly
+//           pushing the torso out), kurta = { col, dk, lt } (a long kurta over the torso and arms, to the knees: no
+//           sash, belt or armlets; the hands stay skin), ears: 'round' (human ears), sash: false, chest(u, sw) (body space, after the torso: a gold
+//           chain), face(u, sw) (head space, after the nose and moustache: nose hair, a moustache of your own)
 // Helpers: mahishHand(x, y, u, o, s), mahishHead(x, y, u, o), mahishMouth(x, y, u, o), mahishChest(x, y, u, o) → world
 //          [x, y]; dhal(u, sw) draws the shield.
 //
@@ -109,13 +114,27 @@ function mahishasura(x, y, u, o = {}) {
 
   // ---- the torso: a barrel chest and belly, the red sash across it, the gold belt
   rs('torso');
-  paint(LP([[-3.0, -15.6], [3.0, -15.6], [3.9, -14.2], [4.2, -11.8], [3.8, -9.6], [2.4, -8.8], [-2.4, -8.8], [-3.8, -9.6], [-4.2, -11.8], [-3.9, -14.2]]), { wash: col, fill: dk, fillOp: 40, bleed: .06, tex: .5, border: .4, ink: INK, sw: sw * .9, curv: .4 });
-  paint(LP([[-2.6, -12.2], [0, -11.6], [2.6, -12.2], [2.2, -9.4], [0, -9.0], [-2.2, -9.4]]), { wash: lt, ink: null, curv: .5 });   // the belly
-  inkLine(LP([[-2.2, -13.3], [-1.1, -12.8], [0, -13.1]]), sw * .6, dk, 'inkfine', .5); inkLine(LP([[0, -13.1], [1.1, -12.8], [2.2, -13.3]]), sw * .6, dk, 'inkfine', .5);   // the pecs
-  paint(ellPts(...L(0, -10.3).map(v => v * u), .18 * u, .2 * u, 8), { wash: dk, ink: null });   // navel
-  paint(ribbon(LP([[-3.2, -15.2], [-1.0, -13.0], [1.4, -10.9], [3.4, -9.6]]), 1.1 * u, 1.1 * u), { wash: C.sash, fill: C.sashDk, fillOp: 60, tex: .5, ink: INK, sw: sw * .7 });
-  paint(ribbon(LP([[-3.8, -9.6], [0, -9.25], [3.8, -9.6]]), 1.0 * u, 1.0 * u), { wash: C.gold, fill: C.goldDk, fillOp: 50, tex: .5, ink: INK, sw: sw * .7 });
-  paint(ellPts(...L(0, -9.4).map(v => v * u), .62 * u, .55 * u, 12), { wash: C.goldLt, ink: INK, sw: sw * .5 });
+  const bel = clamp(o.belly || 0), KU = o.kurta;
+  const BX = ([a, b]) => [a * (1 + bel * .42 * Math.exp(-(((b + 10.6) / 2.6) ** 2))), b];   // the belly pushes the sides out round y -10.6
+  const BP = pts => LP(pts.map(BX));
+  if (KU) {   // the kurta: one long shape from the shoulders to the knees, with a placket and side slits
+    paint(BP([[-3.0, -15.6], [3.0, -15.6], [3.9, -14.2], [4.25, -11.8], [4.1, -9.4], [4.2, -6.6], [4.35, -5.0], [1.4, -4.7], [0, -4.8], [-1.4, -4.7], [-4.35, -5.0], [-4.2, -6.6], [-4.1, -9.4], [-4.25, -11.8], [-3.9, -14.2]]), { wash: KU.col, fill: KU.dk, fillOp: 50, bleed: .06, tex: .5, border: .4, ink: INK, sw: sw * .9, curv: .35 });
+    paint(BP([[-2.4, -12.6], [0, -12.0], [2.4, -12.6], [2.5, -9.6], [0, -8.9], [-2.5, -9.6]]), { wash: KU.lt, ink: null, curv: .5 });   // light on the belly
+    inkLine(BP([[-3.2, -9.0], [-2.0, -8.5], [0, -8.35], [2.0, -8.5], [3.2, -9.0]]), sw * .55, KU.dk, 'inkfine', .5);   // the belly's underside fold
+    for (const s of [-1, 1]) inkLine(BP([[s * 4.15, -7.2], [s * 4.3, -5.1]]), sw * .6, KU.dk, 'inkfine', 0);   // side slits
+    inkLine(LP([[0, -15.5], [0, -12.6]]), sw * .6, KU.dk, 'inkfine', 0);   // the placket and its buttons
+    for (const k of [-15.0, -14.1, -13.2]) paint(ellPts(...L(BX([0, k])[0] + .15, k).map(v => v * u), .16 * u, .16 * u, 8), { wash: C.gold, ink: INK, sw: sw * .3 });
+    paint(LP([[-1.3, -15.65], [0, -14.9], [1.3, -15.65], [0, -15.3]]), { wash: KU.dk, ink: INK, sw: sw * .5, curv: .4 });   // the collar
+  } else {
+    paint(BP([[-3.0, -15.6], [3.0, -15.6], [3.9, -14.2], [4.2, -11.8], [3.8, -9.6], [2.4, -8.8], [-2.4, -8.8], [-3.8, -9.6], [-4.2, -11.8], [-3.9, -14.2]]), { wash: col, fill: dk, fillOp: 40, bleed: .06, tex: .5, border: .4, ink: INK, sw: sw * .9, curv: .4 });
+    paint(BP([[-2.6, -12.2], [0, -11.6], [2.6, -12.2], [2.2, -9.4], [0, -9.0], [-2.2, -9.4]]), { wash: lt, ink: null, curv: .5 });   // the belly
+    inkLine(LP([[-2.2, -13.3], [-1.1, -12.8], [0, -13.1]]), sw * .6, dk, 'inkfine', .5); inkLine(LP([[0, -13.1], [1.1, -12.8], [2.2, -13.3]]), sw * .6, dk, 'inkfine', .5);   // the pecs
+    paint(ellPts(...L(0, -10.3).map(v => v * u), .18 * u, .2 * u, 8), { wash: dk, ink: null });   // navel
+    if (o.sash !== false) paint(ribbon(LP([[-3.2, -15.2], [-1.0, -13.0], [1.4, -10.9], [3.4, -9.6]]), 1.1 * u, 1.1 * u), { wash: C.sash, fill: C.sashDk, fillOp: 60, tex: .5, ink: INK, sw: sw * .7 });
+    paint(ribbon(LP([[-3.8, -9.6], [0, -9.25], [3.8, -9.6]].map(BX)), 1.0 * u, 1.0 * u), { wash: C.gold, fill: C.goldDk, fillOp: 50, tex: .5, ink: INK, sw: sw * .7 });
+    paint(ellPts(...L(0, -9.4).map(v => v * u), .62 * u, .55 * u, 12), { wash: C.goldLt, ink: INK, sw: sw * .5 });
+  }
+  if (o.chest) { rs('chest'); push(); if (lean) translate(lean * .3 * u, 0); o.chest(u, sw); pop(); }
 
   // ---- the head: horns, hair, ears, face
   const hox = lean * .5 + hx * .4, hoy = o.nod || 0;
@@ -135,7 +154,10 @@ function mahishasura(x, y, u, o = {}) {
   rs('hairback');
   if (hairK === 'mane') { const P2 = []; for (let i = 0; i <= 16; i++) { const a = Math.PI + i / 16 * Math.PI, r = i % 2 ? 3.9 : 3.2; P2.push([Math.cos(a) * r * 1.05 * u, (-19.0 + Math.sin(a) * r * .95) * u]); } P2.push([3.0 * u, -17.2 * u], [-3.0 * u, -17.2 * u]); paint(P2, { wash: C.hair, ink: INK, sw: sw * .8, curv: .25 }); }
   rs('ears');
-  for (const s of [-1, 1]) paint(U([[s * 2.6, -19.4], [s * 4.0, -19.9], [s * 3.4, -18.3], [s * 2.7, -17.9]], u), { wash: col, ink: INK, sw: sw * .7, curv: .3 });
+  for (const s of [-1, 1]) {
+    if (o.ears === 'round') { paint(ellPts(s * 3.05 * u, -18.7 * u, .75 * u, 1.0 * u, 14, J), { wash: col, ink: INK, sw: sw * .7 }); inkLine(U([[s * 3.15, -19.3], [s * 3.4, -18.8], [s * 3.15, -18.2]], u), sw * .45, dk, 'inkfine', .5); }
+    else paint(U([[s * 2.6, -19.4], [s * 4.0, -19.9], [s * 3.4, -18.3], [s * 2.7, -17.9]], u), { wash: col, ink: INK, sw: sw * .7, curv: .3 });
+  }
   rs('head');
   const head = ellPts(0, -18.4 * u, 3.0 * u, 2.85 * u, 30, J);
   paint(head, { wash: col, ink: null });
@@ -157,7 +179,7 @@ function mahishasura(x, y, u, o = {}) {
   const b = clamp(o.brows ?? (ek === 'angry' ? -1 : ek === 'scared' ? .8 : 0), -1, 1);
   for (const s of [-1, 1]) paint(U(ribbon([[s * .35, -19.75 + b * -.35 - Math.max(0, b) * .3], [s * 1.2, -20.05 - Math.max(0, b) * .5], [s * 2.1, -19.95 + b * .25 - Math.max(0, b) * .35]], .55, .3), u), { wash: C.hair, ink: null });
   rs('eyes');
-  const own = ['normal', 'angry', 'wide', 'happy', 'closed', 'scared', 'swirl'];
+  const own = ['normal', 'angry', 'wide', 'happy', 'closed', 'scared', 'swirl', 'bored'];
   if (own.includes(ek)) {
     const blink = ((T * .85 + (o.seed || 0) * 1.7 + .3) % 3.7) < .11;
     for (const s of [-1, 1]) {
@@ -167,8 +189,14 @@ function mahishasura(x, y, u, o = {}) {
       const wide = ek === 'wide' || ek === 'scared', rx = wide ? .7 : .6, ry = wide ? .75 : .55;
       paint(U(ellPts(ex, ey, rx, ry, 16), u), { wash: C.eye, ink: INK, sw: sw * .6 });
       if (ek === 'swirl') { const sp = []; for (let i = 0; i < 18; i++) { const a = i * .7 + T * 8 * s, r = .05 + i * .028; sp.push([(ex + Math.cos(a) * r) * u, (ey + Math.sin(a) * r) * u]); } inkLine(sp, sw * .7, INK, 'inkfine', .5); continue; }
-      const pr = ek === 'scared' ? .14 : .22, lx = (o.lookX || 0) * .22, ly = (o.lookY || 0) * .18;
+      const pr = ek === 'scared' ? .14 : .22, lx = (o.lookX || 0) * .22, ly = (o.lookY || 0) * .18 + (ek === 'bored' ? .14 : 0);
       paint(ellPts((ex + lx) * u, (ey + ly) * u, pr * u, (pr + .12) * u, 10), { wash: C.pupil, ink: null });
+      if (ek === 'bored') {   // heavy lids: skin over the top of the eye, a thick lid line, a crease above
+        const lid = clamp(o.lid ?? .55), ly0 = ey - ry - .12 + lid * (2 * ry + .05);
+        paint(U([[ex - rx - .12, ey - ry - .25], [ex + rx + .12, ey - ry - .25], [ex + rx + .12, ly0 + .04], [ex - rx - .12, ly0 - .04]], u), { wash: col, ink: null });
+        inkLine(U([[ex - rx - .1, ly0 - .02], [ex, ly0 + .06], [ex + rx + .1, ly0 - .02]], u), sw * 1.3, INK, 'ink', .5);
+        inkLine(U([[ex - rx * .8, ly0 - .32], [ex, ly0 - .26], [ex + rx * .8, ly0 - .32]], u), sw * .5, dk, 'inkfine', .5);
+      }
       if (ek === 'angry') { paint(U([[ex - rx - .1, ey - ry - .2], [ex + rx + .1, ey - ry - .2], [ex + rx + .1, ey - .15 - s * .3 * rx], [ex - rx - .1, ey - .15 + s * .3 * rx]], u), { wash: col, ink: null }); inkLine(U([[ex - rx - .1, ey - .15 + s * .3 * rx], [ex + rx + .1, ey - .15 - s * .3 * rx]], u), sw * 1.2, INK, 'ink', 0); }
     }
   } else { push(); translate(0, -18.8 * u); scale(.5); translate(0, 6 * u); eyes(u, o, sw / .5 * .85, [-1, 1], 0); pop(); }
@@ -182,6 +210,10 @@ function mahishasura(x, y, u, o = {}) {
     const w = m === 'O' ? .5 : .95 + .3 * mk, d = m === 'O' ? .75 : .6 + .9 * mk;
     paint(U([[-w, my - .2], [w, my - .2], [w * .8, my - .2 + d * .7], [0, my - .2 + d], [-w * .8, my - .2 + d * .7]], u), { wash: C.mouth, ink: INK, sw: sw * .8, curv: .45 });
     if (m !== 'O') paint(U([[-w * .5, my - .2 + d * .72], [w * .5, my - .2 + d * .72], [0, my - .2 + d * .95]], u), { wash: C.tongue, ink: null, curv: .5 });
+  } else if (m === 'yawn') {   // a tall yawn: the jaw drops, the tongue shows
+    const w = .75 + .25 * mk, d = .5 + 1.9 * mk;
+    paint(ellPts(0, (my - .25 + d * .5) * u, w * u, d * .55 * u, 22), { wash: C.mouth, ink: INK, sw: sw * .8 });
+    paint(ellPts(0, (my - .25 + d * .82) * u, w * .6 * u, d * .2 * u, 14), { wash: C.tongue, ink: null });
   } else if (m === 'grin') {
     paint(U([[-1.2, my - .2], [1.2, my - .2], [.8, my + .45], [-.8, my + .45]], u), { wash: C.tusk, ink: INK, sw: sw * .7, curv: .35 });
     for (const k of [-.6, 0, .6]) inkLine(U([[k, my - .15], [k, my + .4]], u), sw * .45, C.hornDk, 'inkfine', 0);
@@ -191,11 +223,11 @@ function mahishasura(x, y, u, o = {}) {
   else if (m === 'smirk') inkLine(U([[-.9, my + .05], [.2, my + .15], [1.0, my - .35]], u), sw * .9, INK, 'ink', .6);
   else { push(); translate(0, my * u); scale(.45); translate(0, 4.3 * u); mouth(u, m, sw / .45 * .8); pop(); }
   if (o.tusks !== false) for (const s of [-1, 1]) {   // the tusks, up from the lower lip
-    const tb = m === 'laugh' || m === 'roar' ? my - .2 + (.6 + .9 * mk) * .75 : my + .25;
+    const tb = m === 'laugh' || m === 'roar' ? my - .2 + (.6 + .9 * mk) * .75 : m === 'yawn' ? my - .25 + (.5 + 1.9 * mk) * .95 : my + .25;
     paint(U([[s * .62, tb], [s * .98, tb], [s * .85, tb - .75]], u), { wash: C.tusk, ink: INK, sw: sw * .45 });
   }
   rs('moustache');
-  const mw = m === 'laugh' || m === 'roar' ? .25 : 0, stK = o.stache || 'curl';
+  const mw = m === 'laugh' || m === 'roar' || m === 'yawn' ? .25 : 0, stK = o.stache || 'curl';
   if (stK === 'thin') for (const s of [-1, 1]) paint(U(ribbon([[s * .15, -17.25 - mw], [s * 1.2, -17.1 - mw], [s * 2.2, -16.6 - mw], [s * 2.6, -15.7 - mw]], .5, .08), u), { wash: C.hair, ink: INK, sw: sw * .45, curv: .5 });
   if (stK === 'curl') for (const s of [-1, 1]) {
     paint(U(ribbon([[s * .15, -17.25 - mw], [s * 1.1, -17.0 - mw], [s * 2.1, -17.05 - mw], [s * 2.85, -17.5 - mw], [s * 3.05, -18.15 - mw], [s * 2.6, -18.45 - mw]], .95, .14), u), { wash: C.hair, ink: INK, sw: sw * .55, curv: .5 });
@@ -205,6 +237,7 @@ function mahishasura(x, y, u, o = {}) {
   paint(U([[-.75, -17.9], [-.5, -18.4], [.5, -18.4], [.75, -17.9], [.45, -17.45], [-.45, -17.45]], u), { wash: dk, ink: INK, sw: sw * .6, curv: .45 });
   for (const s of [-1, 1]) paint(ellPts(s * .32 * u, -17.75 * u, .14 * u, .1 * u, 6), { wash: INK, ink: null });
   if (o.ring !== false) { const ring = ellPts(0, -17.2 * u, .48 * u, .42 * u, 16); inkLine([...ring, ring[0], ring[1]], sw * 1.6, C.gold, 'ink', .5); }
+  if (o.face) { rs('face'); o.face(u, sw); }
   pop();
   pop();   // head
 
@@ -213,11 +246,14 @@ function mahishasura(x, y, u, o = {}) {
     rs('arm' + s);
     const [sh0, el, ha] = mahishArm(o, s), sh = sh0, hook = s < 0 ? o.armL : o.armR;
     if (s > 0 && o.sword !== false) { push(); translate(ha[0] * u, ha[1] * u); khadga(u * .95, sw, o.swordA ?? .35, INK); pop(); }
-    paint(U(ribbon([sh, el, ha], 1.9, 1.5), u), { wash: col, fill: dk, fillOp: 40, tex: .4, ink: INK, sw: sw * .85, curv: .35 });
+    paint(U(ribbon([sh, el, ha], KU ? 2.05 : 1.9, KU ? 1.65 : 1.5), u), { wash: KU ? KU.col : col, fill: KU ? KU.dk : dk, fillOp: KU ? 55 : 40, tex: .4, ink: INK, sw: sw * .85, curv: .35 });
     const dd = Math.hypot(el[0] - sh[0], el[1] - sh[1]) || 1, nx = -(el[1] - sh[1]) / dd * .95, ny = (el[0] - sh[0]) / dd * .95, bx = lerp(sh[0], el[0], .5), by = lerp(sh[1], el[1], .5);
-    inkLine(U([[bx - nx, by - ny], [bx + nx, by + ny]], u), sw * 2.2, C.gold, 'ink', 0);
     const de = Math.hypot(ha[0] - el[0], ha[1] - el[1]) || 1, wx = lerp(el[0], ha[0], .78), wy = lerp(el[1], ha[1], .78), nx2 = -(ha[1] - el[1]) / de * .8, ny2 = (ha[0] - el[0]) / de * .8;
-    inkLine(U([[wx - nx2, wy - ny2], [wx + nx2, wy + ny2]], u), sw * 1.8, C.gold, 'ink', 0);
+    if (KU) inkLine(U([[wx - nx2 * 1.05, wy - ny2 * 1.05], [wx + nx2 * 1.05, wy + ny2 * 1.05]], u), sw * .7, KU.dk, 'inkfine', 0);   // the cuff
+    else {
+      inkLine(U([[bx - nx, by - ny], [bx + nx, by + ny]], u), sw * 2.2, C.gold, 'ink', 0);
+      inkLine(U([[wx - nx2, wy - ny2], [wx + nx2, wy + ny2]], u), sw * 1.8, C.gold, 'ink', 0);
+    }
     push(); translate(ha[0] * u, ha[1] * u);
     paint(ellPts(0, 0, .95 * u, .85 * u, 14, J), { wash: col, ink: INK, sw: sw * .8 });
     if ((s < 0 ? o.fistL : o.fistR) !== false) for (const k of [-.35, .05, .45]) inkLine(U([[k, -.55], [k + .05, -.2]], u), sw * .5, dk, 'inkfine', 0);
