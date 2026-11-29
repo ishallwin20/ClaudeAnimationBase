@@ -1,7 +1,9 @@
-# "FIRST TIME?" Kumbhakarna and the tongue slip (ad 123 · Painted · standalone)
+# "FIRST TIME?" Kumbhakarna and the tongue slip (ad 123 · Painted · LESSONS FROM LEGEND: Kumbhakarna)
 
-Idea by **Shivangi Singh** (a follower). A ~83 s reel in the **Painted** style, Bangers captions, cartoon SFX under a
-Lyria score, no voice, the no-price Navadurga card (`hsCard`).
+Idea by **Shivangi Singh** (a follower). The first of the **LESSONS FROM LEGEND** series (owner, 29 Nov 2026): the orange
+series pill with the legend's name under it (`lflTag()`, slip_props.js) sits at the bottom of the safe band from frame 0
+and fades out before the panic (10.6 s), and is on the cover. A ~83 s reel in the **Painted** style, Bangers captions, OG-style SFX (a tanpura only
+under the flashback and the moral), no voice, the no-price Navadurga card (`hsCard`).
 
 **Logline:** a fat, gold-chained neta has one speech to win the election, and his tongue slips: "I will fill every
 POCKET… POTHOLE!" The crowd walks out. Out of thin air the GHOST of Kumbhakarna floats up behind him, bored: "First

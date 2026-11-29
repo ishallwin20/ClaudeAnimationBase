@@ -228,3 +228,16 @@ function hopWord(txt, x, y, size, col, k, perm, o = {}) {
     letter(ch, x + (px - x) * sz, py, size * sz, (o.colOf && o.colOf(i, k)) || col, { screen: true, stroke: SL.ink, sw: .2, ink: false, rot: o.rot ?? -.02, pop: o.pop, alpha: o.alpha });
   });
 }
+
+// ---------------------------------------------------------------- the series mark
+// "LESSONS FROM LEGEND" (owner, 29 Nov 2026: the series' name) in an orange pill with the episode's legend under it
+// (screen space; call after camEnd). x, y: the pill's centre; a: alpha (fade it out after the opening).
+function lflTag(sub, a = 1, x = 300, y = 1418, k = 1) {
+  if (a <= 0) return;
+  boilSeed('lfl tag');
+  push(); translate(x, y); scale(k);
+  paint(rrPts(-232, -30, 464, 60, 30), { wash: HSK.orange, washOp: 255 * a, ink: a < 1 ? null : HSK.ink, sw: 1.2 });
+  pop();
+  letter('LESSONS FROM LEGEND', x, y + 2 * k, 31 * k, HSK.cream, { screen: true, font: `700 ${Math.round(31 * k)}px Poppins`, ink: false, rot: 0, alpha: a, maxW: 430 * k });
+  letter(sub, x, y + 62 * k, 50 * k, SL.gold, { screen: true, stroke: SL.ink, sw: .2, ink: false, rot: -.02, alpha: a });
+}

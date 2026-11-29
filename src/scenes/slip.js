@@ -63,7 +63,10 @@
     ...two('SO BEFORE YOU SPEAK…', 'TAKE A MOMENT. THINK.', O0, P0 - O0 + .4, 80, 92),
     ['WHEN DID YOUR TONGUE SLIP', 466, Q0 + .1, CARD - Q0 - .1, 72], ['AT THE WORST MOMENT?', 562, Q0 + .4, CARD - Q0 - .4, 92, GOLDC], ['COMMENT BELOW', 652, Q0 + 1.4, CARD - Q0 - 1.4, 48],
   ];
-  const caps = t => { for (const [txt, y, t0, life, size, color] of CAPS) caption(txt, y, t - t0, { life, size, color }); };
+  const caps = t => {
+    if (t < D0) lflTag('KUMBHAKARNA', 1 - seg(t, D0 - .6, D0), 316, 1410, 1.15);   // the series mark, from frame 0 through the opening
+    for (const [txt, y, t0, life, size, color] of CAPS) caption(txt, y, t - t0, { life, size, color });
+  };
 
   // ================= A · the hook: the neta at the podium =================
   const NX = 540, NY = 1640, NU = 30, POD = [540, 1370, 430];
