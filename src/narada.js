@@ -35,6 +35,7 @@
 //   others: pal (overrides NRD: skin, dhoti, border, shawl, hair, …) + beard (a colour: a full sage's beard and moustache;
 //           beardLen 0..1 shortens it toward the chin), brawn 0..1 (a warrior's build: a broader chest and shoulders,
 //           thicker arms: Parshurama in parshurama.js)
+//           moustache (a colour: a moustache alone, curled at the ends: Karna, Duryodhana in karna.js)
 //           draw other rishis on his rig (Kashyapa, Agastya in the Surya book; NRD_SAGE is a white-haired elder)
 // Helpers: naradaHand(x, y, u, o, s), naradaHead(x, y, u, o), naradaEye(x, y, u, o, s), naradaMouth(x, y, u, o),
 //          naradaTop(x, y, u, o) (the top of the topknot), naradaLocal(x, y, u, o, px, py) → world [x, y] (upper body).
@@ -239,8 +240,13 @@ function narada(x, y, u, o = {}) {
         for (const k of [-1.3, 0, 1.3]) inkLine(P([[k * .9, b0], [k, bl < 1 ? lerp(b0, by(-15.2), .5) : -16.2], [k * .7, by(-15.2) - (1 - bl) * .3]]), sw * .45, bd, 'inkfine', .5);
         for (const s2 of [-1, 1]) paint(ribbon(P([[s2 * .1, -18.95], [s2 * .7, -19], [s2 * 1.3, -18.6], [s2 * 1.6, -18.1]]), .45 * u, .15 * u), { wash: bc, ink: INK, sw: sw * .4 });
       }
+      if (o.moustache && !o.beard) {   // a moustache alone (a colour), its ends curled up a little (Karna, Duryodhana)
+        rs('moustache');
+        const mc = o.moustache;
+        for (const s2 of [-1, 1]) paint(ribbon(P([[s2 * .08, -18.95], [s2 * .75, -19.0], [s2 * 1.35, -18.7], [s2 * 1.75, -18.95], [s2 * 1.85, -19.3]]), .5 * u, .12 * u), { wash: mc, ink: INK, sw: sw * .4 });
+      }
       rs('mouth');
-      naradaMouth_(u, o, sw, o.beard ? -18.25 : -18.45, o.beard ? .8 : 1);
+      naradaMouth_(u, o, sw, o.beard ? -18.25 : o.moustache ? -18.3 : -18.45, o.beard ? .8 : 1);
     }
     if (o.sweat) { rs('sweat'); paint(P([[2.6, -23], [3, -22.1], [2.6, -21.7], [2.25, -22.1]]), { wash: '#9ED0F0', ink: INK, sw: sw * .4, curv: .6 }); }
     pop();
