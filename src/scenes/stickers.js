@@ -35,6 +35,30 @@ function stkSun(x, y, r) {
   paint(P([[-1.3, .5], [0, 1.9], [1.3, .5], [0, .9]]), { wash: '#C2452B', ink: INK, sw: sw * .9, curv: .6 });   // the grin
   pop();
 }
+// Shiva's trishul, standing: a gold shaft, a gold collar, three steel prongs (the side ones sweep out and up), the
+// tripundra in ash on the middle blade with a red dot, a red cloth knotted under the collar, its two ends flying
+function stkTrishul() {
+  const INK = '#2A2440', G = '#F2C230', GD = '#B88A1C', ST = '#D3DCE8', STD = '#8E9BB0', R = '#D2283A', RD = '#8E1422';
+  boilSeed('stk trishul');
+  paint(ribbon([[450, 850], [450, 330]], 30, 26), { wash: G, fill: GD, fillOp: 55, tex: .4, ink: INK, sw: 1.4 });   // the shaft
+  for (const y of [560, 700]) paint(rrPts(432, y - 9, 36, 18, 6), { wash: GD, ink: INK, sw: .9 });   // gold bands down it
+  paint(ellPts(450, 852, 22, 22, 12), { wash: G, fill: GD, fillOp: 50, ink: INK, sw: 1.1 });   // the foot knob
+  for (const s of [-1, 1]) {   // the side prongs, each ending in a blade
+    const X = v => 450 + s * v;
+    paint(ribbon([[X(10), 318], [X(70), 312], [X(116), 272], [X(128), 196], [X(120), 136]], 34, 18), { wash: ST, fill: STD, fillOp: 55, tex: .4, ink: INK, sw: 1.4, curv: .4 });
+    paint([[X(100), 150], [X(104), 112], [X(116), 66], [X(136), 112], [X(140), 150], [X(120), 142]], { wash: ST, fill: STD, fillOp: 55, tex: .4, ink: INK, sw: 1.4, curv: .3 });
+  }
+  paint([[450, 322], [486, 290], [494, 210], [450, 52], [406, 210], [414, 290]], { wash: ST, fill: STD, fillOp: 55, tex: .4, ink: INK, sw: 1.5, curv: .4 });   // the middle blade
+  paint([[436, 290], [440, 150], [450, 96], [446, 160], [444, 290]], { wash: '#F4F8FC', washOp: 190, ink: null, curv: .4 });   // a shine
+  for (const y of [214, 236, 258]) { inkLine([[424, y], [450, y - 4], [476, y]], 4.4, '#7A8496', 'ink', .2); inkLine([[426, y], [450, y - 4], [474, y]], 3, '#FFFFFF', 'ink', .2); }   // the tripundra in ash
+  paint(ellPts(450, 236, 7, 7, 8), { wash: R, ink: null });
+  paint(rrPts(414, 312, 72, 30, 12), { wash: G, fill: GD, fillOp: 55, ink: INK, sw: 1.3 });   // the collar
+  boilSeed('stk trishul cloth');
+  for (const [pts, w0] of [[[[446, 384], [396, 410], [350, 456], [318, 470]], 34], [[[446, 392], [418, 446], [408, 512], [372, 556]], 30]])
+    paint(ribbon(pts, w0, 22), { wash: R, fill: RD, fillOp: 45, tex: .4, ink: INK, sw: 1.2, curv: .4 });   // the cloth's two ends
+  paint(ellPts(450, 386, 30, 22, 14), { wash: R, fill: RD, fillOp: 50, ink: INK, sw: 1.2 });   // the knot
+  for (const [x, y] of [[326, 468], [378, 552]]) paint(ellPts(x, y, 7, 7, 8), { wash: G, ink: null });   // gold at the tips
+}
 // the Sudarshana chakra, spinning: a ring of flames, a saw-toothed gold rim (the teeth raked the way it turns), a band
 // of gems, a deep blue disc with eight gold spokes, a lotus hub with a ruby
 function stkChakra() {
@@ -347,12 +371,12 @@ const STK = [
   { br: 1, id: 'durga', h: 2.89, draw: t => { durga(450, 780, 24, { ...feel('gentle', t), ...DRG_SKIN, aura: 0, ...NS }); stkWord('JAI MATA DI', 846, 60, RED); } },
   { id: 'ram-darbar', h: 1.81, draw: t => { lakshman(225, 790, 24, { seed: 3, mouth: 'smile', ...NS }); parvati(675, 790, 25.5, { pal: SITA_PAL, ...SITA_SKIN, seed: 5, mouth: 'smile', ...NS });
       ram(450, 790, 24, { seed: 1, mouth: 'smile', handR: [3.6, -17.2], bendR: .8, ...NS }); stkWord('JAI SHREE RAM', 852, 62, SAFFRON); } },
-  { id: 'chakra', off: 1, h: 2.8, draw: t => stkChakra() },
+  { id: 'chakra', h: 1.2, draw: t => stkChakra() },
   { id: 'lakshmi', h: 2.43, draw: t => { lakshmi(450, 770, 26, { eyes: 'normal', mouth: 'smile', coins: 1, ...NS }); stkWord('SHUBH LABH', 842, 58, GOLD); } },
   { id: 'narad', h: 3.24, draw: t => { narada(450, 740, 21, { cloud: 1, mouth: 'smile', strum: 1, seed: 1, ...NS }); stkWord('NARAYAN NARAYAN!', 842, 50, TEAL); } },
   { id: 'parshurama', flat: 1, h: 3.24, draw: t => { parshurama(450, 785, 23.5, { flip: 1, seed: 2, eyes: 'normal', mouth: 'smile', dhanush: 1, ...NS }); stkWord('JAI PARSHURAM', 850, 58, SAFFRON); } },
   { id: 'kalash', h: 1.43, draw: t => stkKalash() },
-  { id: 'jai-mahakal', off: 1, h: 1.9, draw: t => { boilSeed('stk mahakal');
+  { id: 'jai-mahakal', h: 0.85, draw: t => { boilSeed('stk mahakal');
       paint([[95, 440], [300, 425], [560, 432], [812, 422], [800, 520], [818, 612], [560, 600], [300, 612], [88, 600], [104, 520]], { wash: '#22305A', fill: '#141C3A', fillOp: 60, tex: .5, ink: '#141428', sw: 2, curv: .25 });
       { const O = [], I = [], R = 62, r = 54, ox = 30, oy = -18;   // a crescent: the outer disc less an offset inner one
         for (let k = 0; k < 48; k++) { const a = k / 48 * TAU, p = [Math.cos(a) * R, Math.sin(a) * R]; if (Math.hypot(p[0] - ox, p[1] - oy) > r) O.push(p); }
@@ -366,7 +390,7 @@ const STK = [
   { br: 1, id: 'bal-ganesha', h: 2.43, draw: t => { balBappa(430, 660, 31, { ...feel('proud', t), aR: .4, armR: u => modak(u * .4, u * .3, u * 1.3), ...NS }); stkWord('GANPATI BAPPA', 742, 58, SAFFRON, 430); stkWord('MORYA!', 808, 66, RED, 430); } },
   { id: 'bal-hanuman-sit', flat: 1, h: 2.28, draw: t => { balHanuman(450, 660, 36, { pose: 'sit', eyes: 'happy', mouth: 'grin', garland: 1, blush: .6, handL: [-2.3, -5.4], handR: [2.4, -5.0], handShapeL: 'open', handShapeR: 'open', ...NS }); stkWord('JAI BAJRANGBALI', 742, 58, SAFFRON); } },
   { id: 'bal-krishna', h: 2.56, draw: t => { balKrishna(410, 690, 34, { pose: 'sit', eyes: 'wink', mouth: 'giggle', blush: .8, handL: [-2.2, -5.2], handR: [2.4, -5.0], ...NS }); stkMatki(630, 706, 68); stkWord('MAKHAN CHOR', 790, 62, BLUE, 470); } },
-  { id: 'shiva', h: 1.81, draw: t => { shiva(450, 750, 28, { ...SHV_SKIN, eyes: 'closed', mouth: 'smile', ganga: 1, ...NS }); stkWord('HAR HAR MAHADEV', 842, 54, BLUE); } },
+  { id: 'shiva', h: 2.26, draw: t => { shiva(450, 750, 28, { ...SHV_SKIN, eyes: 'closed', mouth: 'smile', ganga: 1, ...NS }); stkWord('HAR HAR MAHADEV', 842, 54, BLUE); } },
   { id: 'kali', h: 2.48, draw: t => { kali(450, 770, 24, { ...feel('fierce', t), eyes: 'wide', tongueWag: .3, aura: 0, ...NS }); stkWord('JAI MAA KALI', 838, 58, RED); } },
   // ---- row 3
   { br: 1, id: 'vishnu-garuda', h: 2.13, draw: t => { const fly = { flap: .4, fly: true, pal: GARUDA_PAL, ring: false, hat: garudaCrown, brow: true }, s = 36;
@@ -380,7 +404,7 @@ const STK = [
       parvati(300, 800, 25, { seed: 4, eyes: 'happy', mouth: 'smile', hx: .3, lean: 1.2, handR: [6.8, -17.6], bendR: -.6, ...NS }); } },
   // ---- row 4
   { br: 1, id: 'sher', h: 1.43, draw: t => lion(450, 700, 34, { eyes: 'happy', mouth: 'grin', blush: .6, ...NS }) },
-  { id: 'kartikeya', h: 2.75, draw: t => kartikeya(450, 780, 30, { ...feel('proud', t), ...KAR_SKIN, aR: -.2, spearA: 0, ...NS }) },
+  { id: 'kartikeya', h: 2.75, draw: t => kartikeya(450, 780, 30, { ...feel('proud', t), ...KAR_SKIN, emote: null, aR: -.2, spearA: 0, ...NS }) },
   { id: 'nandi', h: 1.08, draw: t => nandi(430, 640, 34, { eyes: 'happy', seed: 1, ...NS }) },
   { id: 'bappa', h: 1.43, draw: t => bappa(450, 680, 30, { ...feel('happy', t), aL: .9, aR: .9, ...NS }) },
   { id: 'shani', h: 2.56, draw: t => { shani(410, 785, 23, { seed: 1, eyes: 'closed', pray: 1, mouth: 'smile', ...NS }); shaniCrow(640, 750, 15, { flip: true, look: -1 }); stkWord('JAI SHANI DEV', 850, 62, INDIGO); } },
@@ -399,17 +423,30 @@ const STK = [
   // ---- the eight added on 17 Nov
   { br: 1, id: 'hanuman-mountain', off: 1, flat: 1, h: 3.4, draw: t => hanuman(360, 790, 20, { seed: 5, eyes: 'happy', mouth: 'grin', cloud: 1, tail: 'droop', handR: [7.6, -22.5], bendR: 1.3, armR: stkMountain,
       handL: [-3.4, -12.9], bendL: .9, armL: (u, sw) => gada(u * 1.05, sw, -.36, HNM.ink), ...NS }) },
-  { id: 'swastik', off: 1, h: 2, draw: t => stkSwastik() },
+  { id: 'swastik', h: 1.1, draw: t => stkSwastik() },
   { id: 'tilak', h: 0.94, draw: t => stkTilak() },
-  { id: 'diya', off: 1, h: 2.2, draw: t => stkDiya() },
-  { id: 'temple-bell', off: 1, h: 2.6, draw: t => stkBell() },
+  { id: 'diya', h: 1.15, draw: t => stkDiya() },
+  { id: 'temple-bell', h: 1.35, draw: t => stkBell() },
   { id: 'lakshmi-charan', off: 1, h: 2.4, draw: t => stkCharan() },
   { id: 'saraswati-veena', h: 1.77, draw: t => stkVeena() },
   { id: 'damru', h: 1.08, draw: t => stkDamru() },
+  { id: 'trishul', flat: 1, h: 1.6, draw: t => stkTrishul() },
   { br: 1, id: 'owl', h: 1.21, draw: t => owl(450, 660, 40, { eyes: 'happy', mouth: 'grin', shades: 1, blush: .4, ...NS }) },
   { id: 'calf', h: 2.06, draw: t => cow(430, 640, 40, { calf: 1, coat: 'gauri', eyes: 'heart', tilak: 1, feather: 1, seed: 5, ...NS }) },
   { id: 'mooshak', h: 1.1, draw: t => { mooshak(400, 600, 40, { eyes: 'happy', mouth: 'smile' }); modak(585, 608, 78); } },
 ];
+
+// The two sets of 20 (owner, 1 Dec 2026): every god in both (a Ganesha, a Krishna, Hanumans, a Shiva, two Devis, a
+// Vishnu and his avatars), the small symbols split evenly, the showpieces balanced. tools/stickers.mjs --set=1 --copies=2
+const STK_SETS = {
+  1: ['hanuman-heart', 'hanuman-sindoor', 'bal-hanuman-stand', 'bal-ganesha', 'bal-krishna', 'shiva-nandi', 'kartikeya', 'durga',
+    'shailputri-nandi', 'vishnu-garuda', 'narad', 'saraswati-veena',
+    'sher', 'mooshak', 'shivling', 'tilak', 'trishul', 'chakra', 'diya', 'calf'],
+  2: ['bal-hanuman-fly', 'bal-hanuman-sit', 'hanuman-pray', 'bal-krishna-stand', 'shiva', 'kali', 'parvati-sher', 'ram-darbar',
+    'ravana', 'parshurama', 'lakshmi', 'shani',
+    'bappa', 'owl', 'nandi', 'damru', 'kalash', 'jai-mahakal', 'swastik', 'temple-bell'],
+};
+window.STK_SETS = STK_SETS;
 
 let STK_PAPER = false, STK_OVR = null;   // STK_OVR: draw this instead of the sticker (its inset)
 window.LOOP = T => {
