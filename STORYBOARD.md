@@ -95,7 +95,12 @@ a louder clock, sighs, bubble pops, a creak, a chain; the lamp's zaps, the sun s
 conch on KARNA, a low warm drone while he's there; the arena (cheers, the conch, Kripa, laughter, a gasp, the crown's
 chime, the coronation water, drums); birds and a creaking chariot; the river at dawn and Kunti's sobs; Kurukshetra's
 wind and far war drums, the squelch and grunts, the arrow, the hit and the ring, the light rising and a bell chord;
-the new office (typing, chatter, birds, a bright ding, "welcome!"); the card's diyas and bell. Music only as a soft
+the new office (typing, chatter, birds, a bright ding, "welcome!"); the card's diyas and bell.
+**Opening music (owner, 1 Dec: "add some tingling/engaging music at the beginning, the parts look a little blank"):**
+a playful celesta + pizzicato + shaker + snaps groove at 112 BPM from frame 0 (a harp-like run up as the sting), six
+bars to the light switch; it stops dead for the THUD and returns with a ting; at the switch it winds down like a tape
+stopping; alone, a slow D-minor music box over a low hum with high tingles at each bubble, warbling at the lamp's
+flicker and cut at the second, so the flash lands in silence. Gain .22 (about level with the foley bed). Music only as a soft
 tanpura under the flashback (36.1–64) and the moral (78–84).
 
 ## Cover, caption, pinned comment

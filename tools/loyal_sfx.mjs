@@ -3,7 +3,8 @@
 // The OG style (owner, 29 Nov 2026: "some instrument only at very few parts, rest all our SFX"): dense foley over a bed
 // in every shot (the night office: AC hum, tube buzz, the wall clock, far traffic; the arena crowd; the river at dawn;
 // Kurukshetra's wind and war drums; the bright new office). Music only twice: a soft TANPURA under the flashback
-// (the tournament to Kurukshetra) and under the moral, plus bell-chord stings at Karna's light.
+// (the tournament to Kurukshetra) and under the moral, plus bell-chord stings at Karna's light; and (owner, 1 Dec) a
+// playful celesta-and-pizzicato groove under the opening office stretch, 0 → the lamp's flicker.
 import { track, tone, noise, bell, mixb, env, whoosh, plink, squeak, click, slide, chime, drum, note, seed, rnd, clamp, thud, crunch, shimmer, fire, crackle, wind, thunder, conch, om, chirp, crinkle, laughter, heart, buzz, drone, splash, SR } from './sfx.mjs';
 
 const B0 = 3.2, WALKIN = 3.4, STOP = 4.3, LIFT = 4.45, DROP = 4.95, THUMB = 5.3;
@@ -282,4 +283,52 @@ T.at(CARD + 1.3, plink(2093, .5), .05, 0);
 T.at(CARD + 1.6, mixb(squeak(600, 1300, .08, .7), click(.4)), .07, 0);
 birds(CARD, END, .4);
 
-T.write('assets/loyal_sfx.wav');
+// ================= THE OPENING MUSIC (owner, 1 Dec 2026: "add some tingling/engaging music at the beginning") =================
+// A playful office groove under 0 → the lights going out: celesta arpeggios, pizzicato bass, a shaker and finger snaps
+// at 112 BPM (6 bars = the switch at 12.9). It stops dead for the THUD and comes back on the next beat; at the switch it
+// winds down like a tape stopping. Then, alone, a slow sad music box over a low hum, which warbles and dies with the
+// lamp's flicker, so the flash lands in silence.
+{
+  const MB = 60 / 112, BAR = MB * 4, OPEN = SWITCH + .02;
+  const mus = buf(F0 + 3);
+  const muted = t => t > DROP - .12 && t < DROP + .55;
+  const celesta = (m, amp = 1, d = 1.1) => bell(note(m), d, { partials: [[1, 1], [2, .28], [3, .07], [4.2, .05]], k: 4.2, amp });
+  const pizz = (m, amp = 1) => mixb(tone(.4, note(m), { type: 'tri', e: env.pluck(13), amp }), tone(.3, note(m) * 2, { e: env.pluck(26), amp: amp * .3 }));
+  const shaker = (amp = 1) => noise(.07, { hp: 5200, lp: 11000, e: env.pluck(55), amp });
+  const snap = (amp = 1) => mixb(noise(.05, { hp: 1500, lp: 6500, e: env.pluck(75), amp }), tone(.03, 1900, { e: env.pluck(90), amp: amp * .35 }));
+  const CH = [[62, 65, 69], [58, 62, 65], [55, 58, 62], [57, 61, 64], [62, 65, 69], [58, 62, 65]];   // Dm Bb Gm A Dm Bb
+  const PAT = [0, 1, 2, 1, 3, 2, 1, 2];   // 3 = the root an octave up
+  // the opening sting: a harp-like run up, so frame 0 already sparkles
+  [62, 65, 69, 74, 77, 81, 86].forEach((m, i) => add(mus, celesta(m, .7 - i * .05, .9), .0 + i * .045));
+  for (let b = 0; b < 6; b++) {
+    const c = CH[b], t0 = b * BAR;
+    for (let e = 0; e < 8; e++) {
+      const t = t0 + e * MB / 2;
+      if (t >= OPEN || muted(t)) continue;
+      const k = PAT[e], m = (k === 3 ? c[0] + 12 : c[k]) + 12;
+      add(mus, celesta(m, e % 2 ? .55 : .8), t);
+      add(mus, shaker(e % 2 ? .9 : .45), t);
+      if (e === 0 || e === 4) add(mus, pizz(c[0] - 24, 1), t);
+      if (e === 7) add(mus, pizz(c[0] - 12, .6), t);
+      if (e === 2 || e === 6) add(mus, snap(.8), t);
+    }
+  }
+  add(mus, mixb(celesta(81, .8), celesta(86, .6)), DROP + .56);   // the groove comes back with a ting
+  // the tape stop at the switch: from OPEN - .55 the playback slows to nothing over .55 s
+  { const s0 = Math.round((OPEN - .55) * SR), L = Math.round(.55 * SR), src = mus.slice(s0, s0 + L * 2); let pos = 0;
+    for (let i = 0; i < L; i++) { const r = 1 - i / L, j = Math.floor(pos), f = pos - j; mus[s0 + i] = ((src[j] || 0) * (1 - f) + (src[j + 1] || 0) * f) * Math.min(1, r * 3); pos += r; }
+    for (let i = s0 + L; i < Math.round((E0 + .3) * SR); i++) mus[i] = 0; }
+  // alone: a slow music box in D minor over a low hum, and a high tingle now and then
+  const SAD = [74, 69, 65, 69, 74, 72, 69, 65, 67, 70, 74, 70, 69, 65, 62, 64];
+  const sb = 60 / 76;
+  SAD.forEach((m, i) => { const t = E0 + .4 + i * sb * .5; if (t < FLK2) add(mus, celesta(m, i % 4 ? .45 : .65, 1.8), t); });
+  add(mus, drone(FLK2 - E0, 73.4, .35), E0 + .2);
+  [BUB1 + .1, BUB2 + .1, E0 + 3.6].forEach(t => add(mus, mixb(celesta(93, .25, 1.5), celesta(98, .18, 1.5)), t));
+  // the lamp flickers: the music box warbles (pitch wobble by resampling) and is cut at the second flicker
+  { const s0 = Math.round(FLK1 * SR), s1 = Math.round(FLK2 * SR), src = mus.slice(s0, s1 + SR); let pos = 0;
+    for (let i = s0; i < s1; i++) { const r = 1 + .25 * Math.sin((i - s0) / SR * 60); const j = Math.floor(pos); mus[i] = (src[j] || 0) * .8; pos += r; }
+    for (let i = s1; i < mus.length; i++) mus[i] = 0; }
+  T.at(0, mus, +(process.env.MUSG ?? .22), 0);
+}
+
+T.write(process.env.OUTW || 'assets/loyal_sfx.wav');
