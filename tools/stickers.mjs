@@ -42,13 +42,13 @@ page.on('pageerror', e => console.log('[page error]', e.message));
 await page.goto(pathToFileURL(resolve('stickers.html')).href + '?render', { waitUntil: 'networkidle0' });
 await page.waitForFunction('window.ready === true', { timeout: 60000 });
 
-const ids = await page.evaluate(() => STK.map(s => s.id));
+const ids = await page.evaluate(() => STK.map(s => s.id)), off = await page.evaluate(() => STK.filter(s => s.off).map(s => s.id));
 let only = args.only ? String(args.only).split(',') : null;
 if (args.pick) {   // --pick=N: N stickers at random (the ids are printed, so --only=… repeats the sheet)
   const pool = (only || ids).slice(); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
   only = pool.slice(0, +args.pick); console.log('picked: --only=' + only.join(','));
 }
-const want = ids.map((id, i) => ({ id, i })).filter(s => !only || only.includes(s.id));
+const want = ids.map((id, i) => ({ id, i })).filter(s => only ? only.includes(s.id) : !off.includes(s.id));   // off: 1 stickers only by name
 const UW = SW - 2 * margin, UH = SH - 2 * margin, pad = 2 * (border + 6);
 // Shelves: the tallest first, each sticker into the first row with room for it. Used for --pack and --fit, where the
 // set isn't the full sheet and STK's own rows (br) mean nothing.
