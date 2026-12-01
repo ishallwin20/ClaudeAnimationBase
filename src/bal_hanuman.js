@@ -21,6 +21,7 @@
 //   arms:   handL / handR = [x, y] in body u (2-bone arms; out-of-reach targets are pulled in), bendL / bendR (1 elbows
 //           out, -1 in), handShapeL / handShapeR (Aarav's: 'open' | 'fist' | 'claw' | 'point' | 'hold'), handAL / handAR.
 //           Without targets, aL / aR (feel()'s arm angles) swing them; resting they hang by his tummy.
+//           A hand up on his face brings its arm in front of the head (armFrontL / armFrontR: true / false to force it).
 //   face:   eyes, mouth, lookX / lookY, squint, blush, brows (-1 cross .. +1 raised), worry 0..1, mouthK (size of
 //           'aam' / 'open' / 'wail'), seed, tint + tintK. His own eyes: 'normal' / 'look' / 'wide' / 'happy' /
 //           'closed' / 'squeeze' / 'sad' / 'sparkle' (food eyes: stars in them) / 'heart' / 'swirl' (dizzy); every
@@ -169,13 +170,20 @@ function balHanuman(x, y, u, o = {}) {
     }
   }
 
-  // ---------------- arms (the hands come last, over the held prop)
+  // ---------------- arms (the hands come last, over the held prop). An arm whose hand is up on his face (a fist on
+  // the cheek, hands on the cheeks in flight) comes in front of the head, else the hand floats on a face the arm went
+  // behind; armFrontL / armFrontR (true / false) override.
+  const hc = bhHeadLocal({ ...o, pose: 'stand' }), hcx = clamp(o.hx || 0, -1, 1) * .35, hcy = hc[1] + up - .32;   // the head's centre after its 1.1 grow
   const arms = [-1, 1].map(s => {
     const [sh, el, ha] = bhArm(o, s), sk = s < 0 ? col : lt, T3 = p => [p[0], p[1] - up];
-    rs('arm' + s);
-    paint(B(ribbon([T3(sh), T3(el), T3(ha)], 1.2, 1.0)), { wash: sk, fill: dk, fillOp: s < 0 ? 40 : 15, tex: .4, ink: INK, sw: sw * .8, curv: .3 });
-    paint(B(ribbon([T3([ha[0] + (el[0] - ha[0]) * .28, ha[1] + (el[1] - ha[1]) * .28]), T3([ha[0] + (el[0] - ha[0]) * .4, ha[1] + (el[1] - ha[1]) * .4])], 1.12, 1.12)), { wash: C.gold, ink: INK, sw: sw * .45 });   // a gold bangle
-    return { s, el, ha, sk };
+    const front = (s < 0 ? o.armFrontL : o.armFrontR) ?? (((ha[0] - hcx) / 3.95) ** 2 + ((ha[1] - hcy) / 3.65) ** 2 < 1);
+    const draw = () => {
+      rs('arm' + s);
+      paint(B(ribbon([T3(sh), T3(el), T3(ha)], 1.2, 1.0)), { wash: sk, fill: dk, fillOp: s < 0 ? 40 : 15, tex: .4, ink: INK, sw: sw * .8, curv: .3 });
+      paint(B(ribbon([T3([ha[0] + (el[0] - ha[0]) * .28, ha[1] + (el[1] - ha[1]) * .28]), T3([ha[0] + (el[0] - ha[0]) * .4, ha[1] + (el[1] - ha[1]) * .4])], 1.12, 1.12)), { wash: C.gold, ink: INK, sw: sw * .45 });   // a gold bangle
+    };
+    if (!front) draw();
+    return { s, el, ha, sk, front, draw };
   });
 
   // ---------------- head
@@ -325,6 +333,7 @@ function balHanuman(x, y, u, o = {}) {
   pop();   // face offset
   if (o.hat) { rs('hat'); o.hat(u, sw); }
   pop();   // head
+  for (const A of arms) if (A.front) A.draw();   // arms up on his face, over it
 
   // ---------------- Indra's garland of gold lotuses
   if (o.garland) {
