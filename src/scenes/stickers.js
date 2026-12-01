@@ -372,7 +372,7 @@ const STK = [
   { br: 1, id: 'vishnu-garuda', h: 2.13, draw: t => { const fly = { flap: .4, fly: true, pal: GARUDA_PAL, ring: false, hat: garudaCrown, brow: true }, s = 36;
       kamaParrot(470, 600, s, { ...fly, only: 'body' }); vishnu(...parrotSeat(470, 600, s, fly), 32, { lookX: .5 }); kamaParrot(470, 600, s, { ...fly, only: 'wing' }); } },
   { id: 'shailputri-nandi', h: 2.39, draw: t => { const n = { eyes: 'happy', ...NS }, s = nandiSeat(420, 780, 32, n); nandi(420, 780, 32, n); shailputri(s[0], s[1], 19, { ...feel('gentle', t), ...SHL_SKIN, sit: 1, hair: .5, ...NS }); } },
-  { id: 'bal-hanuman-fly', flat: 1, h: 3.41, draw: t => { stkSun(705, 200, 105); balHanuman(380, 560, 27, { pose: 'fly', rot: .55, eyes: 'sparkle', mouth: 'open', mouthK: .6, tail: 'stream', handL: [-2.2, -11.5], handR: [2.0, -12.0], handShapeL: 'open', handShapeR: 'claw', ...NS }); } },
+  { id: 'bal-hanuman-fly', flat: 1, h: 3.41, draw: t => { stkSun(705, 200, 105); balHanuman(380, 560, 27, { pose: 'fly', rot: .55, eyes: 'sparkle', mouth: 'open', mouthK: .6, tail: 'stream', handL: [-2.7, -10.8], handR: [2.6, -11.0], handShapeL: 'open', handShapeR: 'claw', ...NS }); } },
   { id: 'shiva-nandi', h: 2.43, draw: t => { const n = { eyes: 'happy', seed: 2, ...NS }, s = nandiSeat(400, 790, 30, n); nandi(400, 790, 30, n);
       shiva(s[0], s[1] + 8, 15.5, { ...SHV_SKIN, eyes: 'closed', mouth: 'smile', ...NS }); stkWord('BAM BAM BHOLE', 852, 64, BLUE); } },
   { id: 'shivling', h: 1.42, draw: t => { stkShivling(); stkWord('OM NAMAH SHIVAY', 800, 72, BLUE); } },
