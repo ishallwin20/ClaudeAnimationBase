@@ -1,4 +1,4 @@
-// som2_sfx.mjs: the sound of ad 121, 12 JYOTIRLINGAS Episode 2: Somnath II, the arrow and the fight over Somnath (src/scenes/som2.js). Times from the voice and
+// som2_sfx.mjs: the sound of ad 121, 12 JYOTIRLINGAS Episode 2: Somnath II, the fight over Somnath (src/scenes/som2.js). Times from the voice and
 // the timeline (src/scenes/som2_vo.js + som2_tl.js, loaded with vm), in step with the scene.
 //   1. the score: a Lyria take (assets/som2_score_<n>.mp3, --take=n) cut to the picture → assets/som2_score_cut.wav
 //   2. the SFX → assets/som2_sfx.wav
@@ -15,13 +15,12 @@ const TAU = Math.PI * 2, rr = (a, b) => a + (b - a) * rnd(), LN = VO.lines, END 
 
 // ---------- 1. the score ----------
 // [picture start, picture end, take start, fade in, fade out, volume, tempo]. Take 2 (122.7 s for a 120 s brief) runs
-// about 2.5% late; it was written for the first cut (the arrow first), so its first 41 s sit under the hook, the promise
-// and the arrow almost as they are (its wonder under the Baan Stambh, its journey under the line due south, its awe swell
-// on 10,000 KM); its tense "debate" (1:19) under the 1951 letters, so its warm resolution lands on "And he went"; its
-// warm, proud craftsman section (1:03) under the twist, 1990 and the Sompuras (its swell on the Ram Mandir); its last
-// section so the final chord lands on the card.
+// about 2.5% late. Cut to the third cut (political only, to the Ayodhya connection, 2 Dec): its opening under the hook;
+// its tense "debate" (1:19) under the 1951 letters, so its warm resolution (1:39) lands on "And he went"; its warm, proud
+// craftsman section under the twist and the Sompuras, its radiant swell (1:16.6) on the Ram Mandir; its questioning
+// section under the ask and next, so the final chord (1:54.6) lands on the card.
 const CUTS = {
-  2: [[0, 41.7, 0, 0, .6, 1, 1], [41.3, 64.9, 77.6, .4, .6, 1, 1], [64.4, 80.9, 62.6, .4, .6, 1, 1], [80.5, END, 106.1, .4, 1.2, 1, 1]],
+  2: [[0, 12.3, 0, 0, .5, 1, 1], [11.9, 40.6, 79.0, .4, .5, 1, 1], [40.2, TL.ASK + .2, 76.6 - (TL.RAM - 40.2), .4, .6, 1, 1], [TL.ASK - .2, END, 114.6 - (TL.CARD - TL.ASK + .2), .4, 1.2, 1, 1]],
 };
 const take = args.take || 2, SRC = `assets/som2_score_${take}.mp3`;
 if (existsSync(SRC)) {
@@ -71,31 +70,6 @@ T.at(TL.PM - .3, riser(.3, .7), .06, 0);
 T.at(TL.PMW - .1, mixb(drum(44, 1, 1.2), thud(.8)), .15, -.3);
 T.at(TL.PRES - .1, mixb(drum(48, 1, 1.2), thud(.8)), .15, .3);
 T.at(TL.PRES + .35, mixb(clang(note(62), .5), sub(.8, 2.2)), .14, 0);
-// ================= the promise: the twist… at the end; first, this arrow =================
-T.at(TL.TWIST - .05, mixb(stamp(.9), drum(60, .6, .3)), .12, 0);
-T.at(TL.ENDW - .05, mixb(stamp(1.1), sub(.6, 1.6)), .14, 0);
-T.at(TL.FIRST - .3, whoosh(.7, 400, 3000, .6), .06, 0);
-T.at(TL.FIRST, mixb(sea(TL.A3 - TL.FIRST, .8), wind(TL.A3 - TL.FIRST, 4, .5)), .05, 0);
-T.at(TL.ARROWW - .05, mixb(drum(48, .8, .8), shimmer(1.2, [note(79), note(83), note(86)], .5, .05)), .1, 0);
-// ================= the arrow: the Baan Stambh, the line due south =================
-T.at(TL.LINE - .1, mixb(templeBell(69, .8, 5), shimmer(2, [note(74), note(79), note(83), note(86)], .6, .06)), .08, 0);
-T.at(TL.A3, whoosh(1, 300, 2400, .6), .06, 0);
-T.at(TL.A3 + .2, drone(TL.BACK - TL.A3, note(38), .5), .03, 0);
-T.at(TL.SOUTH - .1, riser(.3, .6), .05, 0);
-T.at(TL.SOUTH + .15, whoosh(TL.A4 + .5 - TL.SOUTH, 400, 3200, .8), .07, 0);
-for (let t = TL.SOUTH + .2; t < TL.KERG - .2; t += .1) T.at(t, tick(.25), .02, rr(-.3, .3));
-T.at(TL.KERG - .1, mixb(stamp(1), sub(.6, 2)), .15, 0);
-T.at(TL.KERG + .2, whoosh(.6, 2000, 500, .4), .04, 0);
-T.at(TL.ACROSS - .05, mixb(drum(48, 1, .8), clang(note(84), .35)), .13, 0);
-T.at(TL.A5 + .1, whoosh(2.4, 300, 2600, .6), .05, 0);
-T.at(TL.ANT - .1, mixb(sub(.8, 2.4), shimmer(2.4, [note(76), note(81), note(88)], .6, .06)), .12, 0);
-T.at(TL.KM10 - .2, whoosh(1.6, 3000, 300, .6), .05, 0);
-T.at(TL.ONEI - .05, mixb(stamp(1.1), templeBell(64, .7, 4)), .15, 0);
-// ================= now, back to the fight in Delhi =================
-T.at(TL.BACK - .25, riser(.3, .7), .06, 0);
-T.at(TL.BACK, mixb(whoosh(.8, 2600, 300, .7), drum(46, .9, .8)), .1, 0);
-T.at(TL.BACK + .3, whoosh(TL.BFIGHT + .3 - TL.BACK, 300, 2200, .5), .05, 0);
-T.at(TL.BFIGHT + .15, mixb(stamp(1.1), sub(.7, 2)), .15, 0);
 // ================= 1951: the letters =================
 T.at(TL.GV1, mixb(wind(TL.WENT - TL.GV1, 6, .5), drum(44, .8, 1)), .08, 0);
 T.at(TL.MUNSHI - .1, tick(.6), .05, 0);
@@ -106,19 +80,13 @@ swoosh(TL.LETGO - .05); typing(TL.LETGO + .45, .9);
 // ================= and he went: Prasad at Somnath; the temple rebuilds =================
 snap(TL.WENT);
 T.at(TL.WENT + .15, mixb(drum(48, .9, 1), shimmer(1.4, [note(69), note(74), note(78)], .5, .05)), .12, 0);
-T.at(TL.WENT + .3, clacks(TL.BOTH - TL.WENT - .6, .6), .04, 0);
-T.at(TL.WENT + .5, mixb(sub(.8, 3), templeBell(60, 1, 6), conch(2, 311, .6)), .13, 0);
+T.at(TL.GV4, clacks(TL.EMP - TL.GV4, .6), .04, 0);
+T.at(TL.FAITH - .1, mixb(sub(.8, 3), templeBell(60, 1, 6), conch(2, 311, .6)), .13, 0);
+T.at(TL.EMP - .1, mixb(templeBell(67, .7, 4), thud(.6)), .09, 0);
 // ================= the twist: both Congress =================
 T.at(TL.BOTH, whoosh(.7, 400, 3000, .6), .06, 0);
 T.at(TL.CONG - .1, mixb(stamp(1.2), sub(.7, 1.8)), .16, -.25);
 T.at(TL.CONG + .12, mixb(stamp(1.2), crunch(.4)), .14, .25);
-// ================= 1990: the rath yatra from Somnath =================
-T.at(TL.YT - .15, whoosh(.7, 400, 3000, .6), .06, 0);
-T.at(TL.YT + .1, mixb(drum(44, 1, 1), thud(.7)), .12, 0);
-T.at(TL.ADV - .05, stamp(.9), .12, 0);
-T.at(TL.ADV + .2, whoosh(TL.AYO - TL.ADV, 300, 2600, .6), .06, 0);
-T.at(TL.AYO - .05, mixb(stamp(1.1), templeBell(64, .7, 4)), .14, 0);
-T.at(TL.HERE - .05, mixb(clang(note(60), .4), sub(.6, 1.6)), .1, 0);
 // ================= the Sompuras: Somnath, then the Ram Mandir =================
 swoosh(TL.SP);
 T.at(TL.PRABHA - .3, riser(.3, .5), .05, 0);
