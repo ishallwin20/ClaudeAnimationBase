@@ -1,6 +1,5 @@
-// config.js: project settings.
-//   duration: the video's length in seconds.
-//   bpm:      the rhythm that bounces, dances and pulse() follow. Clawd always moves to some beat; if the video has music,
-//             set this to the song's tempo, and set offset to the time in seconds of its first downbeat.
-//   w, h:     canvas size in pixels (default 1920×1080). This project is a 9:16 Instagram reel.
-const PROJECT = { duration: 11, bpm: 120, offset: 0, w: 1080, h: 1920 };
+// config.js: project settings. "Kanha vs Radha" #13, Nazar (Cel style, src/cel_vraj.js): Kanha is too cute; his fans (a
+// calf, a monkey, a parrot) won't stop staring, so Radha dabs a kala tika on him, then another, then a cloud of them, until
+// the fans leave. "…doesn't work on ME." A 24.8 s skit on a plain cream ground, handwritten lines (Kalam), no voice; SFX in
+// assets/kvr13_sfx.wav (tools/kvr13_sfx.mjs).
+const PROJECT = { duration: 24.8, w: 1080, h: 1920, audio: 'assets/kvr13_sfx.wav', fonts: ['700 76px Kalam', '700 108px Kalam', '700 128px Kalam', '400 40px Kalam', '600 30px Poppins', '600 24px Poppins'] };
