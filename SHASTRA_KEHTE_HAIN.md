@@ -55,4 +55,6 @@ three trial reels' views, shares and non-follower reach before changing the orde
 
 ## Episodes
 
-- **Ep 1, Maa ya Papa:** ad 127, `ad/127-books123-maa-papa` (3 Dec 2026).
+- **Ep 1, Maa ya Papa:** ad 127, `ad/127-books123-maa-papa`, built 3 Dec 2026 (52.7 s, out/maa_out). A brass tarazu
+  with figurines; a thousand instanced Papas pour onto one pan and Maa's side stays down. Ask its trial-reel reach,
+  shares and follows before Ep 2.
