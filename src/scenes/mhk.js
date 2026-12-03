@@ -13,6 +13,7 @@ Object.assign(CAP, { font: 'Oswald', weight: 600, size: 60, maxW: 900, x: 540, g
 const CAPY = 1330;
 VO.caps.forEach((k, i) => say(i ? k.a : -1, k.b, k.text, { at: i ? k.at : k.at.map(() => -1), y: k.y ?? CAPY, size: k.size }));
 
+PICS.ashCover = Object.assign(new Image(), { src: 'assets/rk/ashwatthama_cover.jpg' });   // the CHIRANJEEVI comic on the card
 ['night2', 'evening', 'dawn', 'lamplit'].forEach(n => env3(new THREE.Scene(), n, { bg: true }));
 const AW = avWorld3(), TW = todayWorld3(), I3 = india3();
 const PIL = JL.map(s => pillar3(I3.scene, I3.at(s.lon, s.lat), { h: 80, r: 2.4, col: '#FFC860' }));
@@ -26,7 +27,8 @@ const G_NIGHT = { sh: '#0A1230', hi: '#FFB070', split: .22, contrast: 1.14 }, G_
 const G_FIRE = { sh: '#140A16', hi: '#FFB060', split: .2, contrast: 1.16 }, G_BLUE = { sh: '#10284A', hi: '#FFC080', split: .22, contrast: 1.1 };
 const lens = (focus, g = G_GOLD, o = {}) => ({ dof: o.dof === 0 ? undefined : { focus, aperture: o.ap ?? 1.1, max: 12, nearK: .6 }, bloom: { k: o.bloom ?? .06, thresh: 1.6, knee: .6, radius: 1 }, ca: .0012,
   grade: { contrast: g.contrast, sat: o.sat ?? 1.02, temp: 0, tint: 0, lift: 0, gamma: 1, gain: o.gain ?? 1, shadows: g.sh, highlights: g.hi, split: g.split } });
-const cam = (o) => { CAM3.near = o.near ?? .1; CAM3.far = o.far ?? 30000; return cam3(o); };
+// the near clip grows with the camera's height (depth precision: a far plain must not fight the river or the city's ground)
+const cam = (o) => { const y = o.pos[1]; CAM3.near = o.near ?? (y > 150 ? 10 : y > 40 ? 2 : y > 10 ? .5 : .1); CAM3.far = o.far ?? 30000; return cam3(o); };
 const LP3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
 const B3 = (dx, dy, dz) => [BX + dx, dy, BZ + dz];
 // a world point on screen: [x, y, pixels per metre there, z]
@@ -107,7 +109,7 @@ SHOTS.push({ a: TL.FATHER, b: TL.SONS, xf: .35, draw(c, u, t) {
   name2(c, 'VEDAPRIYA', F[0], F[1] - F[2] * 1.35, t, TL.VEDA - .05);
   capBand(c); STORY(c, t, TL.AVANTI, 1e9);
 } });
-// ================= 6 · Devapriya. Priyamedhas. Sukrita. Dharmavahin. (the four in a row against the sunrise) =================
+// ================= 6 · the four sons, their names on screen only (not spoken), in a row against the sunrise =================
 const ROW = [1.2, 2.0, 2.8, 3.6];
 SHOTS.push({ a: TL.SONS, b: TL.DAILY, xf: .3, draw(c, u, t) {
   reset(); const ex = dawnCourt(t, { havan: .5 });

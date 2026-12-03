@@ -47,24 +47,14 @@
    "id": "father",
    "gap": 0.25,
    "caps": [
-    "Here lived a Brahmin, *VEDAPRIYA*, | and his four sons:"
+    "Here lived a Brahmin, *VEDAPRIYA*, | and his *FOUR SONS.*"
    ],
-   "tts": "Here lived a Brahmin, Vedapriya, and his four sons:",
-   "hold": 0.1
-  },
-  {
-   "id": "sons",
-   "gap": 0.2,
-   "caps": [
-    "*DEVAPRIYA.* *PRIYAMEDHAS.* | *SUKRITA.* *DHARMAVAHIN.*"
-   ],
-   "tts": "Devapriya. Priyamedhas. Sukrita. Dharmavahin.",
-   "pace": 1.05,
-   "hold": 0.2
+   "tts": "Here lived a Brahmin, Vedapriya, and his four sons.",
+   "hold": 0.4
   },
   {
    "id": "daily",
-   "gap": 0.25,
+   "gap": 3.1,
    "caps": [
     "Every single day, | they worshipped *SHIVA.*"
    ],
@@ -160,7 +150,7 @@
    "caps": [
     "“*KILL THEM!* | *BIND THEM!*”"
    ],
-   "tts": "Kill them! Bind them!",
+   "tts": "Kill them! बाइंड them!",
    "speaker": "rustom_en_suspense",
    "fx": "asura",
    "pace": 1.05,

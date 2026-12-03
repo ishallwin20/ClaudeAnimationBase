@@ -2,7 +2,7 @@
 
 3D (ancient Avantika built in code) + the Cinematic cast on top + VO (girish_en_devotional, pace 1.2; Dushana on
 rustom_en_suspense with the asura fx; "I am Mahakala" with the devi fx) + Lyria score (take 1, squeezed to the picture)
-+ SFX. 112.1 s, 9:16. Built 3 Dec 2026.
++ SFX. 110.1 s, 9:16. Built 3 Dec 2026; fixed the same day (owner's notes: the sons' names on screen only, not spoken; "bind" said right (spelt बाइंड for the TTS: it said "bend"); ground flicker; the comic's cover on the card).
 Files: `src/scenes/mhk.js` (shots), `mhk_sets.js` (the world: `avWorld3()`, `todayWorld3()`), `mhk_props.js` (the cast
 and 2D), `mhk_tl.js`, `mhk_vo.js` (from `tools/mhk_vo.json`), `mhk_cover.js` (`cover.html`), `tools/mhk_sfx.mjs`,
 `tools/mhk_score.txt`. Shared, for main: `rishi()` gains `young` (no beard, a shikha: the four brothers).
@@ -13,15 +13,15 @@ Deliverables: `out/mhk_out/` (mhk.mp4, cover.png, captions.txt).
 brothers and the clay linga against a demon who beat the gods; the earth cracks; Mahakala; the boon; the sanctum
 below the ground today. Episode numbering: Mallikarjuna took two parts, so Mahakal (Jyotirlinga 4 of 12) is Episode 5.
 
-## Shots (times follow the voice)
+## Shots (times follow the voice; after 21.8 s they run ~1.3 s earlier than listed, since the names aren't spoken)
 | t | VO | picture |
 |---|---|---|
 | 0–5.7 | A demon who CONQUERED THE GODS… marched on FOUR BROTHERS armed with nothing but CLAY. | Frame 0 finished: the clay linga on its vedi at night, marigolds, two lamps, a sea of torches beyond the courtyard wall |
 | 5.7–7.8 | And the earth… CRACKED OPEN. | the floor beside the linga cracks with light; burst, flash |
 | 7.8–10.6 | This is how MAHAKAL came to UJJAIN. | the India map, a pillar of light on Ujjain; MAHAKAL · JYOTIRLINGA 4 OF 12 |
 | 10.6–15.4 | Long ago, Ujjain was called AVANTIKA, the city dear to SHIVA. | dawn: from a temple's spire out over the walled city by the Shipra |
-| 15.4–18.8 | Here lived a Brahmin, VEDAPRIYA, and his four sons: | the morning fire (havan) in the courtyard, the father's silhouette against the rising sun |
-| 18.8–23.1 | DEVAPRIYA. PRIYAMEDHAS. SUKRITA. DHARMAVAHIN. | the four seated in a row against the sunrise, each name in gold |
+| 15.4–19.0 | Here lived a Brahmin, VEDAPRIYA, and his FOUR SONS. | the morning fire (havan) in the courtyard, the father's silhouette against the rising sun |
+| 19.0–21.8 | (no voice: a chime per name) | the four seated in a row against the sunrise, each name in gold, written only |
 | 23.1–25.8 | Every single day, they worshipped SHIVA. | the clay linga, the sun wheeling over it |
 | 25.8–29.2 | On the RATNAMALA hills lived a demon: DUSHANA. | storm night over the hills; Dushana rises on the ridge, lightning |
 | 29.2–33.4 | BRAHMA had granted him boons. With them, he DEFEATED THE GODS. | a beam of gold light into him; meteors fall; THE GODS: DEFEATED |
@@ -71,3 +71,11 @@ Shiva Purana, Kotirudra Samhita 16 (J. L. Shastri's translation, wisdomlib); the
 owner's choice). Pictures, not claims: the courtyard, the havan, the city, the giants' size, Mahakala's look (Shiva's
 cinematic rig, dark, the third eye open), Vishnu and Brahma as lights. Chapter 17 (Shrikara, Chandrasena, Hanuman)
 is kept for another episode.
+
+## Notes for the next 3D reel (fixes, 3 Dec)
+- A ground disc laid on terrain at the same height z-fights (green terrain flickered through the city's ground): put the
+  terrain below it, or polygonOffset the disc. Same for stone blocks whose tops sit at the paving's height.
+- One huge water plane under a far plain z-fights from km away: lay water only along its channel, and raise the camera's
+  near clip with its height (`cam()` in mhk.js).
+- Scan for flicker: `ffmpeg … -vf "crop=…,format=gray,tblend=all_mode=difference,signalstats,metadata=print:file=f"`;
+  spikes away from cuts are glitches.

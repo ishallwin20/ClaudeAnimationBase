@@ -8,7 +8,7 @@ const TL = {
   IDENT: LN.ident.a - .25, MAHAKALW: Wd('ident', 'mahakal'), UJJ: Wd('ident', 'ujjain'),
   AVANTI: LN.avanti.a - .2, AVANTIKA: Wd('avanti', 'avantika'), DEAR: Wd('avanti', 'dear'),
   FATHER: LN.father.a - .15, VEDA: Wd('father', 'vedapriya'), SONS0: Wd('father', 'four'),
-  SONS: LN.sons.a - .1, S1: Wd('sons', 'devapriya'), S2: Wd('sons', 'priyamedhas'), S3: Wd('sons', 'sukrita'), S4: Wd('sons', 'dharmavahin'),
+  SONS: LN.father.end + .15,
   DAILY: LN.daily.a - .15, WORSH: Wd('daily', 'worshipped'),
   DUSH: LN.dushana.a - .25, RATNA: Wd('dushana', 'ratnamala'), DUSHW: Wd('dushana', 'dushana'),
   BOON: LN.boon.a - .1, BRAHMA: Wd('boon', 'brahma'), DEFEAT: Wd('boon', 'defeated'),
@@ -34,4 +34,5 @@ const TL = {
   ASK: LN.ask.a - .15, JAI: Wd('ask', 'jai'),
   NEXT: LN.next.a - .15, OMK: Wd('next', 'omkareshwar'), CARD: LN.next.end + .55,
 };
+[0, 1, 2, 3].forEach(i => TL['S' + (i + 1)] = TL.SONS + .25 + i * .55);   // the sons' names: on screen only, not spoken (owner, 3 Dec)
 TL.END = TL.CARD + 6.2;

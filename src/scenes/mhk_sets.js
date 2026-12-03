@@ -30,7 +30,7 @@ function avH(x, z) {
   // the Shipra's channel
   const dx = x - avRiverX(z); h -= 8 * Math.exp(-(dx * dx) / (2 * 42 * 42));
   // the city stands on level ground
-  const c = clamp((Math.hypot(x, z) - 430) / 200); return h * (.25 + .75 * c) + (1 - c) * .2;
+  const c = clamp((Math.hypot(x, z) - 470) / 200); return h * c - (1 - c) * .6;   // under the city: below its ground (no fighting)
 }
 
 // the terrain: vertex colours (fields, scrub, rock, the sandy bank), lit by the sun
@@ -46,7 +46,7 @@ function avGround3(scene) {
     const k = .85 + .3 * avFbm(x / 60, z / 60, 3); col.set([C.r * k, C.g * k, C.b * k], i * 3);
   }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
-  return mesh3(scene, g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, envMapIntensity: .35 }), [0, 0, 0], { cast: false });
+  const m = mesh3(scene, g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, envMapIntensity: .35 }), [0, 0, 0], { cast: false }); m.receiveShadow = false; return m;
 }
 
 // lights that keep a few pixels at any distance (additive points); aD per point: a light is out once uCut passes it
@@ -141,9 +141,11 @@ function avWorld3() {
     g.putImageData(img, 0, 0);
   }, { data: true });
   nrm.repeat.set(500, 500);
-  const water = mesh3(scene, new THREE.PlaneGeometry(16000, 16000), new THREE.MeshStandardMaterial({ color: '#2C3A3A', roughness: .1, metalness: .05, normalMap: nrm, normalScale: new THREE.Vector2(.25, .25), envMapIntensity: 1 }), [0, -3.4, 0], { rot: [-Math.PI / 2, 0, 0], cast: false });
+  // the water only along the river's channel (a big plane z-fought the plain from far away)
+  const wg = new THREE.PlaneGeometry(170, 16000, 1, 600); wg.rotateX(-Math.PI / 2); { const p = wg.attributes.position; for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) + avRiverX(p.getZ(i))); }
+  const water = mesh3(scene, wg, new THREE.MeshStandardMaterial({ color: '#2C3A3A', roughness: .1, metalness: .05, normalMap: nrm, normalScale: new THREE.Vector2(.25, .25), envMapIntensity: 1 }), [0, -3.4, 0], { cast: false });
   // the city's ground, its wall and gates
-  const cityG = mesh3(scene, new THREE.CircleGeometry(AV.R + 30, 96), pbr3('dirt', { rep: [60, 60], tint: '#A89070', env: .3 }), [0, .2, 0], { rot: [-Math.PI / 2, 0, 0], cast: false });
+  const cityG = mesh3(scene, new THREE.CircleGeometry(AV.R + 30, 96), pbr3('dirt', { rep: [60, 60], tint: '#A89070', env: .3, mat: { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 } }), [0, .2, 0], { rot: [-Math.PI / 2, 0, 0], cast: false });
   const wallM = stone3({ col: '#BCA27A', rows: 8, cols: 6, seed: 3, rep: [6, 1] });
   const NW = 72; for (let i = 0; i < NW; i++) { const a0 = i / NW * TAU, a1 = (i + 1) / NW * TAU, am = (a0 + a1) / 2;
     if ([0, Math.PI / 2, Math.PI, Math.PI * 1.5].some(g => Math.abs(Math.atan2(Math.sin(am - g), Math.cos(am - g))) < .035)) continue;
@@ -220,7 +222,7 @@ function avWorld3() {
       if (y < -1 || y > 160) continue; const river = Math.exp(-Math.pow((x - avRiverX(z)) / 120, 2)); if (Math.abs(x - avRiverX(z)) < 40) continue;
       if (R() > .18 + river * .8 && avFbm(x / 300, z / 300, 2) < .52) continue; pts.push([x, y, z, 4 + R() * 4, R()]); }
     const g = new THREE.IcosahedronGeometry(1, 1), m = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 1, envMapIntensity: .3 });
-    const im = new THREE.InstancedMesh(g, m, pts.length), dm = new THREE.Object3D(), col = new THREE.Color(); im.castShadow = true;
+    const im = new THREE.InstancedMesh(g, m, pts.length), dm = new THREE.Object3D(), col = new THREE.Color(); im.castShadow = false;
     pts.forEach(([x, y, z, s, r], i) => { dm.position.set(x, y + s * .9, z); dm.scale.set(s, s * .8, s); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); col.set(['#3E5428', '#4A5E2C', '#56602E', '#3A4A24'][Math.floor(r * 4)]); im.setColorAt(i, col); });
     scene.add(im); return im;
   })();
@@ -265,7 +267,7 @@ function todayWorld3() {
   // the Koti Tirtha: a stepped tank to the west
   const tankM = stone3({ col: '#BBA27E', rows: 3, cols: 8, seed: 12, rep: [4, 1] });
   const TX = -78, TZ = 10;
-  for (let s = 0; s < 5; s++) { const w = 44 - s * 4, y = -s * 1.1; for (const [x, z, a, b] of [[0, -w / 2, w, 2], [0, w / 2, w, 2], [-w / 2, 0, 2, w], [w / 2, 0, 2, w]]) block3(scene, a, 1.1, b, tankM, [TX + x, y - 1.1, TZ + z]); }
+  for (let s = 0; s < 5; s++) { const w = 44 - s * 4, y = -s * 1.1; for (const [x, z, a, b] of [[0, -w / 2, w, 2], [0, w / 2, w, 2], [-w / 2, 0, 2, w], [w / 2, 0, 2, w]]) block3(scene, a, 1.1, b, tankM, [TX + x, y - 1.14, TZ + z]); }
   const tw = mesh3(scene, new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: '#2A4A4E', roughness: .06, metalness: .1, envMapIntensity: 1.1 }), [TX, -4.6, TZ], { rot: [-Math.PI / 2, 0, 0], cast: false });
   // the town round the court
   const R = lcg(7), bl = [];
