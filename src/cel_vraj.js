@@ -68,6 +68,10 @@
 //                                plate's frame: its centre at 0, 0, ri the face's radius) under a warm tint, a darker edge
 //                                and a sweeping shine (o.shine 0..1); o.rot, o.sq (foreshortened). P.flush 0..1 on a kid:
 //                                going red, the flush rising from the chin over the whole face (Kanha's ears too)
+//   the nazar (#13):             P.nazar 0..16 on a kid: kala tika, kajal dots against the evil eye, popping on in order (the
+//                                outer cheek first, then the jaw and the temple, all over, the nose last; P.nazarFlip mirrors
+//                                them); P.inkL / inkR 0..1 kajal on a pointing fingertip; a 'point' hand returns its tip
+//                                (anchors tipL / tipR)
 //   celHeart(c, x, y, r, o)      a pink heart (o.rot, o.a); celSparkle(c, x, y, r, o) a four-point twinkle;
 //   celSweat(c, x, y, k)         a sweat drop; celMark(c, x, y, k, '!' | '?' | '!?')
 //   celPuff(c, x, y, r, a)       a little cloud of dust (a hop landing)
@@ -528,6 +532,7 @@ function celKid(c, x, y, s, P, o, who) {
     const b = clamp(P.butter);
     celButter(c, -110, 52, 24 * b, C, 1); celButter(c, 40, 110, 21 * b, C, 2); celButter(c, 6, 54, 12 * b, C, 3); celButter(c, 104, 116, 15 * b, C, 4); celButter(c, -40, 134, 12 * b, C, 5); celButter(c, 120, -60, 16 * b, C, 6);
   }
+  if ((P.nazar || 0) > .01) celNazar(c, P.nazar, P.nazarFlip ? -1 : 1);   // #13: kala tika dots against the evil eye
   if ((P.kajal || 0) > .02) celKajal(c, clamp(P.kajal), R ? 7 : 0);
   if ((P.cry || 0) > .02) celTears(c, clamp(P.cry), td);
   if ((P.sweat || 0) > .02) celSweat(c, -160, -60, clamp(P.sweat) * 1.4);
@@ -552,6 +557,10 @@ function celKid(c, x, y, s, P, o, who) {
     if (kind === 'point') {
       celShape(c, celTube([hc, v2.add(hc, v2.mul(d, 40))], [16, 13]), C.skin, { dense: true, w: 4 });
       celOval(c, hc[0], hc[1], 21, 19, C.skin, { ...skin, rot });
+      // P.inkL / inkR 0..1: kajal on the fingertip (#13: wiped from the corner of her own eye)
+      const ik = clamp((sd < 0 ? P.inkL : P.inkR) || 0), tp = v2.add(hc, v2.mul(d, 38));
+      if (ik > .02) ellipse(c, tp[0], tp[1], 9 * ik, 9 * ik, '#221A2A');
+      A[sd < 0 ? 'tipL' : 'tipR'] = at(...v2.add(hc, v2.mul(d, 44)));
     } else if (kind === 'fist') celOval(c, hc[0], hc[1], 21, 19, C.skin, { ...skin, rot });
     else if (kind === 'pray') {
       // a flat palm standing up, fingers to the sky: two of them side by side (hL ≈ [-14, -96], hR ≈ [14, -96]) are folded hands
@@ -948,6 +957,19 @@ function celShrineBell(c, x, y, s = 1, swing = 0) {
   celShape(c, [[-10, 102], [-16, 120], [-24, 146], [-32, 152], [32, 152], [24, 146], [16, 120], [10, 102]], '#E0A93A', { n: 3, w: 3.5, shade: ['#B07C1E', 5, 3], lt: ['#FFE08A', 3, 3] });
   celOval(c, 0, 158, 7, 7, '#B07C1E', { w: 2.5 });
   c.restore();
+}
+
+// ---------- kala tika (#13): kajal dots against the evil eye (nazar), head coordinates, drawn over the face ----------
+// In the order they go on: the outer cheek first (the classic spot), the jaw, the temple (the three a chibi arm reaches
+// from beside him), then all over, the nose last and biggest. [x, y, r]; fl -1 mirrors them (the first on the other cheek).
+const CEL_NAZAR = [[-128, 30, 15], [-146, 96, 13], [-150, -24, 12], [-60, 128, 13], [128, 30, 15], [-40, -86, 11], [40, -86, 11], [62, 126, 13],
+  [146, 96, 13], [150, -24, 12], [-108, -44, 10], [108, -44, 10], [0, 140, 10], [-66, 80, 9], [66, 80, 9], [0, 50, 19]];
+// n: how many (fractional: the newest pops in)
+function celNazar(c, n, fl = 1) {
+  CEL_NAZAR.forEach(([x, y, r], i) => {
+    const k = backOut(clamp(n - i), 2.2); if (k < .04) return;
+    celOval(c, fl * x, y, r * k, r * k * .9, '#221A2A', { w: 2.5, boil: .35, over: q => ellipse(q, fl * x - r * .32, y - r * .34, r * .24, r * .16, 'rgba(255,255,255,.3)', -.4) });
+  });
 }
 
 // ---------- tears and smeared kajal (Bhagavata 10.9.11: crying, he rubbed his eyes and smeared the ointment) ----------
