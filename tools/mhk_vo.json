@@ -1,0 +1,293 @@
+{
+ "name": "mhk",
+ "defaults": {
+  "speaker": "girish_en_devotional",
+  "lang": "en-IN",
+  "pace": 1.2
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "t": 0.15,
+   "caps": [
+    "A demon who *CONQUERED THE GODS*… | marched on *FOUR BROTHERS* | armed with nothing but *CLAY.*"
+   ],
+   "tts": "A demon who conquered the gods... marched on four brothers, armed with nothing but clay.",
+   "hold": 0.1,
+   "size": 54
+  },
+  {
+   "id": "crack",
+   "gap": 0.15,
+   "caps": [
+    "And the earth… | *CRACKED OPEN.*"
+   ],
+   "tts": "And the earth... cracked open.",
+   "hold": 0.5
+  },
+  {
+   "id": "ident",
+   "gap": 0.35,
+   "caps": [
+    "This is how *MAHAKAL* | came to *UJJAIN.*"
+   ],
+   "tts": "This is how Mahakal came to Ujjain.",
+   "hold": 0.3
+  },
+  {
+   "id": "avanti",
+   "gap": 0.3,
+   "caps": [
+    "Long ago, Ujjain was called *AVANTIKA*, | the city dear to *SHIVA.*"
+   ],
+   "tts": "Long ago, Ujjain was called Avantika... the city dear to Shiva.",
+   "hold": 0.2
+  },
+  {
+   "id": "father",
+   "gap": 0.25,
+   "caps": [
+    "Here lived a Brahmin, *VEDAPRIYA*, | and his four sons:"
+   ],
+   "tts": "Here lived a Brahmin, Vedapriya, and his four sons:",
+   "hold": 0.1
+  },
+  {
+   "id": "sons",
+   "gap": 0.2,
+   "caps": [
+    "*DEVAPRIYA.* *PRIYAMEDHAS.* | *SUKRITA.* *DHARMAVAHIN.*"
+   ],
+   "tts": "Devapriya. Priyamedhas. Sukrita. Dharmavahin.",
+   "pace": 1.05,
+   "hold": 0.2
+  },
+  {
+   "id": "daily",
+   "gap": 0.25,
+   "caps": [
+    "Every single day, | they worshipped *SHIVA.*"
+   ],
+   "tts": "Every single day, they worshipped Shiva.",
+   "hold": 0.4
+  },
+  {
+   "id": "dushana",
+   "gap": 0.35,
+   "caps": [
+    "On the *RATNAMALA* hills | lived a demon: *DUSHANA.*"
+   ],
+   "tts": "On the Ratnamala hills, lived a demon... Dushana.",
+   "hold": 0.2
+  },
+  {
+   "id": "boon",
+   "gap": 0.2,
+   "caps": [
+    "*BRAHMA* had granted him boons. | With them, he *DEFEATED THE GODS.*"
+   ],
+   "tts": "Brahma had granted him boons. With them, he defeated the gods.",
+   "hold": 0.2
+  },
+  {
+   "id": "order",
+   "gap": 0.25,
+   "caps": [
+    "Then he ordered: | *NO MORE PRAYERS.* *NO MORE FIRES.* | *NO MORE VEDAS.*"
+   ],
+   "tts": "Then he ordered: no more prayers. No more fires. No more Vedas.",
+   "hold": 0.2
+  },
+  {
+   "id": "dark",
+   "gap": 0.2,
+   "caps": [
+    "Across the land, | every sacred fire… | went *DARK.*"
+   ],
+   "tts": "Across the land, every sacred fire... went dark.",
+   "hold": 0.5
+  },
+  {
+   "id": "march",
+   "gap": 0.3,
+   "caps": [
+    "He marched on *AVANTIKA* | with a *VAST ARMY*,"
+   ],
+   "tts": "He marched on Avantika with a vast army,",
+   "hold": 0.05
+  },
+  {
+   "id": "four",
+   "gap": 0.1,
+   "caps": [
+    "and set *FOUR GIANT DEMONS* round the city, | one on *EVERY SIDE.*"
+   ],
+   "tts": "and set four giant demons round the city... one on every side.",
+   "hold": 0.25
+  },
+  {
+   "id": "ran",
+   "gap": 0.25,
+   "caps": [
+    "Terrified people ran to the brothers: | “The *DEMONS* are here!”"
+   ],
+   "tts": "Terrified people ran to the brothers: The demons are here!",
+   "hold": 0.3
+  },
+  {
+   "id": "answer",
+   "gap": 0.3,
+   "caps": [
+    "The brothers said: | “We have *NO ARMY.* | We have *NO WEAPONS.*",
+    "*SHIVA ALONE* | is our refuge.”"
+   ],
+   "tts": "The brothers said: We have no army. We have no weapons. Shiva alone... is our refuge.",
+   "pace": 1.1,
+   "hold": 0.3
+  },
+  {
+   "id": "pray",
+   "gap": 0.25,
+   "caps": [
+    "And they sat down… | to *PRAY.*"
+   ],
+   "tts": "And they sat down... to pray.",
+   "hold": 0.7
+  },
+  {
+   "id": "kill",
+   "gap": 0.6,
+   "caps": [
+    "“*KILL THEM!* | *BIND THEM!*”"
+   ],
+   "tts": "Kill them! Bind them!",
+   "speaker": "rustom_en_suspense",
+   "fx": "asura",
+   "pace": 1.05,
+   "hold": 0.25
+  },
+  {
+   "id": "hear",
+   "gap": 0.2,
+   "caps": [
+    "They didn't even | *HEAR* him."
+   ],
+   "tts": "They didn't even hear him.",
+   "hold": 1.0
+  },
+  {
+   "id": "split",
+   "gap": 1.0,
+   "caps": [
+    "The ground beside the clay linga | *SPLIT OPEN* with a roar,"
+   ],
+   "tts": "The ground beside the clay linga split open, with a roar,",
+   "hold": 0.05
+  },
+  {
+   "id": "rose",
+   "gap": 0.1,
+   "caps": [
+    "and from the chasm rose *SHIVA*, | in a *TERRIFYING* form."
+   ],
+   "tts": "and from the chasm rose Shiva... in a terrifying form.",
+   "hold": 0.3
+  },
+  {
+   "id": "iam",
+   "gap": 0.2,
+   "caps": [
+    "“I am | *MAHAKALA.*”"
+   ],
+   "tts": "I am Mahakala.",
+   "fx": "devi",
+   "pace": 0.95,
+   "hold": 0.2
+  },
+  {
+   "id": "sound",
+   "gap": 0.2,
+   "caps": [
+    "With a single sound…"
+   ],
+   "tts": "With a single sound...",
+   "hold": 1.7
+  },
+  {
+   "id": "ash",
+   "gap": 1.7,
+   "caps": [
+    "he burned *DUSHANA* and his army | to *ASH.*"
+   ],
+   "tts": "he burned Dushana and his army... to ash.",
+   "hold": 0.6
+  },
+  {
+   "id": "flowers",
+   "gap": 0.3,
+   "caps": [
+    "The gods rained *FLOWERS.*",
+    "Shiva said: | “Ask for a *BOON.*”"
+   ],
+   "tts": "The gods rained flowers. Shiva said: Ask for a boon.",
+   "hold": 0.25
+  },
+  {
+   "id": "asked",
+   "gap": 0.25,
+   "caps": [
+    "The brothers asked: | “*STAY HERE.*",
+    "Protect everyone | who comes to see you.”"
+   ],
+   "tts": "The brothers asked: Stay here. Protect everyone who comes to see you.",
+   "hold": 0.3
+  },
+  {
+   "id": "stayed",
+   "gap": 0.25,
+   "caps": [
+    "And he *STAYED.* | Right there… in the *EARTH.*"
+   ],
+   "tts": "And he stayed. Right there... in the earth.",
+   "hold": 0.5
+  },
+  {
+   "id": "today",
+   "gap": 0.3,
+   "caps": [
+    "To this day, Mahakal's sanctum | lies *BELOW THE GROUND.*"
+   ],
+   "tts": "To this day, Mahakal's sanctum lies below the ground.",
+   "hold": 0.2
+  },
+  {
+   "id": "sorrow",
+   "gap": 0.2,
+   "caps": [
+    "The Purana says: whoever sees him | never knows *SORROW*…",
+    "not even | in a *DREAM.*"
+   ],
+   "tts": "The Purana says: whoever sees him never knows sorrow... not even in a dream.",
+   "hold": 0.4
+  },
+  {
+   "id": "ask",
+   "gap": 0.3,
+   "caps": [
+    "Have you stood before *MAHAKAL?*",
+    "Write *JAI MAHAKAL.*"
+   ],
+   "tts": "Have you stood before Mahakal? Write, Jai Mahakal.",
+   "hold": 0.3
+  },
+  {
+   "id": "next",
+   "gap": 0.3,
+   "caps": [
+    "Next: *OMKARESHWAR.*"
+   ],
+   "tts": "Next... Omkareshwar.",
+   "hold": 0.2
+  }
+ ]
+}
