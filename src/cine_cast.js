@@ -548,15 +548,21 @@ function ramKneel(c, o = {}) {
 // edge and rim. Adults stand about 900 tall, feet at (0, 0); the boy about 540.
 
 // A rishi: a long beard, a topknot, a dhoti and shawl, a staff. o: t, col, pose ('stand' with the staff | 'sit' in
-// meditation, hands joined | 'drink' seated, the head tipped back (tip 0..1), hands cupped at the mouth | 'plough', leaning on a plough's handle, striding | 'point' the right arm out), staff.
+// meditation, hands joined | 'drink' seated, the head tipped back (tip 0..1), hands cupped at the mouth | 'plough', leaning on a plough's handle, striding | 'point' the right arm out), staff;
+// young (a young Brahmin: no beard, the shikha's tuft instead of the topknot; with staff: false he is a son, a student).
 function rishi(c, o = {}) {
   const col = o.col || '#120C10', t = o.t || 0, pose = o.pose || 'stand', br = Math.sin(t * 1.4) * 1.5;
   const head = (x, y, lean = 0) => {
     c.save(); c.translate(x, y); c.rotate(lean);
     ellipse(c, 0, 0, 36, 44, col);
     fillPath(c, 'M -34 -6 L -48 8 L -34 14 Z', col);   // the nose
-    fillPath(c, 'M -36 10 C -60 50 -76 120 -70 190 C -54 160 -30 110 -10 80 C 0 60 10 40 14 30 Z', col);   // the beard, long and forward
-    ellipse(c, 6, -54, 22, 18, col); ellipse(c, 10, -70, 14, 12, col);   // the topknot
+    if (o.young) {   // a young Brahmin: no beard, a shaved crown with the shikha's tuft at the back
+      fillPath(c, 'M -30 22 C -24 40 -6 46 12 40 C 24 34 30 20 30 8 Z', col);   // the jaw
+      ellipse(c, 22, -40, 11, 10, col); fillPath(c, 'M 26 -34 C 34 -26 38 -12 36 4 C 32 -8 28 -20 20 -30 Z', col);   // the shikha, knotted at the crown
+    } else {
+      fillPath(c, 'M -36 10 C -60 50 -76 120 -70 190 C -54 160 -30 110 -10 80 C 0 60 10 40 14 30 Z', col);   // the beard, long and forward
+      ellipse(c, 6, -54, 22, 18, col); ellipse(c, 10, -70, 14, 12, col);   // the topknot
+    }
     c.restore();
   };
   if (pose === 'sit' || pose === 'drink') {
