@@ -1,0 +1,232 @@
+{
+ "name": "mlk",
+ "defaults": {
+  "speaker": "girish_en_devotional",
+  "lang": "en-IN",
+  "pace": 1.26
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "t": 0.15,
+   "caps": [
+    "*CHHATRAPATI SHIVAJI* | tried to cut off his *OWN HEAD*…"
+   ],
+   "tts": "छत्रपति शिवाजी tried to cut off his own head...",
+   "hold": 0.05
+  },
+  {
+   "id": "this",
+   "gap": 0.1,
+   "caps": [
+    "…in *THIS* temple."
+   ],
+   "tts": "in this temple.",
+   "hold": 0.2
+  },
+  {
+   "id": "route",
+   "gap": 0.35,
+   "caps": [
+    "*MARCH 1677.* | Already crowned *CHHATRAPATI*,",
+    "he came here with only a few men… | and spent *TEN DAYS* in prayer."
+   ],
+   "tts": "March, sixteen seventy-seven. Already crowned छत्रपति, he came here with only a few men, and spent ten days in prayer.",
+   "hold": 0.2
+  },
+  {
+   "id": "purer",
+   "gap": 0.3,
+   "caps": [
+    "He felt there was *NO PURER PLACE* | on earth… to *DIE.*"
+   ],
+   "tts": "He felt there was no purer place on earth... to die.",
+   "hold": 0.2
+  },
+  {
+   "id": "sword",
+   "gap": 0.35,
+   "caps": [
+    "So, before the *GODDESS*… | he raised his sword | to his own neck."
+   ],
+   "tts": "So, before the goddess... he raised his sword to his own neck.",
+   "hold": 0.2
+  },
+  {
+   "id": "stop",
+   "gap": 1.1,
+   "caps": [
+    "His *MINISTERS* stopped him.",
+    "His people, they said, | still *NEEDED* him."
+   ],
+   "tts": "His ministers stopped him. His people, they said, still needed him.",
+   "hold": 0.2
+  },
+  {
+   "id": "why",
+   "gap": 0.45,
+   "caps": [
+    "What makes this hill so holy… | that a *KING* wanted to *DIE* on it?"
+   ],
+   "tts": "What makes this hill so holy... that a king wanted to die on it?",
+   "hold": 0.25
+  },
+  {
+   "id": "goddess",
+   "gap": 0.35,
+   "caps": [
+    "The answer… | is a goddess: *BHRAMARAMBA.*"
+   ],
+   "tts": "The answer... is a goddess. भ्रमरांबा.",
+   "pace": 1.14,
+   "hold": 0.25
+  },
+  {
+   "id": "both",
+   "gap": 0.3,
+   "caps": [
+    "She makes this hill *SPECIAL:*",
+    "a *JYOTIRLINGA*… AND a *SHAKTI PEETHA*, | inside the same walls."
+   ],
+   "tts": "She makes this hill special: a Jyotirlinga... and a शक्ति पीठ, inside the same walls.",
+   "hold": 0.25
+  },
+  {
+   "id": "sati",
+   "gap": 0.3,
+   "caps": [
+    "When Shiva carried *SATI'S* body | across the earth…",
+    "her *NECK* fell here."
+   ],
+   "tts": "When Shiva carried Sati's body across the earth... her neck fell here.",
+   "pace": 1.14,
+   "hold": 0.3
+  },
+  {
+   "id": "echo",
+   "gap": 0.3,
+   "caps": [
+    "The same hill… where a king | would put a sword | to his own *NECK.*"
+   ],
+   "tts": "The same hill... where a king would put a sword to his own neck.",
+   "pace": 1.14,
+   "hold": 0.4
+  },
+  {
+   "id": "walls",
+   "gap": 0.25,
+   "caps": [
+    "Its walls run *183 METRES*, | carved with elephants, | hunters and yogis."
+   ],
+   "tts": "Its walls run a hundred and eighty-three metres, carved with elephants, hunters and yogis.",
+   "hold": 0.25
+  },
+  {
+   "id": "kdr1",
+   "gap": 0.4,
+   "caps": [
+    "And then came *KRISHNADEVARAYA.*",
+    "Emperor of *VIJAYANAGARA*: | the mightiest empire in India, | in his time."
+   ],
+   "tts": "And then... came कृष्णदेवराय. Emperor of विजयनगर... the mightiest empire in India, in his time.",
+   "pace": 1.14,
+   "hold": 0.25
+  },
+  {
+   "id": "kdr2",
+   "gap": 0.3,
+   "caps": [
+    "A *CONQUEROR.* And a *POET* himself.",
+    "*EIGHT* great poets | sat at his court."
+   ],
+   "tts": "A conqueror. And a poet, himself. Eight great poets sat at his court.",
+   "pace": 1.14,
+   "hold": 0.25
+  },
+  {
+   "id": "kdr3",
+   "gap": 0.3,
+   "caps": [
+    "And here, the emperor | came as a *DEVOTEE.*",
+    "He raised rows of *MANDAPAS*… | and covered the shrine | in *GILDED BRASS.*"
+   ],
+   "tts": "And here, the emperor came as a devotee. He raised rows of mandapas... and covered the shrine in gilded brass.",
+   "pace": 1.14,
+   "hold": 0.25
+  },
+  {
+   "id": "kdr4",
+   "gap": 0.25,
+   "caps": [
+    "From *TIRUMALA* to *CHIDAMBARAM*, | his gifts reached | the temples of the South."
+   ],
+   "tts": "From Tirumala to Chidambaram, his gifts reached the temples of the South.",
+   "pace": 1.14,
+   "hold": 0.35
+  },
+  {
+   "id": "shv1",
+   "gap": 0.4,
+   "caps": [
+    "And *SHIVAJI?*",
+    "The king who built | *HINDAVI SWARAJYA*… | did not leave this hill | empty-handed."
+   ],
+   "tts": "And Shivaji? The king who built हिंदवी स्वराज्य... did not leave this hill empty-handed.",
+   "pace": 1.14,
+   "hold": 0.25
+  },
+  {
+   "id": "shv2",
+   "gap": 0.25,
+   "caps": [
+    "A *GHAT* on the Krishna.",
+    "A *MONASTERY.*",
+    "A *REST-HOUSE* | for the pilgrims who came after him."
+   ],
+   "tts": "A ghat, on the Krishna. A monastery. A rest-house, for the pilgrims who came after him.",
+   "pace": 1.14,
+   "hold": 0.25
+  },
+  {
+   "id": "shv3",
+   "gap": 0.25,
+   "caps": [
+    "And he fed | *ONE LAKH* Brahmins."
+   ],
+   "tts": "And he fed one lakh Brahmins.",
+   "pace": 1.14,
+   "hold": 0.3
+  },
+  {
+   "id": "gop",
+   "gap": 0.3,
+   "caps": [
+    "His name still stands | on the north gate: | the *SHIVAJI GOPURAM.*",
+    "In *2012*… | it partly *COLLAPSED.*",
+    "And it *ROSE* again."
+   ],
+   "tts": "His name still stands on the north gate: the Shivaji गोपुरम. In twenty twelve... it partly collapsed. And it rose again.",
+   "pace": 1.14,
+   "hold": 0.3
+  },
+  {
+   "id": "ask",
+   "gap": 1.0,
+   "caps": [
+    "Did you know | these *TWO KINGS* | served *SRISAILAM?*",
+    "Tell us | in the *COMMENTS.*"
+   ],
+   "tts": "Did you know these two kings served Srisailam? Tell us in the comments.",
+   "hold": 0.35
+  },
+  {
+   "id": "next",
+   "gap": 0.3,
+   "caps": [
+    "*NEXT:* the only Jyotirlinga | that faces *SOUTH.*"
+   ],
+   "tts": "Next: the only Jyotirlinga that faces south.",
+   "hold": 0.2
+  }
+ ]
+}

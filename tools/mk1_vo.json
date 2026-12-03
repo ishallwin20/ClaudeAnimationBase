@@ -1,0 +1,203 @@
+{
+ "name": "mk1",
+ "defaults": {
+  "speaker": "girish_en_devotional",
+  "lang": "en-IN",
+  "pace": 1.2
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "t": 0.15,
+   "caps": [
+    "*SHIVA* and *PARVATI'S* son | walked out on them… | in *ANGER.*"
+   ],
+   "tts": "Shiva and Parvati's son walked out on them... in anger.",
+   "hold": 0.15
+  },
+  {
+   "id": "home",
+   "gap": 0.2,
+   "caps": [
+    "So they came here, | to bring him *HOME.*"
+   ],
+   "tts": "So they came here, to bring him home.",
+   "hold": 0.1
+  },
+  {
+   "id": "never",
+   "gap": 0.2,
+   "caps": [
+    "And they *NEVER LEFT.*"
+   ],
+   "tts": "And they never left.",
+   "hold": 0.45
+  },
+  {
+   "id": "race",
+   "gap": 0.3,
+   "caps": [
+    "It began with a *RACE.*",
+    "Two sons, one question: | who marries *FIRST?*"
+   ],
+   "tts": "It began with a race. Two sons... one question: who marries first?",
+   "hold": 0.2
+  },
+  {
+   "id": "cond",
+   "gap": 0.25,
+   "caps": [
+    "Their parents said: whoever goes round | the *WHOLE EARTH*… | and returns first, marries first."
+   ],
+   "tts": "Their parents said: whoever goes round the whole earth, and returns first... marries first.",
+   "hold": 0.2
+  },
+  {
+   "id": "kart",
+   "gap": 0.2,
+   "caps": [
+    "*KARTIKEYA* set off | at once."
+   ],
+   "tts": "कार्तिकेय set off, at once.",
+   "hold": 0.2
+  },
+  {
+   "id": "gan",
+   "gap": 0.3,
+   "caps": [
+    "*GANESHA* stayed.",
+    "He bathed… seated his parents… | and walked round them | *SEVEN TIMES.*"
+   ],
+   "tts": "Ganesha stayed. He bathed... seated his parents... and walked round them, seven times.",
+   "pace": 1.12,
+   "hold": 0.2
+  },
+  {
+   "id": "feet",
+   "gap": 0.25,
+   "caps": [
+    "A son's holiest place, he said, | is at his *PARENTS' FEET.*"
+   ],
+   "tts": "A son's holiest place, he said, is at his parents' feet.",
+   "pace": 1.1,
+   "hold": 0.35
+  },
+  {
+   "id": "won",
+   "gap": 0.25,
+   "caps": [
+    "He won. | He married *SIDDHI* and *BUDDHI.*"
+   ],
+   "tts": "He won. He married Siddhi and Buddhi.",
+   "hold": 0.25
+  },
+  {
+   "id": "ret",
+   "gap": 0.3,
+   "caps": [
+    "Kartikeya came home | from the ends of the earth…",
+    "and *NARADA* told him: | it was a *TRICK.*"
+   ],
+   "tts": "कार्तिकेय came home, from the ends of the earth... and Narada told him: it was a trick.",
+   "hold": 0.25
+  },
+  {
+   "id": "anger",
+   "gap": 0.25,
+   "caps": [
+    "I won't stay here | even a *MOMENT*, he said.",
+    "He bowed to his father… | and left for *KRAUNCHA PARVAT.*"
+   ],
+   "tts": "I won't stay here even a moment, he said. He bowed to his father... and left for क्रौंच पर्वत.",
+   "hold": 0.25
+  },
+  {
+   "id": "grief",
+   "gap": 0.3,
+   "caps": [
+    "Parvati was *HEARTBROKEN.*",
+    "Let us go to him, | she said."
+   ],
+   "tts": "Parvati was heartbroken. Let us go to him, she said.",
+   "pace": 1.1,
+   "hold": 0.3
+  },
+  {
+   "id": "sent",
+   "gap": 0.25,
+   "caps": [
+    "Shiva sent *GODS* and *SAGES* | to bring him back.",
+    "He would not *LISTEN.*"
+   ],
+   "tts": "Shiva sent gods and sages to bring him back. He would not listen.",
+   "hold": 0.25
+  },
+  {
+   "id": "came",
+   "gap": 0.3,
+   "caps": [
+    "So his parents came *THEMSELVES*… | to this hill."
+   ],
+   "tts": "So his parents came themselves... to this hill.",
+   "pace": 1.12,
+   "hold": 0.25
+  },
+  {
+   "id": "moved",
+   "gap": 0.25,
+   "caps": [
+    "When he heard they were coming… | he went *THREE YOJANAS* | further away."
+   ],
+   "tts": "When he heard they were coming... he went three योजन further away.",
+   "hold": 0.25
+  },
+  {
+   "id": "stayed",
+   "gap": 0.3,
+   "caps": [
+    "So they *STAYED.*",
+    "Shiva, as a pillar of *LIGHT:* | *MALLIKARJUNA.*"
+   ],
+   "tts": "So they stayed. Shiva, as a pillar of light. मल्लिकार्जुन.",
+   "pace": 1.12,
+   "hold": 0.3
+  },
+  {
+   "id": "visits",
+   "gap": 0.3,
+   "caps": [
+    "And still, the Purana says, | on every *NEW MOON*, | Shiva visits his son…",
+    "and on every *FULL MOON*, | Parvati."
+   ],
+   "tts": "And still, the Purana says, on every new moon, Shiva visits his son... and on every full moon, Parvati.",
+   "hold": 0.3
+  },
+  {
+   "id": "today",
+   "gap": 0.3,
+   "caps": [
+    "That hill is *SRISAILAM*: | the second of the | *12 JYOTIRLINGAS.*"
+   ],
+   "tts": "That hill is श्रीशैलम. The second of the twelve Jyotirlingas.",
+   "hold": 0.3
+  },
+  {
+   "id": "ask",
+   "gap": 0.6,
+   "caps": [
+    "*TAG* the one who would | come after you… | wherever you went."
+   ],
+   "tts": "Tag the one who would come after you... wherever you went.",
+   "hold": 0.35
+  },
+  {
+   "id": "p2",
+   "gap": 0.35,
+   "caps": [
+    "*PART 2:* the *KING* who climbed this hill… | and raised a sword | to his own *NECK.*"
+   ],
+   "tts": "Part two: the king who climbed this hill... and raised a sword to his own neck.",
+   "hold": 0.2
+  }
+ ]
+}

@@ -48,7 +48,9 @@ const soundtrack = projectAudio => args.audio === 'none' ? '' : args.audio || pr
 
 if (args.encode) {
   const out = args.out || 'out/video.mp4', n = readdirSync(FRAMES_DIR).filter(f => f.endsWith('.jpg')).length;
-  const audio = soundtrack(runInNewContext(readFileSync('src/config.js', 'utf8') + '\n;PROJECT').audio);
+  // the page's own config (studio.html loads src/config.js; another page, e.g. --page=studio_mk1.html, may load another)
+  const cfg = (readFileSync(args.page || 'studio.html', 'utf8').match(/<script src="(src\/config[^"]*\.js)"/) || [, 'src/config.js'])[1];
+  const audio = soundtrack(runInNewContext(readFileSync(cfg, 'utf8') + '\n;PROJECT').audio);
   console.log(`encoding ${n} frames → ${out}${audio ? ' with ' + audio : ''}`);
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-stats', '-framerate', String(fps), '-i', `${FRAMES_DIR}/f%05d.jpg`,
     ...(audio ? ['-i', audio, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-shortest'] : []),
