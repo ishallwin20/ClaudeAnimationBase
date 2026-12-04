@@ -26,7 +26,8 @@
 //   Options: walk, dx, dy, sq, rot, flip, hx, htilt, lean, puff 0..1 (chest out), handL / handR, bendL / bendR,
 //   armL / armR hooks, eyes / mouth / brow / lookX / lookY / blush / sweat (Narad's face: his eyes 'normal' | 'look' |
 //   'wide' | 'closed' | 'happy' | 'smug' | 'angry', mouths 'smile' | 'grin' | 'smug' | 'flat' | 'frown' | 'O' | 'open'
-//   | …), blazer (default true), tie (default true), belly 0..1 (default .5), pal (overrides BOS: suit, shirt, tie, …;
+//   | …), blazer (default true), tie (default true), moustache (default true; false: a clean upper lip, a young man),
+//   stubble 0..1 (a light beard shadow), belly 0..1 (default .5), pal (overrides BOS: suit, shirt, tie, …;
 //   a colleague in a checked shirt with blazer: false), emote, boilKey, noShadow, swMul.
 //   Helpers: bossHead(x, y, u, o), bossHand(x, y, u, o, s) → world [x, y].
 const MGH = {
@@ -329,7 +330,8 @@ function boss(x, y, u, o = {}) {
     rs('nose');
     inkLine(P([[.02, -19.9], [-.15, -19.3], [.2, -19.2]]), sw * .6, C.skinDk, 'inkfine', .5);
     rs('moustache');
-    paint(P([[-1.25, -18.95], [-.6, -19.2], [0, -19.05], [.6, -19.2], [1.25, -18.95], [.9, -18.75], [0, -18.85], [-.9, -18.75]]), { wash: C.hair, ink: INK, sw: sw * .4, curv: .4 });
+    if (o.stubble) for (let i = 0; i < 26; i++) { const a = hash(i * 3.1) * Math.PI, r = .55 + hash(i * 7.7) * .45; paint(ellPts(Math.cos(a) * 2.3 * r * u, (-18.3 + Math.sin(a) * 1.1 * r) * u, .07 * u, .07 * u, 5), { wash: C.hair, washOp: 120 * o.stubble, ink: null }); }
+    if (o.moustache !== false) paint(P([[-1.25, -18.95], [-.6, -19.2], [0, -19.05], [.6, -19.2], [1.25, -18.95], [.9, -18.75], [0, -18.85], [-.9, -18.75]]), { wash: C.hair, ink: INK, sw: sw * .4, curv: .4 });
     rs('mouth');
     naradaMouth_(u, o, sw, -18.3, 1);
     if (o.sweat) { rs('sweat'); paint(P([[2.6, -23], [3, -22.1], [2.6, -21.7], [2.25, -22.1]]), { wash: '#9ED0F0', ink: INK, sw: sw * .4, curv: .6 }); }

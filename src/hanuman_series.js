@@ -206,3 +206,15 @@ function hsCoverTitle(part, lines) {
   letter('PART ' + part, 540, 304, 84, HSK.cream, { screen: true, stroke: HSK.ink, sw: .2, ink: false, rot: 0 });
   for (const [txt, y, size, col] of lines) letter(txt, 540, y, size, col || '#FFFFFF', { screen: true, stroke: HSK.ink, sw: .22, ink: false, maxW: 980, rot: -.02 });
 }
+
+// "LESSONS FROM LEGEND" (owner, 29 Nov 2026: the series of modern problems answered by a legend; ads 123, 124, 130):
+// an orange pill with the episode's legend in gold under it, screen space; from frame 0 through the hook, and on the cover
+function lflTag(sub, a = 1, x = 300, y = 1418, k = 1) {
+  if (a <= 0) return;
+  boilSeed('lfl tag');
+  push(); translate(x, y); scale(k);
+  paint(rrPts(-232, -30, 464, 60, 30), { wash: HSK.orange, washOp: 255 * a, ink: a < 1 ? null : HSK.ink, sw: 1.2 });
+  pop();
+  letter('LESSONS FROM LEGEND', x, y + 2 * k, 31 * k, HSK.cream, { screen: true, font: `700 ${Math.round(31 * k)}px Poppins`, ink: false, rot: 0, alpha: a, maxW: 430 * k });
+  letter(sub, x, y + 62 * k, 50 * k, HSK.gold, { screen: true, stroke: HSK.ink, sw: .2, ink: false, rot: -.02, alpha: a });
+}
