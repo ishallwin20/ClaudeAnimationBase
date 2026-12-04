@@ -72,6 +72,14 @@
 //                                outer cheek first, then the jaw and the temple, all over, the nose last; P.nazarFlip mirrors
 //                                them); P.inkL / inkR 0..1 kajal on a pointing fingertip; a 'point' hand returns its tip
 //                                (anchors tipL / tipR)
+//   the winter bath (#14):       P.razai 0..1 on a kid (wrapped in a red quilt to the ground, the toes peeping out, the arms
+//                                in its sleeves; P.hood 1 its hood up round the face with the feather poking out, 0 pushed
+//                                back into a roll), P.shiver 0..1 (a jolt each drawing), mouth 'chatter', P.icicle 0..1 (off
+//                                his nose), P.cowlick 0..1 (his curls licked straight up; hood down), P.slobber 0..1 (a wet
+//                                shine up the face); celRazaiLump(c, x, y, s, td, o) the kid gone right inside the quilt (a
+//                                shivering lump, the feather out of the top); celLota(c, x, y, s, o) a brass lota (o.rot
+//                                pours; returns { lip }); celSteam(c, x, y, h, td, a); celBreath(c, x, y, age, dir, k) a puff
+//                                of cold breath; celTongue(c, a, b, w) a tongue from the mouth a to its tip b (a calf's lick)
 //   celHeart(c, x, y, r, o)      a pink heart (o.rot, o.a); celSparkle(c, x, y, r, o) a four-point twinkle;
 //   celSweat(c, x, y, k)         a sweat drop; celMark(c, x, y, k, '!' | '?' | '!?')
 //   celPuff(c, x, y, r, a)       a little cloud of dust (a hop landing)
@@ -193,6 +201,9 @@ function celMouth(c, m, C, y = 92, k = 1, cos = 0) {
   else if (m === 'frown') celLine(c, M([[-20, 100], [0, 90], [20, 100]]), 5.5 * k);
   else if (m === 'aah') celShape(c, M([[-40, 80], [0, 76], [40, 80], [46, 106], [30, 136], [0, 146], [-30, 136], [-46, 106]]), C.mouth, { n: 4, w: 4.5 * k, over: q => cos > .02 ? celSpaceIn(q, 0, y + 20 * k, 52 * k, cos) : tongue(q, 134, 20) });
   else if (m === 'puff') celLine(c, M([[-11, 97], [-4, 92], [4, 97], [11, 92]]), 4.5 * k, { taper: .3 });
+  else if (m === 'chatter') celShape(c, M([[-28, 86], [28, 86], [30, 98], [24, 106], [-24, 106], [-30, 98]]), '#FFFFFF', { n: 3, w: 4.5 * k, over: q => {   // #14 teeth chattering
+    q.strokeStyle = CEL.ink; q.lineWidth = 3 * k; q.beginPath(); const [a0, b0] = M([[-30, 96]])[0], [a1] = M([[30, 96]])[0]; q.moveTo(a0, b0); q.lineTo(a1, b0);
+    for (const u of [-14, 0, 14]) { const [a, b] = M([[u, 86]])[0], [, b2] = M([[u, 106]])[0]; q.moveTo(a, b); q.lineTo(a, b2); } q.stroke(); } });
   else if (m === 'wail') celShape(c, M([[-34, 82], [34, 82], [28, 120], [0, 128], [-28, 120]]), C.mouth, { n: 3, w: 4.5 * k, over: q => tongue(q, 122, 18) });
 }
 function celFace(c, P, C, o = {}) {
@@ -303,6 +314,8 @@ function celKid(c, x, y, s, P, o, who) {
   const R = who === 'radha', G = !R && o.gopa, C = { flute: CEL_KANHA.flute, fluteSh: CEL_KANHA.fluteSh, ...(R ? CEL_RADHA : CEL_KANHA), ...(G ? G.pal || {} : {}), ...(o.pal || {}) }, A = {}, td = P.td ?? o.t ?? 0;
   const sh = col => [col, 7, 9], lt = col => [col, 4, 5], skin = { shade: sh(C.sh), lt: lt(C.lt) };
   celBegin(td); CEL.n = o.seed ?? (R ? 500 : 0);
+  if ((P.shiver || 0) > .01) x += (hash(CEL.d * 1.37 + (R ? 3 : 0)) - .5) * 18 * P.shiver;   // #14: shivering, a new jolt each drawing
+  const RZ = (P.razai || 0) > .5, HOOD = RZ && (P.hood ?? 1) > .5, QP = { ...CEL_RAZAI, ...(o.razaiPal || {}) };
   c.save(); c.translate(x, y); c.scale(s, s);
   const land = P.land ?? 9, hit = land >= 0 ? Math.exp(-land * 10) : 0, br = Math.sin(td * TAU / 2.6 + (R ? 1.3 : 0)), hop = P.hop || 0;
   const hip = [P.hip[0], P.hip[1] + hit * 9 + br * 1.8 - hop], lean = P.lean || 0, cs = Math.cos(lean), sn = Math.sin(lean);
@@ -329,7 +342,18 @@ function celKid(c, x, y, s, P, o, who) {
     const pts = []; for (let i = 0; i < 70; i++) { const a = i / 70 * TAU, kk = 1 + .07 * Math.abs(Math.sin(a * 7)); pts.push([Math.cos(a) * 190 * kk, 4 + Math.sin(a) * (Math.sin(a) > 0 ? 150 : 186) * kk]); }
     celShape(c, pts, C.hair, { dense: true, over: sheen(-70, -110, 160, 100) });
   }
+  if (HOOD) celShape(c, celEll(0, -14, 226, 214, 0, 40), QP.col, { dense: true, shade: [QP.sh, 10, 12], lt: [QP.lt, 5, 5] });   // #14 the razai's hood, behind
   c.restore();
+  if (RZ) {
+    // #14 P.razai: wrapped in a quilt from the shoulders to the ground, the toes peeping out under it (or its hood down: a
+    // fat roll round his neck)
+    for (const sd of [-1, 1]) celOval(c, sd * 40, -4 - hop, 30, 15, C.skin, { ...skin });
+    const g = -hop, H = []; for (let i = 0; i <= 10; i++) H.push([lerp(-184, 184, i / 10), g - 14 + (i % 2 ? 6 : -2) + Math.sin(i / 10 * Math.PI) * 6]);
+    celShape(c, [Wp([-80, -186]), Wp([-138, -150]), Wp([-162, -70]), [-178, g - 50], ...H, [178, g - 50], Wp([162, -70]), Wp([138, -150]), Wp([80, -186])], QP.col,
+      { n: 4, shade: sh(QP.sh), lt: lt(QP.lt), over: q => { celQuiltOver(q, -200, -360, 200, g + 10, QP); q.strokeStyle = QP.border; q.lineWidth = 22; q.lineJoin = 'round'; q.beginPath(); H.forEach((p, i) => i ? q.lineTo(...p) : q.moveTo(...p)); q.stroke(); } });
+    celLine(c, [Wp([-20, -150]), Wp([-36, -20]), [-50, g - 20]], 3.2, { col: rgba(CEL.ink, .7) });   // where it's wrapped over
+    if (!HOOD) { c.save(); c.translate(hip[0], hip[1]); c.rotate(lean); celShape(c, celEll(0, -170, 150, 46, 0, 28), QP.col, { dense: true, shade: [QP.sh, 0, 8], lt: [QP.lt, 0, -4], over: q => celQuiltOver(q, -160, -220, 160, -120, QP) }); c.restore(); }
+  }
 
   // the legs and feet (Radha's only peep out under her lehenga); P.sit: sitting on the ground (below)
   const SIT = !!P.sit;
@@ -339,7 +363,7 @@ function celKid(c, x, y, s, P, o, who) {
     return { sd, hj, knee, ank, f };
   });
   const foot = L => { const d = v2.norm(v2.sub(L.ank, L.knee)); celOval(c, L.ank[0] + L.sd * 8 + d[0] * 9, L.ank[1] + d[1] * 9 + 3, 34, 17, C.skin, { ...skin, rot: Math.atan2(d[1], d[0]) - Math.PI / 2 }); };
-  if (!SIT) for (const L of legs) {
+  if (!SIT && !RZ) for (const L of legs) {
     if (R) { celShape(c, celTube([v2.lerp(L.knee, L.ank, .3), L.ank], [42, 40]), C.skin, { dense: true, ...skin }); foot(L); celBand(c, L.knee, L.ank, .86, 44, 9, C.gold); }
     else { celShape(c, celTube([L.hj, L.knee, L.ank], [64, 54, 46]), C.skin, { dense: true, ...skin }); foot(L); celBand(c, L.knee, L.ank, .84, 50, 10, C.gold); }
   }
@@ -360,7 +384,7 @@ function celKid(c, x, y, s, P, o, who) {
     }
     celShape(c, [Wp([-28, -40]), Wp([28, -40]), Wp([30, 30]), [0, g - 30], Wp([-30, 30])], C.pit, { n: 4, shade: sh(C.pitSh), lt: lt(C.pitLt), over: q => { q.strokeStyle = C.border; q.lineWidth = 16; q.beginPath(); q.moveTo(...Wp([-32, 26])); q.lineTo(0, g - 34); q.lineTo(...Wp([32, 26])); q.stroke(); } });
   }
-  if (!SIT && !R) {
+  if (!SIT && !R && !RZ) {
     // the pitambar: waist to above the knees, following the legs, a red border at the hem, the front pleats
     const hem = L => { const tp = v2.lerp(L.hj, L.knee, .78), d = v2.norm(v2.sub(L.knee, L.hj)); let q = v2.perp(d); if (q[0] * L.sd < 0) q = v2.mul(q, -1); return [v2.add(tp, v2.mul(q, 40)), v2.add(tp, v2.mul(q, -30))]; };
     const [oL, iL] = hem(legs[0]), [oR, iR] = hem(legs[1]), cr = Wp([0, 16]);
@@ -373,7 +397,7 @@ function celKid(c, x, y, s, P, o, who) {
 
   // the upper body
   c.save(); c.translate(hip[0], hip[1]); c.rotate(lean);
-  if (R) {
+  if (RZ) { /* under the quilt */ } else if (R) {
     celShape(c, [[-54, -26], [-60, -84], [-60, -128], [-38, -150], [0, -154], [38, -150], [60, -128], [60, -84], [54, -26], [0, -18]], C.choli, { shade: sh(C.choliSh), lt: lt(C.choliLt) });
     celLine(c, [[-56, -36], [0, -28], [56, -36]], 12, { under: C.gold, taper: 0 });
   } else {
@@ -404,7 +428,7 @@ function celKid(c, x, y, s, P, o, who) {
       celLine(c, [[fx - 22, fy - 10], [fx + 22, fy - 10]], 7, { under: C.gold, taper: 0, boil: .3 });
     }
     celLine(c, [Wp([-60, -40]), Wp([0, -34]), Wp([60, -40])], 16, { under: C.red, taper: 0 });
-  } else {
+  } else if (!RZ) {
     // the kardhani with little bells, and the flute tucked in at the waist
     c.save(); c.translate(hip[0], hip[1]); c.rotate(lean);
     if (G) {
@@ -437,7 +461,7 @@ function celKid(c, x, y, s, P, o, who) {
     const th = []; for (let i = 0; i <= 12; i++) { const a = Math.PI * i / 12; th.push([-44 * Math.cos(a), -152 + 70 * Math.sin(a)]); }
     celLine(c, th, 3.4, { taper: 0, boil: .3 });
     celShape(c, [[-9, -86], [9, -86], [7, -66], [0, -60], [-7, -66]], C.gold, { n: 2, w: 2.6, boil: .3 });
-  } else {
+  } else if (!RZ) {
     // the vaijayanti mala
     for (let i = 0; i <= 12; i++) { const a = Math.PI * i / 12; celOval(c, -50 * Math.cos(a), -150 + 96 * Math.sin(a), 9.5, 9.5, C.mala[i % 4], { w: 2.4, boil: .3 }); }
   }
@@ -525,9 +549,31 @@ function celKid(c, x, y, s, P, o, who) {
     celOval(c, 0, -200, 64, 46, C.hair, { over: sheen(-20, -220, 50, 24) });
     for (let i = 0; i < 9; i++) { const u = -56 + i * 14; celOval(c, u, -172 - Math.sqrt(Math.max(0, 1 - (u / 64) ** 2)) * 6, 7.5, 7.5, C.pearl, { w: 2.2, boil: .25 }); }
   }
+  // #14 P.cowlick 0..1: his front curls licked straight up into a tall wet swirl (a calf's lick)
+  const ck = clamp(P.cowlick || 0);
+  if (!R && !G && !HOOD && ck > .02) {
+    c.save(); c.translate(-70, -150); c.scale(.4 + .6 * ck, ck); c.rotate(-.2 + Math.sin(td * 3) * .04);
+    celShape(c, celTube([[0, 16], [-16, -36], [-6, -96], [30, -126], [62, -112], [60, -80], [36, -78]], [60, 52, 42, 32, 24, 16, 8]), C.hair, { dense: true, lt: [C.hairLt, -4, 3], over: sheen(-10, -80, 40, 36) });
+    celLine(c, [[-6, -10], [-4, -60], [20, -104]], 3, { col: rgba(C.hairLt, .9), boil: .4 });
+    ellipse(c, -6, -66, 5, 14, 'rgba(255,255,255,.8)', .3);
+    c.restore();
+  }
+  // #14 the razai's hood round his face (the feather poking out of it), in front of his hair
+  if (HOOD) {
+    celShape(c, [[-216, 84], [-226, -40], [-198, -152], [-122, -236], [0, -262], [122, -236], [198, -152], [226, -40], [216, 84], [176, 98], [154, 70], [158, -10], [134, -80], [72, -110], [0, -118], [-72, -110], [-134, -80], [-158, -10], [-154, 70], [-176, 98]], QP.col,
+      { n: 4, shade: [QP.sh, 8, 10], lt: [QP.lt, 5, 5], over: q => { celQuiltOver(q, -240, -280, 240, 110, QP); q.strokeStyle = QP.border; q.lineWidth = 16; q.lineJoin = 'round'; q.beginPath(); [[-154, 70], [-158, -10], [-134, -80], [-72, -110], [0, -118], [72, -110], [134, -80], [158, -10], [154, 70]].forEach((p, i) => i ? q.lineTo(...p) : q.moveTo(...p)); q.stroke(); } });
+    if (!R) { c.save(); c.translate(40, -240); c.rotate(.42 + Math.sin(td * 2) * .06 - (P.head || 0) * .3); c.scale(.8, .8); celPeacockFeather(c, C); c.restore(); }
+  }
   A.top = at(0, R ? -200 : -250);
   if (!R && (P.mud || 0) > .02) celMudFace(c, clamp(P.mud));
   celFace(c, P, C, { lashes: R, seed: R ? 7 : 0 });
+  if ((P.icicle || 0) > .02) celIcicle(c, 12, 60, clamp(P.icicle));   // #14 an icicle hanging off his nose
+  if ((P.slobber || 0) > .02) {
+    // #14 wet and shiny where the calf licked him: a glossy streak up the face, a drip off the chin
+    const sl = clamp(P.slobber), wet = (P, w, a) => { c.save(); c.strokeStyle = `rgba(255,255,255,${a * sl})`; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); through(P, 6).forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); c.restore(); };
+    wet([[112, 140], [92, 60], [44, -16], [-20, -96]], 30, .3); wet([[118, 104], [104, 40], [76, -14]], 9, .7); ellipse(c, -6, -70, 5, 12, `rgba(255,255,255,${.8 * sl})`, .6);
+    celSweat(c, 70, 160 + 10 * Math.sin(td * 2), .7 * sl);
+  }
   if (!R && (P.butter || 0) > .02) {
     const b = clamp(P.butter);
     celButter(c, -110, 52, 24 * b, C, 1); celButter(c, 40, 110, 21 * b, C, 2); celButter(c, 6, 54, 12 * b, C, 3); celButter(c, 104, 116, 15 * b, C, 4); celButter(c, -40, 134, 12 * b, C, 5); celButter(c, 120, -60, 16 * b, C, 6);
@@ -551,8 +597,9 @@ function celKid(c, x, y, s, P, o, who) {
   // the arms, last (they reach across the face); P.armsFirst: before the head (lying with the head turned back upright, #11)
   function arms() { for (const sd of [-1, 1]) {
     const S = [sd * 64, -134], T = (sd < 0 ? P.hL : P.hR) || [sd * 86, -36], [el, wr] = celIK(S, T, 50, 48, (sd < 0 ? P.eL : P.eR) || [sd, .5]);
-    celShape(c, celTube([S, el, wr], [44, 38, 34]), C.skin, { dense: true, ...skin });
-    if (R) { celBand(c, el, wr, .62, 36, 8, C.red); celBand(c, el, wr, .76, 36, 8, C.gold); } else celBand(c, el, wr, .74, 38, 10, C.gold);
+    if (RZ) { celShape(c, celTube([S, el, wr], [52, 48, 44]), QP.col, { dense: true, shade: sh(QP.sh), lt: lt(QP.lt) }); celBand(c, el, wr, .9, 46, 12, QP.border); }   // in the quilt
+    else celShape(c, celTube([S, el, wr], [44, 38, 34]), C.skin, { dense: true, ...skin });
+    if (RZ) { /* no bangles under the quilt */ } else if (R) { celBand(c, el, wr, .62, 36, 8, C.red); celBand(c, el, wr, .76, 36, 8, C.gold); } else celBand(c, el, wr, .74, 38, 10, C.gold);
     const d = v2.norm(v2.sub(wr, el)), q = v2.perp(d), hc = v2.add(wr, v2.mul(d, 14)), rot = Math.atan2(d[1], d[0]), kind = (sd < 0 ? P.handL : P.handR) || 'open';
     if (kind === 'point') {
       celShape(c, celTube([hc, v2.add(hc, v2.mul(d, 40))], [16, 13]), C.skin, { dense: true, w: 4 });
@@ -1684,4 +1731,86 @@ function celMirrorPlate(c, x, y, r, o = {}) {
   celLine(c, E, 4, { taper: 0, boil: .4, col: rgba('#7A4C10', .85) });
   if ((o.glint || 0) > .02) celSparkle(c, r * .62, -r * .62, r * .34 * o.glint, { rot: .2 });
   c.restore();
+}
+
+// ---------- #14 the winter bath: a razai, a brass lota, steam, cold breath, a calf's tongue ----------
+// P.razai on a kid: wrapped in a quilt (a red Jaipuri razai with kantha stitches, little marigold flowers and a yellow
+// border) from the shoulders to the ground, the toes peeping out, the arms in it (its sleeves); P.hood 1 (default: its
+// hood up round the face, the feather poking out of it) or 0 (pushed back into a roll round the neck). o.razaiPal recolours.
+// P.shiver 0..1 jolts the kid sideways each drawing; mouth 'chatter' (teeth chattering); P.icicle 0..1 (an icicle off his
+// nose); P.cowlick 0..1 (his front curls licked straight up; hood down); P.slobber 0..1 (a wet shine up the face, a drip)
+const CEL_RAZAI = { col: '#E2504A', sh: '#B5333A', lt: '#FF8A72', stitch: '#FFF1D6', flower: '#FFC23A', flowerC: '#E2452B', border: '#F7C744' };
+// the quilt's print, drawn clipped inside a shape over the box x0..x1, y0..y1: running stitches in a diamond grid, flowers
+function celQuiltOver(q, x0, y0, x1, y1, Q = CEL_RAZAI) {
+  q.save(); q.strokeStyle = Q.stitch; q.lineWidth = 3; q.setLineDash([9, 8]); q.globalAlpha = .75;
+  for (let u = x0 - (y1 - y0); u < x1; u += 62) { q.beginPath(); q.moveTo(u, y0); q.lineTo(u + (y1 - y0), y1); q.stroke(); q.beginPath(); q.moveTo(u + (y1 - y0), y0); q.lineTo(u, y1); q.stroke(); }
+  q.restore();
+  for (let gy = y0 + 31, j = 0; gy < y1; gy += 62, j++) for (let gx = x0 + (j % 2 ? 31 : 0); gx < x1; gx += 62) {
+    for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; ellipse(q, gx + Math.cos(a) * 7, gy + Math.sin(a) * 7, 5.5, 5.5, Q.flower); }
+    ellipse(q, gx, gy, 3.6, 3.6, Q.flowerC);
+  }
+}
+// celRazaiLump(c, x, y, s, td, o): the kid gone right inside the quilt, a shivering lump on the ground (base middle at x,
+// y, about 440 px tall at s = 1) with his feather sticking out of the top and the toes out of the bottom; o.shiver, o.pal
+function celRazaiLump(c, x, y, s, td, o = {}) {
+  const Q = { ...CEL_RAZAI, ...(o.pal || {}) }, A = {};
+  celBegin(td); CEL.n = o.seed ?? 2600;
+  const sv = o.shiver ?? 1; x += (hash(CEL.d * 1.37 + 9) - .5) * 22 * sv;
+  const br = Math.sin(td * TAU / 1.3) * 4;
+  c.save(); c.translate(x, y); c.scale(s, s);
+  for (const sd of [-1, 1]) celOval(c, sd * 40, -4, 30, 15, CEL_KANHA.skin, { shade: [CEL_KANHA.sh, 7, 9], lt: [CEL_KANHA.lt, 4, 5] });
+  c.save(); c.translate(36, -410 - br); c.rotate(.4 + Math.sin(td * 9) * .12 * sv); c.scale(.8, .8); celPeacockFeather(c, CEL_KANHA); c.restore();
+  const H = []; for (let i = 0; i <= 10; i++) H.push([lerp(-196, 196, i / 10), -12 + (i % 2 ? 6 : -2) + Math.sin(i / 10 * Math.PI) * 6]);
+  celShape(c, [[-150, -330 - br], [-192, -200], [-206, -70], ...H, [206, -70], [192, -200], [150, -330 - br], [70, -420 - br], [0, -432 - br], [-70, -420 - br]], Q.col,
+    { n: 4, shade: [Q.sh, 9, 11], lt: [Q.lt, 5, 5], over: q => { celQuiltOver(q, -220, -460, 220, 20, Q); q.strokeStyle = Q.border; q.lineWidth = 22; q.lineJoin = 'round'; q.beginPath(); H.forEach((p, i) => i ? q.lineTo(...p) : q.moveTo(...p)); q.stroke(); } });
+  celLine(c, [[-40, -400 - br], [-20, -260], [-50, -110], [-70, -20]], 3.2, { col: rgba(CEL.ink, .7) });
+  const at = (px, py) => { const p = c.getTransform().transformPoint(new DOMPoint(px, py)); return [p.x, p.y]; };
+  A.top = at(0, -432 - br); A.head = at(0, -300);
+  c.restore();
+  return A;
+}
+// an icicle hanging under the nose (head coordinates), k 0..1 its length
+function celIcicle(c, x, y, k = 1) {
+  const L = 8 + 20 * k;
+  celShape(c, [[x - 9, y - 2], [x + 9, y - 2], [x + 6, y + L * .5], [x + 1, y + L], [x - 4, y + L * .55]], '#BFE6FF', { n: 4, w: 3.5, boil: .3, shade: ['#86C4EE', 4, 3], over: q => ellipse(q, x - 4, y + L * .3, 2.5, L * .22, 'rgba(255,255,255,.95)') });
+}
+// a brass lota, its belly's middle at (x, y), about 230 px tall at s = 1, o.rot tilting it about there (pouring); o.water
+// (a glint of water in its mouth, default on). Returns { lip (the middle of its mouth), spout (the lip's lower edge when
+// tipped) } in screen px
+function celLota(c, x, y, s = 1, o = {}) {
+  const A = {}, at = (px, py) => { const p = c.getTransform().transformPoint(new DOMPoint(px, py)); return [p.x, p.y]; };
+  c.save(); c.translate(x, y); c.rotate(o.rot || 0); c.scale(s, s);
+  celShape(c, [[-26, -66], [-30, -98], [-50, -118], [50, -118], [30, -98], [26, -66]], '#E9B23C', { n: 3, w: 4.5, shade: ['#B98220', 6, 4], lt: ['#FFDB80', 3, 3] });   // the neck and flared lip
+  celOval(c, 0, -118, 50, 13, '#D69A2C', { w: 4.5, over: o.water === false ? null : q => { ellipse(q, 0, -117, 40, 9, '#5DB8EC'); ellipse(q, -12, -119, 14, 3, 'rgba(255,255,255,.85)'); } });
+  celOval(c, 0, 0, 84, 78, '#EBB43E', { w: 5, shade: ['#BC8422', 10, 12], lt: ['#FFDB80', 6, 6], over: q => {
+    q.strokeStyle = 'rgba(160,100,20,.55)'; q.lineWidth = 4; q.beginPath(); q.ellipse(0, -8, 84, 16, 0, 0, Math.PI); q.stroke();
+    ellipse(q, -40, -34, 16, 30, 'rgba(255,250,220,.8)', .5);
+  } });
+  celOval(c, 0, 80, 40, 10, '#C98E2A', { w: 4 });
+  A.lip = at(0, -120); A.spout = at(-46, -118);
+  c.restore();
+  return A;
+}
+// steam curling up off something hot: n wisps rising h px from (x, y), white with an ink edge, held on threes; a 0..1
+function celSteam(c, x, y, h, td, a = 1, n = 3) {
+  if (a <= .02) return;
+  const d = Math.floor(td * 10);
+  for (let i = 0; i < n; i++) {
+    const ph = d * .35 + i * 2.1, x0 = x + (i - (n - 1) / 2) * 26, P = [];
+    for (let j = 0; j <= 5; j++) { const u = j / 5; P.push([x0 + Math.sin(ph + u * 5) * 16 * (.4 + u), y - u * h * a]); }
+    celLine(c, P, 11, { under: '#FFFFFF', taper: .8, boil: .4 });
+  }
+}
+// a puff of cold breath out of a mouth at (x, y), age s old (it lives about .9 s), drifting toward dir; k its size
+function celBreath(c, x, y, age, dir = 1, k = 1) {
+  if (age < 0 || age > .9) return;
+  const u = age / .9, r = k * (14 + 30 * Math.sqrt(u)) * (1 - seg(u, .7, 1)), cx = x + dir * (24 + 70 * u) * k, cy = y + 4 - 30 * u * k;
+  if (r < 3) return;
+  for (let i = 0; i < 3; i++) celOval(c, cx + dir * (i - 1) * r * .6, cy - (i === 1 ? r * .3 : 0), r * (i === 1 ? .62 : .48), r * (i === 1 ? .52 : .42), '#FFFFFF', { w: 3.2, boil: .4, shade: ['#DCE8F4', 2, 3] });
+}
+// a calf's (or anyone's) tongue stuck out from a (the mouth) to b (its tip), w wide: pink, a groove down the middle
+function celTongue(c, a, b, w = 40) {
+  const m = v2.lerp(a, b, .55), d = v2.norm(v2.sub(b, a)), q = v2.perp(d), bend = v2.add(m, v2.mul(q, w * .25));
+  celShape(c, celTube([a, bend, b], [w * .8, w, w * 1.05]), '#F58AA0', { dense: true, w: 4.5, shade: ['#DC5E7C', 4, 6], over: g => ellipse(g, ...v2.lerp(a, b, .7), w * .2, w * .12, 'rgba(255,255,255,.6)') });
+  celLine(c, [v2.lerp(a, bend, .4), bend, v2.lerp(bend, b, .7)], 3, { col: '#C2456A', taper: .5, boil: .3 });
 }
