@@ -140,8 +140,8 @@ Then launch, ~10 days of numbers, the gate. If go: an issue every ~2 weeks betwe
 |---|---|---|---|---|---|---|---|
 | 0 | The Eight (IG carousel) | | | | | | |
 | 1 | Ashwatthama | `comic/1-ashwatthama` | `comics/ashwatthama/SCRIPT.md` (41 pp, 14 Nov) | **Inked** (owner, 14 Nov); thumbnails of all 41 pages 14 Nov, read and approved by the owner; art: all 44 pages drawn in colour (14 Nov); owner's phone review (14 Nov): all notes fixed, dialogue re-laid as wide rows, now 48 pages, subtitle "The night he became a killer"; reader PDF (16 MB) and EPUB (epubcheck clean), trailer reel, cover, two story frames and captions in `out/ashwatthama_trailer_out/` (14 Nov); owner's second read next | | | |
-| 2 | Hanuman | | | | | | |
-| 3 | Bali | | | | | | |
+| 2 | Hanuman | `comic/2-hanuman` | `comics/hanuman/SCRIPT.md` (53 pp, 20 Nov) | Inked; all pages drawn 20 Nov; owner's notes 1–34 applied 21 Nov (58 pp); release kit (PDF, EPUB, CBZ, 8-page preview, two Bal Hanuman trailers) 21 Nov | | | |
+| 3 | Bali | `comic/3-bali` | `comics/bali/SCRIPT.md` (4 Dec, the first issue scripted to the Page craft rules in COMIC_GUIDE.md) | | | | |
 | 4 | Vibhishana | | | | | | |
 | 5 | Markandeya | | | | | | |
 | 6 | Parshurama | | | | | | |

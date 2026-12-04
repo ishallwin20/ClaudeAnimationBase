@@ -35,10 +35,11 @@ caption boxes, sound effects.
 
 ## Making an issue
 
-1. Branch `comic/<n>-<slug>` off `main` (a worktree is easiest: `git worktree add ../ClaudeAnimationBase-comic<n> -b …`,
-   and symlink `node_modules`).
+1. Branch `comic/<n>-<slug>` off `main` in the main checkout (owner, 21 Nov: no sibling worktree folders). Issues 1
+   and 2 still live in the old worktrees `../ClaudeAnimationBase-comic` and `-comic2`.
 2. **Script** (`SCRIPT.md`): read the source in a verse-numbered edition first (the Mahabharata's critical edition is
-   on GRETIL; see the memory on text mirrors). Write each page's panels, words and verse. The owner reviews it.
+   on GRETIL; see the memory on text mirrors). Write each page's panels, words and verse, and give every page a
+   `Layout` and a `Beat` (see Page craft). The owner reviews it.
 3. **Thumbnails**: write `comic.js` for every page with `note`s and no art, then
    `node tools/comic.mjs --comic=comics/<slug> --look=ink --render=all`. The grey panels carry the note, so the owner
    can read the whole issue on the phone for pacing and wording before anything is drawn.
@@ -76,6 +77,37 @@ caption boxes, sound effects.
   strings) inside a lit figure glow like neon: draw them unlit, outside `figure()`.
 - Give the hero one visual motif that carries through the issue (Ashwatthama's gem glows in every panel he's in, and
   is gone at the end).
+
+## Page craft (a reader's review of Issues 1–2, Dec 2026)
+
+The owner passed on a review of the first two issues. Its points, as rules for every page from Issue 3 on:
+
+- **A page is one beat of emotion.** The script names it (`Beat: dread`, `awe`, `grief`, `comic relief`, `quiet`)
+  and the layout serves it. Design the page as a unit of rhythm, not a row of illustrations.
+- **Vary panel sizes hard.** Big, near-silent panels carry weight; runs of small, narrow panels (3–5) carry action
+  and speed. No more than two pages in a row built of even rows. Every issue has full-page splashes at its peaks.
+- **Talking heads in moderation.** Keep the wide-row rule for placing a speaker and a balloon (Issue 1 lessons), but
+  never more than two pages of dialogue rows in a row: break them with a reaction close-up, a wide shot or a silent
+  panel, and vary the row heights.
+- **Breathing pages.** After every big action and before every revelation, give a quiet page or panel: no words, or
+  one short caption, on a landscape or a face. Mark them `SILENT` in the script and protect them in revisions (never
+  fill them with captions to fix a note elsewhere). The quiet pages were the strongest part of Issue 1.
+- **Push the faces.** A close-up's emotion is specific in the script ("jaw set, eyes wet, refusing to look away", not
+  "angry"). Each key state (rage, resolve, grief, awe) gets its own close-up, at bust k ≥ 2.5, with the face lit.
+- **Silhouette and signature.** Every major character reads in solid black and has one signature trait the reader
+  can find in any panel (Vamana's umbrella, Bali's garland). The script's cast list names both.
+- **The motif is a gauge.** The hero's motif changes with his state (Ashwatthama's gem; Bali's glow): the script
+  tracks it page by page, so the reader can feel the story from the motif alone.
+- **Don't summarize action or change.** Show the beats between: the wind-up, the hit, the aftermath; a
+  transformation in three or more stages across panels or pages. Keep action legible in the dark with silhouette and
+  light: put the hit against the brightest area of the panel.
+- **Sound effects are composition.** Draw an SFX along the motion, sized to the force, and decide whether it sits
+  behind the art or over it. At most one big SFX a page.
+- **Words never fight the strongest image.** The page's key picture carries no balloon or box across its focal
+  point; captions go to the quieter panel or a corner, a splash takes two boxes at most, and a caption that says what
+  the picture already shows is cut.
+- **Flow over coverage.** Stay as true to the source as ever, but give a short verse a whole page when it is the
+  emotional peak, and compress a long passage into one caption when it is only connective. Every beat stays sourced.
 
 ## Lessons from Issue 1 (Ashwatthama)
 
