@@ -36,6 +36,8 @@
 //                                his hoods, 10.16.63), tail [x, y] (its tip, local px), stick (the tail curled round a stick),
 //                                stickRot. Returns { stand (where a kid stands on the middle hood), head, top, tail, heads }
 //   celStick(c, x, y, len, rot) Yashoda's stick (a thin bamboo cane, Bhagavata 10.9.9), gripped at (x, y), rot from upright
+//   Dau (#15):                   CEL_DAU { pal, gopa }: Balarama as a gopa on celKanha (fair, in blue, a yellow sash; draw
+//                                him ~1.15× the kids); celHal(c, x, y, len, rot) his plough stood upright, its head at the top
 //   the flute (Bhagavata 10.21): P.flute 'play' on a kid (the flute at the lips, held by both hands: hL ≈ [-120, -120], hR ≈
 //                                [-28, -164]; its far end points toward hL), 'none' (not tucked in at the waist), 'tuck' (default);
 //                                celFlute(c, x, y, len, rot, td) a flute held at (x, y); celFluteAt(c, a, b, C, td) one from a to b;
@@ -1050,6 +1052,26 @@ function celStick(c, x, y, len = 300, rot = 0) {
   const a = [0, len * .22], b = [0, -len * .78];
   celShape(c, celTube([a, b], [15, 12]), '#C68D4C', { dense: true, w: 4, shade: ['#94612E', 4, 0], lt: ['#E8B678', 2, 0] });
   for (let i = 1; i < 5; i++) { const yy = lerp(a[1], b[1], i / 5); celLine(c, [[-8, yy + 2], [0, yy - 1], [8, yy + 2]], 3.2, { taper: .2, boil: .3 }); }
+  c.restore();
+}
+// Dau (Balarama, Kanha's big brother, #15): a gopa on celKanha, fair, in blue (Nilambara) with a yellow sash; draw him
+// a little bigger than the kids (s ≈ 1.15 × theirs): celKanha(c, x, y, s, P, { gopa: CEL_DAU.gopa, pal: CEL_DAU.pal })
+const CEL_DAU = {
+  pal: { skin: '#FBE3CC', sh: '#EDBE98', lt: '#FFF4E8', pit: '#4A72D8', pitSh: '#3254B0', pitLt: '#8EAAF2', border: '#F2B52E', iris2: '#6A4024', blush: '#FF9AB0' },
+  gopa: { sash: '#F7C744', tilak: '#E2452B' },
+};
+// his plough (hala), stood upright on the end of its pole at (x, y), the curved wooden head and iron share at the top
+// (how Balarama holds it in his murtis); len the pole, rot from upright (+ leans to screen right)
+function celHal(c, x, y, len = 460, rot = 0) {
+  c.save(); c.translate(x, y); c.rotate(rot);
+  const top = -len;
+  celShape(c, celTube([[0, 0], [0, top]], [17, 15]), '#C68D4C', { dense: true, w: 4, shade: ['#94612E', 4, 0], lt: ['#E8B678', 2, 0] });
+  for (const u of [.18, .62]) celBand(c, [0, 0], [0, top], u, 22, 7, '#F2B52E');
+  // the head: a thick curved beam bending over to screen right, the share's iron point aimed down
+  const H = [[-4, top + 14], [8, top - 30], [44, top - 52], [86, top - 44], [108, top - 14]];
+  celShape(c, celTube(H, [26, 28, 28, 26, 22]), '#B97C3E', { dense: true, w: 4.5, shade: ['#8A5628', 6, 4], lt: ['#E2AE70', 3, 2] });
+  celShape(c, [[96, top - 22], [122, top - 20], [126, top + 16], [112, top + 56], [100, top + 18]], '#9AA3B6', { n: 3, w: 4, shade: ['#6E7790', 4, 3], over: q => ellipse(q, 110, top - 2, 4, 14, 'rgba(255,255,255,.7)') });
+  celOval(c, 0, top + 6, 14, 12, '#F2B52E', { w: 3, boil: .3 });
   c.restore();
 }
 function celKaliya(c, x, y, s, P, o = {}) {
