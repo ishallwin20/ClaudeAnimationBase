@@ -82,6 +82,16 @@
 //                                shivering lump, the feather out of the top); celLota(c, x, y, s, o) a brass lota (o.rot
 //                                pours; returns { lip }); celSteam(c, x, y, h, td, a); celBreath(c, x, y, age, dir, k) a puff
 //                                of cold breath; celTongue(c, a, b, w) a tongue from the mouth a to its tip b (a calf's lick)
+//   the choti (#16):             celSprout(c, x, y, k, rot, o) Kanha's tiny choti, a curl standing up off his topknot with a
+//                                red thread bow (o.boing, o.wet); celBraid(c, P, w0, w1, C, o) a plait along any path (o.tassel
+//                                Radha's, o.tie a boy's; o.k ink scale): Dau's long choti, Radha's floor-length one (her own
+//                                plait off with celRadha(..., { plait: false })); celKulhad(c, x, y, s, o) a clay cup (o.milk,
+//                                o.rot, o.flip upside down for a pile); celMilkBlob, celMilkSplash; celMilkHead(c, A, k, drip)
+//                                milk poured over a kid's head; celMilkTash(c, A, k) a milk moustache; celMaiyaHand(c, x, y,
+//                                from, s, o) a grown-up's arm with glass bangles and a red sari border reaching in from off
+//                                screen, gripping a kulhad (o.cup false: let go); celRoti(c, x, y, r, o) a makhan-roti
+//                                (o.bites); celHeadPt(A, hx, hy, topY) / celHeadFrame(c, A, topY) a kid's head frame from its
+//                                anchors (draw a kid to a scratch canvas first to get them before drawing behind it)
 //   celHeart(c, x, y, r, o)      a pink heart (o.rot, o.a); celSparkle(c, x, y, r, o) a four-point twinkle;
 //   celSweat(c, x, y, k)         a sweat drop; celMark(c, x, y, k, '!' | '?' | '!?')
 //   celPuff(c, x, y, r, a)       a little cloud of dust (a hop landing)
@@ -331,7 +341,9 @@ function celKid(c, x, y, s, P, o, who) {
   c.save(); c.translate(hip[0], hip[1]); c.rotate(lag.lean || 0); c.translate(...NECK); c.rotate((lag.head || 0) * (P.hairK ?? .85)); c.scale(sx, sy); c.translate(...HC);
   if (R) {
     celShape(c, [[-150, -150], [0, -198], [150, -150], [196, -30], [188, 90], [150, 170], [100, 214], [0, 200], [-100, 214], [-150, 170], [-188, 90], [-196, -30]], C.hair, { over: sheen(-70, -120, 150, 90) });
-    // the plait behind her left shoulder (screen right), swinging, a red tassel at its end
+    // the plait behind her left shoulder (screen right), swinging, a red tassel at its end (o.plait false: none, #16 draws
+    // her floor-length one with celBraid)
+    if (o.plait !== false) {
     const sw = Math.sin(td * 2.3) * 9 - (lag.lean || 0) * 90 - (lag.head || 0) * 60;
     const pl = [[128, 100], [168, 180], [164 + sw * .6, 250], [154 + sw, 304]];
     celShape(c, celTube(pl, [66, 58, 50, 40]), C.hair, { dense: true, lt: [C.hairLt, -4, 6] });
@@ -340,6 +352,7 @@ function celKid(c, x, y, s, P, o, who) {
     const e = Q[Q.length - 1];
     celOval(c, e[0], e[1] + 8, 14, 12, C.gold, { w: 3.5 });
     celShape(c, [[e[0] - 12, e[1] + 14], [e[0] + 12, e[1] + 14], [e[0] + 18 + sw * .3, e[1] + 66], [e[0] + sw * .3, e[1] + 74], [e[0] - 16 + sw * .3, e[1] + 64]], C.red, { n: 3, w: 4, shade: ['#B0222C', 5, 4] });
+    }
   } else {
     const pts = []; for (let i = 0; i < 70; i++) { const a = i / 70 * TAU, kk = 1 + .07 * Math.abs(Math.sin(a * 7)); pts.push([Math.cos(a) * 190 * kk, 4 + Math.sin(a) * (Math.sin(a) > 0 ? 150 : 186) * kk]); }
     celShape(c, pts, C.hair, { dense: true, over: sheen(-70, -110, 160, 100) });
@@ -1835,4 +1848,164 @@ function celTongue(c, a, b, w = 40) {
   const m = v2.lerp(a, b, .55), d = v2.norm(v2.sub(b, a)), q = v2.perp(d), bend = v2.add(m, v2.mul(q, w * .25));
   celShape(c, celTube([a, bend, b], [w * .8, w, w * 1.05]), '#F58AA0', { dense: true, w: 4.5, shade: ['#DC5E7C', 4, 6], over: g => ellipse(g, ...v2.lerp(a, b, .7), w * .2, w * .12, 'rgba(255,255,255,.6)') });
   celLine(c, [v2.lerp(a, bend, .4), bend, v2.lerp(bend, b, .7)], 3, { col: '#C2456A', taper: .5, boil: .3 });
+}
+
+// ---------- the choti (#16: Surdas, "Maiya kabahun badhegi choti") ----------
+// a point in a kid's head frame (head-local px: the face's centre at 0, 0, y down) from its anchors; topY: where A.top sits
+// on that head (Kanha and the gopas 250, Radha 200). celHeadFrame(c, A, topY) puts the canvas in that frame (save first).
+function celHeadPt(A, hx, hy, topY = 250) {
+  const up = [(A.top[0] - A.head[0]) / topY, (A.top[1] - A.head[1]) / topY], rt = [-up[1], up[0]];
+  return [A.head[0] + rt[0] * hx - up[0] * hy, A.head[1] + rt[1] * hx - up[1] * hy];
+}
+function celHeadFrame(c, A, topY = 250) {
+  const v = [A.top[0] - A.head[0], A.top[1] - A.head[1]];
+  c.translate(...A.head); c.rotate(Math.atan2(v[1], v[0]) + Math.PI / 2); const u = Math.hypot(...v) / topY; c.scale(u, u);
+}
+// a plait along P (in the current frame, root first), w0 wide at the root tapering to w1: the hair's fill, a criss-cross
+// of strands every so often, o.tassel (Radha's gold cap and red tassel at its end; o.sw swings it), o.tie (a red thread
+// round its end and a little tuft past it, a boy's choti); o.k scales the ink
+function celBraid(c, P, w0, w1, C, o = {}) {
+  const k = o.k || 1, Q = through(P, 10), n = Q.length;
+  celShape(c, celTube(P, [w0, w1]), C.hair, { dense: true, w: CEL.w * k, lt: [C.hairLt, -4 * k, 6 * k] });
+  const cum = [0]; for (let i = 1; i < n; i++) cum.push(cum[i - 1] + v2.len(v2.sub(Q[i], Q[i - 1])));
+  const L = cum[n - 1], step = (w0 + w1) * .36;
+  for (let s = step * .8, i = 1; s < L - step * .6; s += step) {
+    while (i < n - 1 && cum[i] < s) i++;
+    const u = s / L, w = lerp(w0, w1, u) * .42, d = v2.norm(v2.sub(Q[Math.min(n - 1, i + 1)], Q[Math.max(0, i - 1)])), q = v2.perp(d);
+    celLine(c, [v2.add(Q[i], v2.mul(q, w)), v2.add(Q[i], v2.mul(d, w * .45)), v2.add(Q[i], v2.mul(q, -w))], 3.2 * k, { col: rgba(C.hairLt, .9), boil: .4 });
+  }
+  const e = Q[n - 1], d = v2.norm(v2.sub(e, Q[n - 3])), q = v2.perp(d), sw = o.sw || 0;
+  const P2 = (a, b) => v2.add(v2.add(e, v2.mul(d, a * k)), v2.mul(q, b * k));
+  if (o.tassel) {
+    celShape(c, [P2(6, -14), P2(6, 14), P2(60, 20 + sw), P2(70, sw * 1.3), P2(58, -18 + sw)], C.red || '#E2343E', { n: 3, w: 4 * k, shade: ['#B0222C', 5 * k, 4 * k] });
+    celOval(c, ...P2(6, 0), 14 * k, 12 * k, C.gold || '#F2B52E', { w: 3.5 * k });
+  }
+  if (o.tie) {
+    celShape(c, celTube([P2(-4, 0), P2(26, sw * .3), P2(40, sw * .6)], [w1 * 1.1, w1 * 1.3, w1 * .4]), C.hair, { dense: true, w: CEL.w * k });
+    celLine(c, [P2(0, -w1 * .62), P2(3, 0), P2(0, w1 * .62)], 9 * k, { under: C.red || '#E2452B', taper: 0 });
+  }
+  return e;
+}
+// Kanha's tiny choti: a sprout of three little locks standing up from (x, y) (the top of his topknot), tied with a red
+// thread; k its scale (a head unit in screen px), rot its lean; o.boing (radians, a wobble), o.wet 0..1 (milk-soaked: the
+// locks droop and drip)
+function celSprout(c, x, y, k, rot = 0, o = {}) {
+  const C = { ...CEL_KANHA, ...(o.pal || {}) }, wet = clamp(o.wet || 0);
+  c.save(); c.translate(x, y); c.rotate(rot + (o.boing || 0)); c.scale(k, k);
+  // one thin lock standing up and curling over at its tip like a pig's tail (wet: it flops over and drips)
+  const P = [[0, 0], [2, -30]], turns = 1.3 * (1 - .6 * wet);
+  for (let i = 0; i <= 10; i++) { const a = Math.PI + i / 10 * turns * TAU, r = 22 * (1 - i / 13); P.push([20 + Math.cos(a) * r + wet * 30 * i / 10, -58 + Math.sin(a) * r + wet * (24 + i * 3)]); }
+  celShape(c, celTube(P, [24, 18, 13, 10, 8, 6, 4]), C.hair, { dense: true, lt: [C.hairLt, -3, 3] });
+  if (wet > .05) ellipse(c, P[P.length - 1][0], P[P.length - 1][1] + 12, 6 * wet, 8 * wet, '#FFFFFF');
+  // tied at its foot with a red thread, a little bow to one side
+  celLine(c, [[-14, -10], [14, -14]], 9, { under: C.red, taper: 0 });
+  celOval(c, -22, -16, 8, 5, C.red, { w: 2.4, rot: -.5, boil: .3 }); celOval(c, -22, -4, 7, 4.5, C.red, { w: 2.4, rot: .5, boil: .3 });
+  c.restore();
+}
+// a kulhad, a little clay cup, its base's middle at (x, y) (about 100 px tall at s = 1): o.milk 0..1 (full of milk: a white
+// surface in its mouth), o.rot (tipped about the base), o.flip (upside down, its mouth on (x, y): stacked in a pile).
+// Returns { lip, spout (the screen-left lip) } in screen px
+const CEL_KULHAD = { col: '#C86A3C', sh: '#9A4826', lt: '#EC9A6E', rim: '#B45A30', in: '#6A2E18', milk: '#FFFDF6', milkSh: '#ECE4D2' };
+function celKulhad(c, x, y, s = 1, o = {}) {
+  const K = CEL_KULHAD, A = {}, at = (px, py) => { const p = c.getTransform().transformPoint(new DOMPoint(px, py)); return [p.x, p.y]; };
+  c.save(); c.translate(x, y); c.rotate(o.rot || 0); if (o.flip) { c.translate(0, -100 * s); c.scale(s, -s); } else c.scale(s, s);
+  celShape(c, [[-30, 2], [-35, -30], [-41, -68], [-46, -98], [0, -102], [46, -98], [41, -68], [35, -30], [30, 2], [0, 6]], K.col, { n: 3, shade: [K.sh, 8, 0], lt: [K.lt, 4, 0], over: q => {
+    q.strokeStyle = 'rgba(120,50,20,.45)'; q.lineWidth = 3; for (const yy of [-24, -58]) { q.beginPath(); q.ellipse(0, yy, 40 + yy * -.1, 6, 0, 0, Math.PI); q.stroke(); }
+  } });
+  if (o.flip) celOval(c, 0, 2, 30, 7, K.sh, { w: 3.5 });   // its foot, now on top
+  else {
+    celOval(c, 0, -99, 46, 12, K.rim, { w: 4.5 });
+    const m = clamp(o.milk || 0);
+    ellipse(c, 0, -98, 37, 7.5, m > .02 ? K.milk : K.in);
+    if (m > .02) ellipse(c, -12, -100, 12, 2.6, K.milkSh);
+  }
+  A.lip = at(0, -100); A.spout = at(-44, -100);
+  c.restore();
+  return A;
+}
+// milk in the air: a blob r big at (x, y), stretched along dir (radians) by st 0..1, two droplets trailing behind it
+function celMilkBlob(c, x, y, r, dir = -Math.PI / 2, st = 0) {
+  const d = [Math.cos(dir), Math.sin(dir)];
+  for (const [b, rr] of [[1.6, .32], [2.4, .2]]) celOval(c, x - d[0] * r * b * (1 + st), y - d[1] * r * b * (1 + st), r * rr, r * rr, '#FFFFFF', { w: 3, boil: .4 });
+  celOval(c, x, y, r * (1 + st * .5), r * (1 - st * .25), '#FFFFFF', { rot: dir, w: 4, boil: .4, shade: ['#E6E0D4', 4, 5] });
+}
+// a splash: drops thrown out from (x, y), age s since it hit (it lives .5 s), r how far they go
+function celMilkSplash(c, x, y, r, age) {
+  if (age < 0 || age > .5) return;
+  const u = age / .5;
+  for (let i = 0; i < 9; i++) {
+    const a = -Math.PI * (.08 + .84 * i / 8), dd = r * (.4 + .6 * Math.sqrt(u)) * (i % 2 ? .8 : 1), rr = (10 + (i % 3) * 3) * (1 - u * .7);
+    celOval(c, x + Math.cos(a) * dd, y + Math.sin(a) * dd + u * u * r * .6, rr, rr * 1.1, '#FFFFFF', { w: 3, boil: .3 });
+  }
+}
+// milk poured over a kid's head (draw after the kid): a white cap over the topknot and the crown, drips running down the
+// curls and one down the forehead; k 0..1 how much, drip 0..1 how far the drips have run. A the kid's anchors
+function celMilkHead(c, A, k = 1, drip = 1) {
+  if (k <= .02) return;
+  c.save(); celHeadFrame(c, A);
+  // the cap: over the crown only, ragged, with drips of different lengths running down the curls and the forehead
+  const N = 20, a0 = 1.2, a1 = 1.8, cap = [], inner = [], D = { 3: 70, 6: 40, 9: 120, 12: 55, 15: 95, 18: 35 };
+  for (let i = 0; i <= N; i++) { const a = Math.PI * lerp(a0, a1, i / N); cap.push([Math.cos(a) * 198, 2 + Math.sin(a) * 196]); }
+  for (let i = N; i >= 0; i--) {
+    const a = Math.PI * lerp(a0, a1, i / N), x0 = Math.cos(a) * 176, y0 = Math.sin(a) * 160 + 14 + (i % 2 ? 8 : -4);
+    if (D[i]) { const L = D[i] * drip * k, w = 9 + (i % 3) * 2; inner.push([x0 + w, y0], [x0 + w * .8, y0 + L], [x0, y0 + L + w * 1.2], [x0 - w * .8, y0 + L], [x0 - w, y0]); }
+    else inner.push([x0, y0]);
+  }
+  celShape(c, [...cap, ...inner], '#FFFFFF', { n: 2, shade: ['#E8E2D6', 6, 8], boil: .5 });
+  celShape(c, [[-66, -212], [-50, -244], [-10, -256], [34, -250], [66, -224], [62, -196], [50, -170], [40, -196], [18, -186], [-4, -160], [-20, -190], [-44, -184], [-58, -176]], '#FFFFFF', { n: 3, shade: ['#E8E2D6', 6, 8], boil: .5 });   // the topknot, soaked
+  for (const [dx, dy, r] of [[-60, -40, 9], [70, -60, 7], [10, -20, 6]]) ellipse(c, dx, dy * k, r, r * 1.3, '#FFFFFF');   // drops on the curls
+  ellipse(c, -30, -228, 16, 7, 'rgba(255,255,255,.9)');
+  c.restore();
+}
+// a milk moustache on a kid (after the kid): a white wavy band over the upper lip; k 0..1
+function celMilkTash(c, A, k = 1, topY = 250) {
+  if (k <= .02) return;
+  c.save(); celHeadFrame(c, A, topY);
+  const w = 62 * k, P = [[-w, 74], [-w * .5, 62], [0, 66], [w * .5, 62], [w, 74], [w * .7, 84], [w * .35, 80], [0, 86], [-w * .35, 80], [-w * .7, 84]];
+  celShape(c, P, '#FFFFFF', { n: 4, w: 3.6, boil: .4, shade: ['#ECE6DA', 0, 4] });
+  c.restore();
+}
+// Maiya's hand (Yashoda, off screen): a grown-up's forearm reaching in from `from` (off the frame's edge), red and green
+// glass bangles and gold ones at the wrist, the red border of her sari at the frame's edge, the hand gripping a kulhad of
+// milk whose base sits at (x, y); s scales it (1: a hand about twice a kid's). Returns the cup's anchors
+function celMaiyaHand(c, x, y, from, s = 1, o = {}) {
+  const sk = { col: '#F5CDA6', sh: '#DFA47A', lt: '#FFE6CC' };
+  const cupS = .78 * s, cx = x, gy = y - 52 * cupS;   // where the hand closes round the cup
+  const side = Math.sign(from[0] - x) || 1, wr = [cx + side * 66 * s, gy + 10 * s], d = v2.norm(v2.sub(from, wr));
+  // the forearm, the sari's edge, the bangles
+  celShape(c, celTube([v2.add(wr, v2.mul(d, -10 * s)), v2.add(wr, v2.mul(d, 200 * s)), from], [64 * s, 82 * s, 92 * s]), sk.col, { dense: true, w: 5, shade: [sk.sh, 0, 10], lt: [sk.lt, 0, -5] });
+  const sb = v2.add(wr, v2.mul(d, 330 * s));
+  celShape(c, celTube([sb, from], [130 * s, 150 * s]), '#D2333E', { dense: true, w: 5, shade: ['#A11F2E', 0, 10], over: q => { q.strokeStyle = '#F2B52E'; q.lineWidth = 16 * s; q.beginPath(); const p = v2.add(sb, v2.mul(d, 10 * s)), pq = v2.perp(d); q.moveTo(...v2.add(p, v2.mul(pq, -80 * s))); q.lineTo(...v2.add(p, v2.mul(pq, 80 * s))); q.stroke(); } });
+  const bandA = v2.add(wr, v2.mul(d, 20 * s)), bandB = v2.add(wr, v2.mul(d, 150 * s));
+  [['#D2333E', .02], ['#F2B52E', .14], ['#2E9A5C', .26], ['#D2333E', .38], ['#F2B52E', .5]].forEach(([col, f]) => celBand(c, bandA, bandB, f, 74 * s, 11 * s, col));
+  // the palm behind the cup, the cup, then the fingers round its front (henna-red tips)
+  celOval(c, cx + side * 38 * s, gy, 46 * s, 40 * s, sk.col, { w: 5, shade: [sk.sh, 0, 6] });
+  if (o.cup === false) {   // let go: the fingers curled up loose
+    for (let i = 0; i < 4; i++) celOval(c, cx + side * (14 - i * 2) * s, gy - 24 * s + i * 16 * s, 16 * s, 10 * s, sk.col, { w: 3.6, shade: [sk.sh, 0, 3] });
+    return {};
+  }
+  const A = celKulhad(c, x, y, cupS, { milk: o.milk ?? 1 });
+  for (let i = 0; i < 4; i++) {
+    const fy = gy - 26 * s + i * 17 * s, a = [cx + side * 44 * s, fy], b = [cx - side * (14 - i * 4) * s, fy + 4 * s];
+    celShape(c, celTube([a, b], [17 * s, 15 * s]), sk.col, { dense: true, w: 3.6, shade: [sk.sh, 0, 3] });
+    ellipse(c, b[0] + side * 3 * s, b[1], 6 * s, 6 * s, '#D9542E');
+  }
+  return A;
+}
+// a makhan-roti: a round roti seen a little from above with a dollop of butter on it, its middle at (x, y), r its radius;
+// o.bites 0..3 (bites out of its screen-right edge), o.rot
+function celRoti(c, x, y, r, o = {}) {
+  const bites = o.bites || 0, B = [[.15, 1.0], [-.35, .9], [.6, .95]].slice(0, Math.ceil(bites)).map(([a, k], i) => [Math.cos(a) * r * 1.05, Math.sin(a) * r * .72 * 1.05, r * .34 * k * clamp(bites - i)]);
+  c.save(); c.translate(x, y); c.rotate(o.rot || 0);
+  const P = [];
+  for (let i = 0; i < 48; i++) {
+    const a = i / 48 * TAU; let p = [Math.cos(a) * r, Math.sin(a) * r * .72];
+    for (const [bx, by, br] of B) { const v = v2.sub(p, [bx, by]), dl = v2.len(v); if (br > 2 && dl < br) p = v2.add([bx, by], v2.mul(v2.norm(v), br)); }
+    P.push(p);
+  }
+  celShape(c, P, '#F4D59E', { dense: true, w: 4.2, shade: ['#DDB06C', 4, 6], over: q => {
+    for (const [sx, sy, sr] of [[-.4, -.2, .12], [.3, .25, .1], [-.1, .35, .08], [.45, -.3, .07], [-.55, .25, .07]]) ellipse(q, sx * r, sy * r, sr * r, sr * r * .7, 'rgba(170,100,40,.55)');
+  } });
+  celButter(c, -r * .12, -r * .1, r * .38, CEL_KANHA, 3);
+  c.restore();
 }
