@@ -2,7 +2,7 @@
 
 Idea and script by **Shivangi Singh** (@thebrowngirl_ss, a follower; her fourth, after ads 123, 124 and 130). Episode 4
 of **LESSONS FROM LEGEND**: the orange series pill with DRAUPADI under it (`lflTag()`, src/hanuman_series.js) sits under
-the hook from frame 0; it's on the cover too. A ~120 s reel in the **Painted** style, Bangers captions, OG-style SFX
+the hook from frame 0; it's on the cover too. A ~117.6 s reel in the **Painted** style, Bangers captions, OG-style SFX
 (a bright pizzicato groove under the vlog and the scolding, a tanpura only under the legend and the ending), no voice,
 the no-price Navadurga card (`hsCard`).
 
@@ -67,21 +67,21 @@ sabha at Hastinapura with the dice board, the forest and the field of Kurukshetr
 | 41.2–45.4 | **K** Shanvi, teary | "BUT I AM DIFFERENT. / **NONE OF THE OTHER WOMEN DO THIS."** |
 | 45.4–50.2 | **L** Draupadi; wipe into the legend | "OF COURSE YOU ARE DIFFERENT. / THAT IS WHAT MAKES YOU POWERFUL. / **YOU STARTED WHAT NONE OF THEM DID."** |
 | 50.2–55.0 | **M** Drupada's yagna: she rises from the fire; the five Pandavas appear (52.2) | I WAS BORN FROM A YAGNA. / **WIFE OF FIVE PANDAVAS. A QUEEN.** |
-| 55.0–59.4 | **N** the dice board at Hastinapura: the dice roll (55.6, 57.0), Yudhishthira's face falls; Shakuni smirks | IN ONE GAME OF DICE, HE LOST IT ALL: / **KINGDOM, BROTHERS, HIMSELF… AND ME.** |
-| 59.4–64.2 | **O** the sabha: Dushasana pulls her saree; it never ends; Krishna's light (60.8) | DRAGGED INTO A FULL COURT, / THEY TRIED TO DISROBE ME. / **KRISHNA SAVED ME.** |
-| 64.2–68.6 | **P** the five, heads bowed, fists shut; Bhima rises (66.0), fire in his eyes | MY HUSBANDS WERE BOUND BY THE GAME. / **BUT BHIMA VOWED REVENGE, RIGHT THERE.** |
-| 68.6–73.0 | **Q** six walk into the forest; cut (70.8) to Kurukshetra: 11 banners against 7 | 13 YEARS OF EXILE. / **THEN WAR: 11 ARMIES AGAINST OUR 7.** |
-| 73.0–77.2 | **R** Draupadi with five diyas; they go out one by one (74.2…) | THE WAR TOOK / **ALL FIVE OF MY SONS.** |
-| 77.2–81.6 | **S** the throne: Yudhishthira crowned, Draupadi beside him, Bhima with his gada | THE VOWS WERE KEPT. WE WON. / **I WAS QUEEN AGAIN.** |
-| 81.6–85.8 | **T** back in the kitchen | "DESPITE THE HUMILIATION, / **I NEVER LET GO OF MY TRUTH."** |
-| 85.8–90.0 | **U** Shanvi, voice shaking | "BUT WHAT IF / **THEY DON'T SUPPORT ME?"** |
-| 90.0–94.8 | **V** Draupadi; Ravi at the kitchen door (92.0), smiling, the flyer in his hand | "ALL YOU NEED IS YOUR WILLPOWER. / **AND YOU HAVE YOUR HUSBAND BY YOUR SIDE."** |
-| 94.8–99.6 | **W** Ravi walks up on Shanvi's left; Draupadi shrinks back into the chulha (97.0); Shanvi takes the flyer from him (98.0); his arm goes round her shoulder, hearts (98.6) | "YOU WILL INSPIRE OTHER WOMEN / TO STAND UP FOR THEMSELVES. / **LIKE I DID."** |
-| 99.6–103.8 | **X** the gym: Shanvi lifts, the phone records; Ravi waves at the glass door | THE NEXT DAY, / **HE DROPPED HER AT THE GYM.** |
-| 103.8–108.0 | **Y** 1,000 followers: a cake, balloons; Ravi shows the colony uncle his phone | 1,000 FOLLOWERS. / **AND ONE VERY PROUD HUSBAND.** |
-| 108.0–112.2 | **Z** Shanvi in the lane, looking up, blows a flying kiss (109.4, MWAH!); cut (110.0) to the aunties close on their balcony as the heart lands; they gasp (110.6) | AND THE HATERS? / **THEY GET A FLYING KISS.** |
-| 112.2–116.4 | **AA** the ask: Shanvi in her gym clothes, Ravi beside her | TAG A WOMAN / **WHO DIDN'T STOP.** |
-| 116.4–120.0 | `hsCard()`, the no-price Navadurga card; ends on the full card | |
+| 55.0–58.8 | **N** the dice board at Hastinapura: the dice roll (55.6, 57.0), Yudhishthira's face falls; Shakuni smirks | IN ONE GAME OF DICE, HE LOST IT ALL: / **KINGDOM, BROTHERS, HIMSELF… AND ME.** |
+| 58.8–63.6 | **O** the sabha: Dushasana pulls her saree; it never ends; Krishna's light (60.2) | DRAGGED INTO A FULL COURT, / THEY TRIED TO DISROBE ME. / **KRISHNA SAVED ME.** |
+| 63.6–68.0 | **P** the five, heads bowed, fists shut; Bhima rises (65.4), fire in his eyes | MY HUSBANDS WERE BOUND BY THE GAME. / **BUT BHIMA VOWED REVENGE, RIGHT THERE.** |
+| 68.0–71.8 | **Q** six walk into the forest; cut (70.2) to Kurukshetra: 11 banners against 7 | 13 YEARS OF EXILE. / **THEN WAR: 11 ARMIES AGAINST OUR 7.** |
+| 71.8–76.0 | **R** Draupadi with five diyas; they go out one by one (73.0…) | THE WAR TOOK / **ALL FIVE OF MY SONS.** |
+| 76.0–79.8 | **S** the throne: Yudhishthira crowned, Draupadi beside him, Bhima with his gada | THE VOWS WERE KEPT. WE WON. / **I WAS QUEEN AGAIN.** |
+| 79.8–84.0 | **T** back in the kitchen | "DESPITE THE HUMILIATION, / **I NEVER LET GO OF MY TRUTH."** |
+| 84.0–88.2 | **U** Shanvi, voice shaking | "BUT WHAT IF / **THEY DON'T SUPPORT ME?"** |
+| 88.2–93.0 | **V** Draupadi; Ravi at the kitchen door (90.2), smiling, the flyer in his hand | "ALL YOU NEED IS YOUR WILLPOWER. / **AND YOU HAVE YOUR HUSBAND BY YOUR SIDE."** |
+| 93.0–97.8 | **W** Ravi walks up on Shanvi's left; Draupadi shrinks back into the chulha (95.2); Shanvi takes the flyer from him (96.2); his arm goes round her shoulder, hearts (96.8) | "YOU WILL INSPIRE OTHER WOMEN / TO STAND UP FOR THEMSELVES. / **LIKE I DID."** |
+| 97.8–102.0 | **X** the gym: Shanvi lifts, the phone records; Ravi waves at the glass door | THE NEXT DAY, / **HE DROPPED HER AT THE GYM.** |
+| 102.0–105.6 | **Y** 1,000 followers: a cake, balloons; Ravi shows the colony uncle his phone | 1,000 FOLLOWERS. / **AND ONE VERY PROUD HUSBAND.** |
+| 105.6–109.8 | **Z** Shanvi in the lane, looking up, blows a flying kiss (107.0, MWAH!); cut (107.6) to the aunties close on their balcony as the heart lands; they gasp (108.2) | AND THE HATERS? / **THEY GET A FLYING KISS.** |
+| 109.8–114.0 | **AA** the ask: Shanvi in her gym clothes, Ravi beside her | TAG A WOMAN / **WHO DIDN'T STOP.** |
+| 114.0–117.6 | `hsCard()`, the no-price Navadurga card; ends on the full card | |
 
 ## Facts used (Mahabharata, Ganguli's translation, section numbers as in Ganguli)
 - **"Born from a yagna":** Drupada's sacrifice for a son who would kill Drona; Dhrishtadyumna rises from the fire, and
