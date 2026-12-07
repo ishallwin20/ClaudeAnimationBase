@@ -1,0 +1,167 @@
+{
+ "name": "agar",
+ "defaults": {
+  "speaker": "girish_en_devotional",
+  "lang": "en-IN",
+  "pace": 1.2
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "t": 0.15,
+   "caps": [
+    "Your great-grandmother's | great-grandmother…",
+    "never lit an | *AGARBATTI.*"
+   ],
+   "tts": "Your great-grandmother's great-grandmother... never lit an अगरबत्ती.",
+   "hold": 0.1
+  },
+  {
+   "id": "young",
+   "gap": 0.3,
+   "caps": [
+    "Because the agarbatti… | is only about *130 YEARS* old."
+   ],
+   "tts": "Because the अगरबत्ती... is only about a hundred and thirty years old.",
+   "hold": 0.3
+  },
+  {
+   "id": "but",
+   "gap": 0.35,
+   "caps": [
+    "But our ancestors *DID* burn incense…",
+    "for over | *3,000 YEARS.*"
+   ],
+   "tts": "But our ancestors did burn incense... for over three thousand years.",
+   "hold": 0.3
+  },
+  {
+   "id": "veda",
+   "gap": 0.35,
+   "caps": [
+    "In the *ATHARVA VEDA*, | it was *GUGGUL*:",
+    "a tree's resin, | dropped on hot coals.",
+    "Its smoke was said | to keep *disease* away."
+   ],
+   "tts": "In the अथर्ववेद, it was गुग्गुल: a tree's resin, dropped on hot coals. Its smoke was said to keep disease away.",
+   "hold": 0.3
+  },
+  {
+   "id": "mbh",
+   "gap": 0.35,
+   "caps": [
+    "The *MAHABHARATA* | names three kinds of *dhoop*:",
+    "tree resins, | fragrant woods,",
+    "and mixtures | made by hand.",
+    "The best resin? | *GUGGUL.*"
+   ],
+   "tts": "The महाभारत names three kinds of धूप: tree resins, fragrant woods, and mixtures made by hand. The best resin? गुग्गुल.",
+   "hold": 0.4
+  },
+  {
+   "id": "charaka",
+   "gap": 0.45,
+   "caps": [
+    "About 2,000 years ago, | *CHARAKA* wrote how to make",
+    "a smoke *WICK.*"
+   ],
+   "tts": "About two thousand years ago, चरक wrote how to make... a smoke wick.",
+   "hold": 0.2
+  },
+  {
+   "id": "reed",
+   "gap": 0.3,
+   "caps": [
+    "Herb paste, | smeared on a *REED*…",
+    "left to dry…",
+    "and then, | the reed was *PULLED OUT.*"
+   ],
+   "tts": "Herb paste, smeared on a reed... left to dry... and then... the reed was pulled out.",
+   "hold": 0.4
+  },
+  {
+   "id": "lit",
+   "gap": 0.35,
+   "caps": [
+    "Only the hollow wick was lit, | as *medicine*,",
+    "its smoke breathed in | through a pipe."
+   ],
+   "tts": "Only the hollow wick was lit, as medicine, its smoke breathed in through a pipe.",
+   "hold": 0.3
+  },
+  {
+   "id": "varti",
+   "gap": 0.35,
+   "caps": [
+    "Later texts list many incense sticks, | *DHUPAVARTI*…",
+    "with *NO* stick inside."
+   ],
+   "tts": "Later texts list many incense sticks, धूपवर्ती... with no stick inside.",
+   "hold": 0.4
+  },
+  {
+   "id": "bamboo",
+   "gap": 0.4,
+   "caps": [
+    "Then, in the late *1800s*, | someone rolled the paste",
+    "onto a thin | *BAMBOO* stick."
+   ],
+   "tts": "Then, in the late eighteen hundreds, someone rolled the paste... onto a thin bamboo stick.",
+   "hold": 0.3
+  },
+  {
+   "id": "took",
+   "gap": 0.3,
+   "caps": [
+    "Easy to hold, | easy to make…",
+    "and it took over.",
+    "By the 1900s, | *MYSORE* and *BANGALORE* | made it an industry."
+   ],
+   "tts": "Easy to hold, easy to make... and it took over. By the nineteen hundreds, Mysore and Bangalore made it an industry.",
+   "hold": 0.3
+  },
+  {
+   "id": "name",
+   "gap": 0.4,
+   "caps": [
+    "But its name | still remembers:",
+    "*AGAR*, | the agarwood of the old texts…",
+    "and *BATTI*, | from *VARTI*: a wick."
+   ],
+   "tts": "But its name still remembers: अगर, the agarwood of the old texts... and बत्ती, from वर्ती: a wick.",
+   "hold": 0.4
+  },
+  {
+   "id": "alive",
+   "gap": 0.4,
+   "caps": [
+    "And the old ways | never left.",
+    "*DHUNO* | in Bengal's dhunuchi.",
+    "*SAMBRANI* | in the South.",
+    "*GUGGUL* dhoop | up North."
+   ],
+   "tts": "And the old ways never left. धुनो in Bengal's धुनुची. साम्ब्रानी in the South. गुग्गुल धूप up North.",
+   "hold": 0.3
+  },
+  {
+   "id": "ask",
+   "gap": 0.45,
+   "caps": [
+    "So what did *YOUR* family burn?",
+    "*DHOOP*, *DHUNO*, | *SAMBRANI*…",
+    "or *AGARBATTI*? | Comment, with your *STATE.*"
+   ],
+   "tts": "So what did your family burn? धूप, धुनो, साम्ब्रानी... or अगरबत्ती? Comment, with your state.",
+   "hold": 0.4
+  },
+  {
+   "id": "next",
+   "gap": 0.4,
+   "caps": [
+    "Part 2: | what's *REALLY* inside | today's agarbatti."
+   ],
+   "tts": "Part two: what's really inside today's अगरबत्ती.",
+   "hold": 0.6
+  }
+ ]
+}
