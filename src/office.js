@@ -14,7 +14,15 @@
 //     face:  eyes ('normal' | 'look' | 'wide' | 'closed' | 'happy' | 'tired' (half lids) are her own, else Clawd's),
 //            lookX / lookY, brow (-1 cross .. 1 raised), mouth ('smile' is her own, else Clawd's), blush, bags 0..1
 //            (dark circles under the eyes), specs (round glasses), sweat, seed
-//     hair:  hair 'bun' (default) | 'open' (down to the shoulders), messy 0..1 (loose strands, a lopsided bun)
+//     hair:  hair 'bun' (default) | 'open' (down to the shoulders) | 'pony' (a high ponytail that swings) | 'low' (a low
+//            bun at the nape, for a saree), messy 0..1 (loose strands, a lopsided bun)
+//     dress: dress 'kurta' (default) | 'saree' (a cotton saree: pleats to the ankle, a blouse with short sleeves, the
+//            pallu across the chest to the left shoulder and down her back; pal.saree / sareeDk / sareeLt / border /
+//            blouse / blouseDk) | 'gym' (a fitted tee with short sleeves, track pants with a side stripe, sneakers;
+//            pal.tee / teeDk / teeLt / track / trackDk / stripe / sneaker; capri: true cuts the pants at mid-calf); the lanyard and the watch are kurta-only
+//            by default (lanyard: true / watch: true bring them back)
+//     wife:  sindoor (true: red in the parting), mangalsutra (true: black beads and a gold pendant), bangles (a colour,
+//            or [colour, colour]: glass bangles on both wrists)
 //     look:  pal (overrides MGH: kurta, kurtaDk, print, pant, shoe, lanyard, …; another woman on the same body),
 //            lanyard (default true), bindi (default true), emote + emoteK + emoteAge, boilKey, noShadow, swMul
 //   Helpers: meghaHead(x, y, u, o), meghaHand(x, y, u, o, s), meghaEye(x, y, u, o, s) → world [x, y].
@@ -33,6 +41,9 @@
 const MGH = {
   skin: '#E0A57A', skinDk: '#BE7E56', skinLt: '#F6C8A0', ink: '#3A2228',
   kurta: '#4E8C94', kurtaDk: '#356A72', kurtaLt: '#7EB4B8', print: '#F4EEE2', pant: '#EFE6D6', pantDk: '#CFC2AC', shoe: '#7A2A34',
+  saree: '#2E9AA0', sareeDk: '#1E7078', sareeLt: '#6CC8C8', border: '#E8B43A', blouse: '#8E2A3E', blouseDk: '#661A2C',
+  tee: '#F0705A', teeDk: '#C24E3C', teeLt: '#FFA48E', track: '#2A3458', trackDk: '#1A2240', stripe: '#F6F2EA', sneaker: '#F6F4F0', sneakerDk: '#C8C4D0', sole: '#E2604A',
+  sindoor: '#D2283A', bead: '#1E1A22',
   hair: '#221A22', hairLt: '#4A3E4A', eye: '#2A1A1E', white: '#FFF8EC', lip: '#B85A5E', bindi: '#9A1E2E', gold: '#E8B43A', goldDk: '#B07A1C',
   lanyard: '#D2402E', card: '#FFFDF6', cardBand: '#2E5F5A', bag: '#6A4A8A', specs: '#2A2228', watch: '#5A4A44',
 };
@@ -66,6 +77,7 @@ function megha(x, y, u, o = {}) {
   const { col, dk, lt } = tintCols({ ...o, col: o.col || C.skin, dk: o.dk || C.skinDk, lt: o.lt || C.skinLt });
   const P = pts => U(pts, u), INK = C.ink, wk = o.walk, hx = clamp(o.hx || 0, -1, 1), lean = o.lean || 0, sit = !!o.sit;
   const sl = clamp(o.slump || 0), ms = clamp(o.messy || 0), hs = wk == null ? 0 : Math.sin(wk * TAU) * .3;
+  const dress = o.dress || 'kurta', kur = dress === 'kurta', sar = dress === 'saree', gym = dress === 'gym';
 
   if (!o.noShadow && !sit) { rs('shadow'); paint(ellPts(x, y + u * .1, u * 3.8, u * .8, 22), { fill: PAL.ink, fillOp: 80, bleed: .25, tex: .3, border: .1, ink: null }); }
   push();
@@ -83,11 +95,49 @@ function megha(x, y, u, o = {}) {
       const sway = Math.sin(T * 1.5) * .12 + hs * .3;
       paint(P([[-3.0, -21.5], [-3.4, -19], [-3.5 + sway, -16.4], [-3.0 + sway, -14.9], [3.0 + sway, -14.9], [3.5 + sway, -16.4], [3.4, -19], [3.0, -21.5], [0, -23.2]]), { wash: C.hair, ink: INK, sw: sw * .75, curv: .4 });
     } else paint(ellPts(0, -20.1 * u, 3.15 * u, 3.05 * u, 26, J), { wash: C.hair, ink: INK, sw: sw * .8 });
+    if (o.hair === 'pony') {   // a high ponytail behind the head, swinging out past the right side of the neck
+      const sway = Math.sin(T * 2.2 + (o.seed || 0)) * .25 + hs * .6 + (o.ponySwing || 0);
+      paint(ribbon(P([[1.2, -23.0], [2.9, -22.6], [3.7 + sway * .5, -20.4], [3.6 + sway, -17.6], [3.1 + sway * 1.3, -15.6]]), 1.25 * u, .45 * u), { wash: C.hair, ink: INK, sw: sw * .7 });
+      inkLine(P([[2.6, -22.3], [3.3 + sway * .5, -20.2], [3.25 + sway, -17.8]]), sw * .4, C.hairLt, 'inkfine', .5);
+    }
+    if (o.hair === 'low') paint(ellPts(1.2 * u, -17.9 * u, 1.5 * u, 1.1 * u, 16, J), { wash: C.hair, ink: INK, sw: sw * .7 });   // the low bun, peeking past the neck
     pop();
+    if (sar) {   // the pallu falling down her back from the left shoulder
+      rs('pallback');
+      paint(ribbon(P([[-2.4, -16.4], [-3.3, -14], [-3.6 + hs * .3, -11], [-3.9 + hs * .6, -8.6]]), 1.9 * u, 1.8 * u), { wash: C.saree, fill: C.sareeDk, fillOp: 90, tex: .6, ink: INK, sw: sw * .75 });
+      inkLine(P([[-3.1, -16], [-4.1, -13.5], [-4.5 + hs * .3, -11], [-4.8 + hs * .6, -8.8]]), sw * 1.5, C.border, 'ink', .5);
+    }
   });
 
-  // ---- legs (churidar) and flats
-  if (!sit) {
+  // ---- the saree's pleated skirt to the ankle (feet peeking), or track pants and sneakers, or (kurta) the churidar
+  if (sar) {
+    rs('skirt');
+    if (!sit) for (const s of [-1, 1]) {
+      const l = wk == null ? 0 : Math.max(0, Math.sin((wk + (s < 0 ? 0 : .5)) * TAU)) * .5;
+      paint(ellPts((s * 1.0) * u, (-.25 - l) * u, .85 * u, .42 * u, 14, J), { wash: col, fill: dk, fillOp: 50, tex: .5, ink: INK, sw: sw * .7 });
+      inkLine(P([[s * 1.0 - .5, -.42 - l], [s * 1.0 + .5, -.42 - l]]), sw * .8, C.gold, 'ink', 0);   // an anklet
+    }
+    const hem = sit ? -8.2 : -.4;
+    const skirt = P(sit ? [[-2.1, -11.9], [2.1, -11.9], [2.6, -8.2], [-2.6, -8.2]]
+      : [[-2.1, -11.9], [2.1, -11.9], [2.6, -8.5], [3.2, -4.6], [3.6 + hs * .4, -1.5], [3.8 + hs, hem - .1], [0, hem + .1], [-3.8 + hs, hem - .1], [-3.6 + hs * .4, -1.5], [-3.2, -4.6], [-2.6, -8.5]]);
+    paint(skirt, { wash: C.saree, fill: C.sareeDk, fillOp: 80, bleed: .06, tex: .7, border: .5, ink: INK, sw: sw * .85, curv: .3 });
+    if (!sit) {
+      paint(ribbon(P([[-3.7 + hs, -.95], [-1.8 + hs * .5, -.8], [0, -.75], [1.8 + hs * .5, -.8], [3.7 + hs, -.95]]), .7 * u, .7 * u), { wash: C.border, fill: C.goldDk, fillOp: 40, tex: .5, ink: null });
+      for (const k of [-.4, .15, .65]) inkLine(P([[k * .5, -10.4], [k * 1.0 + hs * .3, -5.5], [k * 1.5 + hs * .5, -1.5]]), sw * .5, C.sareeDk, 'inkfine', .5);   // the pleats
+    }
+  } else if (gym && !sit) {
+    rs('track');
+    for (const s of [-1, 1]) {
+      const l = wk == null ? 0 : Math.max(0, Math.sin((wk + (s < 0 ? 0 : .5)) * TAU)) * .7, cx = s * 1.05, ce = o.capri ? -4.2 : -1.3, cw = o.capri ? .82 : .7;
+      if (o.capri) paint(P([[cx - .62, -4.6 - l], [cx + .62, -4.6 - l], [cx + .5, -.9 - l], [cx - .5, -.9 - l]]), { wash: col, fill: dk, fillOp: 40, tex: .5, ink: INK, sw: sw * .7 });   // bare calves
+      paint(P([[cx - 1.05, -11.6], [cx + 1.05, -11.6], [cx + cw, ce - l], [cx - cw, ce - l]]), { wash: C.track, fill: C.trackDk, fillOp: 60, tex: .5, ink: INK, sw: sw * .75 });
+      inkLine(P([[cx + s * .95, -11.2], [cx + s * (cw - .04), ce - .2 - l]]), sw * .9, C.stripe, 'ink', 0);   // the side stripe
+      paint(rrPts((cx - cw - .02) * u, (ce - .25 - l) * u, (cw * 2 + .04) * u, .4 * u, .15 * u), { wash: C.trackDk, ink: INK, sw: sw * .5 });   // the cuff
+      paint(ellPts((cx + s * .2) * u, (-.6 - l) * u, 1.0 * u, .55 * u, 16, J), { wash: C.sneaker, fill: C.sneakerDk, fillOp: 50, tex: .4, ink: INK, sw: sw * .7 });
+      inkLine(P([[cx + s * .2 - .9, -.2 - l], [cx + s * .2 + .9, -.2 - l]]), sw * 1.1, C.sole, 'ink', 0);
+      inkLine(P([[cx + s * .2 - .3, -.85 - l], [cx + s * .2 + .3, -.75 - l]]), sw * .4, C.sneakerDk, 'inkfine', 0);   // laces
+    }
+  } else if (!gym && !sit) {
     rs('legs');
     for (const s of [-1, 1]) {
       const l = wk == null ? 0 : Math.max(0, Math.sin((wk + (s < 0 ? 0 : .5)) * TAU)) * .7, cx = s * 1.0;
@@ -99,6 +149,25 @@ function megha(x, y, u, o = {}) {
 
   upper(() => {
     // ---- the kurta: an A-line to the knee, slits at the sides, little butis
+    if (sar) {   // ---- the saree: a bare midriff, the blouse, the pallu across the chest
+      rs('torso');
+      paint(P([[-2.25, -16.6], [2.25, -16.6], [2.35, -14], [2.05, -11.7], [-2.05, -11.7], [-2.35, -14]]), { wash: col, fill: dk, fillOp: 40, tex: .5, ink: INK, sw: sw * .8, curv: .3 });
+      paint(P([[-2.55, -16.85], [2.55, -16.85], [2.6, -14.6], [1.9, -13.8], [-1.9, -13.8], [-2.6, -14.6]]), { wash: C.blouse, fill: C.blouseDk, fillOp: 70, tex: .6, ink: INK, sw: sw * .8, curv: .3 });
+      paint(P([[-.95, -16.85], [.95, -16.85], [.5, -15.75], [0, -15.55], [-.5, -15.75]]), { wash: col, ink: INK, sw: sw * .5, curv: .4 });   // the neckline
+      rs('pallu');
+      paint(ribbon(P([[2.2, -11.0], [1.4, -12.7], [-.1, -14.5], [-1.7, -16.2], [-2.55, -16.95]]), 2.3 * u, 1.7 * u), { wash: C.saree, fill: C.sareeDk, fillOp: 60, tex: .6, ink: INK, sw: sw * .8 });
+      inkLine(P([[2.95, -11.5], [2.1, -13.2], [.5, -15.1], [-.9, -16.7], [-1.7, -17.3]]), sw * 1.4, C.border, 'ink', .5);
+      for (const k of [.3, .55]) inkLine(P([[lerp(2.2, -2.5, k) - .5, lerp(-11, -16.9, k) + .3], [lerp(2.2, -2.5, k) + .4, lerp(-11, -16.9, k) - .5]]), sw * .4, C.sareeDk, 'inkfine', .4);   // folds
+    } else if (gym) {   // ---- a fitted tee to the hip
+      rs('tee');
+      const tee = P([[-2.2, -16.85], [2.2, -16.85], [2.65, -16.2], [2.6, -14.2], [2.25, -12.2], [2.45, -10.4], [-2.45, -10.4], [-2.25, -12.2], [-2.6, -14.2], [-2.65, -16.2]]);
+      paint(tee, { wash: C.tee, fill: C.teeDk, fillOp: 70, bleed: .06, tex: .6, border: .5, ink: INK, sw: sw * .85, curv: .2 });
+      paint(ellPts(-1.1 * u, -15.2 * u, .9 * u, .6 * u, 12, 0, -.3), { fill: C.teeLt, fillOp: 90, bleed: .2, tex: .6, ink: null });
+      paint(starPts(1.2 * u, -14.8 * u, .42 * u, .45, 5), { wash: C.stripe, ink: INK, sw: sw * .3 });   // a little star logo
+      paint(P([[-.9, -16.85], [.9, -16.85], [.45, -16.0], [0, -15.9], [-.45, -16.0]]), { wash: col, ink: INK, sw: sw * .5, curv: .4 });   // the crew neck
+      inkLine(P([[-.95, -16.8], [-.45, -15.95], [0, -15.85], [.45, -15.95], [.95, -16.8]]), sw * .8, C.teeDk, 'ink', .4);
+    }
+    if (kur) {
     rs('kurta');
     const hem = sit ? -8.2 : -5.8;
     const kurta = P([[-2.2, -16.85], [2.2, -16.85], [2.7, -16.2], [2.75, -14.2], [2.45, -11.6], [3.0 + hs * .3, -8.2], [3.35 + hs, hem], [-3.35 + hs, hem], [-3.0 + hs * .3, -8.2], [-2.45, -11.6], [-2.75, -14.2], [-2.7, -16.2]]);
@@ -106,11 +175,21 @@ function megha(x, y, u, o = {}) {
     paint(ellPts(-1.2 * u, -15.2 * u, 1.0 * u, .7 * u, 12, 0, -.3), { fill: C.kurtaLt, fillOp: 90, bleed: .2, tex: .6, ink: null });
     for (let i = 0; i < 14; i++) { const bx = -2.2 + (i % 4) * 1.45 + (Math.floor(i / 4) % 2) * .7, by = -15.5 + Math.floor(i / 4) * 2.4; if (by < hem + .4 && Math.abs(bx) < 2.9) paint(ellPts(bx * u, by * u, .12 * u, .12 * u, 6), { wash: C.print, ink: null }); }
     if (!sit) for (const s of [-1, 1]) inkLine(P([[s * 3.0, -8.4], [s * 3.3 + hs, hem]]), sw * .5, C.kurtaDk, 'inkfine', 0);
+    }
     rs('neck');
     paint(P([[-.7, -18.0], [.7, -18.0], [.75, -16.7], [-.75, -16.7]]), { wash: col, fill: dk, fillOp: 50, tex: .5, ink: INK, sw: sw * .6 });
-    paint(P([[-.95, -16.75], [.95, -16.75], [.4, -15.7], [0, -15.5], [-.4, -15.7]]), { wash: col, ink: INK, sw: sw * .55, curv: .4 });   // the neckline
-    inkLine(P([[0, -15.5], [0, -14.4]]), sw * .5, C.kurtaDk, 'inkfine', 0);
-    if (o.lanyard !== false) {
+    if (kur) {
+      paint(P([[-.95, -16.75], [.95, -16.75], [.4, -15.7], [0, -15.5], [-.4, -15.7]]), { wash: col, ink: INK, sw: sw * .55, curv: .4 });   // the neckline
+      inkLine(P([[0, -15.5], [0, -14.4]]), sw * .5, C.kurtaDk, 'inkfine', 0);
+    }
+    if (o.mangalsutra) {   // black beads in a V, a gold pendant
+      rs('mangalsutra');
+      const mv = P([[-1.0, -16.9], [-.6, -15.9], [0, -15.2], [.6, -15.9], [1.0, -16.9]]);
+      inkLine(mv, sw * 1.1, C.bead, 'ink', .5);
+      for (const [mx, my] of through(mv).filter((_, i) => i % 2 === 0)) paint(ellPts(mx, my, .1 * u, .1 * u, 6), { wash: C.gold, ink: null });
+      paint(P([[0, -15.3], [.28, -14.95], [0, -14.55], [-.28, -14.95]]), { wash: C.gold, ink: INK, sw: sw * .35 });
+    }
+    if (o.lanyard ?? kur) {
       rs('lanyard');
       for (const s of [-1, 1]) inkLine(P([[s * .95, -16.75], [s * .45, -14.6], [0, -13.6]]), sw * 1.1, C.lanyard, 'ink', .3);
       paint(rrPts(-.55 * u, -13.6 * u, 1.1 * u, 1.45 * u, .12 * u), { wash: C.card, ink: INK, sw: sw * .45 });
@@ -134,7 +213,9 @@ function megha(x, y, u, o = {}) {
       { wash: C.hair, ink: INK, sw: sw * .85, curv: .4 });
     inkLine(P([[-.55, -22.65], [.4, -21.7], [1.6, -21.1]]), sw * .45, C.hairLt, 'inkfine', .5);
     inkLine(P([[-2.3, -21.6], [-1.4, -22.3], [-.6, -22.5]]), sw * .45, C.hairLt, 'inkfine', .5);
-    if (o.hair !== 'open') {   // the bun, on top and a little to one side; messy pulls it askew and lets strands loose
+    if (o.sindoor) { rs('sindoor'); inkLine(P([[-.42, -22.85], [-.36, -22.3]]), sw * 1.3, C.sindoor, 'ink', 0); }
+    if (o.hair === 'pony') { rs('scrunchie'); paint(ellPts(1.5 * u, -23.0 * u, .42 * u, .5 * u, 10, 0, .5), { wash: C.tee, ink: INK, sw: sw * .4 }); }
+    if (!o.hair || o.hair === 'bun') {   // the bun, on top and a little to one side; messy pulls it askew and lets strands loose
       rs('bun');
       const bx = .5 + ms * .6, by = -23.25 + ms * .15;
       paint(ellPts(bx * u, by * u, 1.35 * u, 1.05 * u, 18, J * (1 + ms * 2), ms * .3), { wash: C.hair, ink: INK, sw: sw * .8 });
@@ -210,9 +291,18 @@ function megha(x, y, u, o = {}) {
       rs('arm' + s);
       const [sh, el, ha] = meghaArm(o, s), hook = s < 0 ? o.armL : o.armR;
       paint(ribbon(P([sh, el, ha]), 1.0 * u, .7 * u), { wash: col, fill: dk, fillOp: 40, tex: .5, ink: INK, sw: sw * .8 });
-      const cuff = [lerp(el[0], ha[0], .35), lerp(el[1], ha[1], .35)];
-      paint(ribbon(P([sh, el, cuff]), 1.15 * u, 1.0 * u), { wash: C.kurta, fill: C.kurtaDk, fillOp: 60, tex: .5, ink: INK, sw: sw * .75 });
-      if (s < 0) { const d = Math.hypot(ha[0] - el[0], ha[1] - el[1]) || 1, nx = -(ha[1] - el[1]) / d * .4, ny = (ha[0] - el[0]) / d * .4, wx = lerp(el[0], ha[0], .8), wy = lerp(el[1], ha[1], .8); inkLine(P([[wx - nx, wy - ny], [wx + nx, wy + ny]]), sw * 1.3, C.watch, 'ink', 0); }
+      if (kur) {
+        const cuff = [lerp(el[0], ha[0], .35), lerp(el[1], ha[1], .35)];
+        paint(ribbon(P([sh, el, cuff]), 1.15 * u, 1.0 * u), { wash: C.kurta, fill: C.kurtaDk, fillOp: 60, tex: .5, ink: INK, sw: sw * .75 });
+      } else {   // a short sleeve: the blouse's or the tee's
+        const sl2 = [lerp(sh[0], el[0], sar ? .5 : .6), lerp(sh[1], el[1], sar ? .5 : .6)];
+        paint(ribbon(P([[sh[0] - s * .15, sh[1] - .2], sl2]), 1.3 * u, 1.15 * u), { wash: sar ? C.blouse : C.tee, fill: sar ? C.blouseDk : C.teeDk, fillOp: 60, tex: .5, ink: INK, sw: sw * .75 });
+      }
+      if (o.bangles) {   // glass bangles, two rings at the wrist
+        const bc = [].concat(o.bangles), d = Math.hypot(ha[0] - el[0], ha[1] - el[1]) || 1, nx = -(ha[1] - el[1]) / d * .42, ny = (ha[0] - el[0]) / d * .42;
+        [.74, .82].forEach((k, i) => { const wx = lerp(el[0], ha[0], k), wy = lerp(el[1], ha[1], k); inkLine(P([[wx - nx, wy - ny], [wx + nx, wy + ny]]), sw * 1.1, bc[i % bc.length], 'ink', 0); });
+      }
+      if (s < 0 && (o.watch ?? kur)) { const d = Math.hypot(ha[0] - el[0], ha[1] - el[1]) || 1, nx = -(ha[1] - el[1]) / d * .4, ny = (ha[0] - el[0]) / d * .4, wx = lerp(el[0], ha[0], .8), wy = lerp(el[1], ha[1], .8); inkLine(P([[wx - nx, wy - ny], [wx + nx, wy + ny]]), sw * 1.3, C.watch, 'ink', 0); }
       if ((o.pray || 0) > .5) {
         if (s > 0) { paint(P([[-.48, -13.5], [-.44, -14.8], [0, -15.8], [.44, -14.8], [.48, -13.5], [0, -13.2]]), { wash: col, ink: INK, sw: sw * .65, curv: .4 }); inkLine(P([[0, -15.6], [0, -13.4]]), sw * .45, INK, 'inkfine', 0); }
         continue;
@@ -373,6 +463,15 @@ function boss(x, y, u, o = {}) {
     boss(200, 1780, 26, { seed: 4, eyes: 'smug', mouth: 'grin', puff: .6, handR: [5, -19.5] });
     boss(540, 1780, 26, { seed: 5, eyes: 'happy', mouth: 'smile', walk: t * 1.2 });
     megha(880, 1780, 26, { seed: 6, eyes: 'happy', mouth: 'grin', hair: 'open', pal: { kurta: '#E8862E', kurtaDk: '#B85E18', kurtaLt: '#FFB870' }, handL: [-2, -15], handR: [2, -15] });
+  };
+  LOOPS.office.len = 4;
+  // the saree and gym looks (a small-town wife: sindoor, mangalsutra, glass bangles): studio.html?loop=officeLooks
+  LOOPS.officeLooks = t => {
+    paint(rectPts(-40, -40, W + 80, H + 80), { wash: PAL.paper, ink: null });
+    megha(270, 900, 30, { seed: 1, dress: 'saree', hair: 'low', sindoor: true, mangalsutra: true, bangles: ['#C8283A', '#2E8A4A'], mouth: 'smile', specs: false });
+    megha(810, 900, 30, { seed: 2, dress: 'gym', capri: true, hair: 'pony', sindoor: true, bangles: '#C8283A', eyes: 'happy', mouth: 'grin', handL: [-4.6, -21], handR: [4.6, -21], walk: t });
+    megha(270, 1780, 30, { seed: 3, dress: 'saree', hair: 'low', sindoor: true, mangalsutra: true, walk: t * 1.2, eyes: 'look', lookX: .6 });
+    megha(810, 1780, 30, { seed: 4, dress: 'gym', hair: 'pony', sit: true, eyes: 'tired', mouth: 'flat' });
   };
   LOOPS.office.len = 4;
 })();
