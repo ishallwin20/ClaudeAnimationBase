@@ -1,0 +1,120 @@
+{
+ "name": "dhoop",
+ "defaults": {
+  "speaker": "girish_en_devotional",
+  "lang": "en-IN",
+  "pace": 1.2
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "t": 0.15,
+   "caps": [
+    "*STOP* lighting this | in your mandir…",
+    "until you know | what's *INSIDE.*"
+   ],
+   "tts": "Stop lighting this in your मंदिर... until you know what's inside.",
+   "hold": 0.1
+  },
+  {
+   "id": "better",
+   "gap": 0.3,
+   "caps": [
+    "Because there's a *better* way… | and it's far *older.*"
+   ],
+   "tts": "Because there's a better way... and it's far older.",
+   "hold": 0.3
+  },
+  {
+   "id": "open",
+   "gap": 1.2,
+   "caps": [
+    "First, crack open | a typical *AGARBATTI.*",
+    "A thin *BAMBOO* stick…",
+    "coated in *charcoal* | powder and glue…",
+    "then dipped | in *PERFUME.*"
+   ],
+   "tts": "First, crack open a typical अगरबत्ती. A thin bamboo stick... coated in charcoal powder and glue... then dipped in perfume.",
+   "hold": 0.3
+  },
+  {
+   "id": "smoke",
+   "gap": 0.35,
+   "caps": [
+    "Gram for gram, its smoke has | *4 TIMES* the particles of a cigarette…",
+    "with *BENZENE*, | a known cause of *cancer.*",
+    "In one lab study, incense smoke | harmed cells *MORE* than cigarette smoke.",
+    "And in 2025, India's first | agarbatti standard…",
+    "had to bar | *INSECTICIDES* from them."
+   ],
+   "tts": "Gram for gram, its smoke has four times the particles of a cigarette... with benzene, a known cause of cancer. In one lab study, incense smoke harmed cells more than cigarette smoke. And in twenty twenty-five, India's first अगरबत्ती standard had to bar insecticides from them.",
+   "hold": 0.35
+  },
+  {
+   "id": "bamboo",
+   "gap": 0.35,
+   "caps": [
+    "And the bamboo? | In Sanskrit, it's *VAMSHA*…",
+    "the same word as *VANSH*: | your family line.",
+    "It holds up the wedding *MANDAP*, | it makes the baby's *cradle*…",
+    "a sign of a family | that keeps on *growing.*",
+    "That's why, in so many homes, | bamboo is *NEVER BURNT.*",
+    "Even in the old recipe of *CHARAKA*… | the stick was *PULLED OUT.*"
+   ],
+   "tts": "And the bamboo? In Sanskrit, it's वंश... the same word as वंश: your family line. It holds up the wedding मंडप, it makes the baby's cradle... a sign of a family that keeps on growing. That's why, in so many homes, bamboo is never burnt. Even in the old recipe of चरक... the stick was pulled out.",
+   "hold": 0.35
+  },
+  {
+   "id": "gomaya",
+   "gap": 0.35,
+   "caps": [
+    "Before the *VEDIC* fire was lit, | its ground was smeared…",
+    "with *GOMAYA*: | *COW DUNG.*",
+    "And *GUGGUL* is still burnt | on cow-dung cakes."
+   ],
+   "tts": "Before the Vedic fire was lit, its ground was smeared... with गोमय: cow dung. And गुग्गुल is still burnt on cow-dung cakes.",
+   "hold": 0.35
+  },
+  {
+   "id": "gs",
+   "gap": 0.35,
+   "caps": [
+    "Like this *DHOOP* stick | from *GANGA SUTRA*:",
+    "*no bamboo* inside. | Just *cow dung,* cow ghee,",
+    "herbs, | and a *flower* premix."
+   ],
+   "tts": "Like this धूप stick, from गंगा सूत्र: no bamboo inside. Just cow dung, cow ghee, herbs, and a flower premix.",
+   "hold": 0.35
+  },
+  {
+   "id": "women",
+   "gap": 0.35,
+   "caps": [
+    "It's made by *rural WOMEN* | on the banks of the *GANGA.*",
+    "Ganga Sutra is an *NGO*, | and every box",
+    "supports their | *livelihood.*"
+   ],
+   "tts": "It's made by rural women on the banks of the गंगा. गंगा सूत्र is an N G O, and every box supports their livelihood.",
+   "hold": 0.35
+  },
+  {
+   "id": "sale",
+   "gap": 0.35,
+   "caps": [
+    "There's a *SALE* on | their website right now.",
+    "*DM @ganga_sutra_* | for anything you need."
+   ],
+   "tts": "There's a sale on their website right now. DM गंगा सूत्र for anything you need.",
+   "hold": 0.35
+  },
+  {
+   "id": "ask",
+   "gap": 0.35,
+   "caps": [
+    "So, what's in *YOUR* mandir: | *AGARBATTI* or *DHOOP*?",
+    "Tell us in the | *comments.*"
+   ],
+   "tts": "So, what's in your मंदिर: अगरबत्ती, or धूप? Tell us in the comments."
+  }
+ ]
+}

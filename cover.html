@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ad 133: cover</title>
+<!-- Ad 133, Agarbatti Part 2 × Ganga Sutra (collab): what is inside a typical agarbatti, BIS IS 19412:2025, the bamboo, gomaya, and Ganga Sutra's cow-dung dhoopbatti. The 3D style; reuses ad 132's table (agar_sets.js). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Space+Mono:wght@400;700&family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700;900&family=Marcellus&family=Poppins:wght@500;700&family=Tiro+Devanagari+Sanskrit&display=block">
+<style>
+  html, body { margin: 0; background: #1b1820; color: #eee; font: 13px system-ui, sans-serif; }
+  main { padding: 12px; display: grid; gap: 8px; }
+  #out { width: auto; max-width: min(100%, 1280px); max-height: 85vh; height: auto; background: #000; }
+  .bar { display: flex; gap: 10px; align-items: center; max-width: 1280px; }
+  #scrub { flex: 1; }
+  #tt { font-variant-numeric: tabular-nums; min-width: 190px; }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="out" width="1080" height="1920"></canvas>
+  <div class="bar"><input id="scrub" type="range" min="0" max="84" step="0.0417" value="0"><span id="tt">loading…</span></div>
+</main>
+<script src="src/config.js"></script>
+<!-- engine -->
+<script src="src/cine.js"></script>
+<script src="src/vendor/three.min.js"></script>
+<script src="src/cine3d.js"></script>
+<script src="src/vendor/pako_inflate.min.js"></script>
+<script src="src/cine3d_fx.js"></script>
+<script src="src/data/pbr_darkwood.js"></script>
+<script src="src/data/pbr_plaster.js"></script>
+<script src="src/data/pbr_dirt.js"></script>
+<script src="src/data/hdri_evening.js"></script>
+<script src="src/cine_sets.js"></script>
+<script src="src/scenes/rk_images.js"></script>
+<!-- the reel -->
+<script src="src/jyoti_kit.js"></script>
+<script src="src/scenes/gs_images.js"></script>
+<script src="src/scenes/dhoop_vo.js"></script>
+<script src="src/scenes/dhoop_tl.js"></script>
+<script src="src/scenes/agar_sets.js"></script>
+<script src="src/scenes/dhoop_sets.js"></script>
+<script src="src/scenes/dhoop.js"></script>
+<script src="src/scenes/dhoop_cover.js"></script>
+</body>
+</html>
