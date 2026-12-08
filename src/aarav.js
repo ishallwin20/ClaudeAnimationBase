@@ -20,7 +20,8 @@
 //   arms:   handL / handR = [x, y] in body u (2-bone arms; out-of-reach targets are pulled in), bendL / bendR (1 elbows
 //           out, -1 in), handShapeL / handShapeR ('open' | 'fist' | 'claw' | 'point' | 'hold'), handAL / handAR (the
 //           hand's angle in radians, default along the forearm). Without hand targets, aL / aR (feel()'s arm angles) swing
-//           the arms; resting they hang.
+//           the arms; resting they hang. pray: true folds his hands (namaste): the palms pressed together, fingers up, at
+//           his chest (the hand targets default there; handL / handR still move the wrists)
 //   face:   eyes, mouth, lookX / lookY, squint, blush, brows (-1 angry .. +1 raised), worry 0..1, mouthK (roar size),
 //           seed, tint + tintK. His own eyes: 'normal' / 'look' / 'wide' / 'happy' / 'closed' / 'squeeze' / 'sad'; every
 //           other kind is Clawd's. His own mouths: 'smile' / 'grin' / 'O' / 'mew' / 'roar' / 'wobble' / 'flat' /
@@ -44,6 +45,7 @@ function aaravShoulder(o, s) { return [s * 2.35, -11.7 - clamp(o.inhale || 0) * 
 function aaravArm(o, s) {
   const up = AAR_UP[o.pose || 'stand'] ?? 0, sh0 = aaravShoulder(o, s), sh = [sh0[0], sh0[1] + up], L1 = 2.45, L2 = 2.35;
   let h = s < 0 ? o.handL : o.handR;
+  if (!h && o.pray) h = [s * .62, -8.55];   // folded hands: the wrists meet under the joined palms
   if (h) h = [h[0], h[1] + up];
   else { const a = (s < 0 ? o.aL : o.aR) ?? -1.3, ang = -1.3 + (clamp(a, -1.5, 1.6) + 1.3) * .55; h = [sh[0] + s * Math.cos(ang) * 4.3, sh[1] - Math.sin(ang) * 4.3]; }
   let dx = h[0] - sh[0], dy = h[1] - sh[1], d = Math.hypot(dx, dy) || 1e-3;
@@ -312,7 +314,14 @@ function aarav(x, y, u, o = {}) {
 
   // ---------------- what he holds, then the hands over it
   if (o.held) { rs('held'); o.held(u, sw); }
-  for (const A of arms) {
+  if (o.pray) {   // namaste: the two palms pressed together, fingers up, at the chest (one shape, a seam and two thumbs)
+    rs('pray');
+    const P = pts => B(pts.map(([a, b]) => [a, b - 8.55])), sk = arms[1].sk;
+    paint(P([[-.74, .1], [-.8, -.72], [-.66, -1.62], [-.38, -2.34], [0, -2.64], [.38, -2.34], [.66, -1.62], [.8, -.72], [.74, .1], [0, .3]]), { wash: sk, fill: dk, fillOp: 20, ink: INK, sw: sw * .8, curv: .5 });
+    inkLine(P([[0, -2.46], [0, .12]]), sw * .55, INK, 'inkfine', .3);
+    for (const s of [-1, 1]) paint(P([[s * .7, -.12], [s * .98, -.66], [s * .89, -1.14], [s * .6, -.96], [s * .55, -.42]]), { wash: sk, ink: INK, sw: sw * .6, curv: .5 });
+  }
+  for (const A of (o.pray ? [] : arms)) {
     rs('hand' + A.s);
     const shape = (A.s < 0 ? o.handShapeL : o.handShapeR) || 'open';
     const a = (A.s < 0 ? o.handAL : o.handAR) ?? Math.atan2(A.ha[1] - A.el[1], A.ha[0] - A.el[0]);
