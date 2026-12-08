@@ -22,6 +22,15 @@
 //           crown in head space in place of the mukut: Lakshmi's kirita)
 //   mother: crown: false (no mukut: a woman of Gokul), veil 0..1 (an odhni over her head and shoulders, pal.veil /
 //           veilDk), eyeStars 0..1 (starlight in her eyes: what she saw in her son's mouth)
+//   face:   face = { … } gives another woman her own face (all optional; {} is Parvati's):
+//             w (head width ×, ~.9–1.12), chin (lower-face length ×, ~.95–1.15), taper (+ a pointed chin, - a broad jaw / jowls),
+//             brow 'soft' | 'thick' (arched, kohl-dark) | 'stern' (low, angled in) | 'thin' (plucked high arches),
+//             eyeW / eyeH (×), iris (×), lid (a crease above the eye), kohl (kajal under the eye and a long wing),
+//             nose 'button' | 'long' | 'broad', nath true | false | 'big' (a hoop with a chain to the ear),
+//             lips 'soft' | 'full' | 'thin', bindi (size ×, 0 = none) or 'tilak', mole [x, y] (u, head space),
+//             age 0..1 (smile lines, bags under the eyes, crow's feet), specs 'round' | 'cat' (pal.specs colours the frame),
+//             hair 'braid' | 'bun' (a low bun at the nape) | 'puff' (a high bouffant with a bun), part (the parting's x, u),
+//             gajra (a string of jasmine round the bun), tikka: false (no maang tikka: everyday wear)
 //   extras: emote + emoteK + emoteAge, boilKey, noShadow
 const PRV = {
   skin: '#F2BE98', skinDk: '#D69470', skinLt: '#FFE0C8', ink: '#4A2530',
@@ -64,7 +73,8 @@ function parvati(x, y, u, o = {}) {
   translate(x, y + dy);
   if (o.rot) rotate(o.rot);
   scale((o.flip ? -1 : 1) * (1 + sq * .6), 1 - sq);
-  const headScale = () => { translate(0, -17.6 * u); scale(1.18); translate(0, 17.6 * u); };   // a big chibi head, like the rest of the family
+  const F = o.face || {}, fw = F.w ?? 1, fh = F.chin ?? 1, fdy = (fh - 1) * 1.1;   // her face (see the face option)
+  const headScale = () => { translate(0, -17.6 * u); scale(1.18 * fw, 1.18); translate(0, 17.6 * u); };   // a big chibi head, like the rest of the family
   const upper = f => { push(); translate(0, -11.8 * u); rotate(lean * .035); translate(lean * .6 * u, 11.8 * u); f(); pop(); };
 
   // ---- behind: the behind hook (extra arms, a halo), back hair and the braid, the pallu behind her left shoulder
@@ -72,12 +82,21 @@ function parvati(x, y, u, o = {}) {
     if (o.behind) { rs('behind'); o.behind(u, sw); }
     rs('backhair');
     push(); translate(hx * .4 * u, 0); headScale();
+    const hairdo = F.hair || 'braid';
+    if (hairdo === 'puff') paint(ellPts(0, -21.0 * u, 3.3 * u, 3.3 * u, 26, J), { wash: C.hair, ink: INK, sw: sw * .8 });   // the bouffant
     paint(ellPts(0, -20.1 * u, 3.25 * u, 3.1 * u, 26, J), { wash: C.hair, ink: INK, sw: sw * .8 });
+    if (hairdo === 'braid') {
     const bs = Math.sin(T * 1.6) * .25 + hs * .5;
     const braid = [[-1.4, -18.5], [-2.9, -16.4], [-3.4 + bs * .4, -13.5], [-3.5 + bs, -10.6]];
     paint(ribbon(P(braid), 1.2 * u, .7 * u), { wash: C.hair, ink: INK, sw: sw * .7 });
     const BC = through(P(braid)); for (let k = 2; k < BC.length - 1; k += 2) { const [bx, by] = BC[k]; inkLine([[bx - .45 * u, by - .2 * u], [bx + .2 * u, by + .3 * u]], sw * .5, C.hairLt, 'inkfine', .4); }
     paint(ellPts((-3.5 + bs) * u, -10.1 * u, .45 * u, .6 * u, 10), { wash: C.gold, ink: INK, sw: sw * .5 });   // tassel
+    } else {   // a bun at the nape, peeking out on her left (puff: higher up)
+      const [bx, by] = hairdo === 'puff' ? [-2.6, -21.2] : [-2.7, -18.0];
+      paint(ellPts(bx * u, by * u, 1.35 * u, 1.2 * u, 16, J), { wash: C.hair, ink: INK, sw: sw * .7 });
+      inkLine(P([[bx - .7, by - .4], [bx + .1, by - .8], [bx + .7, by - .2]]), sw * .45, C.hairLt, 'inkfine', .5);
+      if (F.gajra) for (let k = 0; k < 7; k++) { const a = -1.2 + k * .45; paint(ellPts((bx + Math.cos(a) * 1.25) * u, (by + Math.sin(a) * 1.1) * u, .26 * u, .26 * u, 7), { wash: '#FFFDF2', ink: INK, sw: sw * .3 }); }
+    }
     if (o.veil) {   // the odhni behind: over the head, falling behind the shoulders
       rs('veilback');
       const vs = Math.sin(T * 1.3) * .15 + hs * .3;
@@ -124,24 +143,28 @@ function parvati(x, y, u, o = {}) {
     push(); translate(hx * .45 * u, 0); headScale();
     if (o.htilt) { translate(0, -17.5 * u); rotate(o.htilt); translate(0, 17.5 * u); }
     rs('head');
-    const head = ellPts(0, -19.8 * u, 2.8 * u, 2.75 * u, 30, J);
+    const tap = F.taper || 0, head = ellPts(0, -19.8 * u, 2.8 * u, 2.75 * u, 30, J).map(([px, py]) => {   // the face shape: a longer chin, pointed or broad
+      const d = py + 19.8 * u; if (d <= 0) return [px, py];
+      const k = d / (2.75 * u); return [px * (1 - tap * k * k), -19.8 * u + d * fh];
+    });
     paint(head, { wash: col, ink: null });
     paint(ellPts((-1 + hx) * u, -20.8 * u, 1.5 * u, .8 * u, 14, J * 2, -.2), { fill: lt, fillOp: 130, bleed: .2, tex: .85, border: .8, ink: null });
-    paint(ellPts(0, -17.7 * u, 2 * u, .7 * u, 14, J), { fill: dk, fillOp: 60, bleed: .1, tex: .6, border: .5, ink: null });
+    paint(ellPts(0, (-17.7 + fdy * 1.6) * u, 2 * u * (1 - tap * .6), .7 * u, 14, J), { fill: dk, fillOp: 60, bleed: .1, tex: .6, border: .5, ink: null });
     paint(head, { ink: INK, sw });
     rs('jhumka');
     for (const s of [-1, 1]) {
-      push(); translate(s * 2.75 * u, -19 * u); rotate(Math.sin(T * 2.4 + s) * .12);
+      push(); translate(s * 2.75 * u * (1 - tap * .3), -19 * u); rotate(Math.sin(T * 2.4 + s) * .12);
       inkLine([[0, 0], [0, .5 * u]], sw * .5, C.goldDk, 'inkfine', 0);
       paint(U([[-.45, 1.2], [0, .45], [.45, 1.2]], u), { wash: C.gold, fill: C.goldDk, fillOp: 50, ink: INK, sw: sw * .45, curv: .5 });
       for (const k of [-.3, 0, .3]) paint(ellPts(k * u, 1.35 * u, .1 * u, .1 * u, 6), { wash: C.goldLt, ink: null });
       pop();
     }
     rs('hairfront');
-    paint(P([[-2.85, -19.2], [-3, -21], [-2.2, -22.3], [-.6, -22.75], [0, -22.3], [.6, -22.75], [2.2, -22.3], [3, -21], [2.85, -19.2], [2.35, -20.6], [1.3, -21.55], [.15, -21.55], [0, -21.9], [-.15, -21.55], [-1.3, -21.55], [-2.35, -20.6]]),
+    const pt = F.part || 0, ph = F.hair === 'puff' ? .5 : 0;   // the parting (side-parted: pt ≠ 0); a puff lifts the front
+    paint(P([[-2.85, -19.2], [-3, -21], [-2.2, -22.3 - ph], [pt - .6, -22.75 - ph], [pt, -22.3 - ph], [pt + .6, -22.75 - ph], [2.2, -22.3 - ph], [3, -21], [2.85, -19.2], [2.35, -20.6], [1.3, -21.55], [pt + .15, -21.55], [pt, -21.9], [pt - .15, -21.55], [-1.3, -21.55], [-2.35, -20.6]]),
       { wash: C.hair, ink: INK, sw: sw * .85, curv: .4 });
-    inkLine(P([[-2.2, -21.6], [-1.2, -22.3], [-.3, -22.4]]), sw * .45, C.hairLt, 'inkfine', .5);
-    inkLine(P([[0, -22.4], [0, -21.7]]), sw * 1.1, C.sindoor, 'ink', 0);   // sindoor in the parting
+    inkLine(P([[-2.2, -21.6], [-1.2, -22.3 - ph], [pt - .3, -22.4 - ph]]), sw * .45, C.hairLt, 'inkfine', .5);
+    if (o.sindoor !== false) inkLine(P([[pt, -22.4 - ph], [pt, -21.7]]), sw * 1.1, C.sindoor, 'ink', 0);   // sindoor in the parting
     if (o.veil) {   // the odhni's front edge, over the crown of her head, with a gold border
       rs('veilfront');
       paint(ribbon(P([[-3.15, -18.8], [-3.05, -21.0], [-2.0, -22.6], [0, -23.15], [2.0, -22.6], [3.05, -21.0], [3.15, -18.8]]), 1.0 * u, .7 * u), { wash: C.veil || C.saree, fill: C.veilDk || C.sareeDk, fillOp: 50, tex: .6, ink: INK, sw: sw * .7 });
@@ -154,12 +177,15 @@ function parvati(x, y, u, o = {}) {
     paint(P([[-1.7, -22.5], [1.7, -22.5], [1.3, -23.4], [.7, -23.3], [0, -24.2], [-.7, -23.3], [-1.3, -23.4]]), { wash: C.gold, fill: C.goldDk, fillOp: 60, tex: .5, ink: INK, sw: sw * .6, curv: .15 });
     paint(ellPts(0, -23.1 * u, .25 * u, .3 * u, 8), { wash: C.saree, ink: INK, sw: sw * .35 });
     }
+    if (F.tikka !== false) {
     inkLine(P([[0, -22], [0, -21.25]]), sw * .6, C.goldDk, 'inkfine', 0);   // maang tikka
     paint(ellPts(0, -21.05 * u, .2 * u, .24 * u, 8), { wash: C.gold, ink: INK, sw: sw * .35 });
+    }
 
     push(); translate(hx * .8 * u, 0);
     rs('bindi');
-    paint(ellPts(0, -20.55 * u, .17 * u, .17 * u, 8), { wash: C.sindoor, ink: null });
+    if (F.bindi === 'tilak') paint(P([[-.1, -21.15], [.1, -21.15], [.07, -20.35], [0, -20.25], [-.07, -20.35]]), { wash: C.sindoor, ink: null });
+    else if ((F.bindi ?? 1) > 0) paint(ellPts(0, -20.55 * u, .17 * u * (F.bindi ?? 1), .17 * u * (F.bindi ?? 1), (F.bindi ?? 1) > 1.2 ? 12 : 8), { wash: C.sindoor, ink: null });
     if (o.blush) for (const s of [-1, 1]) paint(ellPts(s * 1.75 * u, -18.7 * u, .65 * u, .35 * u, 14), { fill: PAL.rose, fillOp: 150 * clamp(o.blush), bleed: .2, tex: .4, ink: null });
     rs('eyes');
     const kinds = Array.isArray(o.eyes) ? o.eyes : o.eyes === 'wink' ? ['normal', 'closed'] : [o.eyes || 'normal', o.eyes || 'normal'];
@@ -169,30 +195,68 @@ function parvati(x, y, u, o = {}) {
       const blink = ((T * .9 + (o.seed || 0) * 1.7 + 1.6) % 3.3) < .12;
       [-1, 1].forEach((s, i) => {
         const k = (o.squint || 0) > .5 ? 'closed' : kinds[i], ex = s * 1.1 * u, ey = -19.7 * u, wide = k === 'wide';
-        inkLine(P([[s * .6, -20.55 - (wide ? .3 : 0)], [s * 1.1, -20.75 - (wide ? .3 : 0)], [s * 1.65, -20.55 - (wide ? .25 : 0)]]), sw * .55, C.hair, 'inkfine', .5);   // brow
+        const bw = wide ? .3 : 0, br = F.brow || 'soft';   // the brow: her own kind
+        if (br === 'thick') paint(ribbon(P([[s * .55, -20.78 - bw], [s * 1.05, -21.08 - bw], [s * 1.55, -21.02 - bw], [s * 1.85, -20.72 - bw]]), .26 * u, .08 * u), { wash: C.hair, ink: null });
+        else if (br === 'stern') paint(ribbon(P([[s * .5, -20.35 - bw], [s * 1.1, -20.62 - bw], [s * 1.75, -20.72 - bw]]), .3 * u, .14 * u), { wash: C.hair, ink: null });
+        else if (br === 'thin') inkLine(P([[s * .65, -20.75 - bw], [s * 1.15, -21.2 - bw], [s * 1.7, -20.9 - bw]]), sw * .4, C.hair, 'inkfine', .5);
+        else inkLine(P([[s * .6, -20.55 - bw], [s * 1.1, -20.75 - bw], [s * 1.65, -20.55 - bw]]), sw * .55, C.hair, 'inkfine', .5);
         if (k === 'closed' || k === 'happy' || blink) {
           const c = k === 'happy' ? -.25 : .2;
           inkLine([[ex - .55 * u, ey], [ex, ey + c * u], [ex + .55 * u, ey]], sw * 1.1, INK, 'ink', .5);
           inkLine([[ex + s * .5 * u, ey], [ex + s * .75 * u, ey - .15 * u]], sw * .6, INK, 'inkfine', 0);   // a lash flick
           return;
         }
-        const rx = (wide ? .62 : .55) * u, ry = (wide ? .58 : .4) * u;
+        const rx = (wide ? .62 : .55) * u * (F.eyeW ?? 1), ry = (wide ? .58 : .4) * u * (F.eyeH ?? 1), ir = F.iris ?? 1;
         paint(ellPts(ex, ey, rx, ry, 16), { wash: C.white, ink: null });
-        paint(ellPts(ex + lx, ey + ly, .3 * u, .36 * u, 12), { wash: C.eye, ink: null });
+        paint(ellPts(ex + lx, ey + ly, .3 * u * ir, Math.min(.36 * u * ir, ry * 1.05), 12), { wash: C.eye, ink: null });
         paint(ellPts(ex + lx - .1 * u, ey + ly - .12 * u, .1 * u, .11 * u, 8), { wash: C.white, ink: null });
+        if (F.kohl) {   // kajal: a dark line under the eye, running out into a long wing
+          const mir = ([a, b]) => [s < 0 ? 2 * ex - a : a, b];
+          inkLine([[ex - rx * .2, ey + ry * 1.0], [ex + rx * .7, ey + ry * .75], [ex + rx * 1.15, ey + ry * .05]].map(mir), sw * .45, INK, 'inkfine', .5);
+          inkLine([[ex + rx * 1.0, ey - ry * .45], [ex + rx * 1.45, ey - ry * .85], [ex + rx * 1.7, ey - ry * 1.05]].map(mir), sw * .7, INK, 'ink', .4);   // the wing
+        }
+        if (F.lid) inkLine([[ex - rx * .8, ey - ry * 1.5], [ex, ey - ry * 1.85], [ex + rx * .9, ey - ry * 1.55]].map(([a, b]) => [s < 0 ? 2 * ex - a : a, b]), sw * .45, C.skinDk, 'inkfine', .5);
         const es = clamp(o.eyeStars || 0);
         if (es > 0) for (let j = 0; j < 3; j++) { const tw = .7 + .3 * Math.sin(T * 9 + j * 2 + s); paint(starPts(ex + lx + (j - 1) * .14 * u, ey + ly + (j === 1 ? -.08 : .1) * u, (j === 1 ? .16 : .09) * u * tw * es, .35, 4), { wash: '#FFF4C8', ink: null }); }
         inkLine([[ex - rx * 1.05, ey + ry * .1], [ex - rx * .3, ey - ry * 1.05], [ex + rx * .5, ey - ry * 1], [ex + rx * 1.15, ey - ry * .3], [ex + s * rx * 1.4, ey - ry * .8]].map(([a, b]) => [s < 0 ? 2 * ex - a : a, b]), sw * 1.2, INK, 'ink', .5);   // lid with a flick outward
       });
     } else { push(); translate(0, -19.7 * u); scale(.44); translate(0, 6 * u); eyes(u, o, sw / .44 * .85, [-1, 1], 0); pop(); }
     rs('nose');
-    inkLine(P([[.02, -19.2], [-.08, -18.85], [.12, -18.75]]), sw * .5, C.skinDk, 'inkfine', .5);
-    inkLine(ellPts(.3 * u, -18.7 * u, .22 * u, .22 * u, 10).concat([[.52 * u, -18.7 * u]]), sw * .45, C.gold, 'inkfine', .5);   // nath
+    if (F.nose === 'long') { inkLine(P([[.05, -20.0], [.12, -19.3], [-.08, -18.82], [.16, -18.72]]), sw * .55, C.skinDk, 'inkfine', .5); paint(ellPts(-.18 * u, -18.82 * u, .08 * u, .06 * u, 6), { wash: C.skinDk, ink: null }); }
+    else if (F.nose === 'broad') { inkLine(P([[-.32, -18.95], [-.18, -18.72], [.18, -18.72], [.32, -18.95]]), sw * .6, C.skinDk, 'inkfine', .5); inkLine(P([[0, -19.4], [.04, -19.05]]), sw * .4, C.skinDk, 'inkfine', .5); }
+    else inkLine(P([[.02, -19.2], [-.08, -18.85], [.12, -18.75]]), sw * .5, C.skinDk, 'inkfine', .5);
+    if (F.nath === 'big') {   // a big hoop with a chain of pearls to the ear
+      inkLine(ellPts(.62 * u, -18.6 * u, .3 * u, .32 * u, 14).concat([[.92 * u, -18.6 * u]]), sw * .6, C.gold, 'ink', .5);
+      paint(ellPts(.62 * u, -18.28 * u, .08 * u, .08 * u, 6), { wash: '#D2283A', ink: null });
+      const ch = [[.88, -18.75], [1.5, -18.95], [2.2, -19.4], [2.55, -20.1]]; inkLine(P(ch), sw * .45, C.gold, 'inkfine', .5);
+      for (const [cx, cy] of ch.slice(1)) paint(ellPts(cx * u, cy * u, .08 * u, .08 * u, 6), { wash: '#FFF8EC', ink: null });
+    } else if (F.nath !== false) inkLine(ellPts(.3 * u, -18.7 * u, .22 * u, .22 * u, 10).concat([[.52 * u, -18.7 * u]]), sw * .45, C.gold, 'inkfine', .5);   // nath
+    if (F.age) {   // smile lines, bags under the eyes, crow's feet
+      const a = clamp(F.age);
+      for (const s of [-1, 1]) {
+        inkLine(P([[s * 1.0, -18.95], [s * 1.12, -18.5], [s * 1.02, -18.0]]), sw * .4 * a, C.skinDk, 'inkfine', .5);   // smile lines, out on the cheeks
+        inkLine(P([[s * .8, -19.22], [s * 1.12, -19.1], [s * 1.42, -19.2]]), sw * .3 * a, C.skinDk, 'inkfine', .5);
+        for (const k of [-1, 1]) inkLine(P([[s * 1.95, -19.72 + k * .12], [s * 2.2, -19.72 + k * .24]]), sw * .3 * a, C.skinDk, 'inkfine', 0);
+      }
+    }
+    if (F.mole) paint(ellPts(F.mole[0] * u, F.mole[1] * u, .1 * u, .1 * u, 7), { wash: '#3A2224', ink: null });
     rs('mouth');
-    if (!o.mouth || o.mouth === 'smile') {   // her own small smile, with a touch of colour
-      paint(P([[-.5, -18.3], [0, -18.05], [.5, -18.3], [0, -18.18]]), { wash: C.lip, ink: null, curv: .5 });
-      inkLine(P([[-.55, -18.32], [0, -18.02], [.55, -18.32]]), sw * .6, INK, 'inkfine', .6);
-    } else { push(); translate(0, -18.3 * u); scale(.36); translate(0, 4.3 * u); mouth(u, o.mouth, sw / .36 * .8); pop(); }
+    push(); translate(0, fdy * u);
+    if (!o.mouth || o.mouth === 'smile') {   // her own small smile, with a touch of colour (lips: full / thin)
+      const lp = F.lips || 'soft', lw = lp === 'thin' ? .42 : lp === 'full' ? .6 : .5, lh = lp === 'full' ? .32 : .12;
+      if (lp !== 'thin') paint(P([[-lw, -18.3], [0, lp === 'full' ? -18.1 : -18.05], [lw, -18.3], [0, -18.3 + lh]]), { wash: C.lip, ink: null, curv: .5 });
+      inkLine(P([[-lw - .05, -18.32], [0, -18.02], [lw + .05, -18.32]]), sw * (lp === 'thin' ? .75 : .6), INK, 'inkfine', .6);
+    } else { push(); translate(0, -18.3 * u); scale(.36 * (F.lips === 'thin' ? .85 : 1)); translate(0, 4.3 * u); mouth(u, o.mouth, sw / .36 * .8); pop(); }
+    pop();
+    if (F.specs) {   // spectacles: round, or the cat-eye kind
+      const fc = C.specs || '#5A3A2A', cat = F.specs === 'cat';
+      for (const s of [-1, 1]) {
+        const rim = cat ? [[s * .35, -19.4], [s * .4, -20.1], [s * 1.2, -20.3], [s * 2.0, -20.55], [s * 1.95, -19.6], [s * 1.5, -19.05], [s * .75, -19.05]] : ellPts(s * 1.12 * u, -19.72 * u, .78 * u, .68 * u, 18).map(([a, b]) => [a / u, b / u]);
+        paint(P(rim), { wash: '#E8F2F6', washOp: 60, ink: fc, sw: sw * .8, curv: cat ? .4 : 0 });
+      }
+      inkLine(P([[-.38, -19.85], [0, -19.98], [.38, -19.85]]), sw * .75, fc, 'ink', .5);
+      for (const s of [-1, 1]) inkLine(P([[s * (cat ? 1.98 : 1.9), -19.9], [s * 2.7, -19.65]]), sw * .7, fc, 'ink', 0);
+    }
     pop();
     pop();
 
