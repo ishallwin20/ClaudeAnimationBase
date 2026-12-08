@@ -36,14 +36,22 @@ const RAVI_PAL = { shirt: '#A8D0EE', shirtDk: '#7EA8CC', check: '#6A96C4', trous
 function ravi(x, y, u, o = {}) { return boss(x, y, u, { boilKey: 'ravi', seed: 6, blazer: false, tie: false, belly: .2, ...o, pal: { ...RAVI_PAL, ...(o.pal || {}) } }); }
 // the saas: Parvati's rig as an older woman: a maroon saree, its pallu over her head, grey hair, no mukut
 const SAAS_PAL = { skin: '#D8A07A', skinDk: '#B47A56', skinLt: '#F0C29C', saree: '#8E2438', sareeDk: '#621628', sareeLt: '#B84A5E', blouse: '#5E1A2A', blouseDk: '#40101C',
-  veil: '#8E2438', veilDk: '#621628', hair: '#8E8894', hairLt: '#C8C4CC', gold: '#E2B040', goldDk: '#A87A1C', goldLt: '#F6D88A', bangle: '#E2B040', lip: '#A85A5A' };
-function saas(x, y, u, o = {}) { return parvati(x, y, u, { boilKey: 'saas', seed: 9, crown: false, veil: 1, col: SAAS_PAL.skin, dk: SAAS_PAL.skinDk, lt: SAAS_PAL.skinLt, ...o, pal: { ...SAAS_PAL, ...(o.pal || {}) } }); }
+  veil: '#8E2438', veilDk: '#621628', hair: '#8E8894', hairLt: '#C8C4CC', gold: '#E2B040', goldDk: '#A87A1C', goldLt: '#F6D88A', bangle: '#E2B040', lip: '#A85A5A', specs: '#5A3A22' };
+// her face: broad and heavy-jawed, low stern brows, narrow eyes, thin lips, a big bindi, round specs, the years on her face
+const SAAS_FACE = { w: 1.08, chin: 1.06, taper: -.16, brow: 'stern', eyeH: .7, iris: .85, lid: true, nose: 'broad', lips: 'thin', bindi: 1.9, age: 1, specs: 'round', nath: false, tikka: false };
+function saas(x, y, u, o = {}) { return parvati(x, y, u, { boilKey: 'saas', seed: 9, crown: false, veil: 1, face: SAAS_FACE, col: SAAS_PAL.skin, dk: SAAS_PAL.skinDk, lt: SAAS_PAL.skinLt, ...o, pal: { ...SAAS_PAL, ...(o.pal || {}) } }); }
 // the aunties next door: Parvati's rig in loud sarees
 const AUNTY_PALS = [
-  { skin: '#E0A882', skinDk: '#BE8460', skinLt: '#F6CCA8', saree: '#D2387A', sareeDk: '#A0245A', sareeLt: '#F27AA8', blouse: '#2E8A6A', blouseDk: '#1E6A4E', bangle: '#E8B43A' },
-  { skin: '#C8906A', skinDk: '#A46C48', skinLt: '#E6B490', saree: '#E2A42E', sareeDk: '#B87A18', sareeLt: '#F6CA6A', blouse: '#6A3A9A', blouseDk: '#4A2A72', bangle: '#C8283A' },
+  { skin: '#E0A882', skinDk: '#BE8460', skinLt: '#F6CCA8', saree: '#D2387A', sareeDk: '#A0245A', sareeLt: '#F27AA8', blouse: '#2E8A6A', blouseDk: '#1E6A4E', bangle: '#E8B43A', lip: '#B0205A' },
+  { skin: '#C8906A', skinDk: '#A46C48', skinLt: '#E6B490', saree: '#E2A42E', sareeDk: '#B87A18', sareeLt: '#F6CA6A', blouse: '#6A3A9A', blouseDk: '#4A2A72', bangle: '#C8283A', specs: '#8E2A5E' },
 ];
-function aunty(i, x, y, u, o = {}) { const pal = AUNTY_PALS[i % 2]; return parvati(x, y, u, { boilKey: 'aunty' + i, seed: 11 + i, crown: false, col: pal.skin, dk: pal.skinDk, lt: pal.skinLt, ...o, pal: { ...pal, ...(o.pal || {}) } }); }
+// two different gossips: a round, chubby one with a bouffant, gajra, high plucked brows, a big bindi and a mole; a long-faced
+// thin one with cat-eye specs, a tilak bindi and a tight bun
+const AUNTY_FACES = [
+  { w: 1.12, chin: .95, taper: -.22, brow: 'thin', eyeW: .95, eyeH: 1.45, iris: 1.12, lips: 'full', bindi: 2.1, mole: [1.0, -17.95], hair: 'puff', gajra: true, part: .7, tikka: false },
+  { w: .92, chin: 1.14, taper: .14, brow: 'stern', eyeH: .85, lid: true, nose: 'long', lips: 'thin', bindi: 'tilak', hair: 'bun', nath: false, specs: 'cat', tikka: false },
+];
+function aunty(i, x, y, u, o = {}) { const pal = AUNTY_PALS[i % 2]; return parvati(x, y, u, { boilKey: 'aunty' + i, seed: 11 + i, crown: false, face: AUNTY_FACES[i % 2], col: pal.skin, dk: pal.skinDk, lt: pal.skinLt, ...o, pal: { ...pal, ...(o.pal || {}) } }); }
 // their son: Aarav's rig in a yellow tee
 function kid(x, y, u, o = {}) { return aarav(x, y, u, { boilKey: 'kid', seed: 3, ...o, pal: { tee: '#F2C14A', teeDk: '#C8962A', teeLt: '#FFE08A', cuff: '#2E8AC8', cuffDk: '#1E6A9A', star: '#E2304A', ...(o.pal || {}) } }); }
 
@@ -64,9 +72,11 @@ const drauHair = (u, sw) => {   // long open hair behind her, to the hips, stirr
   paint(P([[-2.9, -22.0], [-3.9, -19.0], [-4.2 + w, -15.0], [-4.4 + w, -10.6], [-3.4 + w * 1.4, -9.4], [3.4 + w * 1.4, -9.4], [4.4 + w, -10.6], [4.2 + w, -15.0], [3.9, -19.0], [2.9, -22.0], [0, -23.6]]), { wash: DRAU_PAL.hair, ink: DRAU_PAL.ink, sw: sw * .7, curv: .4 });
   for (const s of [-1, 1]) inkLine(P([[s * 3.3, -19], [s * (3.8 + w * .5), -14], [s * (3.7 + w), -10.4]]), sw * .45, DRAU_PAL.hairLt, 'inkfine', .5);
 };
+// her face: a longer oval, thick arched brows, big almond eyes lined with kajal, a fine long nose, full lips, a big nath
+const DRAU_FACE = { chin: 1.1, taper: .12, brow: 'thick', kohl: true, eyeW: 1.12, eyeH: 1.05, lid: true, nose: 'long', nath: 'big', lips: 'full', bindi: 1.3 };
 function draupadi(x, y, u, o = {}) {
   if (o.ring) fireRing(x, y - 19 * u, 9.5 * u, 'dRing', o.ring);
-  return parvati(x, y, u, { boilKey: 'draupadi', seed: 12, crown: drauCrown, behind: drauHair, ...DRAU_SKIN, ...o, pal: { ...DRAU_PAL, ...(o.pal || {}) } });
+  return parvati(x, y, u, { boilKey: 'draupadi', seed: 12, crown: drauCrown, behind: drauHair, face: DRAU_FACE, ...DRAU_SKIN, ...o, pal: { ...DRAU_PAL, ...(o.pal || {}) } });
 }
 
 // the Pandavas, on Ram's rig (ram.js) and Bhima on Duryodhana's brawny one (karna.js)
@@ -561,4 +571,19 @@ function kurukshetra(key, k = 1) {
     shakuni(940, 1860, 15, { eyes: 'smug', mouth: 'smug' });
   };
   LOOPS.panchaliCast.len = 4;
+  // the women's faces side by side (each her own: node render.mjs --loop=panchaliFaces --sheet=0.5 --cols=1 --w=1080)
+  LOOPS.panchaliFaces = t => {
+    paint(rectPts(-40, -40, W + 80, H + 80), { wash: PAL.paper, ink: null });
+    camBegin(540, 960, 1);
+    shanvi(250, 1250, 40, { look: 'saree', mouth: 'smile' });
+    saas(800, 1250, 40, {});
+    aunty(0, 250, 2250, 40, {});
+    aunty(1, 800, 2250, 40, {});
+    camEnd();
+  };
+  LOOPS.panchaliFaces2 = t => {
+    paint(rectPts(-40, -40, W + 80, H + 80), { wash: PAL.paper, ink: null });
+    shanvi(300, 1500, 46, { mouth: 'smile' });
+    draupadi(780, 1500, 46, {});
+  };
 })();
