@@ -92,6 +92,13 @@
 //                                screen, gripping a kulhad (o.cup false: let go); celRoti(c, x, y, r, o) a makhan-roti
 //                                (o.bites); celHeadPt(A, hx, hy, topY) / celHeadFrame(c, A, topY) a kid's head frame from its
 //                                anchors (draw a kid to a scratch canvas first to get them before drawing behind it)
+//   the lauki (#17):             celLauki(c, x, y, h, o) a whole lauki standing on its fat end (long, pale green, speckled, a
+//                                stalk with a tendril; returns { top, mid }); celLaukiSlice(c, x, y, r, o) a round slice lying
+//                                down (cream flesh, a cross of seeds); celLaukiBit(c, x, y, r, rot) one cooked piece (a pale
+//                                soft cube, its green skin along one edge); celKatori(c, x, y, s, o) a brass katori of lauki
+//                                sabzi, its rim's middle at (x, y) (o.fill 0..1 heaped .. scraped empty, o.gone pieces taken
+//                                out, o.rot; returns { rim, l, r, heap }); P.sick 0..1 on the monkey (its face going green);
+//                                celMaiyaHand(..., { hold(c, x, y) }) draws another prop in her grip (a ladle) for the kulhad
 //   celHeart(c, x, y, r, o)      a pink heart (o.rot, o.a); celSparkle(c, x, y, r, o) a four-point twinkle;
 //   celSweat(c, x, y, k)         a sweat drop; celMark(c, x, y, k, '!' | '?' | '!?')
 //   celPuff(c, x, y, r, a)       a little cloud of dust (a hop landing)
@@ -657,6 +664,7 @@ function celPeacockFeather(c, C = CEL_KANHA) {
 const CEL_MONKEY = { fur: '#9A6438', furSh: '#734626', furLt: '#C08A58', face: '#F4CDA4', faceSh: '#E0A880', ear: '#F2A6A0', iris: '#1E1410', iris2: '#6A4024', blush: '#F68A9A', mouth: '#5A1E26', tongue: '#F27C90' };
 function celMonkey(c, x, y, s, P, o = {}) {
   const C = { ...CEL_MONKEY, ...(o.pal || {}) }, td = P.td ?? o.t ?? 0, A = {};
+  if (P.sick > .01) { C.face = mixCol(C.face, '#B9D872', P.sick); C.faceSh = mixCol(C.faceSh, '#8DB44E', P.sick); C.blush = mixCol(C.blush, '#9CC45A', P.sick); }   // going green
   const fur = { shade: [C.furSh, 6, 8], lt: [C.furLt, 4, 4] };
   celBegin(td); CEL.n = o.seed ?? 900;
   const land = P.land ?? 9, hit = land >= 0 ? Math.exp(-land * 10) : 0, hop = P.hop || 0;
@@ -1980,11 +1988,12 @@ function celMaiyaHand(c, x, y, from, s = 1, o = {}) {
   [['#D2333E', .02], ['#F2B52E', .14], ['#2E9A5C', .26], ['#D2333E', .38], ['#F2B52E', .5]].forEach(([col, f]) => celBand(c, bandA, bandB, f, 74 * s, 11 * s, col));
   // the palm behind the cup, the cup, then the fingers round its front (henna-red tips)
   celOval(c, cx + side * 38 * s, gy, 46 * s, 40 * s, sk.col, { w: 5, shade: [sk.sh, 0, 6] });
+  if (o.hold) o.hold(c, cx, gy);   // something else in the grip (a ladle): drawn between the palm and the fingers
   if (o.cup === false) {   // let go: the fingers curled up loose
     for (let i = 0; i < 4; i++) celOval(c, cx + side * (14 - i * 2) * s, gy - 24 * s + i * 16 * s, 16 * s, 10 * s, sk.col, { w: 3.6, shade: [sk.sh, 0, 3] });
     return {};
   }
-  const A = celKulhad(c, x, y, cupS, { milk: o.milk ?? 1 });
+  const A = o.hold ? {} : celKulhad(c, x, y, cupS, { milk: o.milk ?? 1 });
   for (let i = 0; i < 4; i++) {
     const fy = gy - 26 * s + i * 17 * s, a = [cx + side * 44 * s, fy], b = [cx - side * (14 - i * 4) * s, fy + 4 * s];
     celShape(c, celTube([a, b], [17 * s, 15 * s]), sk.col, { dense: true, w: 3.6, shade: [sk.sh, 0, 3] });
@@ -2008,4 +2017,90 @@ function celRoti(c, x, y, r, o = {}) {
   } });
   celButter(c, -r * .12, -r * .1, r * .38, CEL_KANHA, 3);
   c.restore();
+}
+
+// ---------- #17 the lauki: a whole lauki, its slices, a katori of lauki sabzi, a cooked piece ----------
+// a whole lauki (bottle gourd, ghiya) standing on its fat end, its base's middle at (x, y), h tall (a kid is ~420 px at
+// s = .75: a 560 lauki towers over one), o.rot leaning it about the base: long, smooth, pale green, a little club-shaped
+// (fatter at the bottom), fine pale speckles and faint streaks along it, a short stalk with a curly tendril on top, a dry
+// flower nub underneath. Returns { top, mid } in screen px
+const CEL_LAUKI = { col: '#C3E08F', sh: '#97C162', lt: '#E2F2BC', speck: 'rgba(244,252,226,.7)', streak: 'rgba(150,190,100,.4)', stalk: '#6E8A34', stalkSh: '#4E6624', nub: '#C9B270',
+  flesh: '#F3F6DA', fleshSh: '#DDE7B4', ring: '#C9DC92', seed: '#E9DDB0', cooked: '#DCEAAE', cookedSh: '#B9CF7E', cookedLt: '#F2F8D6', gravy: '#D2B84E', gravySh: '#B3972E', jeera: '#6B4A26', dhania: '#3F9A3A' };
+function celLauki(c, x, y, h, o = {}) {
+  const L = CEL_LAUKI, A = {}, at = (px, py) => { const p = c.getTransform().transformPoint(new DOMPoint(px, py)); return [p.x, p.y]; };
+  c.save(); c.translate(x, y); c.rotate(o.rot || 0);
+  const w0 = h * .36, w1 = h * .19, P = [[0, -w0 * .5], [h * .02, -h * .3], [-h * .015, -h * .6], [h * .02, -h + w1 * .5]];
+  celShape(c, celTube(P, [w0, w0 * 1.02, w0 * .9, w0 * .66, w1 * 1.05, w1]), L.col, { dense: true, w: 5, shade: [L.sh, h * .028, 0], lt: [L.lt, -h * .02, 0], over: q => {
+    // faint streaks along its length, then the fine pale speckle all over
+    q.strokeStyle = L.streak; q.lineWidth = 3;
+    for (const f of [-.6, -.2, .25, .62]) { q.beginPath(); q.moveTo(f * w0 * .5, -w0 * .4); q.bezierCurveTo(f * w0 * .5 + h * .02, -h * .35, f * w1 * .5 - h * .01, -h * .65, f * w1 * .5, -h + w1 * .6); q.stroke(); }
+    for (let i = 0; i < 70; i++) {
+      const u = hash(i * 7.1 + 3), v = hash(i * 3.3 + 9) - .5, yy = -h * (.06 + .88 * u), ww = lerp(w0, w1, u) * .5;
+      ellipse(q, v * ww * 1.8, yy, 2 + hash(i) * 2.5, 3 + hash(i + 1) * 3, L.speck);
+    }
+    ellipse(q, -w0 * .22, -h * .3, w0 * .08, h * .16, 'rgba(255,255,255,.35)', .03);   // a long shine
+  } });
+  celOval(c, 0, -3, 9, 5, L.nub, { w: 3 });
+  // the stalk on top: a short thick stub, a little curl of tendril
+  const tp = [h * .015, -h + w1 * .02];
+  celShape(c, celTube([[tp[0], tp[1] + 10], [tp[0] + 4, tp[1] - 22], [tp[0] + 14, tp[1] - 40]], [26, 20, 16]), L.stalk, { dense: true, w: 4, shade: [L.stalkSh, 4, 0] });
+  celLine(c, [[tp[0] + 12, tp[1] - 34], [tp[0] + 40, tp[1] - 50], [tp[0] + 52, tp[1] - 36], [tp[0] + 40, tp[1] - 28], [tp[0] + 36, tp[1] - 40]], 4, { col: L.stalkSh, taper: .4 });
+  A.top = at(tp[0], tp[1] - 30); A.mid = at(0, -h * .5);
+  c.restore();
+  return A;
+}
+// a round slice of lauki lying on the ground a little tilted toward us, (x, y) its middle, r its radius: the creamy flesh,
+// a thin green skin, a paler ring and a cross of seeds in the middle
+function celLaukiSlice(c, x, y, r, o = {}) {
+  const L = CEL_LAUKI;
+  c.save(); c.translate(x, y); c.rotate(o.rot || 0);
+  celOval(c, 0, r * .16, r, r * .55, L.sh, { w: 4 });   // its edge (the skin side)
+  celOval(c, 0, 0, r, r * .55, L.flesh, { w: 4, shade: [L.fleshSh, 0, 3], over: q => {
+    q.strokeStyle = L.ring; q.lineWidth = 3; q.beginPath(); q.ellipse(0, 0, r * .6, r * .32, 0, 0, TAU); q.stroke();
+    for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; ellipse(q, Math.cos(a) * r * .34, Math.sin(a) * r * .18, r * .07, r * .03, L.seed, a); }
+  } });
+  c.restore();
+}
+// one piece of cooked lauki: a soft rounded cube, pale and a little see-through, its green skin along one edge, a gloss;
+// (x, y) its middle, r its half-size
+function celLaukiBit(c, x, y, r, rot = 0, o = {}) {
+  const L = CEL_LAUKI;
+  c.save(); c.translate(x, y); c.rotate(rot);
+  celShape(c, [[-r, -r * .8], [-r * .2, -r * 1.02], [r * .9, -r * .86], [r * 1.02, 0], [r * .86, r * .9], [0, r * 1.02], [-r * .94, r * .84], [-r * 1.04, 0]], L.cooked, { n: 3, w: o.w ?? 3.6, shade: [L.cookedSh, r * .12, r * .16], over: q => {
+    q.fillStyle = L.sh; q.beginPath(); q.moveTo(-r * 1.1, -r * .8); q.lineTo(r * 1.1, -r * .9); q.lineTo(r * 1.1, -r * .56); q.lineTo(-r * 1.1, -r * .48); q.fill();   // the skin
+    ellipse(q, -r * .3, -r * .1, r * .28, r * .14, 'rgba(255,255,255,.75)', -.4);
+  } });
+  c.restore();
+}
+// a brass katori of lauki sabzi, its rim's middle at (x, y), about 240 px across at s = 1, seen a little from above:
+// o.fill 0..1 (heaped full .. scraped empty, a smear of haldi), o.rot (tipped about the rim's middle), o.gone [i...] pieces
+// taken out (by index), o.seed. Returns { rim, l, r (the rim's ends), heap (the top of the heap) } in screen px
+function celKatori(c, x, y, s = 1, o = {}) {
+  const L = CEL_LAUKI, A = {}, at = (px, py) => { const p = c.getTransform().transformPoint(new DOMPoint(px, py)); return [p.x, p.y]; };
+  const fill = clamp(o.fill ?? 1), gone = o.gone || [];
+  c.save(); c.translate(x, y); c.rotate(o.rot || 0); c.scale(s, s);
+  // the body: a round-bottomed brass bowl, a foot ring
+  celOval(c, 0, 78, 46, 10, '#B9822A', { w: 4 });
+  celShape(c, [[-122, 0], [-116, 34], [-90, 64], [-46, 80], [0, 84], [46, 80], [90, 64], [116, 34], [122, 0]], '#E9B545', { n: 4, w: 5, shade: ['#B9822A', 10, 10], lt: ['#FFE08A', -6, -4], over: q => {
+    ellipse(q, -64, 34, 26, 9, 'rgba(255,250,220,.75)', -.35);
+  } });
+  // the rim and the inside
+  celOval(c, 0, 0, 122, 30, '#F2C25A', { w: 5 });
+  celOval(c, 0, 2, 108, 23, '#B98A2C', { w: 3, ink: false });
+  if (fill > .02) {
+    // the gravy (haldi yellow), jeera, then the pieces heaped up, the back ones first, a sprig of dhania on top
+    celOval(c, 0, 2, 104 * Math.min(1, .6 + fill * .4), 21, L.gravy, { w: 3, shade: [L.gravySh, 0, 5] });
+    const N = [[-62, -4, .95], [-20, -8, 1], [24, -6, .95], [66, -2, .9], [-40, 10, 1.05], [4, 8, 1.1], [48, 12, 1], [-14, -26, 1], [30, -28, .95], [8, -44, .9]];
+    const keep = Math.round(fill * N.length);
+    N.forEach(([px, py, k], i) => { if (i >= keep || gone.includes(i)) return; celLaukiBit(c, px, py, 22 * k, (hash(i * 5.3 + (o.seed || 0)) - .5) * .9); });
+    for (let i = 0; i < 9; i++) ellipse(c, (hash(i * 2.7) - .5) * 170, (hash(i * 4.1) - .5) * 26 + 6 - fill * 6, 4, 2, L.jeera, hash(i) * 3);
+    if (fill > .6 && !gone.includes(9)) for (const [px, py, a] of [[-6, -62, -.5], [12, -60, .4], [3, -70, 0]]) ellipse(c, px, py, 10, 6, L.dhania, a);
+    A.heap = at(0, -44 * fill);
+  } else {
+    ellipse(c, -20, 6, 52, 9, 'rgba(210,184,78,.7)', .05); ellipse(c, 40, 4, 16, 5, 'rgba(210,184,78,.6)');   // scraped clean: a smear
+    A.heap = at(0, 0);
+  }
+  A.rim = at(0, 0); A.l = at(-122, 0); A.r = at(122, 0);
+  c.restore();
+  return A;
 }
