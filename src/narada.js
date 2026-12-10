@@ -15,7 +15,7 @@
 //   sit: 1 crosses his legs in meditation (a lap -3.6..0, out to ±6.2); everything above the waist drops by 8.6u
 //
 // Options (all optional):
-//   pose:   walk (phase), dx, dy (u), sq, rot, flip, hx (-1..1 head turn), htilt, lean (u), bow 0..1, sit (1: lotus
+//   pose:   walk (phase; walkK scales the foot lift: 2–3 for a run), dx, dy (u), sq, rot, flip, hx (-1..1 head turn), htilt, lean (u), bow 0..1, sit (1: lotus
 //           pose), puff 0..1 (pride: the chest swells, the chin goes up), cloud 0..1 (stands on a little cloud)
 //   arms:   handL / handR = [x, y] in u (default: the left hand on the veena's neck, the right hanging), bendL / bendR,
 //           pray 0..1 (palms joined), mudra 0..1 (sitting: hands on the knees in chin mudra), strum 0..1 (the right hand
@@ -145,7 +145,7 @@ function narada(x, y, u, o = {}) {
     // ---- legs under the knee-length dhoti, bare feet
     rs('legs');
     for (const s of [-1, 1]) {
-      const l = wk == null ? 0 : Math.max(0, Math.sin((wk + (s < 0 ? 0 : .5)) * TAU)) * .8, cx = s * 1.3;
+      const l = wk == null ? 0 : Math.max(0, Math.sin((wk + (s < 0 ? 0 : .5)) * TAU)) * .8 * (o.walkK ?? 1), cx = s * 1.3;
       paint(P([[cx - .8, -5.8], [cx + .8, -5.8], [cx + .75, -.75 - l], [cx - .75, -.75 - l]]), { wash: col, fill: dk, fillOp: 50, tex: .5, ink: INK, sw: sw * .85 });
       paint(ellPts((cx + s * .15) * u, (-.5 - l) * u, 1.1 * u, .52 * u, 16, J), { wash: col, fill: dk, fillOp: 40, tex: .5, ink: INK, sw: sw * .8 });
     }

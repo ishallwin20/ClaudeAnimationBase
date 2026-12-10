@@ -16,6 +16,8 @@
 //   face:   eyes, mouth, lookX / lookY, squint, blush, seed, tint + tintK. 'normal' / 'look' / 'wide' are his own glossy
 //           eyes with brows; every other kind is Clawd's.
 //   head:   head(u, sw) (a hook in head space, drawn over the face: goggles, a headset, a bandage)
+//   body:   chest(u, sw) (a hook in body space, over the torso and under the necklace and arms: a deerskin, a sacred
+//           thread), sash (false: no red sash)
 //   extras: emote + emoteK + emoteAge, featherWob, boilKey, noShadow
 //   others: pal (overrides KAR: skin, skinDk, skinLt, hair, teal / tealDk / tealLt (the dhoti), sash, gold, gem, dot …)
 //           draws other children on his rig (Surya's children in the Shani reels); feather: false, topknot: false,
@@ -123,7 +125,8 @@ function kartikeya(x, y, u, o = {}) {
   paint(ellPts(-.8 * u, -8.3 * u, 1.3 * u, .8 * u, 14, J * 2, -.3), { fill: lt, fillOp: 130, bleed: .2, tex: .8, border: .8, ink: null });
   paint(chest, { ink: INK, sw });
   paint(rrPts(-2.5 * u, -6.65 * u, 5 * u, .75 * u, .3 * u, J), { wash: C.gold, fill: C.goldDk, fillOp: 60, tex: .5, ink: INK, sw: sw * .7 });   // waistband
-  paint(ribbon(P([[-2.1, -9.4], [-.6, -8.3], [.9, -7.2], [2.3, -6.4]]), .75 * u, .65 * u), { wash: C.sash, fill: C.sashDk, fillOp: 60, tex: .5, ink: INK, sw: sw * .6 });
+  if (o.sash !== false) paint(ribbon(P([[-2.1, -9.4], [-.6, -8.3], [.9, -7.2], [2.3, -6.4]]), .75 * u, .65 * u), { wash: C.sash, fill: C.sashDk, fillOp: 60, tex: .5, ink: INK, sw: sw * .6 });
+  if (o.chest) { rs('chesthook'); o.chest(u, sw); }   // body space, over the torso and under the necklace and arms
   inkLine(P([[-1.6, -9.35], [0, -8.55], [1.6, -9.35]]), sw * 1.4, C.gold, 'ink', .6);   // necklace
   paint(ellPts(0, -8.45 * u, .28 * u, .28 * u, 8), { wash: C.sash, ink: INK, sw: sw * .4 });
 

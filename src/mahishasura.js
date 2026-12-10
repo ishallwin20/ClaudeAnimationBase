@@ -12,7 +12,7 @@
 // (±3.3, -14.4) · head centre (0, -18.6) · eyes (±1.15, -19.0) · nose ring (0, -17.45) · mouth (0, -16.55) · horn tips
 // (±5.5, -23.4), as drawn: the head is scaled 1.15× about the neck (0, -15.6) (MHS_HY() converts)
 // Options (all optional):
-//   pose:   dx, dy (u), sq, rot, flip, lean (u), hx (-1..1 head turn), htilt, nod (u), walk (phase), upper (true: draw
+//   pose:   dx, dy (u), sq, rot, flip, lean (u), hx (-1..1 head turn), htilt, nod (u), walk (phase; walkK scales the foot lift), upper (true: draw
 //           only from the belt up, for emerging out of the buffalo), shake (0..1: trembling)
 //   arms:   handL / handR = [x, y] in u (2-bone arms), bendL / bendR, sword (default true, in handR) + swordA, shield
 //           (default true, on handL), fistL / fistR (default true), armL(u, sw) / armR(u, sw) (hooks at the hands)
@@ -100,7 +100,7 @@ function mahishasura(x, y, u, o = {}) {
     // ---- legs and feet, the dhoti
     rs('legs');
     for (const s of [-1, 1]) {
-      const l = wk == null ? 0 : Math.max(0, Math.sin((wk + (s < 0 ? 0 : .5)) * TAU)) * .7;
+      const l = wk == null ? 0 : Math.max(0, Math.sin((wk + (s < 0 ? 0 : .5)) * TAU)) * .7 * (o.walkK ?? 1);
       paint(P([[s * .6, -4.2], [s * 2.6, -4.2], [s * 2.5 + s * l * .2, -1.0 - l], [s * .9, -1.0 - l]]), { wash: col, fill: dk, fillOp: 40, tex: .4, ink: INK, sw: sw * .8, curv: .3 });
       paint(ellPts((s * 1.9) * u, (-.5 - l) * u, 1.35 * u, .6 * u, 14, J), { wash: col, ink: INK, sw: sw * .8 });
       for (const k of [.9, 1.5, 2.1]) inkLine(P([[s * k, -.15 - l], [s * k, -.4 - l]]), sw * .45, dk, 'inkfine', 0);
