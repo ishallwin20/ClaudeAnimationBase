@@ -75,9 +75,11 @@ Branch `ad/<n>-books123-chalisa-<k>-<slug>` off `main`. Per part:
 
 ## Status
 
+Owner, 11 Dec 2026: Painted OG style (no VO, SFX only); post all 4 by 12 Dec (2 a day); I pick the lines (ad 90's comments not used). Part 1 swapped Vidyavan (ad 138) and Sankar suvan (Hanuman Part 1) for Bajrangi, and dropped Prabhu charitra for time. The quiz kit (quizCard, quizAsk, countdown, tally, cdPill) is in Part 1's chalisa1_props.js: load it from that branch for Parts 2–4.
+
 | Part | Ad | Branch | Built | Result |
 |---|---|---|---|---|
-| 1 Who he is | | | | |
+| 1 Who he is | 139 | `ad/139-books-chalisa-1-who-he-is` | 11 Dec 2026, 88.4 s: Mukur, Phal chaari, Buddhiheen, Atulit, Bajrangi, Kaanan; a diya per line; ghat + Tulsidas | |
 | 2 What he did | | | | |
 | 3 What he guards | | | | |
 | 4 What it gives you | | | | |
