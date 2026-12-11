@@ -27,6 +27,7 @@ const PIL = JL.map(s => pillar3(I3.scene, I3.at(s.lon, s.lat), { h: 70, r: 2.2, 
 // the line under the Himalaya, Kedarnath → Kathmandu (along the range: a gentle arc north of the straight line)
 const ROUTE = (() => { const a = [JL[4].lon, JL[4].lat], b = NEP, pts = []; for (let i = 0; i <= 80; i++) { const u = i / 80, lon = lerp(a[0], b[0], u), lat = lerp(a[1], b[1], u) + Math.sin(u * Math.PI) * .45; pts.push(I3.at(lon, lat, .6)); } return line3(I3.scene, pts, { col: '#FFD27A', add: true, core: .8 }); })();
 const GUPT = [79.0786, 30.5232];   // Guptkashi
+const BUILD_PLANE = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);   // keeps what lies below its height
 
 // ---------- the lens, the cameras ----------
 const G_GOLD = { sh: '#24405A', hi: '#FFB070', split: .16, contrast: 1.16 }, G_DAWN = { sh: '#2A3A5A', hi: '#FFD0A0', split: .12, contrast: 1.12 };
@@ -276,14 +277,18 @@ SHOTS.push({ a: TL.PANCH, b: TL.BUILT, xf: .3, draw(c, u, t) {
 // ================= 14 · tradition: the Pandavas built the first temple here (it rises course by course over the rock) =================
 SHOTS.push({ a: TL.BUILT, b: TL.REAL, xf: .3, draw(c, u, t) {
   reset(); const ex = KW.mood('golden', { t, ancient: true, hump: true, humpGlow: .4, sunDir: [-.75, .26, .45], snow: .1, center: [0, 0, 0], shadow: 120, fog: .00008, envK: .5, sun: 3.4 });
-  const b = easeOut(R_(t, TL.BUILT + .3, TL.FIRSTW + .8)), T = KW.temple; T.visible = true; T.scale.set(1, Math.max(.02, b), 1);
+  const b = easeOut(R_(t, TL.BUILT + .3, TL.FIRSTW + .8)), T = KW.temple; T.visible = true;
+  // the temple built up course by course: a level plane rising through it clips what is not yet laid (no squashing,
+  // so its light and shadows hold still)
+  const top = new THREE.Box3().setFromObject(T).max.y + .5, lay = lerp(-.3, top, b); BUILD_PLANE.constant = lay; GL3.localClippingEnabled = true;
+  T.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.clippingPlanes = [BUILD_PLANE]; m.clipShadows = true; }); });
   const a = lerp(.5, .3, clamp(u / 3.6)), R0 = 82;
   render3(c, KW.scene, cam({ pos: above([Math.sin(a) * R0, 18, Math.cos(a) * R0], 3), at: [0, 10, -4], fov: 46 }), { exposure: ex * .95, fx: lens(R0, G_GOLD, { ap: .5, bloom: .08 }) });
-  T.scale.set(1, 1, 1);
+  T.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.clippingPlanes = null; }); }); GL3.localClippingEnabled = false;
   // dust where the stones settle
-  if (b > 0 && b < 1) { const [x, y] = toScreen3([0, 19 * b, -4]); c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 10; i++) { const r = lcg(i + 3); glow(c, x + (r() - .5) * 360, y + (r() - .5) * 40, 60 + r() * 50, '#FFD8A0', .12); } c.restore(); }
+  { const da = Math.sin(Math.PI * b); if (da > .01) { const [x, y] = toScreen3([0, Math.min(lay, top - 3), -4]); c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 10; i++) { const r = lcg(i + 3); glow(c, x + (r() - .5) * 360, y + (r() - .5) * 40, 60 + r() * 50, '#FFD8A0', .12 * da); } c.restore(); } }
   for (let i = 0; i < 5; i++) pandava(c, 110 + i * 64, 1180 - (i % 2) * 12, .2, { i, flip: true, prop: false, lt: { ...LT.sil, edge: { col: '#FFB070', w: 2, a: .8 } } });
-  if (t > TL.FIRSTW - .1) jTag(c, t, TL.FIRSTW - .1, TL.REAL + .1, 'THE FIRST TEMPLE', 540, 620, { align: 'center', size: 32, col: JCOL.gold });
+  if (t > TL.FIRSTW - .1) jTag(c, t, TL.FIRSTW - .1, TL.REAL + .1, 'THE FIRST TEMPLE', 540, 530, { align: 'center', size: 32, col: JCOL.gold });
   capBand(c); TRAD(c, t, TL.BUILT, 1e9);
 } });
 // ================= the real temple, in 1882… and today (photographs) =================
