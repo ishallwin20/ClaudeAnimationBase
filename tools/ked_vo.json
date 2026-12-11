@@ -1,0 +1,222 @@
+{
+ "name": "ked",
+ "defaults": {
+  "speaker": "girish_en_devotional",
+  "lang": "en-IN",
+  "pace": 1.2
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "t": 0.15,
+   "size": 58,
+   "hold": 0.1,
+   "caps": [
+    "*SHIVA* ran away… | from the *PANDAVAS.*",
+    "They grabbed his *TAIL*… | and his *HEAD* came out in *NEPAL.*"
+   ],
+   "tts": "Shiva ran away... from the Pandavas. They grabbed his tail... and his head came out in Nepal."
+  },
+  {
+   "id": "ident",
+   "gap": 0.3,
+   "hold": 0.3,
+   "caps": [
+    "What stayed behind… | is *KEDARNATH.*"
+   ],
+   "tts": "What stayed behind... is Kedarnath."
+  },
+  {
+   "id": "saw",
+   "gap": 0.45,
+   "hold": 0.25,
+   "caps": [
+    "When Shiva *SAW* the Pandavas coming… | he took the form of a *BUFFALO*…",
+    "and *RAN.*"
+   ],
+   "tts": "When Shiva saw the Pandavas coming... he took the form of a buffalo... and ran."
+  },
+  {
+   "id": "caught",
+   "gap": 0.35,
+   "hold": 0.25,
+   "caps": [
+    "They *CAUGHT* him. | He stood, his head bent *DOWN*…",
+    "They held his *TAIL* | and begged him, again and *AGAIN.*"
+   ],
+   "tts": "They caught him. He stood, his head bent down... They held his tail, and begged him, again and again."
+  },
+  {
+   "id": "nepal",
+   "gap": 0.3,
+   "hold": 0.3,
+   "caps": [
+    "His head went far away… | to *NEPAL.*",
+    "What stayed here, | he asked them to *WORSHIP.*"
+   ],
+   "tts": "His head went far away... to Nepal. What stayed here, he asked them to worship."
+  },
+  {
+   "id": "bull",
+   "gap": 0.45,
+   "hold": 0.1,
+   "caps": [
+    "Most of us were told | it was a *BULL.*"
+   ],
+   "tts": "Most of us were told it was a bull."
+  },
+  {
+   "id": "buff",
+   "gap": 0.2,
+   "hold": 0.5,
+   "caps": [
+    "The Shiva Purana | says a *BUFFALO.*"
+   ],
+   "tts": "The Shiva Purana says... a buffalo."
+  },
+  {
+   "id": "why",
+   "gap": 0.4,
+   "hold": 0.25,
+   "caps": [
+    "Later tellings say they came for *FORGIVENESS*… | after *KURUKSHETRA.*"
+   ],
+   "tts": "Later tellings say they came for forgiveness... after Kurukshetra."
+  },
+  {
+   "id": "panch",
+   "gap": 0.3,
+   "hold": 0.6,
+   "caps": [
+    "And the rest of him rose | on *FOUR* more mountains:",
+    "the *PANCH KEDAR.*"
+   ],
+   "tts": "And the rest of him rose on four more mountains: the Panch Kedar."
+  },
+  {
+   "id": "nara",
+   "gap": 0.5,
+   "hold": 0.3,
+   "caps": [
+    "But Shiva was here *LONG* before. | Two sages, *NARA* and *NARAYANA*…",
+    "worshipped a Shivling of *CLAY*. | Shiva came to it *EVERY DAY.*"
+   ],
+   "tts": "But Shiva was here long before. Two sages, Nara and Narayana... worshipped a Shivling of clay. Shiva came to it every day."
+  },
+  {
+   "id": "boon",
+   "gap": 0.3,
+   "hold": 0.3,
+   "caps": [
+    "Offered a boon, | they asked nothing for *THEMSELVES*:",
+    "“*STAY HERE*, in your own form, | for your *DEVOTEES.*”"
+   ],
+   "tts": "Offered a boon, they asked nothing for themselves. Stay here, in your own form, for your devotees."
+  },
+  {
+   "id": "stayed",
+   "gap": 0.25,
+   "hold": 0.5,
+   "pace": 1.08,
+   "caps": [
+    "And he stayed… | as *KEDARESHWARA.*"
+   ],
+   "tts": "And he stayed... as Kedareshwara."
+  },
+  {
+   "id": "today",
+   "gap": 0.5,
+   "hold": 0.2,
+   "caps": [
+    "Today it stands almost *12,000 FEET* up… | *17 KM* from the nearest road."
+   ],
+   "tts": "Today it stands almost twelve thousand feet up... seventeen kilometres from the nearest road."
+  },
+  {
+   "id": "snow",
+   "gap": 0.3,
+   "hold": 0.3,
+   "caps": [
+    "For *SIX MONTHS*, snow buries it. | The doors *CLOSE*…",
+    "and Shiva is carried down | to *UKHIMATH.*"
+   ],
+   "tts": "For six months, snow buries it. The doors close... and Shiva is carried down, to Ukhimath."
+  },
+  {
+   "id": "real",
+   "gap": 0.35,
+   "hold": 0.6,
+   "caps": [
+    "The *REAL* temple, in *1882*… | and today."
+   ],
+   "tts": "The real temple, in eighteen eighty two... and today."
+  },
+  {
+   "id": "shankara",
+   "gap": 0.35,
+   "hold": 0.3,
+   "caps": [
+    "Tradition says *ADI SHANKARACHARYA* | revived this temple…",
+    "and took *SAMADHI* | right behind it."
+   ],
+   "tts": "Tradition says Adi Shankaracharya revived this temple... and took samadhi, right behind it."
+  },
+  {
+   "id": "gov1",
+   "gap": 0.5,
+   "hold": 0.25,
+   "caps": [
+    "In *2019*, the state put Kedarnath | and dozens of temples under *ONE* board…",
+    "chaired by the *CHIEF MINISTER.*"
+   ],
+   "tts": "In twenty nineteen, the state put Kedarnath, and dozens of temples, under one board... chaired by the Chief Minister."
+  },
+  {
+   "id": "gov2",
+   "gap": 0.3,
+   "hold": 0.3,
+   "caps": [
+    "The High Court *UPHELD* it. | The priests *PROTESTED*…",
+    "one wrote a letter | in his own *BLOOD.*"
+   ],
+   "tts": "The High Court upheld it. The priests protested... one wrote a letter, in his own blood."
+  },
+  {
+   "id": "gov3",
+   "gap": 0.25,
+   "hold": 0.4,
+   "caps": [
+    "In *2021*… | the state *WITHDREW* it."
+   ],
+   "tts": "In twenty twenty one... the state withdrew it."
+  },
+  {
+   "id": "tease",
+   "gap": 0.5,
+   "hold": 0.3,
+   "caps": [
+    "And in *2013*, a flood tore through | the town around it…",
+    "but one *ROCK* | stopped behind the temple."
+   ],
+   "tts": "And in twenty thirteen, a flood tore through the town around it... but one rock... stopped behind the temple."
+  },
+  {
+   "id": "ask",
+   "gap": 0.45,
+   "hold": 0.4,
+   "caps": [
+    "*BULL* or *BUFFALO*: | which did *YOU* grow up hearing?"
+   ],
+   "tts": "Bull, or buffalo: which did you grow up hearing?"
+  },
+  {
+   "id": "next",
+   "gap": 0.3,
+   "hold": 0.2,
+   "caps": [
+    "Next: *KEDARNATH*, Part 2."
+   ],
+   "tts": "Next: Kedarnath, part two."
+  }
+ ]
+}

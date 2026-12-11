@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>12 Jyotirlingas: Episode 7, Kedarnath I cover</title>
+<!-- Ad 141, 12 JYOTIRLINGAS Episode 7: Kedarnath I cover (studio.html + src/scenes/ked_cover.js). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Space+Mono:wght@400;700&family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700;900&family=Marcellus&family=Poppins:wght@500;700&family=Tiro+Devanagari+Sanskrit&display=block">
+<style>
+  html, body { margin: 0; background: #1b1820; color: #eee; font: 13px system-ui, sans-serif; }
+  main { padding: 12px; display: grid; gap: 8px; }
+  #out { width: auto; max-width: min(100%, 1280px); max-height: 85vh; height: auto; background: #000; }
+  .bar { display: flex; gap: 10px; align-items: center; max-width: 1280px; }
+  #scrub { flex: 1; }
+  #tt { font-variant-numeric: tabular-nums; min-width: 190px; }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="out" width="1080" height="1920"></canvas>
+  <div class="bar"><input id="scrub" type="range" min="0" max="41" step="0.0417" value="0"><span id="tt">loading…</span></div>
+</main>
+<script src="src/config.js"></script>
+<!-- engine -->
+<script src="src/cine.js"></script>
+<script src="src/vendor/three.min.js"></script>
+<script src="src/cine3d.js"></script>
+<script src="src/vendor/pako_inflate.min.js"></script>
+<script src="src/cine3d_fx.js"></script>
+<script src="src/data/hdri_evening.js"></script>
+<script src="src/data/hdri_night2.js"></script>
+<script src="src/data/hdri_dawn.js"></script>
+<script src="src/data/hdri_day.js"></script>
+<script src="src/cine3d_kailash.js"></script>
+<script src="src/data/india_dem.js"></script>
+<script src="src/data/india_geo.js"></script>
+<script src="src/cine3d_india.js"></script>
+<script src="src/data/kedar_dem.js"></script>
+<script src="src/data/kedt_dem.js"></script>
+<script src="src/cine_sets.js"></script>
+<script src="src/cine_shiva.js"></script>
+<script src="src/cine_cast.js"></script>
+<script src="src/cine_surya.js"></script>
+<script src="src/cine_yama.js"></script>
+<script src="src/cine_mbh.js"></script>
+<script src="src/cine_kids.js"></script>
+<script src="src/scenes/rk_images.js"></script>
+<!-- the reel -->
+<script src="src/jyoti_kit.js"></script>
+<script src="src/scenes/ked_vo.js"></script>
+<script src="src/scenes/ked_tl.js"></script>
+<script src="src/scenes/ked_sets.js"></script>
+<script src="src/scenes/ked_props.js"></script>
+<script src="src/scenes/ked.js"></script>
+<script src="src/scenes/ked_cover.js"></script>
+</body>
+</html>
