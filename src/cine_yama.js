@@ -133,7 +133,9 @@ function buffaloSide(c, o = {}) {
   c.save(); c.translate(0, bob);
   // the far horn, a little higher and behind
   const HORN = 'M 394 -316 C 370 -390 300 -446 226 -460 C 194 -466 168 -488 162 -526 C 146 -494 154 -452 196 -430 C 262 -404 332 -352 366 -270 Z';
-  c.save(); c.translate(-34, -22); fillPath(c, HORN, one || BUF.hornSh); c.restore();
+  // o.hornK scales the horns about their root (a bigger sweep reads as a buffalo at a glance, in silhouette)
+  const hk = o.hornK ?? 1, horn = (f) => { c.save(); c.translate(380, -300); c.scale(hk, hk); c.translate(-380, 300); f(); c.restore(); };
+  horn(() => { c.save(); c.translate(-34, -22); fillPath(c, HORN, one || BUF.hornSh); c.restore(); });
   // the barrel: a hump at the withers, a straight back to the rump, a deep belly
   const BODY = 'M 300 -330 C 272 -400 214 -440 140 -438 C 40 -436 -100 -410 -240 -400 C -310 -394 -344 -350 -346 -290 C -348 -236 -320 -192 -280 -176 C -200 -150 -60 -128 80 -136 C 190 -142 264 -170 296 -220 Z';
   fillPath(c, BODY, C('body'));
@@ -147,8 +149,8 @@ function buffaloSide(c, o = {}) {
   // the ear, sticking out sideways under the horn
   fillPath(c, 'M 372 -286 C 350 -282 318 -268 300 -252 C 322 -246 352 -256 374 -272 Z', C('body'));
   // the near horn
-  fillPath(c, HORN, one || BUF.horn);
-  if (!one) { strokePath(c, 'M 386 -312 C 360 -380 296 -432 226 -448', rgba(BUF.hornSh, .9), 5); for (let i = 0; i < 5; i++) strokePath(c, `M ${356 - i * 34} ${-362 - i * 16} l -10 20`, rgba(BUF.hornSh, .7), 2.5); }
+  horn(() => { fillPath(c, HORN, one || BUF.horn);
+    if (!one) { strokePath(c, 'M 386 -312 C 360 -380 296 -432 226 -448', rgba(BUF.hornSh, .9), 5); for (let i = 0; i < 5; i++) strokePath(c, `M ${356 - i * 34} ${-362 - i * 16} l -10 20`, rgba(BUF.hornSh, .7), 2.5); } });
   ellipse(c, 404, -262, 7, 5, one ? '#000' : '#0A0608');
   if (o.eye) { glow(c, 404, -262, 28, '#FF2A10', .85 * o.eye); ellipse(c, 404, -262, 5, 4, rgba('#FF6A40', o.eye)); }
   if (o.bell !== false) {
