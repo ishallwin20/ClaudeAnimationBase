@@ -27,6 +27,37 @@
    "tts": "What stayed behind... is Kedarnath."
   },
   {
+   "id": "war",
+   "gap": 0.45,
+   "hold": 0.3,
+   "caps": [
+    "The war was *OVER*. The Pandavas had *WON*… | but they had killed their own *FAMILY.*",
+    "So they went looking for *SHIVA*… | to be *FORGIVEN.*"
+   ],
+   "tts": "The war was over. The Pandavas had won... but they had killed their own family. So they went looking for Shiva... to be forgiven.",
+   "size": 46
+  },
+  {
+   "id": "kashi",
+   "gap": 0.35,
+   "hold": 0.3,
+   "caps": [
+    "They looked for him in *KASHI*. | But Shiva did not want to be *FOUND.*",
+    "He hid in the Himalaya, at a place | still called *GUPTKASHI*: the *HIDDEN* Kashi."
+   ],
+   "tts": "They looked for him in Kashi. But Shiva did not want to be found. He hid in the Himalaya, at a place still called Guptkashi... the hidden Kashi."
+  },
+  {
+   "id": "bhima",
+   "gap": 0.35,
+   "hold": 0.3,
+   "caps": [
+    "*BHIMA* stood with one foot on each of | *TWO MOUNTAINS*… and searched the valley."
+   ],
+   "tts": "Bhima stood with one foot on each of two mountains... and searched the valley.",
+   "size": 46
+  },
+  {
    "id": "saw",
    "gap": 0.45,
    "hold": 0.25,
@@ -47,6 +78,15 @@
    "tts": "They caught him. He stood, his head bent down... They held his tail, and begged him, again and again."
   },
   {
+   "id": "bhakta",
+   "gap": 0.35,
+   "hold": 0.4,
+   "caps": [
+    "He stayed in that form, as *BHAKTAVATSALA*: | the one who *LOVES* his devotees."
+   ],
+   "tts": "He stayed in that form, as Bhakta-vatsala... the one who loves his devotees."
+  },
+  {
    "id": "nepal",
    "gap": 0.3,
    "hold": 0.3,
@@ -55,6 +95,16 @@
     "What stayed here, | he asked them to *WORSHIP.*"
    ],
    "tts": "His head went far away... to Nepal. What stayed here, he asked them to worship."
+  },
+  {
+   "id": "joy",
+   "gap": 0.35,
+   "hold": 0.3,
+   "caps": [
+    "They worshipped him… | and went away with *JOY*,",
+    "free of all their *SORROWS.*"
+   ],
+   "tts": "They worshipped him... and went away with joy, free of all their sorrows."
   },
   {
    "id": "bull",
@@ -75,72 +125,23 @@
    "tts": "The Shiva Purana says... a buffalo."
   },
   {
-   "id": "why",
-   "gap": 0.4,
-   "hold": 0.25,
-   "caps": [
-    "Later tellings say they came for *FORGIVENESS*… | after *KURUKSHETRA.*"
-   ],
-   "tts": "Later tellings say they came for forgiveness... after Kurukshetra."
-  },
-  {
    "id": "panch",
-   "gap": 0.3,
+   "gap": 0.4,
    "hold": 0.6,
    "caps": [
-    "And the rest of him rose | on *FOUR* more mountains:",
+    "Later tellings add: the rest of him rose | on *FOUR* more mountains:",
     "the *PANCH KEDAR.*"
    ],
-   "tts": "And the rest of him rose on four more mountains: the Panch Kedar."
+   "tts": "Later tellings add... the rest of him rose on four more mountains: the Panch Kedar."
   },
   {
-   "id": "nara",
-   "gap": 0.5,
+   "id": "built",
+   "gap": 0.35,
    "hold": 0.3,
    "caps": [
-    "But Shiva was here *LONG* before. | Two sages, *NARA* and *NARAYANA*…",
-    "worshipped a Shivling of *CLAY*. | Shiva came to it *EVERY DAY.*"
+    "And tradition says the *PANDAVAS* | built the *FIRST* temple here."
    ],
-   "tts": "But Shiva was here long before. Two sages, Nara and Narayana... worshipped a Shivling of clay. Shiva came to it every day."
-  },
-  {
-   "id": "boon",
-   "gap": 0.3,
-   "hold": 0.3,
-   "caps": [
-    "Offered a boon, | they asked nothing for *THEMSELVES*:",
-    "“*STAY HERE*, in your own form, | for your *DEVOTEES.*”"
-   ],
-   "tts": "Offered a boon, they asked nothing for themselves. Stay here, in your own form, for your devotees."
-  },
-  {
-   "id": "stayed",
-   "gap": 0.25,
-   "hold": 0.5,
-   "pace": 1.08,
-   "caps": [
-    "And he stayed… | as *KEDARESHWARA.*"
-   ],
-   "tts": "And he stayed... as Kedareshwara."
-  },
-  {
-   "id": "today",
-   "gap": 0.5,
-   "hold": 0.2,
-   "caps": [
-    "Today it stands almost *12,000 FEET* up… | *17 KM* from the nearest road."
-   ],
-   "tts": "Today it stands almost twelve thousand feet up... seventeen kilometres from the nearest road."
-  },
-  {
-   "id": "snow",
-   "gap": 0.3,
-   "hold": 0.3,
-   "caps": [
-    "For *SIX MONTHS*, snow buries it. | The doors *CLOSE*…",
-    "and Shiva is carried down | to *UKHIMATH.*"
-   ],
-   "tts": "For six months, snow buries it. The doors close... and Shiva is carried down, to Ukhimath."
+   "tts": "And tradition says the Pandavas built the first temple here."
   },
   {
    "id": "real",
@@ -152,53 +153,14 @@
    "tts": "The real temple, in eighteen eighty two... and today."
   },
   {
-   "id": "shankara",
+   "id": "hump",
    "gap": 0.35,
-   "hold": 0.3,
-   "caps": [
-    "Tradition says *ADI SHANKARACHARYA* | revived this temple…",
-    "and took *SAMADHI* | right behind it."
-   ],
-   "tts": "Tradition says Adi Shankaracharya revived this temple... and took samadhi, right behind it."
-  },
-  {
-   "id": "gov1",
-   "gap": 0.5,
-   "hold": 0.25,
-   "caps": [
-    "In *2019*, the state put Kedarnath | and dozens of temples under *ONE* board…",
-    "chaired by the *CHIEF MINISTER.*"
-   ],
-   "tts": "In twenty nineteen, the state put Kedarnath, and dozens of temples, under one board... chaired by the Chief Minister."
-  },
-  {
-   "id": "gov2",
-   "gap": 0.3,
-   "hold": 0.3,
-   "caps": [
-    "The High Court *UPHELD* it. | The priests *PROTESTED*…",
-    "one wrote a letter | in his own *BLOOD.*"
-   ],
-   "tts": "The High Court upheld it. The priests protested... one wrote a letter, in his own blood."
-  },
-  {
-   "id": "gov3",
-   "gap": 0.25,
    "hold": 0.4,
    "caps": [
-    "In *2021*… | the state *WITHDREW* it."
+    "Inside, there is no tall linga… | just a *ROCK*,",
+    "worshipped as the *HUMP* | he left behind."
    ],
-   "tts": "In twenty twenty one... the state withdrew it."
-  },
-  {
-   "id": "tease",
-   "gap": 0.5,
-   "hold": 0.3,
-   "caps": [
-    "And in *2013*, a flood tore through | the town around it…",
-    "but one *ROCK* | stopped behind the temple."
-   ],
-   "tts": "And in twenty thirteen, a flood tore through the town around it... but one rock... stopped behind the temple."
+   "tts": "Inside, there is no tall linga... just a rock, worshipped as the hump he left behind."
   },
   {
    "id": "ask",
@@ -211,12 +173,13 @@
   },
   {
    "id": "next",
-   "gap": 0.3,
+   "gap": 0.35,
    "hold": 0.2,
    "caps": [
-    "Next: *KEDARNATH*, Part 2."
+    "Next: who was here *BEFORE* the Pandavas… | and the night of the *FLOOD.*"
    ],
-   "tts": "Next: Kedarnath, part two."
+   "tts": "Next: who was here before the Pandavas... and the night of the flood.",
+   "size": 46
   }
  ]
 }

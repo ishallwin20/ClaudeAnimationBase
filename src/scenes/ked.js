@@ -1,13 +1,13 @@
 // ked.js: 12 JYOTIRLINGAS Episode 7, KEDARNATH I: "SHIVA ran away… from the PANDAVAS. They grabbed his TAIL… and his
-// HEAD came out in NEPAL."
-// Shiva Purana, Kotirudra Samhita 19 (J. L. Shastri): seeing the Pandavas, Shiva took the form of a buffalo by his maya
+// HEAD came out in NEPAL." Part 1 is the Pandavas' story only (owner, 11 Dec); Nara–Narayana, the revival and the flood
+// are Part 2.
+// Shiva Purana, Kotirudra Samhita 19 (J. L. Shastri): seeing the Pandavas, Shiva took the form of a buffalo by his magic
 // and ran (19.13); caught, he stood with his face bent down; they held his tail and implored him again and again (19.14);
-// his head went to Nayapala (Nepal) (19.15); he asked them to worship him in that form (19.16). Before that: Nara and
-// Narayana worshipped an earthen linga at Badarikashrama; Shiva came to it every day; offered a boon, they asked "stay here
-// in your own form and accept the devotion of your devotees"; he stayed at Kedara as Kedareshwara (19.1–9). Later
-// tellings (tagged): the Pandavas came for forgiveness after Kurukshetra; the bull; the Panch Kedar (Wikipedia: Kedarnath
-// Temple, Panch Kedar). Today: 3,583 m, the trek from Gaurikund, six months under snow, the deity carried to Ukhimath;
-// Adi Shankara (tradition). The Devasthanam Act, 2019–2021 (Wikipedia, from Pennington 2025). Tease: 2013 and the rock.
+// he stayed in that form as Bhaktavatsala; his head went to Nayapala (Nepal) (19.15); he asked them to worship him in that
+// form (19.16); the Pandavas worshipped him and went away with joy, rid of all their miseries (19.17).
+// Later tellings (tagged; Wikipedia: Panch Kedar, Kedarnath Temple): after the war they sought atonement for killing
+// their kin; Shiva eluded them in Kashi and hid at Guptakashi ("hidden Kashi"); Bhima stood astride two mountains to
+// search; the bull; the Panch Kedar. Tradition: the Pandavas built the first temple; the rock inside worshipped as the hump.
 // Ask: BULL or BUFFALO. The worlds are ked_sets.js; the cast and 2D ked_props.js.
 LOOK.bloom = .03; LOOK.grain = .07; LOOK.vignette = .8;
 Object.assign(CAP, { font: 'Oswald', weight: 600, size: 60, maxW: 900, x: 540, gold: '#FFC65A', lit: '#FFF6E6', dim: .3 });
@@ -26,10 +26,7 @@ const P_NEP = pillar3(I3.scene, I3.at(...NEP), { h: 150, r: 3.2, col: '#FFD890' 
 const PIL = JL.map(s => pillar3(I3.scene, I3.at(s.lon, s.lat), { h: 70, r: 2.2, col: '#FFC860' }));
 // the line under the Himalaya, Kedarnath → Kathmandu (along the range: a gentle arc north of the straight line)
 const ROUTE = (() => { const a = [JL[4].lon, JL[4].lat], b = NEP, pts = []; for (let i = 0; i <= 80; i++) { const u = i / 80, lon = lerp(a[0], b[0], u), lat = lerp(a[1], b[1], u) + Math.sin(u * Math.PI) * .45; pts.push(I3.at(lon, lat, .6)); } return line3(I3.scene, pts, { col: '#FFD27A', add: true, core: .8 }); })();
-// Uttarakhand's temples under one board (illustrative dots; the four Char Dham named)
-const UK = (() => { const R = lcg(19), d = []; for (let i = 0; i < 49; i++) d.push([78.1 + R() * 2.3, 29.6 + R() * 1.4]); return d; })();
-const CHAR = [['KEDARNATH', 79.0669, 30.7352], ['BADRINATH', 79.4938, 30.7433], ['GANGOTRI', 78.9415, 30.9947], ['YAMUNOTRI', 78.451, 31.014]];
-const DEHRA = [78.03, 30.32];
+const GUPT = [79.0786, 30.5232];   // Guptkashi
 
 // ---------- the lens, the cameras ----------
 const G_GOLD = { sh: '#24405A', hi: '#FFB070', split: .16, contrast: 1.16 }, G_DAWN = { sh: '#2A3A5A', hi: '#FFD0A0', split: .12, contrast: 1.12 };
@@ -43,7 +40,7 @@ const above = ([x, y, z], clear = 3) => [x, Math.max(y, KT.h(x, z) + clear), z];
 const aboveR = ([x, y, z], clear = 20) => { const lon = KD.lon + x / KR.kx, lat = KD.lat - z / KR.kz; return [x, Math.max(y, KR.y(KHD.at(lon, lat)) + clear), z]; };
 const STORY = (c, t, a, b) => cornerTag(c, t, a, b, 'SHIVA PURANA · KOTIRUDRA 19', JCOL.gold);
 const LATER = (c, t, a, b) => cornerTag(c, t, a, b, 'LATER TELLING', JCOL.red);
-const HIST = (c, t, a, b) => cornerTag(c, t, a, b, 'HISTORY · 2019–2021', JCOL.teal);
+const TRAD = (c, t, a, b) => cornerTag(c, t, a, b, 'TRADITION', JCOL.red);
 const reset = () => {
   PIL.forEach(p => p.set(0, 0)); P_KED.set(0, 0); P_NEP.set(0, 0); ROUTE.set(0); I3.border.set(0);
   for (const k in RW.pil) RW.pil[k].set(0, 0); KW.humpPillar.set(0, 0);
@@ -56,6 +53,7 @@ const rp = (k, lift = 0) => { const p = RW.P[k]; return [p[0], p[1] + lift, p[2]
 const photoBg = (c) => { sky2(c, '#0C0A08', '#1E160C', '#08060A'); glow(c, 540, 880, 760, '#FFB050', .2); };
 // the hook's valley: snow at dusk, the sun behind the west wall
 const HOOKMOOD = (t, o = {}) => KW.mood('night', { t, ancient: true, hump: false, snow: .75, sunDir: [-.5, .5, .4], sun: 1.1, envK: .55, hemi: .25, bgK: .7, rot: 1.2, fog: .00009, exposure: 1.15, ...o });
+
 
 // ================= 1 · the hook: the buffalo runs, five shadows behind (frame 0: mid-gallop, caption up) =================
 SHOTS.push({ a: 0, b: TL.GRAB, draw(c, u, t) {
@@ -103,16 +101,72 @@ SHOTS.push({ a: TL.HEADW - .15, b: TL.IDENT, xf: .12, draw(c, u, t) {
   capBand(c, .5);
 } });
 // ================= 4 · what stayed behind… is Kedarnath (in to the pillar; 5 OF 12) =================
-SHOTS.push({ a: TL.IDENT, b: TL.SAW, xf: .1, draw(c, u, t) {
+SHOTS.push({ a: TL.IDENT, b: TL.WAR, xf: .1, draw(c, u, t) {
   reset(); const ex = duskIndia(); I3.border.set(1, 1.4, .45);
   PIL.forEach((p, i) => p.set(t, i === 4 ? 0 : .22)); P_KED.set(t, 1); P_NEP.set(t, .55); ROUTE.set(1, 1.2, .45);
-  const k = easeIO(R_(t, TL.IDENT, TL.SAW + .3));
+  const k = easeIO(R_(t, TL.IDENT, TL.WAR + .3));
   render3(c, I3.scene, indiaCam({ lon: lerp(82.4, 79.3, k), lat: lerp(28.6, 29.9, k), zoom: lerp(.38, .2, k), back: 260 }), { exposure: ex * 1.1 });
   flashAt(c, t, TL.KEDW - .05, .45, '#FFE6B8', 5);
-  goldName(c, t, TL.KEDW - .1, TL.SAW + .2, 'KEDARNATH', 'JYOTIRLINGA 5 OF 12', 940, { size: 96 });
-  cornerTag(c, t, -1, TL.SAW, '12 JYOTIRLINGAS · EPISODE 7', JCOL.gold);
+  goldName(c, t, TL.KEDW - .1, TL.WAR + .2, 'KEDARNATH', 'JYOTIRLINGA 5 OF 12', 940, { size: 96 });
+  cornerTag(c, t, -1, TL.WAR, '12 JYOTIRLINGAS · EPISODE 7', JCOL.gold);
 } });
-// ================= 5 · when Shiva saw the Pandavas coming, he took the form of a buffalo… and ran =================
+// ================= 5 · later tellings: the war was over; they had killed their own family; they went looking for Shiva (Kurukshetra at dusk) =================
+SHOTS.push({ a: TL.WAR, b: TL.KASHI, xf: .25, draw(c, u, t) {
+  sky2(c, '#1A0A10', '#8A3A1E', '#2A100A'); glow(c, 760, 1020, 700, '#FF7A30', .35);
+  c.save(); c.globalAlpha = .9; for (let i = 0; i < 9; i++) { const r = lcg(30 + i); fillPath(c, `M ${-50 + i * 140} 1200 C ${i * 140} ${1000 - r() * 200} ${60 + i * 140} ${900 - r() * 300} ${120 + i * 140 + Math.sin(t * .3 + i) * 30} ${700 - r() * 300} L ${200 + i * 140} 1200 Z`, 'rgba(40,20,18,.35)'); } c.restore();
+  fillPath(c, 'M 0 1180 C 300 1160 700 1170 1080 1150 L 1080 1920 L 0 1920 Z', '#120806');
+  [[200, 1180, 90, .6], [420, 1200, 70, 1.9], [860, 1175, 110, 3.3], [660, 1210, 60, .4]].forEach(([x, y, r, a]) => { c.save(); c.translate(x, y); c.rotate(a); wheel(c, 0, 0, r, { col: '#1A0E0A', iron: '#0C0808' }); c.restore(); });
+  for (let i = 0; i < 6; i++) { const x = 140 + i * 160, s = .4 + .2 * Math.sin(i); c.save(); c.translate(x, 1180); c.rotate(-.5 + i * .2); fillPath(c, 'M -4 0 L 4 0 L 2 -260 L -2 -260 Z', '#0C0606'); c.restore(); }   // broken spears
+  // the five stand among the dead, heads bowed; then they turn north and walk
+  const wk = R_(t, TL.LOOK - .2, TL.KASHI + .3), walking = t > TL.LOOK - .2;
+  for (let i = 0; i < 5; i++) pandava(c, 330 + lerp(0, 160, wk) + i * 92, 1190 - i * 6, .26 - i * .012, { i, flip: true, joints: walking ? runJ(t * 4 + i * 1.2, .3) : { ...SIL_POSE.stand, tilt: .5 + .1 * R_(t, TL.FAMW - .2, TL.FAMW + .4) }, lt: { ...LT.sil, edge: { col: '#FF9A50', w: 2, a: .8 } } });
+  if (t > TL.FAMW - .1 && t < TL.LOOK + .4) dim(c, .25 * Math.sin(Math.PI * R_(t, TL.FAMW - .1, TL.LOOK + .4)));
+  c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 30; i++) { const r = lcg(i + 5), x = r() * 1080, y = 1200 - ((t * 40 * (.5 + r())) + r() * 700) % 700; glow(c, x, y, 8, '#FF9A40', .5); } c.restore();
+  if (t > TL.WAR + .4) jTag(c, t, TL.WAR + .4, TL.KASHI + .1, 'KURUKSHETRA · AFTER THE WAR', 540, 620, { align: 'center', size: 30, col: '#FF9A60' });
+  capBand(c, .42); LATER(c, t, TL.WAR, 1e9);
+} });
+// ================= 6 · they looked for him in Kashi; he did not want to be found (the map: the light slips away north) =================
+SHOTS.push({ a: TL.KASHI, b: TL.HID, xf: .3, draw(c, u, t) {
+  reset(); const ex = duskIndia(); I3.border.set(1, 1.4, .45);
+  PIL[6].set(t, 1 - .7 * R_(t, TL.FOUNDW, TL.HID));
+  const k = easeIO(R_(t, TL.KASHI, TL.HID + .3));
+  render3(c, I3.scene, indiaCam({ lon: lerp(82.4, 81.2, k), lat: lerp(26.6, 27.8, k), zoom: lerp(.5, .46, k), back: 260 }), { exposure: ex * 1.1 });
+  pin3(c, 'KASHI', I3.at(JL[6].lon, JL[6].lat), t, TL.KASHIW - .05, { size: 56, dy: -90, col: GOLD, spacing: 4 });
+  // the light slips out of Kashi and away into the mountains
+  const fl = easeIO(R_(t, TL.FOUNDW - .1, TL.HID + .3));
+  if (fl > 0) { const pts = []; for (let i = 0; i < 18; i++) { const v = fl - i * .012; if (v < 0) break; const lon = lerp(JL[6].lon, GUPT[0], v), lat = lerp(JL[6].lat, GUPT[1], v) + Math.sin(v * Math.PI) * .5, [x, y] = toScreen3(I3.at(lon, lat, 1)); pts.push([x, y]); } orb2(c, pts, '#FFE2A0', 1, 26); }
+  if (t > TL.FOUNDW) jTag(c, t, TL.FOUNDW, TL.HID + .1, 'HE DID NOT WANT TO BE FOUND', 540, 620, { align: 'center', size: 30, col: JCOL.gold });
+  capBand(c); LATER(c, t, TL.WAR, 1e9);
+} });
+// ================= 7 · he hid in the Himalaya, at Guptkashi: the hidden Kashi (the light sinks into the valley at dusk) =================
+SHOTS.push({ a: TL.HID, b: TL.BHIMA, xf: .3, draw(c, u, t) {
+  reset(); const ex = RW.mood('dusk', { t, snow: .2, sunDir: [-.9, .16, .3], center: rp('guptkashi'), envK: .6, bgK: .8, fog: .00009 });
+  const G = rp('guptkashi'), k = easeIO(clamp(u / 4.6));
+  render3(c, RW.scene, cam({ pos: aboveR([G[0] + lerp(500, 250, k), G[1] + lerp(1500, 1150, k), G[2] + lerp(2300, 1800, k)], 150), at: [G[0], G[1] + 40, G[2] - 400], fov: 46, near: 10 }), { exposure: ex * .9, fx: lens(3000, G_DUSK, { dof: 0, bloom: .14 }) });
+  const [x, y] = toScreen3(rp('guptkashi', 10)), sink = easeOut(R_(t, TL.HID, TL.GUPTW + .1)), fade = 1 - .75 * R_(t, TL.HIDDENW - .2, TL.HIDDENW + .8);
+  c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, lerp(y - 560, y, sink), 150, '#FFD27A', .7 * fade); glow(c, x, lerp(y - 560, y, sink), 34, '#FFFFFF', .9 * fade); c.restore();
+  if (t > TL.GUPTW - .1) text(c, 'GUPTKASHI', x, y - 120, '900 64px Cinzel', GOLD, { pop: t - TL.GUPTW + .1, spacing: 5, glow: ['rgba(6,5,10,.95)', 20] });
+  if (t > TL.HIDDENW) jTag(c, t, TL.HIDDENW, TL.BHIMA + .1, '“THE HIDDEN KASHI”', 540, 620, { align: 'center', size: 32, col: JCOL.gold });
+  capBand(c); LATER(c, t, TL.WAR, 1e9);
+} });
+// ================= 8 · Bhima stood with one foot on each of two mountains and searched the valley =================
+SHOTS.push({ a: TL.BHIMA, b: TL.SAW, xf: .3, draw(c, u, t) {
+  reset(); const ex = KW.mood('dusk', { t, ancient: true, hump: false, snow: .6, sunDir: [-.95, .1, .3], sun: 1.8, envK: .35, fog: .00016, exposure: .7 });
+  const k = easeIO(clamp(u / 4.8));
+  render3(c, KW.scene, cam({ pos: above([lerp(20, 0, k), lerp(170, 150, k), lerp(620, 560, k)], 40), at: [-20, 40, -700], fov: 50 }), { exposure: ex, fx: lens(800, G_DUSK, { dof: 0, bloom: .1 }) });
+  // the two mountains he stands on: dark crags in front, the valley between them far below
+  c.save(); c.globalCompositeOperation = 'lighter'; glow(c, 540, 1300, 600, '#C8D8FF', .18); c.restore();
+  fillPath(c, 'M -40 1920 L -40 1330 L 90 1262 L 200 1206 L 270 1190 L 330 1216 L 400 1330 L 460 1520 L 480 1920 Z', '#0A0810');
+  fillPath(c, 'M 1120 1920 L 1120 1320 L 990 1262 L 880 1206 L 810 1190 L 750 1222 L 680 1340 L 620 1540 L 600 1920 Z', '#0A0810');
+  strokePath(c, 'M 90 1262 L 200 1206 L 270 1190 L 330 1216 L 400 1330', 'rgba(255,170,110,.6)', 3); strokePath(c, 'M 990 1262 L 880 1206 L 810 1190 L 750 1222 L 680 1340', 'rgba(255,170,110,.6)', 3);
+  // Bhima, huge, astride the gap: one foot on each crag; at "searched" he turns his head the other way
+  const look = R_(t, TL.SEARCHW - .1, TL.SEARCHW + .5), sw = Math.sin(t * .8) * 4, s = .84;
+  pandava(c, 540, 1196, s, { i: 0, flip: look < .5, prop: false, joints: { hip: [0, -440], neck: [-16 + sw, -700], fa: [[-130, -640], [-96 + sw * 2, -770]], ba: [[50, -570], [70, -450]], fl: [[-150, -240], [-280, -24]], bl: [[150, -240], [280, -24]], tilt: .25 }, lt: { ...LT.sil, edge: { col: '#FFB070', w: 3, a: .95 }, rim: { col: '#FFE0B0', dx: -5, dy: -3, a: .9, blur: 1 } } });
+  name2(c, 'BHIMA', 830, 760, t, TL.BHIMAW, { font: '900 60px Cinzel' });
+  snowfall(c, t, .25, { wind: 80 });
+  capBand(c); LATER(c, t, TL.WAR, 1e9);
+} });
+// ================= 9 · when Shiva saw the Pandavas coming, he took the form of a buffalo… and ran =================
 SHOTS.push({ a: TL.SAW, b: TL.CAUGHT, xf: .3, draw(c, u, t) {
   reset(); const ex = KW.mood('dusk', { t, ancient: true, hump: false, snow: .75, sunDir: [-.95, .1, .3], sun: 1.8, envK: .35, fog: .00012, exposure: .7 });
   const k = easeIO(clamp(u / 4.5));
@@ -128,32 +182,40 @@ SHOTS.push({ a: TL.SAW, b: TL.CAUGHT, xf: .3, draw(c, u, t) {
   capBand(c); STORY(c, t, TL.SAW, 1e9);
 } });
 // ================= 6 · they caught him; head bent down; they held his tail and begged, again and again =================
-SHOTS.push({ a: TL.CAUGHT, b: TL.NEPAL, xf: .25, draw(c, u, t) {
+function caughtShot(c, u, t, close) {
   reset(); const ex = KW.mood('blue', { t, ancient: true, hump: false, snow: .75, sunDir: [-.9, .1, .4], envK: .3, bgK: .5, fog: .00012, exposure: .7 });
   const k = easeIO(clamp(u / 5));
   render3(c, KW.scene, cam({ pos: above([lerp(18, 14, k), 2.4, lerp(22, 18, k)], 1.6), at: [-40, 8, -120], fov: 46 }), { exposure: ex * 1.05, fx: lens(40, G_BLUE, { dof: 0, bloom: .14 }) });
+  const z = close ? lerp(1.18, 1.32, easeIO(clamp(u / 5))) : 1, lit = close ? R_(t, TL.BHAKTA, TL.BVW + .3) : 0;
+  c.save(); c.translate(470, 1100); c.scale(z, z); c.translate(-470, -1100);
+  if (lit > 0) { c.save(); c.globalCompositeOperation = 'lighter'; glow(c, 520, 1060, 900, '#FFB050', .35 * lit); glow(c, 520, 1060, 300, '#FFF0C8', .25 * lit); rays(c, 520, 1040, { n: 18, len: 900, w: 90, dir: -Math.PI / 2, spread: 2.6, col: '#FFD8A0', a: .1 * lit, t }); c.restore(); }
   const gy = 1250, down = easeIO(R_(t, TL.CAUGHTW, TL.DOWNW + .3));
-  buffalo(c, 470, gy + down * 120, .78, { t, run: 0, pitch: down * .45, groundY: gy + 8, inner: 1.2 });
+  buffalo(c, 470, gy + down * 120, .78, { t, run: 0, pitch: down * .45, groundY: gy + 8, inner: 1.2 + 1.2 * lit });
   // Bhima holding the tail (left); the others kneeling, hands joined, begging
   pandava(c, 105, gy + 20, .48, { i: 0, flip: true, joints: { ...SIL_POSE.stand, fa: [[-70, -580], [-120, -500]], ba: [[-50, -580], [-110, -520]], tilt: .2 }, prop: false, lt: LT.snow });
   const beg = R_(t, TL.HELD, TL.HELD + .6);
   [[905, .3, 1], [985, .28, 2], [1055, .26, 3], [30, .3, 4]].forEach(([x, s, i]) => pandava(c, x, gy + 28, s, { i, flip: x < 540, pose: 'kneel', joints: beg > 0 ? { ...SIL_POSE.kneel, fa: [[-90, -470], [-60 + 10 * Math.sin(t * 3 + i), -560 - 20 * beg]], ba: [[-40, -470], [-50 + 10 * Math.sin(t * 3 + i), -560 - 20 * beg]], tilt: .3 } : undefined, prop: false, lt: LT.snow }));
-  if (t > TL.DOWNW) jTag(c, t, TL.DOWNW, TL.HELD + .1, 'FACE BENT DOWN · 19.14', 540, 620, { align: 'center', size: 30, col: JCOL.gold });
-  if (t > TL.HELD) jTag(c, t, TL.HELD, TL.NEPAL + .1, 'THEY HELD HIS TAIL · 19.14', 540, 620, { align: 'center', size: 30, col: JCOL.gold });
+  c.restore();
+  if (!close && t > TL.DOWNW) jTag(c, t, TL.DOWNW, TL.HELD + .1, 'FACE BENT DOWN · 19.14', 540, 620, { align: 'center', size: 30, col: JCOL.gold });
+  if (!close && t > TL.HELD) jTag(c, t, TL.HELD, TL.BHAKTA + .1, 'THEY HELD HIS TAIL · 19.14', 540, 620, { align: 'center', size: 30, col: JCOL.gold });
   snowfall(c, t, .35, { wind: 30 });
+  if (close) { goldName(c, t, TL.BVW - .1, TL.NEPAL + .2, 'BHAKTAVATSALA', 'WHO LOVES HIS DEVOTEES', 760, { size: 78 }); if (t > TL.BVW + .3) jTag(c, t, TL.BVW + .3, TL.NEPAL + .1, '“IN THAT FORM” · 19.15', 540, 620, { align: 'center', size: 30, col: JCOL.gold }); }
   capBand(c); STORY(c, t, TL.SAW, 1e9);
-} });
+}
+SHOTS.push({ a: TL.CAUGHT, b: TL.BHAKTA, xf: .25, draw(c, u, t) { caughtShot(c, u, t, false); } });
+// ================= 9 · he stayed in that form, as Bhaktavatsala: the one who loves his devotees (closer; the light rises in him) =================
+SHOTS.push({ a: TL.BHAKTA, b: TL.NEPAL, xf: .3, draw(c, u, t) { caughtShot(c, u, t, true); } });
 // ================= 7 · his head went far away, to Nepal (the map); what stayed here, he asked them to worship (the rock) =================
 SHOTS.push({ a: TL.NEPAL, b: TL.STAYH, xf: .25, draw(c, u, t) {
   reset(); const ex = nightIndia(); P_KED.set(t, 1); P_NEP.set(t, R_(t, TL.NEPW2 - .4, TL.NEPW2 + .2)); ROUTE.set(easeIO(R_(t, TL.NEPAL, TL.NEPW2)), 1.5, 1);
-  render3(c, I3.scene, indiaCam({ lon: 82.2, lat: 28.6, zoom: .36 + u * .006, back: 240 }), { exposure: ex });
+  render3(c, I3.scene, indiaCam({ lon: 81.7, lat: 29.9, zoom: .42 + u * .006, back: 240 }), { exposure: ex });
   flashAt(c, t, TL.NEPW2, .4, '#FFE6B8', 6);
   pin3(c, 'KEDARNATH', I3.at(JL[4].lon, JL[4].lat), t, TL.NEPAL, { size: 40, dy: -80, col: GOLD, spacing: 3 });
   pin3(c, 'NEPAL', I3.at(...NEP), t, TL.NEPW2 - .05, { size: 64, dy: -95, col: GOLD, spacing: 5 });
   if (t > TL.NEPW2 + .2) jTag(c, t, TL.NEPW2 + .2, TL.STAYH + .1, '“NAYAPALA” · 19.15', 540, 620, { align: 'center', size: 30, col: JCOL.gold });
   capBand(c); STORY(c, t, TL.SAW, 1e9);
 } });
-SHOTS.push({ a: TL.STAYH, b: TL.BULL, xf: .3, draw(c, u, t) {
+SHOTS.push({ a: TL.STAYH, b: TL.JOY, xf: .3, draw(c, u, t) {
   reset(); const g = R_(t, TL.STAYH, TL.WORSHIPW + .2);
   const ex = KW.mood('night', { t, ancient: true, hump: true, humpGlow: .35 + .65 * g, snow: .75, sun: .8, envK: .4, hemi: .2, bgK: .6, center: [0, 0, -8], shadow: 30 });
   KW.humpPillar.set(t, R_(t, TL.WORSHIPW - .3, TL.WORSHIPW + .6) * .7);
@@ -161,8 +223,20 @@ SHOTS.push({ a: TL.STAYH, b: TL.BULL, xf: .3, draw(c, u, t) {
   render3(c, KW.scene, cam({ pos: [lerp(9, 7, k), lerp(3, 2.4, k), lerp(4, 2, k) - 8 + 8], at: [0, 1.2, -8], fov: 42 }), { exposure: ex * 1.2, fx: lens(9, G_NIGHT, { ap: .8, bloom: .2 }) });
   const bow = R_(t, TL.WORSHIPW - .4, TL.WORSHIPW + .3);
   [[140, .34, 0, true], [270, .3, 1, true], [810, .32, 2, false], [940, .3, 3, false], [60, .28, 4, true]].forEach(([x, s, i, fl]) => pandava(c, x, 1290, s, { i, flip: fl, pose: bow > .5 ? 'sitBow' : 'kneel', prop: false, lt: { ...LT.sil, edge: { col: '#FFD27A', w: 2.4, a: .9 } } }));
-  if (t > TL.WORSHIPW) jTag(c, t, TL.WORSHIPW, TL.BULL + .1, 'WORSHIP ME IN THIS FORM · 19.16', 540, 620, { align: 'center', size: 30, col: JCOL.gold });
+  if (t > TL.WORSHIPW) jTag(c, t, TL.WORSHIPW, TL.JOY + .1, 'WORSHIP ME IN THIS FORM · 19.16', 540, 620, { align: 'center', size: 30, col: JCOL.gold });
   snowfall(c, t, .25, { wind: 20 });
+  capBand(c); STORY(c, t, TL.SAW, 1e9);
+} });
+// ================= 11 · they worshipped him and went away with joy, free of all their sorrows (dawn at the rock) =================
+SHOTS.push({ a: TL.JOY, b: TL.BULL, xf: .3, draw(c, u, t) {
+  reset(); const ex = KW.mood('golden', { t, ancient: true, hump: true, humpGlow: .45, snow: .15, sunDir: [.85, .12, .35], sun: 2.4, envK: .35, bgK: .6, fog: .0001, center: [0, 0, -8], shadow: 30 });
+  const k = easeIO(clamp(u / 4.6));
+  render3(c, KW.scene, cam({ pos: [lerp(13, 16, k), lerp(4, 5, k), lerp(2, 5, k)], at: [0, 1.6, -8], fov: 44 }), { exposure: ex * .8, fx: lens(16, G_DAWN, { ap: .7, bloom: .12 }) });
+  c.save(); c.globalCompositeOperation = 'lighter'; glow(c, 900, 700, 800, '#FFC890', .3 * R_(t, TL.JOY, TL.JOYW)); c.restore();
+  // the five rise from their bow and walk away into the morning, lighter
+  const go = R_(t, TL.JOYW - .4, TL.BULL + .2), up = R_(t, TL.JOY + .2, TL.JOY + .9);
+  [[200, .3, 0, -1], [320, .27, 1, -1], [770, .29, 2, 1], [890, .27, 3, 1], [90, .25, 4, -1]].forEach(([x, s, i, dir]) => pandava(c, x + dir * 320 * go, 1190 - 20 * go, s * (1 - .25 * go), { i, flip: dir > 0, pose: up < .5 ? 'sitBow' : undefined, joints: up < .5 ? undefined : go > 0 ? runJ(t * 4 + i, .3) : { ...SIL_POSE.stand, tilt: -.1 }, prop: false, lt: { ...LT.sil, edge: { col: '#FFD8A0', w: 2.4, a: .9 } } }));
+  if (t > TL.JOYW - .1) jTag(c, t, TL.JOYW - .1, TL.BULL + .1, 'THEY WENT AWAY WITH JOY · 19.17', 540, 620, { align: 'center', size: 30, col: JCOL.gold });
   capBand(c); STORY(c, t, TL.SAW, 1e9);
 } });
 // ================= 8 · myth bust: most of us were told it was a bull… the Shiva Purana says a buffalo =================
@@ -174,124 +248,46 @@ SHOTS.push({ a: TL.BULL, b: TL.BUFF, xf: .15, draw(c, u, t) {
   stamp(c, t, TL.BULLW - .05, 'BULL?', 540, 640, { font: '400 120px Anton', col: '#F4EEE4', glow: 'rgba(0,0,0,.8)' });
   capBand(c, .4); cornerTag(c, t, TL.BULL, 1e9, 'MYTH BUST', JCOL.red);
 } });
-SHOTS.push({ a: TL.BUFF, b: TL.WHY, xf: .2, draw(c, u, t) {
+SHOTS.push({ a: TL.BUFF, b: TL.PANCH, xf: .2, draw(c, u, t) {
   sky2(c, '#140C04', '#3A2208', '#0C0804'); glow(c, 540, 960, 820, '#FFB040', .3 * R_(t, TL.BUFF, TL.BUFFW));
   const z = 1 + u * .03; c.save(); c.translate(540, 1000); c.scale(z, z); c.translate(-540, -1000);
   buffalo(c, 470, 1190, .95, { t, run: 0, inner: 1.4, lt: { tint: ['#1A0C02', .85], edge: { col: '#FFD27A', w: 3.4, a: 1 }, rim: { col: '#FFF0C8', dx: 0, dy: -6, a: 1, blur: 2 } } });
   c.restore();
   stamp(c, t, TL.BUFFW - .05, 'BUFFALO', 540, 640, { font: '400 140px Anton', col: '#FFC65A', glow: 'rgba(255,160,40,.7)' });
-  if (t > TL.BUFFW + .3) jTag(c, t, TL.BUFFW + .3, TL.WHY + .1, 'SHIVA PURANA · KOTIRUDRA 19.13', 540, 760, { align: 'center', size: 30, col: JCOL.gold });
+  if (t > TL.BUFFW + .3) jTag(c, t, TL.BUFFW + .3, TL.PANCH + .1, 'SHIVA PURANA · KOTIRUDRA 19.13', 540, 760, { align: 'center', size: 30, col: JCOL.gold });
   capBand(c, .4); cornerTag(c, t, TL.BULL, 1e9, 'MYTH BUST', JCOL.red);
-} });
-// ================= 9 · later tellings: they came for forgiveness, after Kurukshetra (the field at dusk; the five walk away) =================
-SHOTS.push({ a: TL.WHY, b: TL.PANCH, xf: .25, draw(c, u, t) {
-  sky2(c, '#1A0A10', '#8A3A1E', '#2A100A'); glow(c, 760, 1020, 700, '#FF7A30', .35);
-  c.save(); c.globalAlpha = .9; for (let i = 0; i < 9; i++) { const r = lcg(30 + i); fillPath(c, `M ${-50 + i * 140} 1200 C ${i * 140} ${1000 - r() * 200} ${60 + i * 140} ${900 - r() * 300} ${120 + i * 140 + Math.sin(t * .3 + i) * 30} ${700 - r() * 300} L ${200 + i * 140} 1200 Z`, 'rgba(40,20,18,.35)'); } c.restore();
-  fillPath(c, 'M 0 1180 C 300 1160 700 1170 1080 1150 L 1080 1920 L 0 1920 Z', '#120806');
-  [[200, 1180, 90, .6], [420, 1200, 70, 1.9], [860, 1175, 110, 3.3], [660, 1210, 60, .4]].forEach(([x, y, r, a]) => { c.save(); c.translate(x, y); c.rotate(a); wheel(c, 0, 0, r, { col: '#1A0E0A', iron: '#0C0808' }); c.restore(); });
-  for (let i = 0; i < 6; i++) { const x = 140 + i * 160, s = .4 + .2 * Math.sin(i); c.save(); c.translate(x, 1180); c.rotate(-.5 + i * .2); fillPath(c, 'M -4 0 L 4 0 L 2 -260 L -2 -260 Z', '#0C0606'); c.restore(); }   // broken spears
-  const wk = clamp(u / 3.4);
-  for (let i = 0; i < 5; i++) pandava(c, lerp(560, 640, wk) + i * 62, 1190 - i * 6, .2 - i * .01, { i, flip: true, joints: runJ(t * 4 + i * 1.2, .3), lt: { ...LT.sil, edge: { col: '#FF9A50', w: 2, a: .8 } } });
-  c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 30; i++) { const r = lcg(i + 5), x = r() * 1080, y = 1200 - ((t * 40 * (.5 + r())) + r() * 700) % 700; glow(c, x, y, 8, '#FF9A40', .5); } c.restore();
-  if (t > TL.KURUW - .1) jTag(c, t, TL.KURUW - .1, TL.PANCH + .1, 'KURUKSHETRA · AFTER THE WAR', 540, 620, { align: 'center', size: 30, col: '#FF9A60' });
-  capBand(c, .42); LATER(c, t, TL.WHY, 1e9);
 } });
 // ================= 10 · the rest of him rose on four more mountains: the Panch Kedar (the real range from above) =================
 const PK = [['kedarnath', 'KEDARNATH', 'his back'], ['madhya', 'MADHYAMAHESHWAR', 'navel'], ['tungnath', 'TUNGNATH', 'arms'], ['rudranath', 'RUDRANATH', 'face'], ['kalpeshwar', 'KALPESHWAR', 'hair']];
-SHOTS.push({ a: TL.PANCH, b: TL.NARA, xf: .3, draw(c, u, t) {
+SHOTS.push({ a: TL.PANCH, b: TL.BUILT, xf: .3, draw(c, u, t) {
   reset(); const ex = RW.mood('dusk', { t, snow: .15, sunDir: [-.9, .22, .25], center: rp('madhya'), envK: .6, bgK: .8, fog: .00009 });
-  const D = [.89, .46], Pp = [-.46, .89], C = [1700 + 880 * Pp[0], 0, 880 + 880 * Pp[1]], k = easeIO(clamp(u / 4.4)), back = lerp(5200, 4800, k);
-  render3(c, RW.scene, cam({ pos: [C[0] + D[0] * back, lerp(5200, 4800, k), C[2] + D[1] * back], at: [C[0] - D[0] * 300, 0, C[2] - D[1] * 300], fov: 46, near: 50 }), { exposure: ex * .85, fx: lens(4000, G_DUSK, { dof: 0, bloom: .12 }) });
+  const C = [0, 1, 2].map(j => PK.reduce((m, [key]) => m + RW.P[key][j], 0) / 5), k = easeIO(clamp(u / 4.4)), back = lerp(3600, 3300, k);
+  render3(c, RW.scene, cam({ pos: [C[0] + .3 * back, lerp(9400, 8900, k), C[2] + 1.7 * back], at: [C[0], 0, C[2] - 30], fov: 42, near: 50 }), { exposure: ex * .85, fx: lens(4000, G_DUSK, { dof: 0, bloom: .12 }) });
   PK.forEach(([key, name, part], i) => {
     const at = i === 0 ? TL.PANCH : TL.FOURW - .3 + i * .42; RW.pil[key].set(t, R_(t, at, at + .5));
     if (t > at + .2) { const [x, y] = toScreen3(rp(key, 20)); c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y, 80, '#FFD27A', .6 * R_(t, at, at + .4)); c.restore();
-      const left = x > 620, dy = [-110, 70, 90, -110, -90][i];
+      const left = x > 620, dy = [70, 70, -100, -110, -90][i];
       textA(c, name, x + (left ? -20 : 20), y + dy, '700 34px Cinzel', GOLD, left ? 'right' : 'left', t - at - .2);
       textA(c, part, x + (left ? -20 : 20), y + dy + 38, 'italic 30px Marcellus', CREAM, left ? 'right' : 'left', 1, R_(t, at + .3, at + .6)); }
   });
-  if (t > TL.PKW - .1) { const a = R_(t, TL.PKW - .1, TL.PKW + .3); text(c, 'PANCH KEDAR', 540, 640, '900 84px Cinzel', GOLD, { pop: t - TL.PKW + .1, spacing: 8, alpha: a, glow: ['rgba(10,6,2,.95)', 24] }); }
-  capBand(c); LATER(c, t, TL.WHY, 1e9);
+  { const g = c.createLinearGradient(0, 0, 0, 520); g.addColorStop(0, 'rgba(14,10,20,1)'); g.addColorStop(.55, 'rgba(14,10,20,.7)'); g.addColorStop(1, 'rgba(14,10,20,0)'); c.fillStyle = g; c.fillRect(0, 0, 1080, 520); }
+  capBand(c); LATER(c, t, TL.PANCH, 1e9);
 } });
-// ================= 11 · but Shiva was here long before: Nara and Narayana at Badarikashrama, a Shivling of clay, Shiva came every day =================
-SHOTS.push({ a: TL.NARA, b: TL.BOON, xf: .35, draw(c, u, t) {
-  reset(); const day = R_(t, TL.CLAY + .3, TL.BOON - .2), ph = day * 4 * TAU;
-  const az = -1.2 + ph, sd = [Math.cos(az) * .9, .22 + .3 * Math.max(0, Math.sin(ph * .5 + .4)), Math.sin(az) * .5 - .2];
-  const ex = RW.mood('dawn', { t, snow: .3, sunDir: day > 0 && day < 1 ? sd : [.9, .12, .2], center: rp('badrinath'), envK: .7, fog: .00005 });
-  const B = RW.P.badrinath, k = easeIO(clamp(u / 7));
-  render3(c, RW.scene, cam({ pos: aboveR([B[0] - 20, B[1] + lerp(14, 22, k), B[2] + 320], 8), at: [B[0] + 10, B[1] + 160, B[2] - 600], fov: 50, near: 2 }), { exposure: ex * (1 - .25 * Math.max(0, -Math.sin(ph))), fx: lens(3000, G_DAWN, { dof: 0, bloom: .1 }) });
-  dim(c, day > 0 && day < 1 ? .25 * Math.max(0, -Math.sin(ph)) : 0);
-  // the clay linga between the two sages; each day a light comes down to it
-  const lk = R_(t, TL.CLAYW - .5, TL.CLAYW + .3), dk = day > 0 && day < 1 ? Math.max(0, Math.sin(ph * 1)) : 0;
-  if (lk > 0) clayLinga(c, 540, 1240, 1.1 * lk, { glow: .4 + dk });
-  if (t > TL.EVERYW - .6 && day < 1) { const f = (day * 4) % 1; orbFly(c, f, 540, 300, 540, 1110, '#FFE2A0', { arc: 0, r: 26 }); }
-  sage(c, 330, 1250, .5, { t, flip: true }); sage(c, 750, 1250, .5, { t });
-  name2(c, 'NARA', 330, 1310 - 360, t, TL.NARAW - .05); name2(c, 'NARAYANA', 750, 1310 - 360, t, TL.NARAW + .45);
-  if (t > TL.NARA + .3) jTag(c, t, TL.NARA + .3, TL.CLAY + .2, 'BADARIKASHRAMA · 19.1', 540, 620, { align: 'center', size: 30, col: JCOL.gold });
-  if (t > TL.EVERYW - .2) jTag(c, t, TL.EVERYW - .2, TL.BOON + .1, 'HE CAME EVERY DAY · 19.2', 540, 620, { align: 'center', size: 30, col: JCOL.gold });
-  capBand(c); STORY(c, t, TL.NARA, 1e9);
+// ================= 14 · tradition: the Pandavas built the first temple here (it rises course by course over the rock) =================
+SHOTS.push({ a: TL.BUILT, b: TL.REAL, xf: .3, draw(c, u, t) {
+  reset(); const ex = KW.mood('golden', { t, ancient: true, hump: true, humpGlow: .4, sunDir: [-.75, .26, .45], snow: .1, center: [0, 0, 0], shadow: 120, fog: .00008, envK: .5, sun: 3.4 });
+  const b = easeOut(R_(t, TL.BUILT + .3, TL.FIRSTW + .8)), T = KW.temple; T.visible = true; T.scale.set(1, Math.max(.02, b), 1);
+  const a = lerp(.5, .3, clamp(u / 3.6)), R0 = 82;
+  render3(c, KW.scene, cam({ pos: above([Math.sin(a) * R0, 18, Math.cos(a) * R0], 3), at: [0, 10, -4], fov: 46 }), { exposure: ex * .95, fx: lens(R0, G_GOLD, { ap: .5, bloom: .08 }) });
+  T.scale.set(1, 1, 1);
+  // dust where the stones settle
+  if (b > 0 && b < 1) { const [x, y] = toScreen3([0, 19 * b, -4]); c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 10; i++) { const r = lcg(i + 3); glow(c, x + (r() - .5) * 360, y + (r() - .5) * 40, 60 + r() * 50, '#FFD8A0', .12); } c.restore(); }
+  for (let i = 0; i < 5; i++) pandava(c, 110 + i * 64, 1180 - (i % 2) * 12, .2, { i, flip: true, prop: false, lt: { ...LT.sil, edge: { col: '#FFB070', w: 2, a: .8 } } });
+  if (t > TL.FIRSTW - .1) jTag(c, t, TL.FIRSTW - .1, TL.REAL + .1, 'THE FIRST TEMPLE', 540, 620, { align: 'center', size: 32, col: JCOL.gold });
+  capBand(c); TRAD(c, t, TL.BUILT, 1e9);
 } });
-// ================= 12 · offered a boon, they asked nothing for themselves: "stay here, in your own form, for your devotees" =================
-SHOTS.push({ a: TL.BOON, b: TL.STAYED, xf: .25, draw(c, u, t) {
-  reset(); const ex = RW.mood('night', { t, snow: .3, center: rp('badrinath'), sun: .9, envK: .5, bgK: .7 });
-  const B = RW.P.badrinath;
-  render3(c, RW.scene, cam({ pos: aboveR([B[0] - 20, B[1] + 20, B[2] + 320], 8), at: [B[0] + 10, B[1] + 170, B[2] - 600], fov: 50, near: 2 }), { exposure: ex * 1.3, fx: lens(3000, G_NIGHT, { dof: 0, bloom: .14 }) });
-  const sk = R_(t, TL.BOON, TL.BOON + .8);
-  shivaLight(c, 540, 1180, .5, { t, a: sk });
-  clayLinga(c, 540, 1240, 1.1, { glow: 1 });
-  const bow = R_(t, TL.STAYQ - .3, TL.STAYQ + .3);
-  sage(c, 300, 1250, .5, { t, flip: true, pose: bow > .5 ? 'sit' : 'sit' }); sage(c, 780, 1250, .5, { t });
-  if (t > TL.THEMW) jTag(c, t, TL.THEMW, TL.STAYQ + .1, 'FOR THE WELFARE OF THE WORLD · 19.5', 540, 620, { align: 'center', size: 28, col: JCOL.gold });
-  if (t > TL.STAYQ) jTag(c, t, TL.STAYQ, TL.STAYED + .1, '“STAY HERE IN YOUR OWN FORM” · 19.6', 540, 620, { align: 'center', size: 30, col: JCOL.gold });
-  capBand(c, .45); STORY(c, t, TL.NARA, 1e9);
-} });
-// ================= 13 · and he stayed… as Kedareshwara (the light crosses the range from Badri to Kedara) =================
-SHOTS.push({ a: TL.STAYED, b: TL.TODAY, xf: .3, draw(c, u, t) {
-  reset(); const ex = RW.mood('night', { t, snow: .3, center: rp('kedarnath'), sun: .9, envK: .45, bgK: .6 });
-  const A = RW.P.badrinath, Bk = RW.P.kedarnath, M = LP3(A, Bk, .5), k = easeIO(clamp(u / 3.6)); M[0] -= 700;
-  render3(c, RW.scene, cam({ pos: [M[0] + lerp(150, -150, k), lerp(6800, 6400, k), M[2] + lerp(2900, 2600, k)], at: [M[0], 0, M[2] - 200], fov: 60, near: 20 }), { exposure: ex * 1.2, fx: lens(4000, G_NIGHT, { dof: 0, bloom: .16 }) });
-  const fl = R_(t, TL.STAYED, TL.KEDSW - .2);
-  orbPath(c, (v) => [lerp(A[0], Bk[0], v), lerp(A[1] + 100, Bk[1] + 60, v) + Math.sin(v * Math.PI) * 300, lerp(A[2], Bk[2], v)], fl, '#FFE2A0', { r: 30 });
-  RW.pil.kedarnath.set(t, R_(t, TL.KEDSW - .3, TL.KEDSW + .4));
-  flashAt(c, t, TL.KEDSW - .1, .4, '#FFF4E0', 4);
-  if (t > TL.KEDSW - .2) { const [x, y] = toScreen3(rp('kedarnath', 30)); text(c, 'KEDARESHWARA', clamp(x, 400, 680), y - 140, '900 54px Cinzel', GOLD, { pop: t - TL.KEDSW + .2, spacing: 4, glow: ['rgba(6,5,10,.95)', 20] }); }
-  if (t < TL.KEDSW) { const [x, y] = toScreen3(rp('badrinath', 30)); text(c, 'BADRI', x, y - 70, '700 34px Cinzel', CREAM, { alpha: .8 * (1 - fl), glow: ['rgba(6,5,10,.95)', 14] }); }
-  capBand(c); STORY(c, t, TL.NARA, 1e9);
-} });
-// ================= 14 · today: almost 12,000 feet up, 17 km from the nearest road (the flight up the valley to the temple) =================
-SHOTS.push({ a: TL.TODAY, b: TL.SNOW, xf: .4, draw(c, u, t) {
-  reset(); const ex = KW.mood('golden', { t, sunDir: [-.75, .26, .45], snow: 0, center: [0, 0, 40], shadow: 220, fog: .00006, envK: .45, sun: 3.6 });
-  const k = easeIO(clamp(u / (TL.SNOW - TL.TODAY)));
-  const pos = LP3([60, 150, 1300], [24, 15, 66], k), at = LP3([0, 60, -400], [0, 13, -6], k);
-  render3(c, KW.scene, cam({ pos: above(pos, 8), at, fov: lerp(50, 44, k) }), { exposure: ex * .95, fx: lens(lerp(1300, 130, k), { ...G_GOLD, contrast: 1.26 }, { ap: .5, bloom: .08, sat: 1.12 }) });
-  if (t > TL.FEETW - .2) jTag(c, t, TL.FEETW - .2, TL.SNOW + .1, '3,583 M · 11,755 FT', 540, 620, { align: 'center', size: 36, col: JCOL.gold });
-  if (t > TL.KMW - .1) jTag(c, t, TL.KMW - .1, TL.SNOW + .1, '17 KM ON FOOT · FROM GAURIKUND', 540, 690, { align: 'center', size: 28, col: JCOL.teal });
-  capBand(c); cornerTag(c, t, TL.TODAY + .2, 1e9, 'KEDARNATH · TODAY', JCOL.teal);
-} });
-// ================= 15 · six months under snow; the doors close (the temple whitening) =================
-SHOTS.push({ a: TL.SNOW, b: TL.CARRIED, xf: .3, draw(c, u, t) {
-  reset(); const s = easeIO(R_(t, TL.SNOW, TL.CLOSEW - .2));
-  const ex = KW.mood(s < .6 ? 'golden' : 'blue', { t, snow: .15 + .85 * s, sunDir: [-.7, .25, .5], center: [0, 0, 20], door: 1 - R_(t, TL.CLOSEW - .2, TL.CLOSEW + .4), lights: 0, lamps: 0, envK: lerp(.85, .5, s), bgK: lerp(1, .6, s), fog: lerp(.00016, .0006, s) });
-  const a = .4 + u * .03, R0 = 70;
-  render3(c, KW.scene, cam({ pos: above([Math.sin(a) * R0, 18, 10 + Math.cos(a) * R0], 3), at: [0, 9, 0], fov: 46 }), { exposure: ex, fx: lens(R0, G_SNOW, { ap: .5 }) });
-  snowfall(c, t, .2 + .7 * s, { wind: 90, n: 380 });
-  if (t > TL.SNOW + .4) { const m = Math.max(1, Math.min(6, Math.ceil(R_(t, TL.SNOW + .2, TL.CLOSEW) * 6))); jTag(c, t, TL.SNOW + .4, TL.CARRIED + .1, `MONTH ${m} OF 6 · DOORS CLOSED`, 540, 620, { align: 'center', size: 32, col: '#BFD8FF' }); }
-  capBand(c); cornerTag(c, t, -1, 1e9, 'KEDARNATH · TODAY', JCOL.teal);
-} });
-// ================= 16 · and Shiva is carried down to Ukhimath (the doli's torches down the valley at night) =================
-SHOTS.push({ a: TL.CARRIED, b: TL.REAL, xf: .3, draw(c, u, t) {
-  reset(); const ex = RW.mood('night', { t, snow: .6, center: rp('ukhimath'), sun: 1, envK: .55, bgK: .7 });
-  const A = RW.P.kedarnath, Bu = RW.P.ukhimath, M = LP3(A, Bu, .5), k = easeIO(clamp(u / 2.5));
-  render3(c, RW.scene, cam({ pos: [M[0] + 1800, lerp(1500, 1350, k), M[2] + 1400], at: [M[0] - 100, 0, M[2] - 100], fov: 46, near: 10 }), { exposure: ex * 1.35, fx: lens(3000, G_NIGHT, { dof: 0, bloom: .16 }) });
-  const p = R_(t, TL.CARRIED - .2, TL.UKHW + .2), road = RW.road, at = (v) => { const f = clamp(v) * (road.length - 1), i = Math.floor(f), j = Math.min(road.length - 1, i + 1); return LP3(road[i], road[j], f - i); };
-  // the trail of the procession behind the doli, a string of torches
-  c.save(); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 40; i++) { const v = p - i * .006; if (v < 0) break; const [x, y, z] = toScreen3(at(v)); if (z > 1) continue; glow(c, x, y, i ? 14 : 46, i ? '#FFB050' : '#FFE2A0', i ? .55 : .95); } c.restore();
-  const [ux, uy] = toScreen3(rp('ukhimath', 10)); if (t > TL.UKHW - .2) { c.save(); c.globalCompositeOperation = 'lighter'; glow(c, ux, uy, 90, '#FFD27A', .7 * R_(t, TL.UKHW - .2, TL.UKHW + .3)); c.restore(); text(c, 'UKHIMATH', ux, uy - 80, '700 50px Cinzel', GOLD, { pop: t - TL.UKHW + .2, spacing: 4, glow: ['rgba(6,5,10,.95)', 18] }); }
-  { const [x, y] = toScreen3(rp('kedarnath', 10)); text(c, 'KEDARNATH', x, y - 70, '700 34px Cinzel', CREAM, { alpha: .85, glow: ['rgba(6,5,10,.95)', 14] }); }
-  if (t > TL.CARRIED + .3) jTag(c, t, TL.CARRIED + .3, TL.REAL + .1, 'THE WINTER SEAT · SIX MONTHS', 540, 620, { align: 'center', size: 30, col: JCOL.gold });
-  capBand(c); cornerTag(c, t, -1, 1e9, 'KEDARNATH · TODAY', JCOL.teal);
-} });
-// ================= 17 · the real temple, in 1882… and today (photographs) =================
-SHOTS.push({ a: TL.REAL, b: TL.SHANK, xf: .3, draw(c, u, t) {
+// ================= the real temple, in 1882… and today (photographs) =================
+SHOTS.push({ a: TL.REAL, b: TL.HUMP, xf: .3, draw(c, u, t) {
   photoBg(c);
   const sw = TL.TODAYP - .2;
   photoCard(c, PICS.k1882, [60, 140, 520, 330], 540, 880, 940, 597, t, TL.REAL + .05, sw + .25, { filter: 'sepia(.35) contrast(1.08)', credit: 'PHOTO: GEOLOGICAL SURVEY OF INDIA, 1882 · PUBLIC DOMAIN · WIKIMEDIA COMMONS' });
@@ -299,79 +295,40 @@ SHOTS.push({ a: TL.REAL, b: TL.SHANK, xf: .3, draw(c, u, t) {
   photoCard(c, PICS.kNow, [140, 20, 760, 500], 540, 880, 940, 618, t, sw, 1e9, { filter: 'saturate(1.05) contrast(1.04)', credit: 'PHOTO: PHOTOS WORLDWIDE · CC0 · WIKIMEDIA COMMONS' });
   sticker(c, t, TL.REAL + .25, 'REAL PHOTO', 540, 470, { size: 46, col: '#F15A24' });
 } });
-// ================= 18 · tradition: Adi Shankaracharya revived this temple, and took samadhi right behind it =================
-SHOTS.push({ a: TL.SHANK, b: TL.GOV, xf: .3, draw(c, u, t) {
-  reset(); const ex = KW.mood('dawn', { t, sunDir: [.8, .2, .4], snow: .1, center: [-3, 0, -40], shadow: 90, samGlow: .7 * R_(t, TL.SAMW - .3, TL.SAMW + .3) });
-  const k = easeIO(clamp(u / 5.6));
-  const P0 = [55, 22, 70], P1 = [-30, 9, -95];
-  render3(c, KW.scene, cam({ pos: above(LP3(P0, P1, R_(t, TL.SAMW - .8, TL.SAMW + .6)), 3), at: LP3([0, 14, -8], [-4, 6, -40], R_(t, TL.SAMW - .8, TL.SAMW + .6)), fov: 46 }), { exposure: ex, fx: lens(60, G_DAWN, { ap: .5 }) });
-  shankaraGold(c, 860, 1240, .36, t, R_(t, TL.ADIW - .3, TL.ADIW + .3));
-  goldName(c, t, TL.ADIW - .1, TL.SAMW - .3, 'ADI SHANKARACHARYA', '8TH CENTURY · REVIVED THE TEMPLE', 760, { size: 62 });
-  jTag(c, t, TL.ADIW + .2, TL.GOV + .1, 'TRADITION', 540, 620, { align: 'center', size: 30, col: JCOL.red });
-  if (t > TL.SAMW) jTag(c, t, TL.SAMW, TL.GOV + .1, 'HIS SAMADHI · BEHIND THE TEMPLE', 540, 860, { align: 'center', size: 28, col: JCOL.gold });
-  capBand(c); cornerTag(c, t, -1, 1e9, 'KEDARNATH · TODAY', JCOL.teal);
-} });
-// ================= 19 · 2019: one board for dozens of temples, chaired by the Chief Minister (the map of Uttarakhand) =================
-const boardMap = (c, t, conn, brk) => {
-  const [hx, hy] = toScreen3(I3.at(...DEHRA, .5));
-  const pts = [...UK.map(p => [...p, 0]), ...CHAR.map(p => [p[1], p[2], 1])];
-  pts.forEach(([lon, lat, big], i) => {
-    const [x, y, z] = toScreen3(I3.at(lon, lat, .5)); if (z > 1) return; const a = clamp(conn * 2 - i / pts.length);
-    if (a > 0) { const off = brk * (60 + (i % 7) * 20), ox = (x - hx) * brk * .25, oy = (y - hy) * brk * .25;
-      c.save(); c.strokeStyle = `rgba(255,${brk > 0 ? 120 : 210},${brk > 0 ? 90 : 120},${.55 * a * (1 - brk)})`; c.lineWidth = big ? 3 : 1.6; c.beginPath(); c.moveTo(hx, hy); c.lineTo(lerp(hx, x, a) + ox * 0, lerp(hy, y, a)); c.stroke(); c.restore(); }
-    c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y, big ? 40 : 16, '#FFD27A', big ? .9 : .6); c.restore();
-  });
-  CHAR.forEach(([n, lon, lat], i) => { const [x, y] = toScreen3(I3.at(lon, lat, .5)); text(c, n, x + [0, 40, -10, -40][i], y - [40, -40, 44, -40][i], '700 26px Cinzel', CREAM, { glow: ['rgba(6,5,10,.95)', 14], spacing: 2 }); });
-  c.save(); c.globalCompositeOperation = 'lighter'; glow(c, hx, hy, 110, brk > 0 ? '#FF6040' : '#FFE2A0', .8 * (1 - brk * .6)); c.restore();
-};
-SHOTS.push({ a: TL.GOV, b: TL.GOV2, xf: .3, draw(c, u, t) {
-  reset(); const ex = nightIndia({ exposure: 1.2 });
-  render3(c, I3.scene, indiaCam({ lon: 79.1, lat: 30.5, zoom: .1 + u * .002, back: 200 }), { exposure: ex });
-  const conn = R_(t, TL.ONEW - .4, TL.ONEW + .8); boardMap(c, t, conn, 0);
-  if (t > TL.ONEW) { const [hx, hy] = toScreen3(I3.at(...DEHRA, .5)); text(c, 'ONE BOARD', hx, hy + 80, '700 46px Cinzel', GOLD, { pop: t - TL.ONEW, spacing: 3, glow: ['rgba(6,5,10,.95)', 18] });
-    if (t > TL.CMW - .1) text(c, 'CHAIR: THE CHIEF MINISTER', hx, hy + 130, '700 26px "Space Mono"', CREAM, { pop: t - TL.CMW + .1, spacing: 2, glow: ['rgba(6,5,10,.95)', 14] }); }
-  jTag(c, t, TL.Y2019 - .1, TL.GOV2 + .1, 'CHAR DHAM DEVASTHANAM MANAGEMENT ACT · 2019', 540, 1150, { align: 'center', size: 24, col: JCOL.teal });
-  capBand(c); HIST(c, t, TL.GOV, 1e9);
-} });
-// ================= 20 · the High Court upheld it; the priests protested; one wrote a letter in his own blood =================
-SHOTS.push({ a: TL.GOV2, b: TL.GOV3, xf: .25, draw(c, u, t) {
-  reset(); const ex = KW.mood('night', { t, sun: .7, envK: .45, bgK: .55, center: [0, 0, 30], lights: 1, lamps: 1 });
-  render3(c, KW.scene, cam({ pos: above([8, 7, 95 - u * 2], 3), at: [0, 10, 0], fov: 44 }), { exposure: ex * 1.25, fx: lens(90, G_NIGHT, { ap: .6, bloom: .14 }) });
-  // the priests' protest: a line of silhouettes with raised hands and torches, before the temple
-  const pr = R_(t, TL.PROTW - .5, TL.PROTW + .2);
-  if (pr > 0) for (let i = 0; i < 7; i++) { const x = 90 + i * 150, s = .34 + (i % 2) * .03; c.save(); c.globalAlpha = pr; figure(c, (f) => { f.translate(x, 1330 + (i % 2) * 20); f.scale((i % 2 ? -1 : 1) * s, s); manSil(f, { pose: i % 3 === 0 ? 'raise' : 'stand', head: 'knot', col: '#0C0A10' }); }, LT.night); if (i % 3 === 0) { c.globalCompositeOperation = 'lighter'; glow(c, x + (i % 2 ? 6 : -6) * s * 10, 1330 - 990 * s, 50, '#FFB050', .8); } c.restore(); }
-  stamp(c, t, TL.UPHELDW - .05, 'UPHELD', 540, 700, { font: '400 120px Anton', col: '#F4EEE4', glow: 'rgba(0,0,0,.8)', out: TL.LETTER - .2 });
-  if (t > TL.UPHELDW + .1 && t < TL.LETTER) jTag(c, t, TL.UPHELDW + .1, TL.LETTER, 'HIGH COURT · JULY 2020', 540, 800, { align: 'center', size: 28, col: JCOL.teal });
-  const lk = R_(t, TL.LETTER - .1, TL.BLOODW + .4); if (lk > 0) { dim(c, .5 * lk); bloodLetter(c, 540, 860, .95, t, lk); }
-  if (t > TL.BLOODW) stamp(c, t, TL.BLOODW, 'IN HIS OWN BLOOD', 540, 1160, { font: '400 76px Anton', col: '#E8302A' });
-  capBand(c); HIST(c, t, TL.GOV, 1e9);
-} });
-// ================= 21 · in 2021, the state withdrew it (the board's lines break) =================
-SHOTS.push({ a: TL.GOV3, b: TL.TEASE, xf: .2, draw(c, u, t) {
-  reset(); const ex = nightIndia({ exposure: 1.2 });
-  render3(c, I3.scene, indiaCam({ lon: 79.1, lat: 30.5, zoom: .1, back: 200 }), { exposure: ex });
-  boardMap(c, t, 1, R_(t, TL.WITHW - .2, TL.WITHW + .5));
-  stamp(c, t, TL.WITHW - .05, 'WITHDRAWN', 540, 700, { font: '400 130px Anton', col: '#3FD09A', glow: 'rgba(40,200,140,.6)' });
-  jTag(c, t, TL.Y2021, TL.TEASE + .1, 'NOVEMBER 2021', 540, 820, { align: 'center', size: 30, col: JCOL.teal });
-  capBand(c); HIST(c, t, TL.GOV, 1e9);
-} });
-// ================= 22 · tease: 2013, the flood… one rock stopped behind the temple (storm, lightning) =================
-SHOTS.push({ a: TL.TEASE, b: TL.ASK, xf: .3, draw(c, u, t) {
-  reset(); const rv = R_(t, TL.ROCKW - .2, TL.ROCKW + .4), bolts = [TL.FLOODW - .1, TL.ROCKW - .05, TL.BEHINDW + .2];
-  const lit = bolts.reduce((m, b) => Math.max(m, t >= b ? Math.exp(-(t - b) * 7) : 0), 0);
-  const ex = KW.mood('storm', { t, sun: 1.3 + 5 * lit, sunDir: [-.5, .6, .4], envK: .45 + .8 * lit, hemi: .35, center: [0, 0, -10], shadow: 60, lights: .3, lamps: .2, snow: .05 });
-  const k = easeIO(clamp(u / 6));
-  const pos = LP3([70, 30, 80], [-34, 7, -58], rv), at = LP3([0, 10, 0], [2, 5, -18], rv);
-  KW.shila.material.emissive.set('#5A6A8A'); KW.shila.material.emissiveIntensity = .22 * rv + .8 * lit;
-  render3(c, KW.scene, cam({ pos: above(pos, 3), at, fov: 46 }), { exposure: ex * 1.5, fx: lens(70, G_NIGHT, { ap: .5, bloom: .16 }) });
-  KW.shila.material.emissiveIntensity = 0;
-  dim(c, .12 * (1 - lit));
-  rain(c, t, .9);
-  bolts.forEach((b, i) => bolt(c, t, b, [300, 760, 420][i], 700, { seed: i + 2 }));
-  if (rv > .3) { const [x, y] = toScreen3(KW.at.shila); pin2(c, 'THE ROCK', KW.at.shila, t, TL.ROCKW + .2, 1e9, { dy: -260, font: '900 54px Cinzel', minX: 360, maxX: 720 }); }
-  if (t > TL.Y2013 - .1) jTag(c, t, TL.Y2013 - .1, TL.ROCK + .1, '16–17 JUNE 2013', 540, 620, { align: 'center', size: 32, col: '#BFD8FF' });
-  if (t > TL.BEHINDW) sticker(c, t, TL.BEHINDW, 'PART 2', 540, 1110, { size: 76, col: '#C8281E' });
-  capBand(c, .5);
+// ================= 16 · inside: no tall linga, just a rock, worshipped as the hump he left behind (the door; the dark sanctum) =================
+SHOTS.push({ a: TL.HUMP, b: TL.ASK, xf: .3, draw(c, u, t) {
+  reset(); const inside = t > TL.ROCKW - .35;
+  if (!inside) {
+    const ex = KW.mood('blue', { t, snow: .1, door: 1, lights: 1, lamps: 1, sunDir: [-.9, .15, .3], envK: .6, bgK: .7, center: [0, 0, 10] });
+    const k = easeIO(R_(t, TL.HUMP, TL.ROCKW - .3)), D = KW.at.door;
+    render3(c, KW.scene, cam({ pos: above(LP3([10, 4, 56], [D[0], D[1] + 1.6, D[2] + 7], k), 1.5), at: LP3([0, 10, 0], [D[0], D[1] + 2.4, D[2]], k), fov: 46 }), { exposure: ex * 1.3, fx: lens(30, G_NIGHT, { ap: .6, bloom: .16 }) });
+    flashAt(c, t, TL.ROCKW - .35, .3, '#FFE6B8', 5);
+  } else {
+    // the sanctum (2D): a low, dark rock shaped like a hump, the diyas' light on it, a marigold garland
+    const k = easeIO(R_(t, TL.ROCKW - .35, TL.ASK)), z = lerp(1.3, 1.4, k);
+    sky2(c, '#0A0604', '#1C1008', '#060302'); glow(c, 540, 1040, 700, '#8A4A1A', .35);
+    for (let i = 0; i < 7; i++) strokePath(c, `M 0 ${640 + i * 90} L 1080 ${640 + i * 90}`, 'rgba(255,190,120,.05)', 2);   // the wall's courses
+    c.save(); c.translate(540, 1170); c.scale(z, z);
+    const R = 'M -330 40 C -320 -10 -280 -60 -220 -110 C -160 -170 -90 -250 -20 -270 C 30 -280 70 -240 120 -190 C 190 -120 260 -60 310 -10 C 330 10 336 30 330 40 Z';
+    fillPath(c, R, '#16120E');
+    c.save(); c.clip(new Path2D(R));
+    const g1 = c.createRadialGradient(-230, 20, 10, -230, 20, 330); g1.addColorStop(0, 'rgba(255,140,50,.38)'); g1.addColorStop(1, 'rgba(255,150,60,0)'); c.fillStyle = g1; c.fillRect(-340, -300, 680, 360);
+    const g2 = c.createRadialGradient(230, 20, 10, 230, 20, 330); g2.addColorStop(0, 'rgba(255,140,50,.34)'); g2.addColorStop(1, 'rgba(255,150,60,0)'); c.fillStyle = g2; c.fillRect(-340, -300, 680, 360);
+    const g3 = c.createLinearGradient(0, -280, 0, 40); g3.addColorStop(0, 'rgba(255,230,190,.12)'); g3.addColorStop(.4, 'rgba(0,0,0,0)'); c.fillStyle = g3; c.fillRect(-340, -300, 680, 360);
+    for (let i = 0; i < 40; i++) { const r = lcg(i + 70); ellipse(c, -300 + r() * 600, -240 + r() * 270, 6 + r() * 22, 3 + r() * 9, `rgba(${r() < .6 ? '0,0,0' : '255,210,160'},${.12 + r() * .14})`); }   // the stone's grain
+    strokePath(c, 'M -20 -268 C -50 -200 -60 -120 -40 -40', 'rgba(255,220,170,.18)', 4); strokePath(c, 'M 120 -190 C 100 -130 110 -70 140 0', 'rgba(0,0,0,.25)', 5);
+    c.restore();
+    strokePath(c, R.replace(' Z', ''), 'rgba(255,190,110,.5)', 3);
+    // a marigold garland across it, the ghee's shine
+    for (let i = 0; i <= 22; i++) { const v = i / 22, x = lerp(-250, 240, v), y = lerp(-120, -100, v) + Math.sin(v * Math.PI) * 120; ellipse(c, x, y, 15, 14, i % 2 ? '#F08A10' : '#FFB21A'); ellipse(c, x - 4, y - 4, 5, 4, 'rgba(255,240,200,.6)'); }
+    c.restore();
+    fillPath(c, 'M 0 1190 L 1080 1190 L 1080 1920 L 0 1920 Z', '#0C0806');
+    c.save(); c.globalCompositeOperation = 'lighter'; [[200, 1200], [350, 1240], [730, 1240], [880, 1200]].forEach(([x, y], i) => { const f = 1 + .12 * Math.sin(t * 13 + i * 2); glow(c, x, y - 20, 160 * f, '#FF9A40', .5); glow(c, x, y - 26, 28 * f, '#FFF0C0', .95); }); c.restore();
+    [[200, 1200], [350, 1240], [730, 1240], [880, 1200]].forEach(([x, y]) => fillPath(c, `M ${x - 34} ${y - 6} C ${x - 30} ${y + 16} ${x + 30} ${y + 16} ${x + 34} ${y - 6} Z`, '#5A3A18'));
+    const v = c.createRadialGradient(540, 1000, 300, 540, 1000, 900); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.85)'); c.fillStyle = v; c.fillRect(0, 0, 1080, 1920);
+    if (t > TL.HUMPW - .1) jTag(c, t, TL.HUMPW - .1, TL.ASK + .1, 'HIS HUMP · THE BACK OF THE BUFFALO', 540, 620, { align: 'center', size: 30, col: JCOL.gold });
+  }
+  capBand(c); TRAD(c, t, TL.BUILT, 1e9);
 } });
 // ================= 23 · BULL or BUFFALO: which did you grow up hearing? (blue hour round the temple) =================
 SHOTS.push({ a: TL.ASK, b: TL.NEXT, xf: .3, draw(c, u, t) {
@@ -382,12 +339,12 @@ SHOTS.push({ a: TL.ASK, b: TL.NEXT, xf: .3, draw(c, u, t) {
   if (t > TL.BUFFA - .2) text(c, 'or', 520, 1050, 'italic 52px Marcellus', CREAM, { pop: t - TL.BUFFA + .2, glow: ['rgba(0,0,0,.9)', 16] });
   capBand(c);
 } });
-// ================= 24 · next: Kedarnath, Part 2 =================
+// ================= 24 · next: who was here before the Pandavas… and the night of the flood =================
 SHOTS.push({ a: TL.NEXT, b: TL.CARD, xf: .25, draw(c, u, t) {
   reset(); const ex = duskIndia({ exposure: .95 }); I3.border.set(1, 1.4, .45);
   PIL.forEach((p, i) => p.set(t, i === 4 ? 0 : .2)); P_KED.set(t, 1);
   render3(c, I3.scene, indiaCam({ lon: 79.3, lat: 29.6, zoom: .34 - u * .01, back: 300 }), { exposure: ex * 1.1 });
-  pin3(c, 'KEDARNATH', I3.at(JL[4].lon, JL[4].lat), t, TL.KEDN - .05, { size: 50, dy: -100, col: GOLD, spacing: 4 });
+  pin3(c, 'KEDARNATH', I3.at(JL[4].lon, JL[4].lat), t, TL.NEXT + .2, { size: 50, dy: -100, col: GOLD, spacing: 4 });
   sticker(c, t, TL.NEXT + .1, 'NEXT · PART 2', 540, 1110, { size: 66, col: '#C8281E' });
 } });
 // ================= 25 · the card =================

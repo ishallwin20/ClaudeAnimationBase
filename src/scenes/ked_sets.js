@@ -283,7 +283,7 @@ KR.at = (lon, lat, lift = 0) => { const [x, z] = KR.xz(lon, lat); return [x, KR.
 // the places (Wikipedia: Panch Kedar's coordinates; Badrinath, Ukhimath, Gaurikund)
 const KPL = {
   kedarnath: [79.0669, 30.7352], tungnath: [79.2153, 30.4894], rudranath: [79.3183, 30.5194], madhya: [79.2161, 30.6369], kalpeshwar: [79.4229, 30.5770],
-  badrinath: [79.4938, 30.7433], ukhimath: [79.2210, 30.5170], gaurikund: [78.9998, 30.6526],
+  badrinath: [79.4938, 30.7433], guptkashi: [79.0786, 30.5232], ukhimath: [79.2210, 30.5170], gaurikund: [78.9998, 30.6526],
 };
 function khWorld3() {
   const scene = new THREE.Scene(), W = { scene, fog0: .000045, sunR: 9000, shadow0: 4000, tm: [] };
