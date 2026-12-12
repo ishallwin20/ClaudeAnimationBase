@@ -296,7 +296,7 @@ function naradaEyes(u, o, sw, lidCol, e0, rx0, ry0, browCol) {
   const blink = ((T * .9 + (o.seed || 0) * 1.7 + 1.1) % 3.7) < .12;
   [-1, 1].forEach((s, i) => {
     const k = (o.squint || 0) > .5 ? 'closed' : kinds[i], ex = s * -e0[0] * u, ey = e0[1] * u, wide = k === 'wide', ang = k === 'angry' ? 1 : 0;
-    const by = e0[1] - .95 - (wide ? .35 : 0) - Math.max(0, br) * .3, bi = (Math.min(0, br) - ang) * .4;
+    const by = e0[1] - .95 - (wide ? .35 : 0) - Math.max(0, br) * .3, bi = (Math.min(0, br) - ang) * .4 + clamp(o.worry || 0) * .6;   // worry 0..1 lifts the inner ends (sad, pleading)
     inkLine(P([[s * .5 * -e0[0] / 1.2, by + .1 - bi], [s * -e0[0], by - .15], [s * -e0[0] * 1.55, by + .05]]), sw * 1.1, browCol, 'ink', .4);
     if (k === 'closed' || k === 'happy' || (blink && !wide && k !== 'smug')) {
       const c = k === 'happy' ? -.3 : .2;
