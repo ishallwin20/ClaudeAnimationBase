@@ -80,6 +80,6 @@ Owner, 11 Dec 2026: Painted OG style (no VO, SFX only); post all 4 by 12 Dec (2 
 | Part | Ad | Branch | Built | Result |
 |---|---|---|---|---|
 | 1 Who he is | 139 | `ad/139-books-chalisa-1-who-he-is` | 11 Dec 2026, 88.4 s: Mukur, Phal chaari, Buddhiheen, Atulit, Bajrangi, Kaanan; a diya per line; ghat + Tulsidas | |
-| 2 What he did | | | | |
-| 3 What he guards | | | | |
-| 4 What it gives you | | | | |
+| 2 What he did | 140 | `ad/140-books-chalisa-2-what-he-did` | 11 Dec 2026, 88.4 s: Sukshma/Bikat, Bharatahi sam bhai, Sarad/Ahisa, Upkar, Mantra, Mudrika | |
+| 3 What he guards | 144 | `ad/144-books-chalisa-3-what-he-guards` | 12 Dec 2026, 88.4 s: Rakhvare, Tej/Haank, Bhoot pisach, Man kram bachan, Tapasvi raja, Rakhvare again | |
+| 4 What it gives you | 145 | `ad/145-books-chalisa-4-what-it-gives` | 12 Dec 2026, 96.2 s: Janaki's boon, Rasayan, Ant kaal, Sat bar/Bandi ("saat" reading noted), Sakhi Gaurisa, Chera/Dera + the closing doha unquizzed; ask adds "total out of 24" | |
