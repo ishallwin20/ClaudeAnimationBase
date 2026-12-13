@@ -99,6 +99,13 @@
 //                                sabzi, its rim's middle at (x, y) (o.fill 0..1 heaped .. scraped empty, o.gone pieces taken
 //                                out, o.rot; returns { rim, l, r, heap }); P.sick 0..1 on the monkey (its face going green);
 //                                celMaiyaHand(..., { hold(c, x, y) }) draws another prop in her grip (a ladle) for the kulhad
+//   the makhan (#18):            celChhinka(c, x, y0, y1, s, o) a rope sling hung from (x, y0) with a pot in a net cradle, its
+//                                base at y1 (o.swing, o.empty, o.pot false; returns { pot, base }); celOkhli(c, x, y, s, o) an
+//                                upturned wooden mortar to climb on (two iron rings; o.prints: butter footprints on its top,
+//                                o.shine; returns { top }); celButterPrint(c, x, y, k, rot, o) a kid's footprint in butter (o.flip,
+//                                o.shine); celMatkiBroken(c, x, y, s, o) a pot in pieces in a splat of butter (o.burst 0..1: the
+//                                pieces fly out and land; the same o.seed always lands the same, so a new pot can break onto an
+//                                old one's pieces)
 //   celHeart(c, x, y, r, o)      a pink heart (o.rot, o.a); celSparkle(c, x, y, r, o) a four-point twinkle;
 //   celSweat(c, x, y, k)         a sweat drop; celMark(c, x, y, k, '!' | '?' | '!?')
 //   celPuff(c, x, y, r, a)       a little cloud of dust (a hop landing)
@@ -2103,4 +2110,92 @@ function celKatori(c, x, y, s = 1, o = {}) {
   A.rim = at(0, 0); A.l = at(-122, 0); A.r = at(122, 0);
   c.restore();
   return A;
+}
+
+// ---------- the chhinka, the okhli and a broken matki (#18) ----------
+// Bhagavata 10.8.30: what is kept out of his reach (on the slings, śikya) he gets by piling up stools and mortars; 10.9.8:
+// Yashoda finds him standing on an upturned mortar (ulūkhala), feeding the monkey from the sling; 10.9.6: he breaks the
+// curd pot. A rope sling hung from the rafters with a pot in it, a wooden okhli turned upside down, and a pot in pieces.
+const CEL_ROPE = { col: '#D7B077', sh: '#A97F45' };
+const CEL_WOOD = { col: '#B9804A', sh: '#8A5628', lt: '#E2AE70', top: '#D49C62', grain: 'rgba(110,64,28,.45)', ring: '#6E7790', ringLt: '#AEB6C8' };
+const CEL_BUTTERPRINT = { col: '#F9D45C', sh: '#E5B53A' };
+// the chhinka: a rope from the hook (x, y0) (put it above the frame) to a knot, four strands down round a pot whose base is
+// at y1 (a net cradle under it); o.swing (radians about the hook), o.empty (the pot's butter gone), o.pot false (the sling
+// alone), s the pot's scale. Returns { pot (the pot's middle), base } in screen px
+function celChhinka(c, x, y0, y1, s = 1, o = {}) {
+  const A = {}, at = (px, py) => { const p = c.getTransform().transformPoint(new DOMPoint(px, py)); return [p.x, p.y]; };
+  c.save(); c.translate(x, y0); c.rotate(o.swing || 0);
+  const L = y1 - y0, kn = [0, L - 210 * s], rope = (P, w = 7) => celLine(c, P, w, { under: CEL_ROPE.col, taper: 0, boil: .5 });
+  rope([[0, 0], [0, kn[1]]], 9);
+  // the back strands, seen above the pot's rim
+  for (const sd of [-1, 1]) rope([kn, [sd * 26 * s, L - 150 * s], [sd * 36 * s, L - 112 * s]]);
+  if (o.pot !== false) celMatki(c, 0, L, s, { empty: o.empty });
+  // the front strands down over the pot's shoulders, meeting in a ring under its base; a cross-strand round its belly
+  for (const sd of [-1, 1]) rope([kn, [sd * 58 * s, L - 120 * s], [sd * 74 * s, L - 56 * s], [sd * 44 * s, L - 6 * s], [0, L + 8 * s]]);
+  rope([[-72 * s, L - 66 * s], [-30 * s, L - 52 * s], [30 * s, L - 52 * s], [72 * s, L - 66 * s]], 6);
+  celOval(c, kn[0], kn[1], 13, 10, CEL_ROPE.col, { w: 4, shade: [CEL_ROPE.sh, 0, 4] });
+  celOval(c, 0, L + 8 * s, 16 * s, 8 * s, CEL_ROPE.col, { w: 3.6 });
+  A.pot = at(0, L - 60 * s); A.base = at(0, L);
+  c.restore();
+  return A;
+}
+// a little butter footprint (a kid's), its middle at (x, y), k its size (1 ≈ 44 px long), rot (0: toes up the screen),
+// o.flip (a left foot), o.a, o.shine 0..1 (a glint across it)
+function celButterPrint(c, x, y, k = 1, rot = 0, o = {}) {
+  const B = CEL_BUTTERPRINT;
+  c.save(); c.translate(x, y); c.rotate(rot); c.scale((o.flip ? -1 : 1) * k, k); c.globalAlpha *= o.a ?? 1;
+  celShape(c, [[-9, 14], [-12, 0], [-11, -10], [-4, -14], [7, -12], [11, -2], [9, 12], [0, 18]], B.col, { n: 4, w: 2.8, boil: .4, shade: [B.sh, 2, 3] });
+  [[-9, -24, 5.5], [-1, -27, 4.6], [6, -25, 4], [11, -20, 3.4], [14, -14, 3]].forEach(([tx, ty, r]) => celOval(c, tx, ty, r, r * 1.1, B.col, { w: 2.4, boil: .3 }));
+  ellipse(c, -4, -4, 3.5, 6, `rgba(255,255,255,${.55 + .45 * (o.shine || 0)})`, -.3);
+  c.restore();
+}
+// the okhli: a wooden mortar turned upside down (its cup to the ground, the solid end up to stand on), its base's middle at
+// (x, y), about 170 px tall at s = 1, two iron rings; o.prints (two butter footprints on its top), o.shine. Returns { top }
+function celOkhli(c, x, y, s = 1, o = {}) {
+  const W = CEL_WOOD, A = {}, at = (px, py) => { const p = c.getTransform().transformPoint(new DOMPoint(px, py)); return [p.x, p.y]; };
+  c.save(); c.translate(x, y); c.scale(s, s);
+  celShape(c, [[-64, 0], [-62, -22], [-44, -62], [-40, -100], [-56, -142], [-62, -164], [62, -164], [56, -142], [40, -100], [44, -62], [62, -22], [64, 0], [0, 8]], W.col, { n: 4, w: 5, shade: [W.sh, 10, 0], lt: [W.lt, -6, 0], over: q => {
+    q.strokeStyle = W.grain; q.lineWidth = 2.6;
+    for (const f of [-.5, -.1, .3]) { q.beginPath(); q.moveTo(f * 120, -6); q.bezierCurveTo(f * 70, -60, f * 70, -110, f * 112, -160); q.stroke(); }
+  } });
+  for (const [yy, w] of [[-24, 128], [-140, 120]]) { celBand(c, [0, yy + 14], [0, yy - 14], .5, w, 12, W.ring); ellipse(c, -w * .3, yy, w * .12, 2.2, W.ringLt); }
+  celOval(c, 0, -164, 62, 17, W.top, { w: 4.5, over: q => { q.strokeStyle = W.grain; q.lineWidth = 2; for (const r of [.35, .7]) { q.beginPath(); q.ellipse(0, -164, 62 * r, 17 * r, 0, 0, TAU); q.stroke(); } } });
+  if (o.prints) { celButterPrint(c, -18, -166, .52, -.3, { flip: true, shine: o.shine }); celButterPrint(c, 20, -162, .52, .25, { shine: o.shine }); }
+  A.top = at(0, -164);
+  c.restore();
+  return A;
+}
+// a matki in pieces on the ground: the base like a bowl with a jagged top, shards round it and a splat of butter, its
+// middle at (x, y), s as celMatki's; o.burst 0..1 (the pieces flying out from the middle and landing, the splat spreading;
+// 1 = settled), o.seed. The same seed always lands the same way
+function celMatkiBroken(c, x, y, s = 1, o = {}) {
+  const u = clamp(o.burst ?? 1), e = 1 - (1 - u) ** 3, sd = o.seed || 0, B = { col: '#FFEFAE', sh: '#EBC860' };
+  c.save(); c.translate(x, y); c.scale(s, s);
+  // the splat: a flat puddle of butter, lumps in it
+  if (e > .02) {
+    c.save(); c.scale(e, e);
+    const P = []; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, r = (i % 2 ? 128 : 104) * (.85 + .3 * hash(i + sd * 7)); P.push([Math.cos(a) * r, 10 + Math.sin(a) * r * .3]); }
+    celShape(c, P, B.col, { n: 4, w: 3.4, boil: .5, shade: [B.sh, 0, 8], over: q => ellipse(q, -40, 0, 30, 6, 'rgba(255,255,255,.75)', -.1) });
+    c.restore();
+    for (const [px, py, r, k] of [[-70, -6, 22, 1], [82, 4, 18, 2], [-10, 22, 16, 3], [40, -12, 14, 4]]) celButter(c, px * e, py * e - Math.sin(u * Math.PI) * 60, r, B, k + sd);
+  }
+  // the shards: [x, y, rot, size, kind] where they land
+  const S = [[-118, 14, -.5, 1, 0], [112, 22, .7, .9, 1], [-60, 38, .3, .8, 2], [150, -6, -.9, .7, 0], [-150, -10, 1.1, .7, 1], [58, 40, -.4, .75, 2]];
+  S.forEach(([px, py, rot, k, kind], i) => {
+    const q = [px * e, py * e - Math.sin(u * Math.PI) * (90 + 40 * hash(i + sd))], r = rot + (1 - e) * (hash(i * 3 + sd) - .5) * 9;
+    c.save(); c.translate(q[0], q[1]); c.rotate(r); c.scale(k, k);
+    const pts = kind === 0 ? [[-38, -4], [-12, -26], [34, -16], [40, 12], [-4, 18]] : kind === 1 ? [[-30, -18], [26, -24], [34, 6], [2, 20], [-34, 10]] : [[-26, -12], [22, -22], [28, 14], [-6, 20], [-22, 12]];
+    celShape(c, pts, '#CC6B3A', { dense: true, w: 3.6, boil: .4, shade: ['#9C4A26', 0, 6], lt: ['#EC9564', 0, -4], over: q2 => { q2.strokeStyle = '#F4E6CC'; q2.lineWidth = 4; q2.beginPath(); q2.moveTo(-26, -2); q2.lineTo(24, -6); q2.stroke(); } });
+    c.restore();
+  });
+  // the base: the bottom of the pot like a bowl, its broken top edge jagged, butter inside it
+  if (u > .05) {
+    const k = Math.min(1, u * 3);
+    c.save(); c.scale(1, k);
+    celShape(c, [[-62, -48], [-44, -36], [-30, -58], [-10, -40], [10, -62], [26, -42], [44, -56], [62, -46], [58, -16], [40, 4], [0, 12], [-40, 4], [-58, -16]], '#CC6B3A', { n: 2, w: 4.5, shade: ['#9C4A26', 10, 8], lt: ['#EC9564', 5, 5] });
+    celShape(c, [[-50, -46], [-28, -52], [-8, -40], [12, -54], [30, -42], [50, -48], [30, -34], [0, -30], [-30, -34]], B.col, { n: 3, w: 3, shade: [B.sh, 0, 4] });
+    celLine(c, [[-58, -22], [-20, -14], [20, -14], [58, -22]], 7, { under: '#F4E6CC', taper: 0 });
+    c.restore();
+  }
+  c.restore();
 }
