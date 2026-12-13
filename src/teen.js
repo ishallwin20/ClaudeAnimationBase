@@ -2,7 +2,8 @@
 // after bappa.js (U()), clawd.js (eyes() / mouth() / emote() / tintCols()), narada.js (naradaEyes(), naradaMouth_():
 // his face is drawn with Narad's eyes and mouths), office.js (_arm2()) and chandraghanta.js (dhanush(), for the bow).
 // First used by LESSONS FROM LEGEND: Abhimanyu (ad 143), where Rohan, a boy in Class 12, meets Abhimanyu, who "looks
-// exactly like him" in a prince's armour: one rig, one face, two looks.
+// like him in a prince's armour. The owner asked for two different faces (13 Dec), so Abhimanyu has his own hair, face,
+// eyes and tilak (the face options below).
 //
 // teen(x, y, u, o): (x, y) is the ground point under him; about 25u tall to the top of his hair (a bit shorter and slimmer
 //   than the boss, with a bigger head). Body-local (u, y up negative): shoes (±1.15, -.45) · trousers -11.4..-.8 ·
@@ -18,7 +19,9 @@
 //            'frown' | 'O' | 'open' | 'sheepish' | 'scream' | 'yawn', else Clawd's: 'wobble', 'chew', …), blush,
 //            tears 0..1 (streams down both cheeks), bags 0..1 (dark circles), sweat, specs ('round' | 'square'), seed
 //     hair:  hair 'messy' (default: a mop with a fringe that falls over the forehead) | 'neat' (side-parted, combed) |
-//            'spiky' | 'curly'
+//            'spiky' | 'curly' | 'locks' (parted in the middle, falling to the shoulders: a prince of the epics)
+//     own face: face 'long' (a narrower, longer head), eyeShape 'almond' (narrower eyes set wider), tilak (a red line
+//            on the forehead; pal.tilak), so a second boy on the rig doesn't share Rohan's face
 //     dress: dress 'school' (default: a white half-sleeve shirt with a crest on the pocket, a loose maroon striped tie,
 //            navy trousers, a belt, black shoes; tie: false) | 'home' (an oversized charcoal tee with a print, black
 //            track pants with a stripe, slides) | 'prince' (Abhimanyu: a gold kirita over the same hair, gold kundals, a
@@ -66,6 +69,10 @@ function _teenHair(u, sw, C, kind, front, J) {
   const P = pts => U(pts, u), INK = C.ink;
   if (!front) {   // the mass of hair behind the head, a little wider than the skull
     if (kind === 'curly') { const pts = []; for (let i = 0; i <= 18; i++) { const a = Math.PI * (1 + i / 18), r = 3.45 + (i % 2 ? .25 : 0); pts.push([Math.cos(a) * r * 1.02, -20.2 + Math.sin(a) * r * .98]); } pts.push([3.2, -18.6], [-3.2, -18.6]); paint(P(pts), { wash: C.hair, ink: INK, sw: sw * .8, curv: .4 }); }
+    else if (kind === 'locks') {   // thick wavy hair to the jaw, flicking out at the ends, behind the head
+      paint(P([[-2.8, -17.4], [-3.3, -16.85], [-3.85, -17.0], [-3.6, -17.6], [-3.75, -18.6], [-3.55, -20.4], [-3.45, -22.2], [-2.9, -23.4], [-1.9, -24.2], [0, -24.55], [1.9, -24.2], [2.9, -23.4], [3.45, -22.2], [3.55, -20.4], [3.75, -18.6], [3.6, -17.6], [3.85, -17.0], [3.3, -16.85], [2.8, -17.4], [2.9, -18.4], [-2.9, -18.4]]), { wash: C.hair, ink: INK, sw: sw * .8, curv: .4 });
+      for (const s of [-1, 1]) inkLine(P([[s * 3.3, -19.8], [s * 3.45, -18.4], [s * 3.5, -17.3]]), sw * .4, C.hairLt, 'inkfine', .5);
+    }
     else paint(P([[-3.2, -18.6], [-3.4, -21.2], [-3.0, -23.1], [-1.9, -24.1], [0, -24.45], [1.9, -24.1], [3.0, -23.1], [3.4, -21.2], [3.2, -18.6]]), { wash: C.hair, ink: INK, sw: sw * .8, curv: .4 });
     return;
   }
@@ -73,6 +80,11 @@ function _teenHair(u, sw, C, kind, front, J) {
     paint(P([[-3.15, -19.3], [-3.35, -21.5], [-2.8, -23.2], [-1.4, -24.15], [.4, -24.35], [2.0, -23.9], [3.0, -22.9], [3.35, -21.2], [3.15, -19.3], [2.85, -20.9], [2.1, -22.0], [.6, -22.45], [-.6, -22.35], [-1.7, -22.2], [-2.6, -21.4]]), { wash: C.hair, ink: INK, sw: sw * .85, curv: .35 });
     inkLine(P([[-1.1, -24.1], [-1.2, -22.6]]), sw * .45, C.hairLt, 'inkfine', 0);
     for (const k of [0, .7, 1.4]) inkLine(P([[-.6 + k, -23.9], [.9 + k * .8, -23.0], [2.4, -22.3 + k * .2]]), sw * .4, C.hairLt, 'inkfine', .5);
+    return;
+  }
+  if (kind === 'locks') {   // parted in the middle and swept back to both sides, the hairline high over a clear forehead
+    paint(P([[-3.2, -19.4], [-3.45, -21.3], [-3.05, -23.0], [-1.95, -24.1], [0, -24.45], [1.95, -24.1], [3.05, -23.0], [3.45, -21.3], [3.2, -19.4], [2.95, -20.6], [2.55, -21.7], [1.75, -22.45], [.85, -22.8], [0, -22.55], [-.85, -22.8], [-1.75, -22.45], [-2.55, -21.7], [-2.95, -20.6]]), { wash: C.hair, ink: INK, sw: sw * .85, curv: .35 });
+    for (const s of [-1, 1]) for (const k of [0, .55, 1.1]) inkLine(P([[s * (.3 + k * .5), -23.9 + k * .25], [s * (1.4 + k * .6), -23.2 + k * .35], [s * (2.5 + k * .3), -21.9 + k * .3]]), sw * .4, C.hairLt, 'inkfine', .5);
     return;
   }
   if (kind === 'curly') {   // a cap of curls, bumps along the hairline
@@ -108,10 +120,10 @@ function teen(x, y, u, o = {}) {
     for (const s of [-1, 1]) paint(ellPts(s * 2.95 * u, -19.5 * u, .5 * u, .78 * u, 12, J), { wash: col, fill: dk, fillOp: 60, tex: .5, ink: INK, sw: sw * .7 });
     if (pr) { rs('kundals'); for (const s of [-1, 1]) { paint(ellPts(s * 3.05 * u, -18.35 * u, .42 * u, .5 * u, 14), { wash: null, ink: C.gold, sw: sw * 1.4 }); paint(ellPts(s * 3.05 * u, -17.85 * u, .16 * u, .16 * u, 8), { wash: C.gem, ink: null }); } }
     rs('head');
-    const head = ellPts(0, -19.8 * u, 3.0 * u, 2.85 * u, 30, J);
+    const lng = o.face === 'long', head = lng ? ellPts(0, -19.65 * u, 2.8 * u, 3.0 * u, 30, J) : ellPts(0, -19.8 * u, 3.0 * u, 2.85 * u, 30, J);
     paint(head, { wash: col, ink: null });
     paint(ellPts((-1.1 + hx) * u, -20.9 * u, 1.6 * u, .85 * u, 14, J * 2, -.2), { fill: lt, fillOp: 120, bleed: .2, tex: .85, border: .8, ink: null });
-    paint(ellPts(0, -17.6 * u, 2.0 * u, .65 * u, 14, J), { fill: dk, fillOp: 50, bleed: .1, tex: .6, border: .5, ink: null });
+    paint(ellPts(0, (lng ? -17.3 : -17.6) * u, (lng ? 1.8 : 2.0) * u, .65 * u, 14, J), { fill: dk, fillOp: 50, bleed: .1, tex: .6, border: .5, ink: null });
     paint(head, { ink: INK, sw });
     rs('hair'); _teenHair(u, sw, C, hair, true, J);
     if (pr && o.crown !== false) {   // a small gold kirita sitting on the mop: a band with three points and a ruby
@@ -129,7 +141,9 @@ function teen(x, y, u, o = {}) {
     // wet line on the lower lid and a big shine
     const ek = Array.isArray(o.eyes) ? null : o.eyes, sadK = ek === 'sad' || ek === 'teary' || ek === 'cry';
     const eo = sadK ? { ...o, eyes: 'normal', worry: o.worry ?? 1, lookY: o.lookY ?? .5 } : o;
-    naradaEyes(u, { ...eo, boilKey: id }, sw, col, [-1.15, -19.7], .6, .48, C.hair);
+    const alm = o.eyeShape === 'almond';   // narrower, longer eyes set a little wider apart
+    naradaEyes(u, { ...eo, boilKey: id }, sw, col, alm ? [-1.22, -19.75] : [-1.15, -19.7], alm ? .6 : .6, alm ? .43 : .48, C.hair);
+    if (o.tilak) { rs('tilak'); paint(P([[0, -22.25], [.17, -21.4], [.1, -20.75], [0, -20.65], [-.1, -20.75], [-.17, -21.4]]), { wash: C.tilak || '#D2283A', ink: null, curv: .4 }); }
     if (sadK && ek !== 'sad') { rs('wet'); for (const s of [-1, 1]) { inkLine(P([[s * 1.15 - .55, -19.3], [s * 1.15, -19.12], [s * 1.15 + .55, -19.3]]), sw * 1.1, C.tear, 'ink', .5); paint(ellPts((s * 1.15 + .2) * u, -19.95 * u, .13 * u, .13 * u, 8), { wash: C.white, ink: null }); } }
     if (o.specs) {
       rs('specs');
