@@ -1,0 +1,23 @@
+{
+ "name": "lingas",
+ "defaults": { "speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.2 },
+ "lines": [
+  { "id": "hook", "t": 0.15, "hold": 0.2, "caps": ["You're looking at | a *JYOTIRLINGA.*"] },
+  { "id": "see", "gap": 0.5, "caps": ["Can't see it? | Hold that thought.", "There are *TWELVE*… | and not *ONE* looks the same."] },
+  { "id": "som", "gap": 1.1, "caps": ["Number one, *SOMNATH:* | tall, black and polished…", "in a sanctum | covered in *GOLD.*"] },
+  { "id": "som60", "gap": 0.4, "caps": ["And this… is how it | looked in *1960.*"], "tts": "And this... is how it looked in nineteen sixty." },
+  { "id": "mal", "gap": 1.1, "caps": ["*MALLIKARJUNA* is small and low, | under a five-headed *NAGA*…", "and at set hours, | you may *TOUCH* it."] },
+  { "id": "mah", "gap": 1.1, "caps": ["*MAHAKAL* sits deep *UNDERGROUND*… | and faces *SOUTH.*", "So much water was poured on it, | it was wearing *AWAY*…", "the *SUPREME COURT* | stepped in."] },
+  { "id": "omk", "gap": 1.1, "caps": ["*OMKARESHWAR* isn't carved at all: | a round stone in a pool of water…", "set to one *SIDE*… so you | can't see it from the *DOOR.*"] },
+  { "id": "ked", "gap": 1.1, "caps": ["*KEDARNATH* isn't | a linga shape at all.", "It's a *ROCK*, | with three sides…", "worshipped as the *BACK* | of Shiva, as a *BUFFALO.*"] },
+  { "id": "bhi", "gap": 1.1, "caps": ["At *BHIMASHANKAR*, you step | *DOWN* into the sanctum…", "and the linga barely rises | from its *SILVER* base."] },
+  { "id": "kas", "gap": 1.1, "caps": ["*KASHI VISHWANATH*, in *1868:* | “a plain conical stone, set on end.”", "Today: in a square *SILVER* basin, | sunk into the floor."], "tts": "Kashi Vishwanath, in eighteen sixty-eight: a plain conical stone, set on end. Today: in a square silver basin, sunk into the floor." },
+  { "id": "tri", "gap": 1.1, "caps": ["Remember the one you couldn't see? | *TRIMBAKESHWAR.*", "No linga stands here. | Just a *HOLLOW*…", "and inside it, under the water: | *BRAHMA*, *VISHNU* and *SHIVA.*"] },
+  { "id": "nine", "gap": 0.7, "caps": ["And number nine… | is *BROKEN.*", "*FOLLOW*, so you see | all twelve."] },
+  { "id": "vai", "gap": 0.9, "caps": ["*VAIDYANATH.* In *1910*, | a British record *MEASURED* it:", "six inches wide, four inches high… | its top *BROKEN* off.", "Legend says | *RAVANA* did it."], "tts": "Vaidyanath. In nineteen ten, a British record measured it: six inches wide, four inches high... its top broken off. Legend says Ravana did it." },
+  { "id": "nag", "gap": 1.1, "caps": ["*NAGESHWAR*, | lord of the *NAGAS*…", "a silver snake | coils around it."] },
+  { "id": "ram", "gap": 1.1, "caps": ["*RAMESWARAM* has *TWO.*", "One made by *RAM*, of earth. | One brought by *HANUMAN* from Kailash…", "and worshipped *FIRST.*", "No camera is allowed | in here."] },
+  { "id": "gri", "gap": 1.1, "caps": ["And the last, *GRISHNESHWAR:*", "to stand before it, | men take off their *SHIRTS.*"] },
+  { "id": "ask", "gap": 0.9, "caps": ["*TWELVE* lingas. | Not one alike.", "How many have *YOU* seen? | Comment your *NUMBER.*"] }
+ ]
+}
