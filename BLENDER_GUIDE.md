@@ -25,6 +25,8 @@ for what makes a 3D reel land (one hero subject, bright readable light, fewer an
 | `blender/rk/temple.py` | a Nagara temple (`build()`: jagati, sanctum with one door and niches, a hollow curvilinear shikhara with bhumi-amalakas and urushringas, shukanasa, ribbed amalaka, kalasha, waving flag, antarala, a 16-pillar mandapa under a phamsana roof); `section()` cuts it open on its axis with capped faces; `pillar()`; `configure()` for proportions |
 | `blender/rk/props.py` | `linga_shrine` (linga on pitha, tripundra, kumkum, marigolds, two diyas and a five-wick lamp, with lights), `diya_stand`, `standing_lamp`, `marigolds`, `flame`, `haze_box`, `site_layout` + `temple_plan` (pegs, strings, a foundation pit, a dug heap), `casket` (the garbha-nyasa: copper, 25 or 9 cells of grains, gems, metals, earths, a hinged lid, a glow), `axis_line` |
 | `blender/rk/lamps.py` | night and lamps: `night_sky()` (a gradient with stars for the camera, a night HDRI for the light), `lake()` + `lake_ripple()` (dark water, animated ripples), `far_shore()` (low hills), `protos(lod)` (a clay diya on a leaf plate with marigolds; lod 1 for far fields), `field(name, pts, g, lod=)` (thousands of floating lamps by geometry nodes, flames lit where r < R; `field_R(o, t, R)` keys R: down = they go out from the edge in, up = they light outwards), `Hero` (one lamp as objects with a light: `snuff`, `light_up`, `half`, `move`), a pool of light on the water and a glow on the oil under every flame (`glow_k`), `puff()` (smoke from a snuffed flame), `flame_k()` (a flame material's strength). First used by ad 152 (3,306 lamps down to one) |
+| `blender/rk/toy.py` | the **clay-toy** kit (Cycles; the look of the owner's Dec 2026 IG refs: gods as soft felt/clay designer toys on a flat pastel sweep): `felt()` (fibre in the albedo too: the denoiser smooths bump detail away), `spots()`, `common()` (gold, pearls, eyes, gems), `Clay` (a metaball family melts like clay: `ball`, `seg`, `tube`), `Surface` (raycast to stick faces, beads and tilaks on the clay: `hit`, `on`, `top`), faces (`eye_open`, `eye_closed`, `brow`, `smile`, `onto`), `curls` (pom-pom hair), `beads`, `rope`, `lathe`, `plaque`/`arch`/`crescent`, `cuff`, `cyclorama`, `studio`, `camera(width=, shift=)`, `canvas_grain` |
+| `blender/rk/toy_cast.py` | the toy gods, each built at the origin and returning its framing: `ganesha` (on a lotus with modaks and Mooshak), `shiva` (in dhyana on a stone, jata and crescent, Vasuki, trishul and damaru), `hanuman` (seated with the gada, tail up), `krishna` (Laddu Gopal with a laddoo and a butter pot), `lakshmi` (four arms, lotuses, pouring coins); shared `lotus_seat`, `stone_seat`, `crossed_legs`, `abhaya`, `mukut`, `bangles`, `lotus_flower`. Runner: `blender/toy_wall.py --god=<name>` → `out/wallpapers_claytoy/<NN>-<god>/` (wallpaper + `_with_time`, ~90 s at 1290×2796, 192 spp) |
 | `src/cine_plates.js` | the overlay side: `plates(dir, lastT)` (each frame waits for its plate), `drawPlate`, `plateImage(t)` (covers), `trackAt(k, t)`, `band`, `fadeWin`, `srcTag`, `pin3d`, `bigWord`, `plateFlash` |
 | `tools/bl_tl.mjs` | `node tools/bl_tl.mjs <name>` → `out/<name>_bl/tl.json`, the reel's timeline (from `<name>_vo.js` + `<name>_tl.js`) for the Blender script |
 | `tools/bl_assets.sh` | fetches the CC0 scans into `assets/bl/` (not in git, ~125 MB): ambientCG Tiles144, Ground054, Rock030, Bricks083/084; Poly Haven kloofendal_48d (day), kloppenheim_06 (dawn), evening_road_01 (evening). `bash tools/bl_assets.sh <ambientCG id>` or `sky:<polyhaven name>` for more |
@@ -107,6 +109,16 @@ light) but EEVEE with raytracing and volumetrics was moodier and good enough; th
 - An object's collection decides its visibility group; put one-shot effects (the axis line) in their own collection.
 - In cine.js, don't name a scene function `flash`, `band` etc. without checking `src/cine.js`: a later function
   declaration silently replaces the engine's (garbha.js once replaced `flash`).
+
+## The clay-toy look (what worked, Dec 2026)
+- **Standard view transform, Medium High Contrast, EV −.75.** AgX washed the toy colours out; the refs are vivid.
+- Sheen ~.45 tinted toward the base colour, a dim fill (key 3000 W, fill 220 W) and a dim world (.12) keep the toys
+  matte and shaded; a high sheen glazes everything white.
+- A lone metaball shows only ~.58 of its radius: size bangles from that (`bangles()`), and attach ears/hands inside it.
+- **Every hand and limb must read against a different colour** (owner, 18 Dec): Ganesha's back fists vanished into his
+  same-orange ears and a leg hid behind the petals; Shiva's cream moon vanished into a cream halo (so no halo).
+- Hair: a smooth metaball cap reads as a helmet; scatter `curls()` over it. A tube for the Ganga reads as a pipe.
+- Brows with the inner end low look angry; `brow()` raises the inner end.
 
 ## Ideas the kit is ready for
 Temple architecture (other sanctums, sections of a gopuram, a vimana), "why is it built this way" explainers, sunlight
