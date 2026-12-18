@@ -451,3 +451,57 @@ def curls(name, SH, SK, mat, x0, x1, z0, z1, step=.12, r=.13, top=None, seed=5):
             x += step
     print('CURLS', name, n)
     return mesh_obj(name, bm, mat)
+
+
+# ------------------------------------------------------------------ motion: loops for live wallpapers
+# Every motion is a function of loop time t (s) that is at rest at t = KEY (the still: the iPhone Live Photo's key frame
+# and wallpaper.png), and repeats every LOOP seconds, so the Android loop is seamless.
+FPS, LOOP, KEY = 30, 4., 1.5
+ANIM = []
+
+
+def wave(t, k=1, phase=0.):
+    """A loop-safe sine: 0 at t = KEY (phase 0), k cycles per LOOP."""
+    return math.sin(2 * math.pi * k * (t - KEY) / LOOP + phase)
+
+
+def blink(t, at=.6, half=.08):
+    """1 (open) except a quick blink around t = at."""
+    return 1 - .92 * max(0., 1 - abs(t - at) / half)
+
+
+def pivot(name, p, objs):
+    """An empty at p carrying objs (their world placement kept): rotate it to swing them about p."""
+    e = bpy.data.objects.new(name, None); e.location = p; link(e); bpy.context.view_layer.update()
+    for o in objs:
+        if o is None: continue
+        mw = o.matrix_world.copy(); o.parent = e; o.matrix_parent_inverse = e.matrix_world.inverted(); o.matrix_world = mw
+    return e
+
+
+def anim(obj, path, idx, fn):
+    """Drive obj.path[idx] = fn(t) over the loop (keyed per frame by apply_anim)."""
+    if obj is not None: ANIM.append((obj, path, idx, fn))
+
+
+def blinker(objs, at=.6):
+    for o in objs:
+        if o is not None: anim(o, 'scale', 2, (lambda s0: lambda t: s0 * blink(t, at))(o.scale[2]))
+
+
+def apply_anim(n=None):
+    """Key every ANIM entry on each frame of the loop (frame f = loop time (f-1)/FPS), linear in between."""
+    n = n or int(LOOP * FPS)
+    sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, n
+    for f in range(1, n + 1):
+        t = (f - 1) / FPS
+        for o, path, idx, fn in ANIM:
+            getattr(o, path)[idx] = fn(t); o.keyframe_insert(path, index=idx, frame=f)
+    for o, path, idx, fn in ANIM:
+        ad = o.animation_data
+        if not (ad and ad.action): continue
+        try: fcs = list(ad.action.fcurves)
+        except AttributeError:
+            fcs = [fc for L_ in ad.action.layers for st in L_.strips for cb in st.channelbags for fc in cb.fcurves]
+        for fc in fcs:
+            for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'

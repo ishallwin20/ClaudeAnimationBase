@@ -450,7 +450,8 @@ def hanuman():
         for k in range(5):
             sk.ball(f + Vector((s * .3, -.1 + k * .04, .1 - k * .03)), .07 - k * .007)
     # the tail: from behind the left hip up past the abhaya hand, curling at the tip
-    sk.tube([(-.4, .45, Z0 + .25), (-1.05, .5, Z0 + .3), (-1.5, .4, Z0 + .8), (-1.55, .3, Z0 + 1.6), (-1.45, .25, HZ + .2),
+    tl = Clay('Tail', M['skin'])
+    tl.tube([(-.4, .45, Z0 + .25), (-1.05, .5, Z0 + .3), (-1.5, .4, Z0 + .8), (-1.55, .3, Z0 + 1.6), (-1.45, .25, HZ + .2),
              (-1.2, .2, HZ + .55), (-.95, .2, HZ + .45), (-1.0, .2, HZ + .25), (-1.15, .2, HZ + .3)], .14, .08, step=.02)
     dh = Clay('Dhoti', M['dhoti'])
     crossed_legs(dh, Z0)
@@ -608,6 +609,11 @@ def lotus_flower(name, at, M, k=1., up=(0, 0, 1)):
 
 
 # ======================================================================== Lakshmi
+def coin_path(u, Z0=.62):
+    """Where a falling coin is, u = 0 at her fingertips to 1 at the heap."""
+    return Vector((1.06 + .16 * math.sin(u * 4.7), -.85 - .45 * u, Z0 + .16 - Z0 * u))
+
+
 def lakshmi():
     """Maa Lakshmi seated on a pale lotus: four arms, the back two holding pink lotuses up against the sky, abhaya, and
     gold coins pouring from her left hand (varada) to a heap below; red saree with a gold border and a green blouse,
@@ -700,8 +706,8 @@ def lakshmi():
     import random
     rnd = random.Random(4)
     for i in range(5):
-        t = i / 4
-        p = Vector((1.06 + .16 * math.sin(t * 4.7), -.85 - .45 * t, Z0 + .16 - (Z0 + .0) * t))
+        t = i / 5
+        p = coin_path(t, Z0)
         o = lathe('coin%d' % i, [(0, -.016), (.095, -.016), (.095, .016), (0, .016)], M['coin'], loc=p, segs=40)
         o.rotation_euler = (math.pi / 2 + rnd.uniform(-.5, .5), rnd.uniform(-.5, .5), 0)
         lathe('coinmark%d' % i, [(0, .016), (.045, .016), (.045, .024), (0, .024)], M['gold'], loc=p, segs=24).rotation_euler = o.rotation_euler
@@ -711,3 +717,45 @@ def lakshmi():
         o = lathe('heap%d' % i, [(0, -.012), (.07, -.012), (.07, .012), (0, .012)], M['coin'], loc=p, segs=32)
         o.rotation_euler = (rnd.uniform(-.4, .4), rnd.uniform(-.4, .4), rnd.uniform(0, 3))
     return dict(bg='#5DB49A', world='#e4f2ec', width=3.8, target=(0, 0, 2.05), shift=.08)
+
+
+# ======================================================================== motion (live wallpapers)
+def motion(god):
+    """The loop for each god (rk/toy.py ANIM): at rest at t = KEY, so the still is the Live Photo's key frame."""
+    O = bpy.data.objects.get; wave, pivot, anim = toy.wave, toy.pivot, toy.anim
+    eyes = [O(n) for n in ('eye-1w', 'eye-1p', 'eye1w', 'eye1p', 'eyew-1', 'pup-1', 'eyew1', 'pup1')]
+    toy.blinker([e for e in eyes if e])
+    if god == 'ganesha':
+        HZ = .62 + 1.62
+        for s in (-1, 1):
+            e = pivot('earpiv%d' % s, (s * .42, .06, HZ), [O('ear%d' % s), O('earin%d' % s)])
+            anim(e, 'rotation_euler', 2, (lambda s: lambda t: s * .2 * wave(t, 2))(s))
+        e = pivot('noosepiv', (1.52, -.1, .62 + 1.93), [O('noose'), O('noosetail')])
+        anim(e, 'rotation_euler', 1, lambda t: .12 * wave(t, 1))
+    elif god == 'shiva':
+        HZ = .9 + 1.82
+        e = pivot('hoodpiv', (-.64, -.24, HZ - .12), [O('hood'), O('hoodin'), O('shead'), O('seye-1'), O('seye1')])
+        anim(e, 'rotation_euler', 1, lambda t: .14 * wave(t, 1))
+        anim(e, 'rotation_euler', 0, lambda t: .05 * wave(t, 2))
+        e = pivot('dampiv', (1.32, .15, .9 + 2.03), [O('damaru'), O('drim-1'), O('drim1'), O('dcord'), O('dbead')])
+        anim(e, 'rotation_euler', 2, lambda t: .45 * wave(t, 2))
+    elif god == 'hanuman':
+        e = pivot('tailpiv', (-.45, .45, .9 + .28), [O('Tail')])
+        anim(e, 'rotation_euler', 1, lambda t: .07 * wave(t, 1))
+    elif god == 'krishna':
+        c = O('clasp').location.copy()
+        e = pivot('featherpiv', c, [O('feather_fgreen'), O('feather_fgold'), O('feather_fblue'), O('fstem'), O('clasp'), O('claspgem')])
+        anim(e, 'rotation_euler', 1, lambda t: .16 * wave(t, 1))
+    elif god == 'lakshmi':
+        Z0 = .62
+        for i in range(5):
+            for nm in ('coin%d' % i, 'coinmark%d' % i):
+                o = O(nm); r0 = o.rotation_euler.copy()
+                u = (lambda i: lambda t: (i / 5 + (t - toy.KEY) / 2) % 1)(i)
+                for k in range(3): anim(o, 'location', k, (lambda u, k: lambda t: coin_path(u(t), Z0)[k])(u, k))
+                anim(o, 'rotation_euler', 1, (lambda r: lambda t: r + math.pi * (t - toy.KEY))(r0[1]))   # half a turn a second
+                for k in range(3): anim(o, 'scale', k, (lambda u: lambda t: max(0., min(1., u(t) / .08, (1 - u(t)) / .08)))(u))
+        for s in (-1, 1):
+            parts = [o for o in bpy.data.objects if o.name.startswith('lotus%d_' % s)] + [O('lstem%d' % s)]
+            e = pivot('lotuspiv%d' % s, (s * 1.26, -.08, Z0 + 1.6), parts)
+            anim(e, 'rotation_euler', 1, (lambda s: lambda t: s * .07 * wave(t, 1))(s))
