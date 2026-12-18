@@ -1,0 +1,104 @@
+# The Blender style
+
+The picture is a real 3D render from **Blender** (EEVEE on the Mac's GPU): a world built entirely in Python (no
+hand modelling, no AI images), lit by scanned skies, with scanned stone, true volumetric light shafts through haze,
+depth of field and AgX colour. Blender writes one JPEG plate per frame; cine.js lays each plate down and draws the
+Cinematic 2D layer over it (karaoke captions, labels pinned to 3D points, source tags, flashes, the RK card).
+First reel: `ad/151-books-garbhagriha` ("Every Hindu temple hides a DARK room"), its reference.
+
+![the kit](docs/blender_sheet.jpg)
+
+**When to use it over the three.js 3D style:** light is the story (a sunbeam on a deity, lamp glow, dusk on stone),
+architecture in section or at scale, a hero still for a cover. It costs more time: the world must be scripted and
+a reel renders in about an hour. three.js is still quicker to iterate live and better for maps (DEM terrain, India).
+People: use rigged GLBs (owner, 12 Dec: code-built humans look weird); none in this kit yet.
+
+Read [CINEMATIC_GUIDE.md](CINEMATIC_GUIDE.md) for captions, `say()`, the Voice section and the card; [3D_GUIDE.md](3D_GUIDE.md)
+for what makes a 3D reel land (one hero subject, bright readable light, fewer and longer shots, matte not shiny).
+
+## Files
+| file | what |
+|---|---|
+| `blender/rk/core.py` | the scene and render settings (`setup`), keyframes on reel time (`K`, `expo`, `show`, `flicker`), collections and geometry (`box`, `lathe`, `ring`, `rod`, `obj_from_bm`), `rise()` (build a structure course by course), the camera and sun rigs (`Cam`, `Sun`), `point_light`, and the command-line runner (`run`) |
+| `blender/rk/mats.py` | `pbr_mat` (an ambientCG scan by box projection, no UVs), `principled`, `emit_mat`, `stone_mat` (procedural), `black_stone`, `haze_mat`, and `palette()` (the temple set: sandstone, cut face, granite floor, inner wall, black stone, brass, copper, kumkum, ash, marigold, flame, saffron, earth, ground, thread, glowing axis) |
+| `blender/rk/world.py` | `Sky` (day/dawn/evening Poly Haven HDRIs cross-faded and turned per shot), `ground`, `mountains` (a snow range with slope-aware snow and distance haze), `landscape` |
+| `blender/rk/temple.py` | a Nagara temple (`build()`: jagati, sanctum with one door and niches, a hollow curvilinear shikhara with bhumi-amalakas and urushringas, shukanasa, ribbed amalaka, kalasha, waving flag, antarala, a 16-pillar mandapa under a phamsana roof); `section()` cuts it open on its axis with capped faces; `pillar()`; `configure()` for proportions |
+| `blender/rk/props.py` | `linga_shrine` (linga on pitha, tripundra, kumkum, marigolds, two diyas and a five-wick lamp, with lights), `diya_stand`, `standing_lamp`, `marigolds`, `flame`, `haze_box`, `site_layout` + `temple_plan` (pegs, strings, a foundation pit, a dug heap), `casket` (the garbha-nyasa: copper, 25 or 9 cells of grains, gems, metals, earths, a hinged lid, a glow), `axis_line` |
+| `src/cine_plates.js` | the overlay side: `plates(dir, lastT)` (each frame waits for its plate), `drawPlate`, `plateImage(t)` (covers), `trackAt(k, t)`, `band`, `fadeWin`, `srcTag`, `pin3d`, `bigWord`, `plateFlash` |
+| `tools/bl_tl.mjs` | `node tools/bl_tl.mjs <name>` → `out/<name>_bl/tl.json`, the reel's timeline (from `<name>_vo.js` + `<name>_tl.js`) for the Blender script |
+| `tools/bl_assets.sh` | fetches the CC0 scans into `assets/bl/` (not in git, ~125 MB): ambientCG Tiles144, Ground054, Rock030, Bricks083/084; Poly Haven kloofendal_48d (day), kloppenheim_06 (dawn), evening_road_01 (evening). `bash tools/bl_assets.sh <ambientCG id>` or `sky:<polyhaven name>` for more |
+
+Blender is at `/Applications/Blender.app/Contents/MacOS/Blender` (5.3). Always run it headless with
+`-b --factory-startup` so no user prefs or add-ons change the result. No MCP server is needed: scripts are better for
+reels (repeatable, reviewable, keyed to the voice).
+
+## Making a reel
+1. Write the voice and timeline as for any Cinematic VO reel (`tools/<name>_vo.json` → `src/scenes/<name>_vo.js`,
+   `src/scenes/<name>_tl.js` with word times), then `node tools/bl_tl.mjs <name>`.
+2. `blender/<name>.py` (copy `blender/garbha.py` on `ad/151-books-garbhagriha`):
+   ```python
+   import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+   from rk import core, mats, world, temple, props
+   from rk.core import K, show, F, FPS, A
+   T = core.load_tl('out/<name>_bl/tl.json'); sc = core.setup(T['CARD'])
+   tp = temple.build(); lamps = props.linga_shrine(temple.FL)
+   SKY = world.Sky(); GROUND = world.landscape(SKY); SUN = core.Sun(); cam = core.Cam()
+   # per shot: SUN(t, az, el, energy); SKY.set(t, strength, 'day'|'dawn'|'eve', rot); core.expo(t, ev); cam(t, pos, at, lens=, fstop=)
+   core.run('out/<name>_plates', T['CARD'], cam, track={'deity': (0, 0, 2.2)}, track_js='src/scenes/<name>_track.js')
+   ```
+   Group objects in collections and switch them per shot with `show(core.objs('temple'), t, on)`; key a shot's last
+   camera position at `cut - 1/FPS`, never at the cut (it would blend into the next shot's first key).
+3. Look at stills first, small: `blender -b --factory-startup -P blender/<name>.py -- --stills=0,8,13.5 --pct=30
+   --out=out/<name>_bl/st` (~1 s each after the first, which compiles shaders). Tile them into a sheet with ffmpeg
+   `hstack` (this ffmpeg has no drawtext). Iterate here: it's where the look is made.
+4. `-- --track` writes the screen track; `-- --frames=0:<CARD+.5> --save=out/<name>_bl/<name>.blend` renders every
+   plate (resumable: existing plates are skipped, `--force` redoes a range). Run it in the background.
+5. The page: `studio.html` loads `config.js`, `cine.js`, `cine_sets.js`, `cine_plates.js`, `rk_images.js`, the VO, TL,
+   track and scene. In the scene: `plates('out/<name>_plates', TL.CARD)` at the top, then one shot from 0 to the card
+   whose `draw` starts with `drawPlate(c)` and adds `pin3d(...)`, `srcTag(...)`, `bigWord(...)`; captions with `say()`;
+   the card as its own shot. `node render.mjs --stills=...`, then `--frames` and `--encode` as usual (~3 min).
+6. Cover: `cover.html` = studio.html + `<name>_cover.js`, which draws `plateImage(t)` of the best plate with the title.
+
+## Speed (M-series Mac, 1080×1920)
+| | per frame | a 57 s reel (1,232 plates) |
+|---|---|---|
+| EEVEE, 24 samples (default) | ~2.9 s | **60 min** |
+| Cycles, 64 samples, GPU+CPU on Metal | ~38 s | ~13 h (hero shots only) |
+| Cycles, GPU only | ~45 s | slower than GPU+CPU |
+| a 30% still (EEVEE) | ~1 s | |
+| the overlay + encode (cine.js) | ~10 ms | ~3 min |
+The first EEVEE render of a session compiles Metal shaders (~2 min). Cycles looks a little more real (soft bounce
+light) but EEVEE with raytracing and volumetrics was moodier and good enough; there is no reason to pay 13×.
+
+## The look (what worked)
+- **AgX, Medium High Contrast**, exposure keyed per shot (`core.expo`). Bloom stays in cine.js (`LOOK.bloom ≈ .04`).
+- **Skies are bright:** a Poly Haven HDRI at strength ~.7–1 outside, ~.15–.2 when the sun must carve a shaft indoors.
+  The physical (Nishita) sky needs ~.02 and still overexposed; use HDRIs. `*_puresky` HDRIs have no ground in them.
+- **A sun shaft needs haze and something light to land on:** a volume box (`haze_box`, density ~.1–.12), the sun low
+  (el ~10°) on the door's axis (`SUN(t, 0, 10, 22)`), the camera off-axis behind and to the side so the beam crosses the
+  frame. Black stone stays black in a beam; let the beam hit the floor and the flowers.
+- **Scanned stone (Tiles144) tinted warm with a slow colour drift (`var`)** reads as real sandstone; plain procedural
+  noise looked like plastic. Box projection in object space means no UVs, but bevel every box (`bevel=.03`).
+- **Smooth hero objects:** 96 segments on a lathe and `smooth=True`; faceted low-poly marigolds and a 48-segment linga
+  looked cheap in close-up (fixed on ad 151 before the final render).
+- **The section cut** (`temple.section()`) is the reel's most "wow" frame: everything joined per material, bisected,
+  capped in a paler stone, the crown and deity left whole, with a glowing line up the axis.
+- **Mountains** from noise are the weak spot (blobby). Keep them far, hazed and partly behind the subject; for a real
+  range use a DEM (see the 3D guide's `tools/terrain.mjs`) or a scanned HDRI that has the range in it.
+
+## Pitfalls met
+- A big ground plane covers pits and basements: hide it in those shots, and bring it back the moment the shot's own
+  ground goes (ad 151 had 9 frames of mirror-void under the temple until fixed).
+- A camera inside a wall renders black or a blank wall. Check where walls are (the sanctum's front wall is y −2.2..−3.2).
+- Shot end keys on the cut frame blend into the next shot; key them at `cut - 1/FPS`.
+- Layered actions (Blender 4.4+): fcurves live in `action.layers → strips → channelbags`; `core.fcurves_of` handles it.
+- Keying a node socket needs the key on the node tree's ID (`K` does it: `K(node.inputs['Strength'], 'default_value', t, v)`).
+- An object's collection decides its visibility group; put one-shot effects (the axis line) in their own collection.
+- In cine.js, don't name a scene function `flash`, `band` etc. without checking `src/cine.js`: a later function
+  declaration silently replaces the engine's (garbha.js once replaced `flash`).
+
+## Ideas the kit is ready for
+Temple architecture (other sanctums, sections of a gopuram, a vimana), "why is it built this way" explainers, sunlight
+events (equinox alignments, Kiranotsav, Konark), objects in a shrine (lamps, a kalash, the casket's contents), a temple
+built stone by stone (`core.rise`). Add new sets to `blender/rk/` (a Dravida vimana, a ghat, a Nandi in black stone)
+when a reel needs them, so the next reel gets them too.
