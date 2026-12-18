@@ -66,8 +66,9 @@ def ganesha():
 
     arm((-.55, -.05, Z0 + 1.15), (-.95, -.3, Z0 + .72), (-.8, -.7, Z0 + .98))
     arm((.55, -.05, Z0 + 1.15), (.95, -.35, Z0 + .62), (.72, -.82, Z0 + .5))
-    arm((-.45, .15, Z0 + 1.25), (-1.22, .1, Z0 + 1.28), (-1.5, -.05, Z0 + 1.78), .15, .13)
-    arm((.45, .15, Z0 + 1.25), (1.22, .1, Z0 + 1.28), (1.5, -.05, Z0 + 1.78), .15, .13)
+    # back arms run out under the ears (not behind them), so the flapping ears never cross them
+    arm((-.45, .15, Z0 + 1.08), (-1.3, .1, Z0 + 1.08), (-1.5, -.05, Z0 + 1.78), .15, .13)
+    arm((.45, .15, Z0 + 1.08), (1.3, .1, Z0 + 1.08), (1.5, -.05, Z0 + 1.78), .15, .13)
 
 
     def palm(c, fist=False):
@@ -78,7 +79,7 @@ def ganesha():
         for k, dx in enumerate((-.1, -.035, .035, .1)):
             L = (.15, .19, .18, .14)[k]
             skin.seg(c + Vector((dx, -.01, .1)), c + Vector((dx * 1.1, -.02, .1 + L)), .05)
-        skin.seg(c + Vector((.13, -.03, -.03)), c + Vector((.23, -.07, .08)), .052)   # thumb
+        skin.seg(c + Vector((-.13, -.03, -.03)), c + Vector((-.23, -.07, .08)), .052)  # thumb outward (his right hand, palm to us)
 
     palm((-.8, -.8, Z0 + 1.1))                                   # abhaya
     skin.ball((.72, -.9, Z0 + .46), .18, size=(1.2, 1, .6))      # cupped palm under the bowl
@@ -275,12 +276,12 @@ def shiva():
     sk.ball(c, .19, size=(1, .55, 1.1))
     for k, dx in enumerate((-.1, -.035, .035, .1)):
         sk.seg(c + Vector((dx, -.01, .1)), c + Vector((dx * 1.1, -.02, .1 + (.15, .19, .18, .14)[k])), .05)
-    sk.seg(c + Vector((.13, -.03, -.03)), c + Vector((.23, -.07, .08)), .052)
+    sk.seg(c + Vector((-.13, -.03, -.03)), c + Vector((-.23, -.07, .08)), .052)    # thumb outward
     h = Vector((1.02, -.78, Z0 + .3))                           # jnana mudra on the knee, palm up
     sk.ball(h, .18, size=(1.1, 1.05, .5))
     for k, dx in enumerate((-.06, 0, .06)):
-        sk.seg(h + Vector((dx + .02, -.1, .02)), h + Vector((dx + .04, -.26, .04)), .045)
-    sk.seg(h + Vector((-.12, -.04, .04)), h + Vector((-.06, -.16, .1)), .048)       # thumb meets the index tip
+        sk.seg(h + Vector((dx - .02, -.1, .02)), h + Vector((dx - .04, -.26, .04)), .045)
+    sk.seg(h + Vector((.12, -.04, .04)), h + Vector((.06, -.16, .1)), .048)         # thumb (outer side) meets the index tip
     # feet up on the thighs (padmasana), soles to the sky
     SOLES = []
     for s in (-1, 1):
@@ -370,11 +371,12 @@ def bangles(ARMS, M, mat='gold', armlets=True):
 
 
 def abhaya(cl, c, k=1.):
-    """A palm facing us, fingers up (abhaya), on the clay family cl."""
+    """The right hand raised, palm facing us, fingers up (abhaya), on the clay family cl. The thumb is on the
+    outer side (screen left): a right palm seen from the front has its thumb away from the body."""
     c = Vector(c); cl.ball(c, .19 * k, size=(1, .55, 1.1))
     for i, dx in enumerate((-.1, -.035, .035, .1)):
         cl.seg(c + Vector((dx * k, -.01, .1 * k)), c + Vector((dx * 1.1 * k, -.02, (.1 + (.15, .19, .18, .14)[i]) * k)), .05 * k)
-    cl.seg(c + Vector((.13 * k, -.03, -.03 * k)), c + Vector((.23 * k, -.07, .08 * k)), .052 * k)
+    cl.seg(c + Vector((-.13 * k, -.03, -.03 * k)), c + Vector((-.23 * k, -.07, .08 * k)), .052 * k)
 
 
 def mukut(M, CZ, CY=-.1, k=1., tiers=(.37, .3, .22)):
@@ -654,8 +656,8 @@ def lakshmi():
     V = Vector((1.02, -.68, Z0 + .48))                          # varada: palm out, fingers down
     sk.ball(V, .17, size=(1, .55, 1.1))
     for i, dx in enumerate((-.09, -.03, .03, .09)):
-        sk.seg(V + Vector((dx, -.01, -.08)), V + Vector((dx * 1.1, -.02, -.08 - (.13, .16, .15, .12)[i])), .045)
-    sk.seg(V + Vector((-.12, -.03, .02)), V + Vector((-.2, -.06, -.06)), .048)
+        sk.seg(V + Vector((dx, -.01, -.08)), V + Vector((dx * 1.1, -.02, -.08 - (.12, .15, .16, .13)[i])), .045)
+    sk.seg(V + Vector((.12, -.03, .02)), V + Vector((.2, -.06, -.06)), .048)          # thumb outward
     for s in (-1, 1):
         arm((s * .42, .15, Z0 + 1.2), (s * 1.02, .1, Z0 + 1.22), (s * 1.24, -.05, Z0 + 1.62), .19, .16)
         sk.ball((s * 1.26, -.05, Z0 + 1.78), .19, size=(1, .9, 1.05))
@@ -729,7 +731,8 @@ def motion(god):
         HZ = .62 + 1.62
         for s in (-1, 1):
             e = pivot('earpiv%d' % s, (s * .42, .06, HZ), [O('ear%d' % s), O('earin%d' % s)])
-            anim(e, 'rotation_euler', 2, (lambda s: lambda t: s * .2 * wave(t, 2))(s))
+            # flap backwards only (toward the wall): the ear never sweeps wider than at rest
+            anim(e, 'rotation_euler', 2, (lambda s: lambda t: s * .28 * (1 - toy.wave(t, 2, math.pi / 2)) / 2)(s))
         e = pivot('noosepiv', (1.52, -.1, .62 + 1.93), [O('noose'), O('noosetail')])
         anim(e, 'rotation_euler', 1, lambda t: .12 * wave(t, 1))
     elif god == 'shiva':

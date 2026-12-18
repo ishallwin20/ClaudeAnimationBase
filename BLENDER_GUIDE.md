@@ -119,6 +119,14 @@ light) but EEVEE with raytracing and volumetrics was moodier and good enough; th
   same-orange ears and a leg hid behind the petals; Shiva's cream moon vanished into a cream halo (so no halo).
 - Hair: a smooth metaball cap reads as a helmet; scatter `curls()` over it. A tube for the Ganga reads as a pipe.
 - Brows with the inner end low look angry; `brow()` raises the inner end.
+- **Thumbs go on the outer side** (owner, 19 Dec): a raised right hand with the palm to us (abhaya), a left hand palm
+  out with fingers down (varada) and a left hand palm up on the knee (jnana) all have the thumb away from the body. The
+  index finger sits next to the thumb.
+- **Moving parts must not sweep across limbs** (owner, 19 Dec): Ganesha's flapping ears crossed his back arms. The arms
+  now run out under the ears, and the ears flap only backwards, so they never get wider than at rest.
+- To fix something static in a finished loop, render only its box (`toy_wall.py --anim --border=x0,y0,x1,y1
+  --work=dir`, ~3 s a frame) and paste it in with `tools/toypatch.py`. Cycles' noise is fixed per pixel, so the box
+  matches the old frames.
 
 ## Ideas the kit is ready for
 Temple architecture (other sanctums, sections of a gopuram, a vimana), "why is it built this way" explainers, sunlight

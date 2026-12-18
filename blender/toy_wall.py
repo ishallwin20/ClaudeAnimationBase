@@ -5,6 +5,8 @@
 #   ... -- --god=ganesha --anim [--spp=40]
 #     the live loop: 4 s at 30 fps (rk/toy.py LOOP, FPS), 1108x2400, to out/wallpapers_claytoy/_work/<god>/f0000.png...
 #     (resumable: frames already there are skipped; --force redoes them). tools/toypack.mjs packs them.
+#   ... --anim --border=x0,y0,x1,y1 --work=dir   renders only that pixel box of every frame (the rest left empty), to
+#     patch a static change into an existing loop: tools/toypatch.py pastes the box onto the frames.
 # --save=file.blend keeps the scene. See rk/toy.py and rk/toy_cast.py.
 import os, sys, subprocess, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -35,6 +37,11 @@ NN = '%02d-%s' % (ORDER.index(god) + 1 if god in ORDER else 99, god)
 if live:
     d = A.get('work') or os.path.join(ROOT, 'out/wallpapers_claytoy/_work', god); os.makedirs(d, exist_ok=True)
     toy.sc.render.use_persistent_data = True
+    if 'border' in A:                                   # pixels, top-left origin
+        x0, y0, x1, y1 = [float(v) for v in A['border'].split(',')]; W, H = int(A['w']), int(A['h'])
+        r = toy.sc.render; r.use_border = True; r.use_crop_to_border = False
+        r.border_min_x, r.border_max_x = x0 / W, x1 / W
+        r.border_min_y, r.border_max_y = 1 - y1 / H, 1 - y0 / H
     t0 = time.time(); n = 0
     only = [int(x) for x in A['frames'].split(',')] if 'frames' in A else None   # --frames=0,18,45 (indices) for a check
     for fr in range(toy.sc.frame_start, toy.sc.frame_end + 1):
