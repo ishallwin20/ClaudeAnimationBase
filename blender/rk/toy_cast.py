@@ -260,10 +260,10 @@ def shiva():
     HZ = Z0 + 1.82
     sk.ball((0, -.05, HZ), .55, size=(.95, .9, 1.08))           # head
     sk.ball((0, -.2, HZ + .18), .36)                              # forehead
+    sk.ball((0, -.2, HZ - .2), .44, size=(1.05, .85, .8))       # one smooth lower face: no cheek lumps
     for s in (-1, 1):
-        sk.ball((s * .18, -.3, HZ - .22), .25)                  # cheeks
         sk.ball((s * .47, -.02, HZ - .02), .13)                 # ears
-    sk.ball((0, -.52, HZ - .06), .11, size=(.9, 1, 1.2))         # nose
+    sk.ball((0, -.5, HZ - .06), .075, size=(.9, 1, 1.2))         # nose
     ARMS = []
 
     def arm(sh, el, wr, r0=.18, r1=.15):
@@ -320,7 +320,6 @@ def shiva():
     for s in (-1, 1):
         toy.eye_closed(S, s * .19, HZ - .01, M, 'eye%d' % s, w=.09)
         toy.brow(S, s * .07, HZ + .1, M, 'brow%d' % s, w=.2, arch=.05, r=.032, s=s)
-        onto(S, 'blush%d' % s, s * .3, HZ - .18, (.08, .02, .05), M['blush'], off=-.005)
     for f in SOLES:
         onto(S, 'sole', f.x, f.z + .03, (.14, .03, .09), M['sole'], off=-.012)
     for k in range(3):
@@ -636,9 +635,9 @@ def lakshmi():
     HZ = Z0 + 1.78
     sk.ball((0, -.04, HZ), .74, size=(.95, .9, 1.02))
     for s in (-1, 1):
-        sk.ball((s * .2, -.24, HZ - .2), .26)                  # soft cheeks, set back
         sk.ball((s * .5, 0, HZ - .05), .13)
     sk.ball((0, -.53, HZ - .08), .055)
+    sk.ball((0, -.2, HZ - .2), .42, size=(1.05, .85, .8))       # one smooth lower face: no cheek lumps
     ARMS = []
 
     def arm(a, b, c, r0=.21, r1=.18):
@@ -675,7 +674,6 @@ def lakshmi():
         lash = SK.on([(s * .1, HZ + .04), (s * .2, HZ + .075), (s * .3, HZ + .05), (s * .34, HZ + .08)], .03)
         rope('lash%d' % s, lash, .018, M['brow'], r1=.01)
         toy.brow(SK, s * .1, HZ + .17, M, 'brow%d' % s, w=.18, arch=.035, r=.018, s=s)
-        onto(SK, 'blush%d' % s, s * .34, HZ - .2, (.08, .02, .05), M['blush'], off=-.006)
     toy.smile(SK, 0, HZ - .27, M, 'smile', w=.065, depth=.02, r=.02, mat='red')
     onto(SK, 'bindi', 0, HZ + .2, (.035, .02, .035), M['red'], off=.01)
     for s in (-1, 1):
