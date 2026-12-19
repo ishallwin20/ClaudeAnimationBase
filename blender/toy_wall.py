@@ -15,7 +15,7 @@ from rk import toy, toy_cast
 from rk.toy import A
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-ORDER = ['ganesha', 'shiva', 'hanuman', 'krishna', 'lakshmi', 'durga']
+ORDER = ['ganesha', 'shiva', 'hanuman', 'krishna', 'lakshmi', 'radha_krishna', 'durga']
 god = A.get('god', 'ganesha')
 live = 'anim' in A
 if live:

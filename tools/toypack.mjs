@@ -12,7 +12,7 @@
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, rmSync, existsSync, readdirSync, linkSync } from 'node:fs';
 
-const GODS = ['ganesha', 'shiva', 'hanuman', 'krishna', 'lakshmi'];
+const GODS = ['ganesha', 'shiva', 'hanuman', 'krishna', 'lakshmi', 'radha_krishna'];
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const only = args.only ? String(args.only).split(',') : null, FPS = 30, ROOT = 'out/wallpapers_claytoy', TMP = `${ROOT}/_pack`;
 const run = (cmd, a) => { const r = spawnSync(cmd, a, { stdio: ['ignore', 'ignore', 'inherit'] }); if (r.error || r.status) { console.error(`${cmd} ${a.slice(0, 3).join(' ')} failed`); process.exit(1); } };

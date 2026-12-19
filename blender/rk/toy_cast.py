@@ -721,11 +721,252 @@ def lakshmi():
     return dict(bg='#5DB49A', world='#e4f2ec', width=3.8, target=(0, 0, 2.05), shift=.08)
 
 
+# ======================================================================== Radha Krishna on the jhula
+RK_SWING = []                                   # names of everything on the swing (motion() hangs them on one pivot)
+RK_TOP = 9.5                                    # where the garland ropes hang from (out of frame)
+
+
+def petal_path(i, u):
+    """A rose petal drifting down a lane beside the swing, u = 0 at the top to 1 at the floor."""
+    lanes = ((-1.84, -.5), (-1.25, 1.5), (-1.78, -.9), (1.8, -.6), (1.3, 1.6), (1.86, -.95), (-1.86, .6), (1.84, .7))
+    x, y = lanes[i % len(lanes)]
+    return Vector((x + .07 * math.sin(u * 7 + i), y, 6.9 - 6.8 * u))
+
+
+def radha_krishna():
+    """Radha and Krishna, two little clay toys, side by side on a jhula: a wooden plank hung from two ropes wound with
+    marigolds and jasmine. Krishna (screen left) with curls and a peacock feather, yellow pitambar, vaijayanti mala and
+    the flute at his waist; Radha (screen right) in a magenta lehenga, an orange choli and a teal odhni over her head,
+    her eyes closed and her head leaning against his. Each holds a rope on the outside; they hold hands in the middle.
+    Lavender sweep (blue, yellow, magenta and teal all read against it)."""
+    M = toy.common()
+    M.update(
+        kskin=felt('kskin', '#5E8FE0', sss=.1, fuzz=.3),
+        rskin=felt('rskin', '#F4BE98', sss=.12, fuzz=.3),
+        hair=felt('hair', '#221C2A', fuzz=.8, fiber=.3, sheen=.6),
+        dhoti=felt('dhoti', '#F5C21B', fuzz=.4),
+        lehenga=felt('lehenga', '#CF2E6E', fuzz=.4),
+        choli=felt('choli', '#F07A22', fuzz=.4),
+        odhni=felt('odhni', '#1F9E8A', fuzz=.45),
+        border=gold('border', '#E8B33C', rough=.45, metal=.4),
+        wood=felt('wood', '#8A5534', fuzz=.25, rough=.6, fiber=.25),
+        cord=felt('cord', '#9C6B3F', fuzz=.5, fiber=.3),
+        marigold=felt('marigold', '#F58A1F', fuzz=.9, fiber=.35),
+        jasmine=felt('jasmine', '#FBF6EA', fuzz=.6),
+        vaij=felt('vaij', '#E2384F', fuzz=.7, fiber=.3),
+        flute=felt('flute', '#C08A45', fuzz=.2, rough=.6),
+        petal=felt('petal', '#E9557A', fuzz=.3), petal2=felt('petal2', '#F48AA6', fuzz=.3),
+        fgreen=felt('fgreen', '#2C9A5A', fuzz=.4), fgold=felt('fgold', '#E8B53A', fuzz=.2), fblue=felt('fblue', '#1F3F9E', fuzz=.2),
+        sindoor=felt('sindoor', '#E0352B', fuzz=.05),
+    )
+    before = set(bpy.data.objects.keys())
+    ZP = 1.05                                   # the top of the plank
+    XK, XR = -.74, .74                          # Krishna, Radha
+    XROPE = 1.62
+    # ---------------------------------------------------------------- the swing
+    plaque('plank', [(-1.78, ZP - .17), (1.78, ZP - .17), (1.78, ZP), (-1.78, ZP)], -.42, .84, M['wood'], bevel=.04)
+    for z in (ZP - .015, ZP - .155):
+        rope('ptrim%d' % (z > ZP - .1), [Vector((-1.74, -.44, z)), Vector((1.74, -.44, z))], .02, M['border'])
+    for s in (-1, 1):
+        x = s * XROPE
+        torus('ring%d' % s, (x, 0, ZP + .05), .09, .025, M['border'], rot=(math.pi / 2, 0, 0))
+        rope('cord%d' % s, [Vector((x, 0, ZP + .1)), Vector((x, 0, RK_TOP))], .03, M['cord'], step=.05)
+    # ---------------------------------------------------------------- Krishna
+    ks = Clay('KSkin', M['kskin'])
+    ks.ball((XK, .0, ZP + .32), .5, size=(1.1, 1, .7))
+    ks.ball((XK, -.1, ZP + .62), .52, size=(1.0, .95, .95))
+    ks.ball((XK, -.02, ZP + .95), .48, size=(1.1, .85, .8))
+    for s in (-1, 1): ks.ball((XK + s * .44, 0, ZP + 1.05), .24)
+    HK = Vector((XK + .02, -.03, ZP + 1.64))
+    ks.ball(HK, .76, size=(1, .92, .95))
+    ks.ball(HK + Vector((0, -.2, -.2)), .44, size=(1.08, .86, .8))     # one smooth lower face (lumpy cheeks read as swollen)
+    for s in (-1, 1): ks.ball(HK + Vector((s * .53, .03, -.05)), .15)  # ears
+    ks.ball(HK + Vector((0, -.58, -.07)), .06)                         # nose
+    KARMS = []
+    def karm(a, b, c, r0=.19, r1=.16):
+        ks.seg(a, b, r0); ks.seg(b, c, r1); KARMS.append((a, b, c, r0, r1))
+    # outer arm up to the rope; inner arm down to her hand between them
+    karm((XK - .44, 0, ZP + 1.05), (XK - .76, -.06, ZP + .9), (-XROPE + .02, -.04, ZP + 1.3))
+    ks.ball((-XROPE, -.02, ZP + 1.44), .17, size=(1, .95, 1.1))          # the fist round the rope
+    karm((XK + .44, 0, ZP + 1.05), (-.2, -.28, ZP + .72), (-.08, -.5, ZP + .5))
+    ks.ball((-.06, -.56, ZP + .48), .15, size=(1.1, 1, .9))
+    # legs: thighs along the plank, shins hanging over its edge, feet dangling
+    for s in (-1, 1):
+        ks.seg((XK + s * .24, -.2, ZP + .24), (XK + s * .28, -.6, ZP + .2), .21)
+        ks.seg((XK + s * .28, -.62, ZP + .12), (XK + s * .3, -.66, ZP - .46), .16)
+        ft = Vector((XK + s * .3, -.78, ZP - .56)); ks.ball(ft, .17, size=(1, 1.3, .6))
+        for k in range(5): ks.ball(ft + Vector((-.08 + k * .04, -.19, .02)), .042 - abs(k - 1) * .003)
+    dh = Clay('Dhoti', M['dhoti'])
+    dh.ball((XK, -.08, ZP + .36), .6, size=(1.22, 1.1, .6))
+    for s in (-1, 1): dh.seg((XK + s * .25, -.25, ZP + .3), (XK + s * .29, -.62, ZP + .22), .27)
+    # ---------------------------------------------------------------- Radha
+    rs = Clay('RSkin', M['rskin'])
+    rs.ball((XR, .0, ZP + .3), .46, size=(1.1, 1, .7))
+    rs.ball((XR, -.04, ZP + .62), .46, size=(1.0, .85, .9))
+    rs.ball((XR, 0, ZP + .93), .5, size=(1.1, .8, .8))
+    for s in (-1, 1): rs.ball((XR + s * .42, 0, ZP + 1.04), .23)
+    rs.ball((XR, -.02, ZP + 1.22), .17)
+    a = math.radians(11)                                       # her head leans toward him (top to screen left)
+    HR = Vector((XR - .02, -.03, ZP + 1.56))
+    def rp(dx, dz, dy=0.):
+        """A point on her tilted head: (dx, dz) in the head's own frame, turned by a about the view axis."""
+        return HR + Vector((dx * math.cos(a) - dz * math.sin(a), dy, dx * math.sin(a) + dz * math.cos(a)))
+    rs.ball(HR, .72, size=(.95, .9, 1.0), rot=(0, -a, 0))
+    rs.ball(rp(0, -.2, -.18), .4, size=(1.05, .85, .8), rot=(0, -a, 0))     # one smooth lower face: no cheek lumps
+    for s in (-1, 1): rs.ball(rp(s * .5, -.05, 0), .13)
+    rs.ball(rp(0, -.08, -.52), .05)
+    RARMS = []
+    def rarm(p, q, c, r0=.18, r1=.15):
+        rs.seg(p, q, r0); rs.seg(q, c, r1); RARMS.append((p, q, c, r0, r1))
+    rarm((XR + .42, 0, ZP + 1.04), (XR + .74, -.06, ZP + .88), (XROPE - .02, -.04, ZP + 1.28))
+    rs.ball((XROPE, -.02, ZP + 1.42), .16, size=(1, .95, 1.1))
+    rarm((XR - .42, 0, ZP + 1.04), (.2, -.3, ZP + .72), (.1, -.5, ZP + .52))
+    rs.ball((.08, -.58, ZP + .52), .14, size=(1.1, 1, .9))                 # her hand in his
+    for s in (-1, 1):
+        ft = Vector((XR + s * .2, -.84, ZP - .68)); rs.ball(ft, .14, size=(1, 1.3, .55))
+    ch = Clay('Choli', M['choli'])
+    ch.ball((XR, -.02, ZP + .9), .55, size=(1.12, .84, .62))
+    for s in (-1, 1): ch.ball((XR + s * .45, 0, ZP + 1.04), .27)
+    lh = Clay('Lehenga', M['lehenga'])
+    lh.ball((XR, -.06, ZP + .38), .56, size=(1.12, 1.1, .6))
+    for s in (-1, 1): lh.seg((XR + s * .22, -.2, ZP + .28), (XR + s * .24, -.56, ZP + .22), .24)   # the lap over her thighs
+    lh.ball((XR, -.42, ZP + .26), .34, size=(1.3, .9, .6))     # filling the dip between her knees
+    for k in range(6):                                         # the skirt falls over the plank's edge, flaring
+        lh.ball((XR, -.6 - .02 * k, ZP + .14 - .12 * k), .3 + .04 * k, size=(1.35 + .08 * k, .45, .62))
+    # ---------------------------------------------------------------- hair, faces, jewellery
+    bpy.context.view_layer.update()
+    SKK = toy.Surface([ks.o]); SKR = toy.Surface([rs.o])
+    kh = Clay('KHair', M['hair'])
+    kh.ball(HK + Vector((0, .14, .14)), .9, size=(1.0, .9, .82))
+    for i in range(15):
+        x = -.5 + 1.0 * i / 14
+        loc, nor = SKK.hit(HK.x + x, HK.z + .3 + .12 * (1 - (x / .5) ** 2) - .06 * abs(x) / .5)
+        if loc is not None: kh.ball(loc + nor * .02, .18)
+    for s in (-1, 1):
+        for k in range(3): kh.ball(HK + Vector((s * (.56 + .02 * k), .05, .15 - .15 * k)), .18)
+    rh = Clay('RHair', M['hair'])
+    rh.ball(rp(0, .14, .12), .82, size=(1.0, .88, .82), rot=(0, -a, 0))
+    rh.ball(rp(0, -.3, .35), .6, size=(1.2, .6, 1.1), rot=(0, -a, 0))
+    bpy.context.view_layer.update()
+    toy.curls('kcurls', toy.Surface([kh.o]), SKK, M['hair'], HK.x - .82, HK.x + .82, HK.z - .2, HK.z + .98, step=.13, r=.13, top=(-.4, .6))
+    # her odhni: over the back of her head, falling behind her shoulders, a gold border along its edge
+    od = Clay('Odhni', M['odhni'])
+    od.ball(rp(0, .17, .2), .85, size=(1.05, .86, .84), rot=(0, -a, 0))
+    SIDE = {}
+    for s in (-1, 1):
+        col = [rp(s * .68, -.05, .12), rp(s * .72, -.32, .12), rp(s * .72, -.58, .14)]
+        col += [Vector((XR + s * .62, .1, ZP + 1.02)), Vector((XR + s * .68, .16, ZP + .78))]
+        for k, p in enumerate(col): od.ball(p, .2 + .02 * k)
+        SIDE[s] = col
+        od.ball((XR + s * .6, .3, ZP + .9), .3)                # and down her back
+    bpy.context.view_layer.update()
+    SO = toy.Surface([od.o])
+    edge = []
+    for j in range(17):
+        ph = math.radians(12 + 156 * j / 16)
+        p = rp(.75 * math.cos(ph), .2 + .75 * math.sin(ph))
+        loc, nor = SO.hit(p.x, p.z)
+        if loc is not None: edge.append(loc + nor * .012)
+    if len(edge) > 2: beads('odhniborder', edge, .032, M['border'])
+
+    SK = toy.Surface([ks.o, kh.o]); SR = toy.Surface([rs.o, rh.o])
+    # Krishna's face: open eyes that blink (glancing at her), his tilak, a kala tika
+    for s in (-1, 1):
+        toy.eye_open(SKK, HK.x + s * .23, HK.z - .02, M, 'keye%d' % s, w=.1, h=.1, look=(.012, 0), pupil=.62)
+        toy.brow(SKK, HK.x + s * .11, HK.z + .14, M, 'kbrow%d' % s, w=.17, arch=.045, r=.022, s=s)
+    toy.smile(SKK, HK.x, HK.z - .27, M, 'ksmile', w=.11, depth=.04, r=.018)
+    onto(SKK, 'kalatika', HK.x - .36, HK.z - .1, (.03, .02, .03), M['black'], off=.005)
+    rope('tilakU', SKK.on([(HK.x - .06, HK.z + .3), (HK.x - .055, HK.z + .22), (HK.x, HK.z + .17), (HK.x + .055, HK.z + .22), (HK.x + .06, HK.z + .3)], .006), .022, M['ash'])
+    rope('tilakS', SKK.on([(HK.x, HK.z + .19), (HK.x, HK.z + .3)], .01), .016, M['sindoor'])
+    # his peacock feather, on the side away from her (screen left), in a gold clasp
+    top = SK.top(HK.x - .15, 0).z
+    F = Vector((HK.x - .34, -.12, top + .38))
+    rope('fstem', [Vector((HK.x - .2, -.2, top - .12)), F + Vector((.08, 0, -.25)), F], .022, M['fgold'])
+    blob('clasp', (HK.x - .2, -.24, top - .1), (.08, .05, .07), M['gold'])
+    blob('claspgem', (HK.x - .2, -.29, top - .1), (.035, .02, .04), M['ruby'])
+    for nm, sc_, yo, zo in (('fgreen', (.16, .03, .36), 0, .12), ('fgold', (.11, .035, .17), -.012, .2), ('fblue', (.07, .04, .1), -.024, .22)):
+        blob('feather_' + nm, F + Vector((-.04 - zo * .12, yo, zo)), sc_, M[nm], rot=(0, -.3, 0))
+    # Radha's face: closed eyes (content), lashes, a smile, bindi, maang tikka, jhumkas
+    for s in (-1, 1):
+        c = rp(s * .2, -.04)
+        pts = SKR.on([(rp(s * .2 + d * .09, -.04 + v).x, rp(s * .2 + d * .09, -.04 + v).z) for d, v in ((-1, .01), (-.5, -.025), (0, -.034), (.5, -.025), (1, .01))], .012)
+        rope('reye%d' % s, pts, .018, M['brow'], r1=.014)
+        for k in range(3):
+            q = rp(s * (.2 + .06 * (k - 1)) , -.075)
+            loc, nor = SKR.hit(q.x, q.z)
+            if loc is not None:
+                rope('rlash%d_%d' % (s, k), [loc + nor * .01, loc + nor * .01 + Vector((s * .012 * (k - 1), -.01, -.04))], .009, M['brow'])
+        b0, b1, b2 = rp(s * .1, .18), rp(s * .19, .215), rp(s * .28, .17)
+        rope('rbrow%d' % s, SKR.on([(b0.x, b0.z), (b1.x, b1.z), (b2.x, b2.z)], .015), .017, M['brow'], r1=.012)
+    m = [rp(d * .065, -.27 - v) for d, v in ((-1, -.008), (-.5, .01), (0, .02), (.5, .01), (1, -.008))]
+    rope('rsmile', SKR.on([(p.x, p.z) for p in m], .006), .02, M['red'])
+    bd = rp(0, .2); onto(SKR, 'bindi', bd.x, bd.z, (.035, .02, .035), M['red'], off=.01)
+    tk = rp(0, .36); loc, nor = SR.hit(tk.x, tk.z)
+    if loc is not None:
+        blob('tikka', loc + nor * .03, (.05, .025, .06), M['gold']); blob('tikkagem', loc + nor * .06, (.025, .015, .03), M['ruby'])
+        t0 = rp(0, .62); l0, n0 = SR.hit(t0.x, t0.z)
+        if l0 is not None: beads('tikkachain', [l0 + n0 * .02, loc + nor * .03], .014, M['gold'])
+    for s in (-1, 1):
+        J = rp(s * .5, -.3, -.08)
+        lathe('jhumka%d' % s, [(0, .1), (.03, .08), (.08, -.02), (.09, -.06), (0, -.05)], M['gold'], loc=J, segs=32)
+        beads('jbeads%d' % s, [J + Vector((.085 * math.cos(q), .085 * math.sin(q), -.07)) for q in [2 * math.pi * i / 12 for i in range(13)]], .014, M['pearl'])
+    # jewellery: his gold necklace and vaijayanti mala, her necklace; the flute at his waist; bangles, anklets
+    rope('knecklace', SKK.on([(XK - .36, ZP + 1.2), (XK - .2, ZP + 1.03), (XK, ZP + .98), (XK + .2, ZP + 1.03), (XK + .36, ZP + 1.2)], .035), .035, M['gold'])
+    vm = SKK.on([(XK - .42, ZP + 1.18), (XK - .34, ZP + .86), (XK - .14, ZP + .62), (XK, ZP + .58), (XK + .14, ZP + .62), (XK + .34, ZP + .86), (XK + .42, ZP + 1.18)], .05)
+    beads('vmala', vm, .048, M['vaij'], gap=1.6, jitter=.2)
+    beads('vmala2', [p + Vector((0, -.015, .045)) for p in vm], .03, M['jasmine'], gap=2.6)
+    rope('kwaist', SKK.on([(XK - .55, ZP + .64), (XK - .28, ZP + .58), (XK, ZP + .56), (XK + .28, ZP + .58), (XK + .55, ZP + .64)], .03), .035, M['gold'])
+    fl = SKK.on([(XK - .5, ZP + .56), (XK - .15, ZP + .64), (XK + .2, ZP + .74), (XK + .5, ZP + .84)], .07)
+    rope('flute', fl, .045, M['flute'])
+    for t in (.15, .85):
+        p = fl[0].lerp(fl[-1], t); torus('fband', p, .05, .015, M['gold'], rot=(0, math.pi / 2 - .3, 0))
+    SC = toy.Surface([ch.o, rs.o])
+    rope('rnecklace', SC.on([(XR - .3, ZP + 1.24), (XR - .17, ZP + 1.12), (XR, ZP + 1.08), (XR + .17, ZP + 1.12), (XR + .3, ZP + 1.24)], .03), .035, M['gold'])
+    loc, nor = SC.hit(XR, ZP + 1.04); blob('rpend', loc + nor * .04, (.05, .025, .06), M['gold'])
+    SL = toy.Surface([lh.o])
+    for nm, dz, r in (('hem', -.5, .05), ('hem2', -.4, .022)):
+        hem = SL.on([(XR + d * .8, ZP + dz + .05 * abs(d)) for d in (-1, -.5, 0, .5, 1)], .015)
+        if hem: rope(nm, hem, r, M['border'], flat=.5)
+    wb = toy.Surface([lh.o, ch.o]).on([(XR - .5, ZP + .66), (XR - .25, ZP + .62), (XR, ZP + .61), (XR + .25, ZP + .62), (XR + .5, ZP + .66)], .02)
+    if wb: rope('waistband', wb, .045, M['border'], flat=.6)
+    bangles(KARMS, M); bangles(RARMS, M)
+    for s in (-1, 1):
+        cuff('kanklet%d' % s, (XK + s * .3, -.66, ZP - .46), (XK + s * .28, -.62, ZP + .12), .12, .16 * .62 + .02, .03, M['gold'])
+        beads('payal%d' % s, [Vector((XR + s * .2 + .1 * math.cos(q), -.84 + .1 * math.sin(q) * .9, ZP - .62)) for q in [math.pi * (1.1 + .8 * i / 10) for i in range(11)]], .02, M['gold'])
+    # ---------------------------------------------------------------- the garland ropes (beads skip where the fists are)
+    for s in (-1, 1):
+        x = s * XROPE
+        for nm, r, mat, dz, gapz in (('mari', .075, 'marigold', 0., .16), ('jas', .045, 'jasmine', .08, .16)):
+            z = ZP + .2 + dz; pts = []
+            while z < RK_TOP:
+                if not (ZP + 1.2 < z < ZP + 1.68):
+                    pts.append(Vector((x, -.02, z)))
+                z += gapz
+            bm_pts = pts
+            # one object per run of beads (a gap at the fist)
+            runs, cur = [], [bm_pts[0]]
+            for p in bm_pts[1:]:
+                if p.z - cur[-1].z > gapz * 1.5: runs.append(cur); cur = [p]
+                else: cur.append(p)
+            runs.append(cur)
+            for k, run in enumerate(runs):
+                for j, p in enumerate(run):
+                    blob('%s%d_%d_%d' % (nm, s, k, j), p, (r, r, r * .85), M[mat], segs=16)
+    RK_SWING[:] = [n for n in bpy.data.objects.keys() if n not in before]
+    # ---------------------------------------------------------------- rose petals drifting down (not on the swing)
+    import random
+    rnd = random.Random(11)
+    for i in range(8):
+        o = blob('rpetal%d' % i, petal_path(i, i / 8), (.12, .03, .15), M['petal' if i % 2 else 'petal2'], segs=24)
+        o.rotation_euler = (rnd.uniform(0, 3), rnd.uniform(0, 3), rnd.uniform(0, 3))
+    return dict(bg='#BFB0E6', world='#efeaf8', width=3.95, target=(0, 0, 2.45), shift=.08)
+
+
 # ======================================================================== motion (live wallpapers)
 def motion(god):
     """The loop for each god (rk/toy.py ANIM): at rest at t = KEY, so the still is the Live Photo's key frame."""
     O = bpy.data.objects.get; wave, pivot, anim = toy.wave, toy.pivot, toy.anim
-    eyes = [O(n) for n in ('eye-1w', 'eye-1p', 'eye1w', 'eye1p', 'eyew-1', 'pup-1', 'eyew1', 'pup1')]
+    eyes = [O(n) for n in ('eye-1w', 'eye-1p', 'eye1w', 'eye1p', 'eyew-1', 'pup-1', 'eyew1', 'pup1', 'keye-1w', 'keye-1p', 'keye1w', 'keye1p')]
     toy.blinker([e for e in eyes if e])
     if god == 'ganesha':
         HZ = .62 + 1.62
@@ -749,6 +990,23 @@ def motion(god):
         c = O('clasp').location.copy()
         e = pivot('featherpiv', c, [O('feather_fgreen'), O('feather_fgold'), O('feather_fblue'), O('fstem'), O('clasp'), O('claspgem')])
         anim(e, 'rotation_euler', 1, lambda t: .16 * wave(t, 1))
+    elif god == 'radha_krishna':
+        # the jhula swings forward and back with a little sideways drift (one swing a loop, centred on the still);
+        # his feather sways a beat behind; rose petals drift down beside the swing
+        feather = [O(n) for n in ('feather_fgreen', 'feather_fgold', 'feather_fblue', 'fstem', 'clasp', 'claspgem')]
+        fp = pivot('rkfeather', O('clasp').location.copy(), feather)
+        anim(fp, 'rotation_euler', 1, lambda t: -.12 * wave(t, 1, -.9))
+        objs = [O(n) for n in RK_SWING if O(n) is not None and O(n) not in feather] + [fp]
+        sw = pivot('swing', (0, 0, RK_TOP), objs)
+        anim(sw, 'rotation_euler', 0, lambda t: .05 * wave(t, 1))
+        anim(sw, 'rotation_euler', 1, lambda t: .022 * wave(t, 1))
+        for i in range(8):
+            o = O('rpetal%d' % i); s0 = o.scale.copy(); r0 = o.rotation_euler.copy()
+            u = (lambda i: lambda t: (i / 8 + (t - toy.KEY) / toy.LOOP) % 1)(i)
+            for k in range(3):
+                anim(o, 'location', k, (lambda u, i, k: lambda t: petal_path(i, u(t))[k])(u, i, k))
+                anim(o, 'scale', k, (lambda u, b: lambda t: b * max(0., min(1., u(t) / .06, (1 - u(t)) / .06)))(u, s0[k]))
+                anim(o, 'rotation_euler', k, (lambda r, k, i: lambda t: r + (1.2 + .3 * k) * math.pi * (t - toy.KEY) / toy.LOOP * (1 if (i + k) % 2 else -1) * 2)(r0[k], k, i))
     elif god == 'lakshmi':
         Z0 = .62
         for i in range(5):
