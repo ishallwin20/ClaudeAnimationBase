@@ -106,6 +106,12 @@
 //                                o.shine); celMatkiBroken(c, x, y, s, o) a pot in pieces in a splat of butter (o.burst 0..1: the
 //                                pieces fly out and land; the same o.seed always lands the same, so a new pot can break onto an
 //                                old one's pieces)
+//   #19–21:                      celAuntyHand(c, tip, from, s, o) an aunty's forearm in from off screen, thumb and finger
+//                                pinching `tip` (a cheek; o.pinch 0..1, o.sari [col, sh, border], o.bangles, o.wob);
+//                                celChhipkali(c, x, y, s, o) a cute house gecko from above (o.rot, o.walk phase, o.blink,
+//                                o.wave, o.mouth); celScroll(c, x, y, s, o) a paper scroll held open (o.lines written on it
+//                                in Kalam, each with an o.strike scribble; returns the rods { l, r } for the hands);
+//                                celFirework(c, x, y, r, age, col); celRafter(c, x0, x1, y, h) a wooden beam across the frame
 //   celHeart(c, x, y, r, o)      a pink heart (o.rot, o.a); celSparkle(c, x, y, r, o) a four-point twinkle;
 //   celSweat(c, x, y, k)         a sweat drop; celMark(c, x, y, k, '!' | '?' | '!?')
 //   celPuff(c, x, y, r, a)       a little cloud of dust (a hop landing)
@@ -2198,4 +2204,113 @@ function celMatkiBroken(c, x, y, s = 1, o = {}) {
     c.restore();
   }
   c.restore();
+}
+
+// ---------- #19–21: aunties' hands, a chhipkali, a resolution scroll, fireworks, a rafter ----------
+// an aunty's hand (off screen, a grown-up like celMaiyaHand): a forearm in from `from` (off the frame's edge) to a hand whose
+// thumb and first finger close on `tip` (a kid's cheek); o.pinch 0..1 (0 the fingers spread, reaching; 1 pinched shut),
+// o.sari [col, sh, border] (the sari's edge at the frame's edge), o.bangles [cols…] at the wrist, o.wob a squish wobble
+// (radians), s scales it (1: about twice a kid's hand). Each aunty gets her own sari and bangles. Returns { tip }
+function celAuntyHand(c, tip, from, s = 1, o = {}) {
+  const sk = { col: '#F2C49A', sh: '#D99A6C', lt: '#FFE2C4', ...(o.skin || {}) }, [sc, ss, sb] = o.sari || ['#2E9A6A', '#1F7650', '#F2B52E'];
+  const pin = clamp(o.pinch ?? 1), d0 = v2.norm(v2.sub(tip, from)), wa = o.wob || 0;
+  const d = [d0[0] * Math.cos(wa) - d0[1] * Math.sin(wa), d0[0] * Math.sin(wa) + d0[1] * Math.cos(wa)], q = v2.perp(d);
+  const wr = v2.sub(tip, v2.mul(d, 92 * s)), pc = v2.sub(tip, v2.mul(d, 54 * s));
+  celShape(c, celTube([v2.sub(wr, v2.mul(d, 6 * s)), v2.sub(wr, v2.mul(d, 200 * s)), from], [62 * s, 80 * s, 90 * s]), sk.col, { dense: true, w: 5, shade: [sk.sh, -q[0] * 8, -q[1] * 8], lt: [sk.lt, q[0] * 4, q[1] * 4] });
+  const se = v2.sub(wr, v2.mul(d, 330 * s));
+  if (v2.len(v2.sub(se, from)) > 20) celShape(c, celTube([se, from], [128 * s, 150 * s]), sc, { dense: true, w: 5, shade: [ss, -q[0] * 10, -q[1] * 10], over: x => { x.strokeStyle = sb; x.lineWidth = 16 * s; x.beginPath(); const p = v2.sub(se, v2.mul(d, 8 * s)); x.moveTo(...v2.add(p, v2.mul(q, -80 * s))); x.lineTo(...v2.add(p, v2.mul(q, 80 * s))); x.stroke(); } });
+  const bA = v2.sub(wr, v2.mul(d, 16 * s)), bB = v2.sub(wr, v2.mul(d, 140 * s));
+  (o.bangles || ['#F2B52E', '#D2333E', '#F2B52E', '#2E6AD2', '#F2B52E']).forEach((col, i) => celBand(c, bA, bB, .04 + i * .12, 72 * s, 11 * s, col));
+  // the curled fingers behind, the palm, then the thumb (on the q side) and the first finger closing on the tip
+  for (let i = 0; i < 3; i++) celOval(c, ...v2.add(v2.add(pc, v2.mul(d, 6 * s)), v2.mul(q, -(20 + i * 14) * s)), 16 * s, 12 * s, sk.col, { w: 3.6, shade: [sk.sh, 0, 3] });
+  celOval(c, pc[0], pc[1], 46 * s, 38 * s, sk.col, { rot: Math.atan2(d[1], d[0]), w: 5, shade: [sk.sh, -q[0] * 6, -q[1] * 6] });
+  const spread = (1 - pin) * 30 * s;
+  for (const sd of [1, -1]) {
+    const base = v2.add(pc, v2.mul(q, sd * 30 * s)), end = v2.add(tip, v2.mul(q, sd * (4 * s + spread)));
+    celShape(c, celTube([base, v2.lerp(base, end, .55), end], [24 * s, 20 * s, 17 * s]), sk.col, { dense: true, w: 4, shade: [sk.sh, 0, 3] });
+    ellipse(c, ...v2.add(end, v2.mul(d, -3 * s)), 6 * s, 6 * s, '#D9542E');
+  }
+  return { tip };
+}
+// a chhipkali (a house gecko) seen from above, its middle at (x, y), about 170 px nose to tail at s = 1, its head toward
+// o.rot (radians; 0 = up the screen); a cute face: two big glossy eyes looking at us, a tiny smile. o.walk (a phase: the
+// legs step and the body wiggles while it changes), o.blink 0..1, o.wave (a front foot up), o.mouth 'smile' | 'o', o.tail
+// (an extra curl, radians). Returns { head }
+const CEL_GECKO = { col: '#E2D2A6', sh: '#BFA77C', lt: '#F7EDD0', spot: 'rgba(150,120,80,.45)', pad: '#EBC9A8' };
+function celChhipkali(c, x, y, s = 1, o = {}) {
+  const G = CEL_GECKO, w = o.walk || 0, wig = Math.sin(w) * .12, at = (px, py) => { const p = c.getTransform().transformPoint(new DOMPoint(px, py)); return [p.x, p.y]; };
+  c.save(); c.translate(x, y); c.rotate(o.rot || 0); c.scale(s, s);
+  // the tail behind, curving with the wiggle
+  const tc = (o.tail || 0) + wig * 2, T = [[0, 28], [8 * Math.sin(tc), 56], [22 * Math.sin(tc + .4), 86], [34 * Math.sin(tc + .9), 108], [30 * Math.sin(tc + 1.6), 126]];
+  celShape(c, celTube(T, [28, 22, 15, 9, 4]), G.col, { dense: true, w: 3.6, shade: [G.sh, 4, 3] });
+  // the legs: elbows out, the toes spread in little pads
+  const legs = [[-1, -12, -.9], [1, -12, .9], [-1, 24, -2.2], [1, 24, 2.2]];
+  legs.forEach(([sd, ly, a], i) => {
+    const step = Math.sin(w + (i === 0 || i === 3 ? 0 : Math.PI)) * .35, up = o.wave && i === 1 ? -1.2 : 0, an = a + step * sd + up;
+    const k = [sd * 27, ly + 2], f = [k[0] + Math.sin(an) * 15, k[1] - Math.cos(an) * 15];
+    celShape(c, celTube([[sd * 12, ly], k, f], [15, 13, 11]), G.col, { dense: true, w: 3.2, shade: [G.sh, 3, 2] });
+    for (let j = -1; j <= 1; j++) { const ta = an + j * .6, p = [f[0] + Math.sin(ta) * 10, f[1] - Math.cos(ta) * 10]; celOval(c, p[0], p[1], 5.4, 5.4, G.pad, { w: 2.2, boil: .2 }); }
+  });
+  // the body, the spots, the head
+  c.save(); c.rotate(wig);
+  celShape(c, celEll(0, 6, 24, 34, 0, 20), G.col, { dense: true, w: 4, shade: [G.sh, 5, 4], lt: [G.lt, -3, -2], over: q => { for (const [sx, sy] of [[-6, -6], [7, 8], [-4, 20], [5, -18]]) ellipse(q, sx, sy, 3.4, 3, G.spot); } });
+  celShape(c, celEll(0, -40, 31, 26, 0, 22), G.col, { dense: true, w: 4, shade: [G.sh, 4, 4], lt: [G.lt, -3, -3] });
+  const bl = clamp(o.blink || 0);
+  for (const sd of [-1, 1]) {
+    const ex = sd * 16, ey = -46;
+    if (bl > .5) celLine(c, [[ex - 7, ey], [ex, ey + 3], [ex + 7, ey]], 3, { boil: .3 });
+    else { celOval(c, ex, ey, 11.5, 12.5 * (1 - bl), '#1C1612', { w: 2.6, boil: .2 }); ellipse(c, ex - 3, ey - 4, 3.6, 3.6, '#FFFFFF'); ellipse(c, ex + 3, ey + 4, 1.8, 1.8, '#FFFFFF'); }
+  }
+  if (o.mouth === 'o') celOval(c, 0, -31, 4, 4.5, '#7A2E2E', { w: 2, boil: .2 });
+  else celLine(c, [[-6, -32], [0, -29], [6, -32]], 2.4, { boil: .3 });
+  ellipse(c, -21, -33, 5, 3.2, 'rgba(255,140,150,.6)'); ellipse(c, 21, -33, 5, 3.2, 'rgba(255,140,150,.6)');
+  const A = { head: at(0, -42) };
+  c.restore(); c.restore();
+  return A;
+}
+// a paper scroll held open (a rolled rod at each end with knobs), its middle at (x, y), 420 × 250 at s = 1; o.rot, o.open
+// 0..1 (rolled shut .. open). o.lines: [{ t, x, y, size, col, rot, strike (0..1: a scribble through it, drawn left to
+// right) }] written on it in Kalam, in scroll px from its middle. Returns { l, r } (the rods' middles, for the hands)
+function celScroll(c, x, y, s = 1, o = {}) {
+  const op = clamp(o.open ?? 1), hw = 210 * op, hh = 125, at = (px, py) => { const p = c.getTransform().transformPoint(new DOMPoint(px, py)); return [p.x, p.y]; };
+  c.save(); c.translate(x, y); c.rotate(o.rot || 0); c.scale(s, s);
+  if (op > .05) {
+    celShape(c, [[-hw, -hh + 6], [0, -hh], [hw, -hh + 6], [hw, hh - 6], [0, hh], [-hw, hh - 6]], '#FFF3D6', { n: 3, w: 4.5, shade: ['#EFD9A8', 0, 10], over: q => {
+      q.save(); q.beginPath(); q.rect(-hw, -hh, hw * 2, hh * 2); q.clip();
+      for (const L of o.lines || []) {
+        q.save(); q.translate(L.x || 0, L.y || 0); q.rotate(L.rot || 0); q.font = `700 ${L.size || 44}px Kalam`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillStyle = L.col || '#3A2E4A'; q.fillText(L.t, 0, 0);
+        const st = clamp(L.strike || 0); if (st > .01) { const tw = q.measureText(L.t).width; q.strokeStyle = L.strikeCol || '#D23A3A'; q.lineWidth = 7; q.lineCap = 'round'; q.beginPath(); const n = 6; for (let i = 0; i <= n * st; i++) { const u = i / n; q.lineTo(-tw / 2 - 6 + u * (tw + 12), (i % 2 ? -1 : 1) * (L.size || 44) * .18); } q.stroke(); }
+        q.restore();
+      }
+      q.restore();
+    } });
+  }
+  const rod = sd => { const rx = sd * (hw + 4); celShape(c, celTube([[rx, -hh - 10], [rx, hh + 10]], [34, 34]), '#F6E6BE', { dense: true, w: 4, shade: ['#DCC08A', sd * 6, 0] }); for (const yy of [-hh - 22, hh + 22]) celOval(c, rx, yy, 13, 12, '#C98E4A', { w: 3.4, shade: ['#91592A', 3, 3] }); };
+  rod(-1); rod(1);
+  const A = { l: at(-hw - 4, 0), r: at(hw + 4, 0) };
+  c.restore();
+  return A;
+}
+// a firework burst at (x, y): sparks flying out to r with little trails, then falling and fading; age s since it burst
+// (it lives about 1.3 s), col its colour, n sparks
+function celFirework(c, x, y, r, age, col = '#FFC23A', n = 14) {
+  if (age < 0 || age > 1.3) return;
+  const u = Math.min(1, age / .55), e = 1 - (1 - u) ** 3, fall = Math.max(0, age - .4) ** 2 * 120, a = 1 - seg(age, .8, 1.3);
+  c.save(); c.globalAlpha *= a;
+  for (let i = 0; i < n; i++) {
+    const an = i / n * TAU + .2, R = r * e, px = x + Math.cos(an) * R, py = y + Math.sin(an) * R + fall, tl = r * .28 * (1 - seg(age, .3, .9));
+    celLine(c, [[px - Math.cos(an) * tl, py - Math.sin(an) * tl - fall * .2], [px, py]], 6, { col, taper: .7, boil: .3 });
+    ellipse(c, px, py, 7, 7, col);
+  }
+  if (age < .25) ellipse(c, x, y, 26 * (1 - age / .25), 26 * (1 - age / .25), '#FFF8E8');
+  c.restore();
+}
+// a wooden rafter across the frame at y (a squared beam, its grain and a couple of pegs), from x0 to x1, h thick
+function celRafter(c, x0, x1, y, h = 40) {
+  const W = CEL_WOOD;
+  celShape(c, [[x0, y - h / 2], [x1, y - h / 2], [x1, y + h / 2], [x0, y + h / 2]], W.col, { n: 2, w: 5, shade: [W.sh, 0, 9], lt: [W.lt, 0, -5], over: q => {
+    q.strokeStyle = W.grain; q.lineWidth = 2.4;
+    for (const f of [-.22, .12]) { q.beginPath(); for (let xx = x0; xx <= x1; xx += 40) q.lineTo(xx, y + f * h + Math.sin(xx * .013) * 3); q.stroke(); }
+  } });
+  for (let xx = x0 + 180; xx < x1; xx += 330) celOval(c, xx, y, 7, 7, W.sh, { w: 2.4, boil: .2 });
 }
