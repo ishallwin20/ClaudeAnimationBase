@@ -1,0 +1,19 @@
+{
+ "name": "burial",
+ "defaults": { "speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.22 },
+ "lines": [
+  { "id": "hook", "t": 0.15, "caps": ["Hindus did *NOT* always | *BURN* their dead."], "tts": "Hindus didn't always burn their dead." },
+  { "id": "proof", "gap": 0.35, "caps": ["And the proof isn't in | some history book…", "It's in the *RIG VEDA.*"], "tts": "And the proof isn't in some history book... It's in the Rig Veda." },
+  { "id": "v15", "gap": 0.45, "caps": ["Book ten. A prayer | to the *ANCESTORS:*", "“those *BURNT* by fire…", "and those *NOT* burnt.”"], "tts": "Book ten. A prayer to the ancestors. Those burnt by fire... and those not burnt." },
+  { "id": "wait", "gap": 0.4, "caps": ["Wait… *NOT* burnt? | Then what happened to them?"], "tts": "Wait... not burnt? Then what happened to them?" },
+  { "id": "earth", "gap": 0.4, "caps": ["Three hymns later, | the Veda speaks to the *EARTH:*", "“Rise up, Earth. | Don't press down on him.", "Cover him, as a *MOTHER* | covers her *CHILD*…", "with the hem of her *CLOTH.*”"], "tts": "Three hymns later, the Veda speaks to the Earth. Rise up, Earth. Don't press down on him. Cover him, as a mother covers her child... with the hem of her cloth." },
+  { "id": "fire", "gap": 0.6, "caps": ["So where does | the *FIRE* come from?", "Same book. Hymn *SIXTEEN:*", "“Don't burn him up, *AGNI.* | When he is ready…", "carry him to the *FATHERS.*”"], "tts": "So where does the fire come from? Same book. Hymn sixteen. Don't burn him up, Agni. When he is ready... carry him to the fathers." },
+  { "id": "both", "gap": 0.5, "caps": ["*FIRE* and *EARTH.* | In the *SAME* book.", "So which one did | our ancestors *CHOOSE?*"], "tts": "Fire and earth. In the same book. So which one did our ancestors choose?" },
+  { "id": "follow", "gap": 0.3, "caps": ["*FOLLOW* for what | the Vedas *REALLY* say."], "tts": "Follow, for what the Vedas really say." },
+  { "id": "bones", "gap": 0.5, "caps": ["*BOTH.* Even after the fire…", "they gathered the *BONES* | in a clay pot…", "and *BURIED* it, saying: | “Go to *MOTHER EARTH.*”"], "tts": "Both. Even after the fire... they gathered the bones in a clay pot... and buried it, saying: go to mother earth." },
+  { "id": "today", "gap": 0.45, "caps": ["We still gather the *ASTHI*… | we just give them to *GANGA.*"], "tts": "We still gather the अस्थि... we just give them to Ganga." },
+  { "id": "never", "gap": 0.6, "caps": ["And some Hindus | are *NEVER* burnt. Even today.", "A child under *TWO:* | Manu says, bury it in clean earth.", "*NO* fire.", "A *SANNYASI*, who gave up the world: | laid in the earth, in *SAMADHI.*"], "tts": "And some Hindus are never burnt. Even today. A child under two: Manu says, bury it in clean earth. No fire. A sannyasi, who gave up the world: laid in the earth, in समाधि." },
+  { "id": "why", "gap": 0.6, "caps": ["So why *FIRE* | for the rest of us?", "Because a Hindu funeral | is called *ANTYESHTI:*", "the *LAST* yagna.", "Your body is the final *OFFERING*… | and Agni carries it *HOME.*"], "tts": "So why fire, for the rest of us? Because a Hindu funeral is called अंत्येष्टि. The last yagna. Your body is the final offering... and Agni carries it home." },
+  { "id": "ask", "gap": 0.6, "caps": ["Which river did | your family's *ASTHI* go to?", "Comment the *RIVER.*"], "tts": "Which river did your family's अस्थि go to? Comment the river." }
+ ]
+}
