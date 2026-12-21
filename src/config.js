@@ -1,6 +1,5 @@
-// config.js: project settings.
-//   duration: the video's length in seconds.
-//   bpm:      the rhythm that bounces, dances and pulse() follow. Clawd always moves to some beat; if the video has music,
-//             set this to the song's tempo, and set offset to the time in seconds of its first downbeat.
-//   w, h:     canvas size in pixels (default 1920×1080). This project is a 9:16 Instagram reel.
-const PROJECT = { duration: 11, bpm: 120, offset: 0, w: 1080, h: 1920 };
+// config.js: project settings for "उल्टे पैर" (reel/chudail-ulte-pair): Blender claymation plates under a 2D layer of
+// Hindi captions. duration: the video's length in seconds; fonts: loaded (with their Devanagari subset) before frame 0.
+const PROJECT = { duration: 96, w: 1080, h: 1920, audio: 'assets/ulte_mix.wav',
+  fonts: [['800 88px Poppins', 'मेरी माँ दरवाज़ा पैर'], ['700 74px Poppins', 'मेरी माँ दरवाज़ा पैर'], ['800 120px Poppins', 'FOLLOW करो'],
+    ['700 64px Poppins', 'भाग 2 के लिए'], '500 34px Poppins'] };
