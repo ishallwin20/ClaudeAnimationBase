@@ -1,0 +1,166 @@
+{
+ "name": "gayatri",
+ "defaults": {
+  "speaker": "girish_en_devotional",
+  "lang": "en-IN",
+  "pace": 1.2
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "t": 0.1,
+   "caps": [
+    "Your *GAYATRI MANTRA*",
+    "is one syllable | *SHORT.*"
+   ],
+   "tts": "Your गायत्री मंत्र is one syllable short!"
+  },
+  {
+   "id": "count",
+   "gap": 0.3,
+   "caps": [
+    "Count it | on your *fingers.*"
+   ],
+   "tts": "Count it on your fingers."
+  },
+  {
+   "id": "tat",
+   "gap": 0.3,
+   "lang": "hi-IN",
+   "pace": 1.3,
+   "caps": [
+    "Tat sa vi tur va re nyam"
+   ],
+   "tts": "तत्। स। वि। तुर्। व। रे। ण्यम्।"
+  },
+  {
+   "id": "seven",
+   "gap": 0.4,
+   "caps": [
+    "*Seven.*",
+    "But it should be | *EIGHT.*"
+   ],
+   "tts": "Seven. But it should be eight."
+  },
+  {
+   "id": "metre",
+   "gap": 0.35,
+   "caps": [
+    "Because *Gayatri* | is a *RHYTHM.*",
+    "Three lines.",
+    "*Eight* beats each."
+   ],
+   "tts": "Because गायत्री is a rhythm. Three lines. Eight beats each."
+  },
+  {
+   "id": "where",
+   "gap": 0.4,
+   "caps": [
+    "So where did | the last beat *go?*"
+   ],
+   "tts": "So where did the last beat go?"
+  },
+  {
+   "id": "rule",
+   "gap": 0.35,
+   "caps": [
+    "An ancient rule says:",
+    "it's *hiding.* | *Stretch* the word."
+   ],
+   "tts": "An ancient rule says: it's hiding. Stretch the word."
+  },
+  {
+   "id": "va",
+   "gap": 0.3,
+   "lang": "hi-IN",
+   "pace": 1.4,
+   "caps": [
+    "Va re ni yam"
+   ],
+   "tts": "व, रे, णि, यम्।"
+  },
+  {
+   "id": "eight",
+   "gap": 0.25,
+   "caps": [
+    "*EIGHT.*"
+   ],
+   "tts": "Eight!"
+  },
+  {
+   "id": "name",
+   "gap": 0.7,
+   "caps": [
+    "Now find *Gayatri's* name",
+    "in the *mantra.*"
+   ],
+   "tts": "Now, find गायत्री's name in the mantra."
+  },
+  {
+   "id": "chant",
+   "gap": 0.35,
+   "lang": "hi-IN",
+   "pace": 0.95,
+   "caps": [
+    "tat savitur varenyam",
+    "bhargo devasya dhimahi",
+    "dhiyo yo nah prachodayat"
+   ],
+   "tts": "तत्सवितुर्वरेण्यम्। भर्गो देवस्य धीमहि। धियो यो नः प्रचोदयात्।"
+  },
+  {
+   "id": "not",
+   "gap": 0.35,
+   "caps": [
+    "It isn't *there.*"
+   ],
+   "tts": "It isn't there."
+  },
+  {
+   "id": "who",
+   "gap": 0.4,
+   "caps": [
+    "The name in it | is *SAVITUR.*"
+   ],
+   "tts": "The name in it is सवितुर."
+  },
+  {
+   "id": "sun",
+   "gap": 0.35,
+   "caps": [
+    "*Savitr.* The sun,",
+    "just *before* it rises."
+   ],
+   "tts": "सविता. The sun, just before it rises."
+  },
+  {
+   "id": "pray",
+   "gap": 0.6,
+   "caps": [
+    "We don't ask him | for money.",
+    "We ask: light up | our *MINDS.*"
+   ],
+   "tts": "We don't ask him for money. We ask: light up our minds."
+  },
+  {
+   "id": "maa",
+   "gap": 0.6,
+   "caps": [
+    "And that *rhythm?*",
+    "We came to call her | *MAA.*",
+    "*Maa Gayatri.*"
+   ],
+   "tts": "And that rhythm? We came to call her माँ. माँ गायत्री."
+  },
+  {
+   "id": "ask",
+   "gap": 0.6,
+   "caps": [
+    "Now chant | the first line.",
+    "Do *YOU* say *SEVEN…*",
+    "or *EIGHT?*"
+   ],
+   "tts": "Now chant the first line. Do you say seven... or eight?"
+  }
+ ]
+}
