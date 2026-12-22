@@ -33,6 +33,9 @@ for what makes a 3D reel land (one hero subject, bright readable light, fewer an
 | `blender/rk/bedroom.py` | a bedroom seen from above or inside: `room()` (tiled floor, cut-away walls, a barred window whose shadow falls on the bed), `bed()` (wooden, on one pivot: `turn(t, deg)`, head north at 0), `blanket(over, mat)` (a quilt computed over the sleeper), `quilt_mat()` (block-printed razai), `side_table()`, `rug()`, `chappals()`, `compass()` (a ring of light with N E S W, `heat(t, 'N', 'red'|'gold'|'dim')`), `cushion()`, `cloth_mat()`, `tile_mat()`. First used by ad 158 |
 | `blender/rk/storm.py` | a storm at sea: `Ocean` (spectral waves with foam; scale the object to make giants), `StormSky` (thunderclouds on a dome, `flash` lights them from inside, `warm` 1 = sunrise), `Fog` (distance haze inside every material; the horizon takes its colour, so the sea has no edge), `bolt()` (a forked lightning bolt). First used by ad 159 |
 | `blender/rk/surasa.py` | `Maw`: a colossal demoness's head sculpted in numpy as a distance field and meshed by OpenVDB (~5 s), with one jaw bone, needle teeth, a forked tongue, burning slit eyes (`eye`), hair and a cobra hood. A pattern for any creature: change `_sdf` |
+| `blender/rk/shiva.py` | `Shiva`: the owner's statue GLB made to act in close-up: the dented sockets smoothed, real eyes with moving lids, a third eye that opens and burns, a bitten lip, a smile (`face(lid, look, third, bite, smile, glow, calm)`) |
+| `blender/rk/virabhadra.py` | `Virabhadra`: a giant with a thousand arms that fan out in waves (`pose(t, spread)`), lit eyes, fangs, a skull garland, hair of fire. Reusable: `statue()` (a many-part GLB as one mesh), `Body` (man_body.fbx with bare hands that grip), `Tongues` (fire), `weapons()`, `skull()` |
+| `blender/rk/yagna.py` | a great yagna: ground, `Altar` with a live fire, `pandal` of posts and garlands, `Tailor` + `Crowd` (small gods in antariya and mukut who run, laugh, bow, point, sit), `Motes` (embers, snow, ash, sparks), `veiled()` (a woman in a saree from behind, burning in from her edges), `yupa()`, `goat_head()`, `peak()` (Kailash) |
 | `src/cine_plates.js` | the overlay side: `plates(dir, lastT)` (each frame waits for its plate), `drawPlate`, `plateImage(t)` (covers), `trackAt(k, t)`, `band`, `fadeWin`, `srcTag`, `pin3d`, `bigWord`, `plateFlash` |
 | `tools/bl_tl.mjs` | `node tools/bl_tl.mjs <name>` → `out/<name>_bl/tl.json`, the reel's timeline (from `<name>_vo.js` + `<name>_tl.js`) for the Blender script |
 | `tools/bl_assets.sh` | fetches the CC0 scans into `assets/bl/` (not in git, ~125 MB): ambientCG Tiles144, Ground054, Rock030, Bricks083/084; Poly Haven kloofendal_48d (day), kloppenheim_06 (dawn), evening_road_01 (evening). `bash tools/bl_assets.sh <ambientCG id>` or `sky:<polyhaven name>` for more |
@@ -164,7 +167,8 @@ when a reel needs them, so the next reel gets them too.
   15 s a frame at ANY resolution, 2.4 s once baked. If a frame is as slow at 20 % size as at full size, the cost is on the
   CPU: look at modifiers before cutting samples.
 - Hands decide a first-person shot: place the shoulders by hand (`sh=`) so the wrists reach, and show what is about to be touched on frame 0.
-- `node render.mjs --sheet` doesn't wait for plates (it repeats the first one): check a plate reel with `--stills`.
+- `node render.mjs --sheet` waits for each frame's plate (since ad 160), so a contact sheet shows the real picture. To check the overlay
+  before the full plates exist, load the page with `window.PLATE_DIR` set to a folder of small preview plates (`--pct=25`).
 - Many lamps: `sc.eevee.shadow_pool_size = '1024'`. "Shadow buffer full" in the log means walls lose their shadows on some frames and shimmer (ad 156).
 
 ## Sleepers, wards and towns (ad 158, sleep direction)
@@ -187,3 +191,15 @@ when a reel needs them, so the next reel gets them too.
 - A size change needs a fixed thing in frame: shrinking him while the camera followed looked like nothing at all.
 - Someone holy you can't model well: a silhouette against a huge sun.
 - Cost: ~2.8 s a plate at 1080x1920 with three Blenders at once (54 min for 1,134); the GPU is the limit.
+
+## Gods in close-up, crowds and a god as tall as the sky (ad 160, Virabhadra)
+- **A scanned statue's eyes are only a smeared texture** and look broken up close: smooth the socket (on WELDED points, or the skin tears at the
+  scan's seams), paint the smear over with skin, then set in real eyeballs with lids. The owner asked for exactly this.
+- **One hidden body can be a thousand arms:** one arm posed a few ways, frozen, and instanced in rings; only the rings' angles move.
+- **Scale needs people:** the same giant reads as huge only with a tiny altar and running figures in frame, and a low camera.
+- **A glow that fills a figure turns her into a pale cut-out.** Drive the emission by `Facing ^ 5`, so she stays dark and her edges burn.
+- **Hold a lit thing up close without the hand:** a fist near the lens is a blurred lump. Let the burning lock leave the frame at the top.
+- **Swap crowds on the beat, never on a fade** (calm court → fleeing court at the word BLACK): a swap halfway through a dissolve pops.
+- **No gore:** the blow is a line of light and a cut to black while the voice finishes; teeth on the ground and a rolling mukut say the rest.
+- **Read a model's credit from its GLB** (`asset.extras`: author, licence) for the caption.
+- Preview the whole reel first at `--pct=25 --spp=6` (~8 min with three Blenders): it showed every pop before the hour of full plates.

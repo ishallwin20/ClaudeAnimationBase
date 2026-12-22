@@ -77,7 +77,7 @@ class StormSky:
         gc = mix(self.wm.outputs[0], (.34, .52, .56), (1.5, .62, .18)); out = mix(1., base, scale(gc, gl), 'ADD')
         out = mix(1., out, scale((.50, .66, 1.), M('MULTIPLY', M('MULTIPLY', M('POWER', c, 2.2), self.fl.outputs[0]), M('ADD', g, .25))), 'ADD')
         self.fog = N.new('ShaderNodeRGB'); l0 = M('SUBTRACT', 1.10, M('MULTIPLY', z, 4.6), True); lowk = M('MULTIPLY', M('MULTIPLY', l0, l0), M('SUBTRACT', 3., M('MULTIPLY', l0, 2.))); out = mix(lowk, out, (0., 0., 0.)); hz = N.new('ShaderNodeVectorMath'); hz.operation = 'SCALE'; L.new(self.fog.outputs[0], hz.inputs[0]); L.new(lowk, hz.inputs['Scale']); out = mix(1., out, hz.outputs[0], 'ADD')   # the horizon melts into the fog
-        L.new(out, self.bg.inputs[0])
+        self.tint = N.new('ShaderNodeRGB'); self.tint.outputs[0].default_value = (1, 1, 1, 1); L.new(mix(1., out, self.tint.outputs[0], 'MULTIPLY'), self.bg.inputs[0])   # tint: (1.6, .45, .25) turns the storm to the end of the world
 
     def set(self, t, k=1., flash=0., warm=0., interp='CONSTANT'):
         K(self.bg.inputs[1], 'default_value', t, k, interp); K(self.fl.outputs[0], 'default_value', t, flash, interp); K(self.wm.outputs[0], 'default_value', t, warm, interp)
@@ -108,7 +108,11 @@ class Fog:
         self.sky = sky; gt = bpy.data.node_groups.new('fog', 'ShaderNodeTree'); I = gt.interface
         I.new_socket('S', in_out='INPUT', socket_type='NodeSocketShader'); I.new_socket('S', in_out='OUTPUT', socket_type='NodeSocketShader')
         N = gt.nodes; L = gt.links; gi = N.new('NodeGroupInput'); go = N.new('NodeGroupOutput'); self.c = N.new('ShaderNodeRGB'); self.d = N.new('ShaderNodeValue'); self.d.outputs[0].default_value = 1e5
-        cd = N.new('ShaderNodeCameraData'); q = N.new('ShaderNodeMath'); q.operation = 'DIVIDE'; L.new(cd.outputs['View Distance'], q.inputs[0]); L.new(self.d.outputs[0], q.inputs[1])
+        self.low = N.new('ShaderNodeValue'); self.low.outputs[0].default_value = 0.; self.hz = N.new('ShaderNodeValue'); self.hz.outputs[0].default_value = 10.   # low: this many times thicker at the ground, thinning over hz metres (legs of a giant lost in dust)
+        ge = N.new('ShaderNodeNewGeometry'); sz = N.new('ShaderNodeSeparateXYZ'); L.new(ge.outputs['Position'], sz.inputs[0])
+        def M(op, a, b): m_ = N.new('ShaderNodeMath'); m_.operation = op; [L.new(v, m_.inputs[i]) if hasattr(v, 'links') else setattr(m_.inputs[i], 'default_value', v) for i, v in enumerate((a, b))]; return m_.outputs[0]
+        dens = M('ADD', 1., M('MULTIPLY', self.low.outputs[0], M('EXPONENT', M('DIVIDE', M('MULTIPLY', M('MAXIMUM', sz.outputs[2], 0.), -1.), self.hz.outputs[0]), 0.)))
+        cd = N.new('ShaderNodeCameraData'); q = N.new('ShaderNodeMath'); q.operation = 'DIVIDE'; L.new(M('MULTIPLY', cd.outputs['View Distance'], dens), q.inputs[0]); L.new(self.d.outputs[0], q.inputs[1])
         e = N.new('ShaderNodeMath'); e.operation = 'MULTIPLY'; e.inputs[1].default_value = -1; L.new(q.outputs[0], e.inputs[0]); x = N.new('ShaderNodeMath'); x.operation = 'EXPONENT'; L.new(e.outputs[0], x.inputs[0]); o = N.new('ShaderNodeMath'); o.operation = 'SUBTRACT'; o.inputs[0].default_value = 1; L.new(x.outputs[0], o.inputs[1])
         lp = N.new('ShaderNodeLightPath'); k = N.new('ShaderNodeMath'); k.operation = 'MULTIPLY'; L.new(o.outputs[0], k.inputs[0]); L.new(lp.outputs['Is Camera Ray'], k.inputs[1])
         em = N.new('ShaderNodeEmission'); L.new(self.c.outputs[0], em.inputs[0]); m = N.new('ShaderNodeMixShader'); L.new(k.outputs[0], m.inputs[0]); L.new(gi.outputs[0], m.inputs[1]); L.new(em.outputs[0], m.inputs[2]); L.new(m.outputs[0], go.inputs[0])

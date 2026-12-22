@@ -10,7 +10,8 @@ const PLATES = { dir: '', fps: 24, last: 0, i: -1, img: null };
 function plates(dir, lastT, fps = 24) {
   Object.assign(PLATES, { dir, fps, last: Math.round(lastT * fps) + 10 });
   const rA = window.renderAt;
-  window.renderAt = async (t, ...r) => { const i = plateIndex(t); if (PLATES.i !== i) await loadPlate(i); return rA(t, ...r); };
+  window.PRELOAD = async t => { const i = plateIndex(t); if (PLATES.i !== i) await loadPlate(i); };   // renderSheet waits on it too
+  window.renderAt = async (t, ...r) => { await window.PRELOAD(t); return rA(t, ...r); };
   window.LOADS = (window.LOADS || []).concat([loadPlate(0)]);
 }
 const plateIndex = t => Math.max(0, Math.min(PLATES.last, Math.round(t * PLATES.fps)));

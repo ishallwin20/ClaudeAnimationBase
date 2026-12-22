@@ -186,11 +186,11 @@ def plain(o, col):
     inp.default_value = (*col, 1)
 
 
-def close_eyes(p, k=1.):
+def close_eyes(p, k=1., sides=('Left', 'Right')):
     """Shut the eyes (k = 1; .5 = drowsy). The GLB heads have no blink shapes, so the upper lid and its lashes are rolled down
     round the eyeball in the mesh itself. Call once, right after Person(), before at()/lie() and bake_subsurf()."""
     bpy.context.view_layer.update()
-    for side in ('Left', 'Right'):
+    for side in sides:
         e = p.mesh['Avatar%sEyeball' % side]; ps = [e.matrix_world @ v.co for v in e.data.vertices]
         C = V([(min(q[i] for q in ps) + max(q[i] for q in ps)) / 2 for i in range(3)]); R = (max(q.x for q in ps) - min(q.x for q in ps)) / 2
         for key in ('AvatarHead', 'AvatarEyelashes'):
@@ -206,6 +206,20 @@ def close_eyes(p, k=1.):
                 n = V((math.sin(a) * math.cos(e2), -math.cos(a) * math.cos(e2), math.sin(e2))) * r2 * R
                 v.co = Mi @ (C + n)
             o.data.update()
+
+
+def wink_key(p, side='Left'):
+    """A shape key that shuts one eye: returns set(k), k 0 open .. 1 shut. Call right after Person(), like close_eyes."""
+    ms = [p.mesh[k] for k in ('AvatarHead', 'AvatarEyelashes')]; was = [[v.co.copy() for v in o.data.vertices] for o in ms]; close_eyes(p, 1., (side,)); ks = []
+    for o, w in zip(ms, was):
+        shut = [v.co.copy() for v in o.data.vertices]
+        for v, c in zip(o.data.vertices, w): v.co = c
+        if not o.data.shape_keys: o.shape_key_add(name='Basis')
+        k = o.shape_key_add(name='wink' + side); ks.append(k)
+        for a, c in zip(k.data, shut): a.co = c
+    def set_(k):
+        for q in ks: q.value = k
+    return set_
 
 
 def freeze(objs, name, g, decimate=None, drop=True):
