@@ -1,0 +1,22 @@
+{
+ "name": "surasa",
+ "defaults": { "speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.18 },
+ "lines": [
+  { "id": "hook", "t": 0.1, "caps": ["*HANUMAN* flew | INTO her mouth.", "On *PURPOSE.*"], "tts": "Hanuman flew into her mouth. On purpose!" },
+  { "id": "who", "gap": 0.35, "caps": ["*Surasa.* | Mother of serpents."], "tts": "सुरसा. Mother of serpents." },
+  { "id": "boon", "gap": 0.25, "caps": ["And she had a *boon:*", "nobody gets past her…", "except through | her *MOUTH.*"], "tts": "And she had a boon: nobody gets past her, except through her mouth." },
+  { "id": "word", "gap": 0.4, "caps": ["He folded his hands.", "“Let me find *SITA* first.", "Then I will | come *back* to you.", "I *promise.*”"], "tts": "He folded his hands. Let me find सीता first. Then I will come back to you. I promise." },
+  { "id": "no", "gap": 0.4, "caps": ["She said *NO.*"], "tts": "She said, no." },
+  { "id": "grew", "gap": 0.5, "caps": ["So he *GREW.*", "Ten yojanas."], "tts": "So he grew! Ten योजन." },
+  { "id": "twenty", "gap": 0.15, "caps": ["Her mouth: *TWENTY.*"], "tts": "Her mouth: twenty!" },
+  { "id": "count", "gap": 0.15, "caps": ["Thirty! Forty.", "Fifty! Sixty.", "Seventy! Eighty.", "*NINETY!*"], "tts": "Thirty! Forty. Fifty! Sixty. Seventy! Eighty. Ninety!" },
+  { "id": "thumb", "gap": 0.9, "caps": ["And then…", "he became the size | of a *THUMB.*"], "tts": "And then, he became the size of a thumb.", "pace": 1.05 },
+  { "id": "in", "gap": 0.45, "caps": ["*In.*"], "tts": "In." },
+  { "id": "out", "gap": 0.75, "caps": ["And *out.*"], "tts": "And out." },
+  { "id": "kept", "gap": 0.6, "caps": ["“I have entered | your mouth,” he said.", "“Your boon | is *kept.*”"], "tts": "I have entered your mouth, he said. Your boon is kept." },
+  { "id": "gone", "gap": 0.5, "caps": ["And the monster | was *GONE.*", "A *goddess* | stood there."], "tts": "And the monster was gone. A goddess stood there." },
+  { "id": "test", "gap": 0.35, "caps": ["The *GODS* had sent her…", "to *TEST* him."], "tts": "The gods had sent her, to test him." },
+  { "id": "wise", "gap": 0.5, "caps": ["Strength made him *bigger.*", "Wisdom made him *small.*"], "tts": "Strength made him bigger. Wisdom made him small." },
+  { "id": "ask", "gap": 0.5, "caps": ["Would *YOU* have | made yourself small?"], "tts": "Would you have made yourself small?" }
+ ]
+}
