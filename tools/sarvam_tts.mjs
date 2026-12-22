@@ -83,6 +83,11 @@ const S = JSON.parse(readFileSync(args.script, 'utf8')), name = S.name, D0 = S.d
 mkdirSync(`assets/vo/${name}`, { recursive: true });
 const lines = {}, caps = [], placed = [];
 let prevEnd = 0;
+// fetch the missing takes first, four at a time (the loop below then finds them in the cache)
+{
+  const todo = S.lines.map(L => { const o = { ...D0, ...L }, text = L.tts || spoken(L.caps.join(' ')); return { id: L.id, o, text, raw: `assets/vo/${name}/${L.id}-${createHash('sha1').update(JSON.stringify([text, o.speaker, o.model, o.lang, o.pace, o.temperature])).digest('hex').slice(0, 8)}.raw.wav` }; }).filter(x => !existsSync(x.raw));
+  await Promise.all([0, 1, 2, 3].map(async () => { for (let x; (x = todo.shift());) { await tts(x.text, x.o, x.raw); console.log(`tts ${x.id} ok`); } }));
+}
 for (const L of S.lines) {
   const o = { ...D0, ...L }, text = L.tts || spoken(L.caps.join(' '));
   const h = createHash('sha1').update(JSON.stringify([text, o.speaker, o.model, o.lang, o.pace, o.temperature])).digest('hex').slice(0, 8);
