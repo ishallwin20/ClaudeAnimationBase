@@ -30,6 +30,7 @@ for what makes a 3D reel land (one hero subject, bright readable light, fewer an
 | `blender/rk/clay_people.py` | **claymation people** (the Coraline/Laika look, EEVEE): `Clay` with true sizes (`e`/`b`/`s`: a lone metaball shows only ~.575 of its radius), `skin`/`cloth`/`hair_mat` (sculpted grooves), `eye_mat` (iris and pupil painted by angle so they turn with the ball; `glow` makes the iris emit, keyable), `Eye` (ball + upper/lower lid shells: lid angles up -60 open, +90 shut; lo 72 open), `build_head(P)` → `Face` with `expr(t, up, lo, look, brow, mouth, head)`, `blink(t)`, `talk(env, a, b)` (the jaw blob opens with a voice envelope), `hand()` (fingers curl per finger, bony knuckles, long nails), `foot(backward=)` |
 | `blender/rk/clay_cast.py` | the clay cast: `munna()` (a boy of ten, mustard kurta), `munna_hands()`, `munna_legs()` (backward feet in tied leather jootis: hide `jooti`/`cords` per foot), `dadi()` (old widow, white saree with the pallu as a hood, wrinkles), `dadi_hand()`, `chudail()` (pale grey-blue, glowing eyes, kohl and kohl tears, sindoor, long hair as a curtain, red bridal saree, backward feet with payal), `chudail_hand()`. Each is built at the origin facing -Y; key its root empty per shot |
 | `blender/rk/hut.py` | a village mud hut at night, both sides of one door: inside (y > 0) diya-lit, haze, matka, trunk; the plank door with cracks, a 10 cm gap under it and a sliding iron sankal (`bolt`), hinged inward (`door`); outside a moonlit lane (Ground054), thatch eave, fog, far huts, a bare tree, the moon, a trail of backward footprints. Moon az ~0–40 shines in through the door (az 180 puts the whole lane in the hut's shadow) |
+| `blender/rk/bedroom.py` | a bedroom seen from above or inside: `room()` (tiled floor, cut-away walls, a barred window whose shadow falls on the bed), `bed()` (wooden, on one pivot: `turn(t, deg)`, head north at 0), `blanket(over, mat)` (a quilt computed over the sleeper), `quilt_mat()` (block-printed razai), `side_table()`, `rug()`, `chappals()`, `compass()` (a ring of light with N E S W, `heat(t, 'N', 'red'|'gold'|'dim')`), `cushion()`, `cloth_mat()`, `tile_mat()`. First used by ad 158 |
 | `src/cine_plates.js` | the overlay side: `plates(dir, lastT)` (each frame waits for its plate), `drawPlate`, `plateImage(t)` (covers), `trackAt(k, t)`, `band`, `fadeWin`, `srcTag`, `pin3d`, `bigWord`, `plateFlash` |
 | `tools/bl_tl.mjs` | `node tools/bl_tl.mjs <name>` → `out/<name>_bl/tl.json`, the reel's timeline (from `<name>_vo.js` + `<name>_tl.js`) for the Blender script |
 | `tools/bl_assets.sh` | fetches the CC0 scans into `assets/bl/` (not in git, ~125 MB): ambientCG Tiles144, Ground054, Rock030, Bricks083/084; Poly Haven kloofendal_48d (day), kloppenheim_06 (dawn), evening_road_01 (evening). `bash tools/bl_assets.sh <ambientCG id>` or `sky:<polyhaven name>` for more |
@@ -163,3 +164,16 @@ when a reel needs them, so the next reel gets them too.
 - Hands decide a first-person shot: place the shoulders by hand (`sh=`) so the wrists reach, and show what is about to be touched on frame 0.
 - `node render.mjs --sheet` doesn't wait for plates (it repeats the first one): check a plate reel with `--stills`.
 - Many lamps: `sc.eevee.shadow_pool_size = '1024'`. "Shadow buffer full" in the log means walls lose their shadows on some frames and shimmer (ad 156).
+
+## Sleepers, wards and towns (ad 158, sleep direction)
+- `people.close_eyes(p)` shuts a GLB's eyes (they have no blink shapes: the lid is rolled round the eyeball), `p.lie(loc, yaw)` lays the
+  person on the back (head north at yaw 0), `people.head_bandage(p, mat)` cuts a cloth strip from the head's own mesh.
+- **`people.freeze(objs, name, g, decimate=)` turns posed people, quilts and beds into one static mesh:** nothing to skin per frame, and
+  linked copies are nearly free. Ad 158 has a ward of 8 cots and a town of ~560 rooms at 1.9 s a frame.
+- Blender's cloth solver kept gathering a quilt at the ankles; `bedroom.blanket()` samples the body from above and tents it instead.
+- `world.Heavens` is one sky from starry night to sunrise, with a `flat` switch for interiors.
+- **Shadow demons:** flat cut-outs with `visible_camera = False` in front of a small cold spot (soft size .016) throw big moving
+  shadows on a wall. Work backwards from where the head should be on the WALL to place the cut-out. Straight horns read as a
+  donkey's ears; curve them outward and up.
+- An unlit emissive marker (strength 0) renders black, not invisible: hide it until it lights.
+- Judge motion on a small full run first (`--pct=33 --spp=12`, .4 s a frame) and look for frame-to-frame jumps away from the cuts.

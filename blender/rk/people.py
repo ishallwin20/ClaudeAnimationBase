@@ -80,6 +80,11 @@ class Person:
         self.R = Matrix.Translation(V(loc)) @ Matrix.Rotation(math.radians(yaw), 4, 'Z') @ self.S
         self.root.matrix_world = self.R; self.W = self.R @ self.W0; self.Wi = self.W.inverted()
 
+    def lie(self, loc, yaw=0.):
+        """Lie on the back with the heels' end at loc, face up; the head points to +Y (north) at yaw 0, turned by yaw degrees."""
+        self.R = Matrix.Translation(V(loc)) @ Matrix.Rotation(math.radians(yaw), 4, 'Z') @ Matrix.Rotation(math.radians(-90), 4, 'X') @ self.S
+        self.root.matrix_world = self.R; self.W = self.R @ self.W0; self.Wi = self.W.inverted()
+
     # ---- forward kinematics in world space
     def begin(self): self.basis = {n: Matrix() for n in self.order}; self._c = {}
     def _m(self, n):
@@ -179,6 +184,60 @@ def plain(o, col):
     m = o.material_slots[0].material; b = m.node_tree.nodes['Principled BSDF']; inp = b.inputs['Base Color']
     for l in list(inp.links): m.node_tree.links.remove(l)
     inp.default_value = (*col, 1)
+
+
+def close_eyes(p, k=1.):
+    """Shut the eyes (k = 1; .5 = drowsy). The GLB heads have no blink shapes, so the upper lid and its lashes are rolled down
+    round the eyeball in the mesh itself. Call once, right after Person(), before at()/lie() and bake_subsurf()."""
+    bpy.context.view_layer.update()
+    for side in ('Left', 'Right'):
+        e = p.mesh['Avatar%sEyeball' % side]; ps = [e.matrix_world @ v.co for v in e.data.vertices]
+        C = V([(min(q[i] for q in ps) + max(q[i] for q in ps)) / 2 for i in range(3)]); R = (max(q.x for q in ps) - min(q.x for q in ps)) / 2
+        for key in ('AvatarHead', 'AvatarEyelashes'):
+            o = p.mesh[key]; M = o.matrix_world; Mi = M.inverted()
+            for v in o.data.vertices:
+                d = M @ v.co - C; r = d.length / R
+                if d.y >= 0 or r > 2.6 or abs(d.x) > R * 1.75: continue
+                az = math.degrees(math.atan2(d.x, -d.y)); el = math.degrees(math.atan2(d.z, math.hypot(d.x, d.y))); q = min(1., (az / 52) ** 2)
+                up, lo = 12 - 15 * q, -25 + 13 * q; shut = lo - 1
+                if el < lo + (up - lo) * .45: continue                     # the lower lid stays
+                w = 1. if el <= up else max(0., 1 - (el - up) / (52 - up)); w *= max(0., min(1., (66 - abs(az)) / 14)); w *= max(0., min(1., (2.6 - r) / .8))
+                e2 = math.radians(el + (shut - up) * w * k); a = math.radians(az); r2 = r + (max(r, 1.36) - r) * w * (r > 1.2)
+                n = V((math.sin(a) * math.cos(e2), -math.cos(a) * math.cos(e2), math.sin(e2))) * r2 * R
+                v.co = Mi @ (C + n)
+            o.data.update()
+
+
+def freeze(objs, name, g, decimate=None, drop=True):
+    """The objects as they stand now (posed, with modifiers) as ONE static mesh with its origin at the world origin: a sleeper, a
+    crowd member. No armature is left, so it costs nothing per frame and can be copied as linked duplicates."""
+    dg = bpy.context.evaluated_depsgraph_get(); new = []
+    for o in objs:
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg); me.transform(o.evaluated_get(dg).matrix_world)
+        for u in list(me.uv_layers)[1:]: me.uv_layers.remove(u)
+        if me.uv_layers: me.uv_layers[0].name = 'UVMap'
+        n = bpy.data.objects.new(name, me); core.coll(g).objects.link(n); new.append(n)
+        if decimate and len(me.polygons) > 400: m = n.modifiers.new('d', 'DECIMATE'); m.ratio = decimate
+    with bpy.context.temp_override(object=new[0], active_object=new[0], selected_objects=new, selected_editable_objects=new):
+        if decimate:
+            for n in new:
+                for m in list(n.modifiers):
+                    with bpy.context.temp_override(object=n, active_object=n, selected_objects=[n]): bpy.ops.object.modifier_apply(modifier=m.name)
+        if len(new) > 1: bpy.ops.object.join()
+    if drop:
+        for o in objs: bpy.data.objects.remove(o)
+    return new[0]
+
+
+def head_bandage(p, mat, lo=.052, hi=.100, thick=.006):
+    """A cloth strip round the forehead, cut from the head's own mesh (call at rest, before posing). Heights are measured down
+    from the crown, metres."""
+    bpy.context.view_layer.update(); s = p.mesh['AvatarHead']; o = s.copy(); o.data = s.data.copy(); o.name = p.name + '_bandage'; s.users_collection[0].objects.link(o)
+    M = o.matrix_world; top = max((M @ v.co).z for v in o.data.vertices); bm = bmesh.new(); bm.from_mesh(o.data)
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges, cuts=1, use_grid_fill=True)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not lo < top - (M @ v.co).z + .10 * ((M @ v.co).y + .02) < hi], context='VERTS'); bm.to_mesh(o.data); bm.free()
+    o.data.materials.clear(); o.data.materials.append(mat); d = o.modifiers.new('over', 'DISPLACE'); d.strength = thick / p.s; d.mid_level = 0
+    p.mesh['bandage'] = o; return o
 
 
 # ------------------------------------------------------------------ bare feet
