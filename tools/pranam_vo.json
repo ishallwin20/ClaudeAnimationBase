@@ -1,0 +1,17 @@
+{"name": "pranam", "defaults": {"speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.2}, "lines": [
+ {"id": "hook", "t": 0.1, "caps": ["You've been | touching feet *WRONG.*"], "tts": "You've been touching feet wrong!"},
+ {"id": "look", "gap": 0.3, "caps": ["Look at your *right* hand.", "It lands on | their *LEFT* foot."], "tts": "Look at your right hand. It lands on their left foot."},
+ {"id": "cross", "gap": 0.35, "caps": ["The shastras say: | *CROSS* your hands."], "tts": "The shaastras say: cross your hands."},
+ {"id": "pair", "gap": 0.25, "caps": ["*Right* hand, | *right* foot.", "*Left* hand, | *left* foot."], "tts": "Right hand, right foot. Left hand, left foot."},
+ {"id": "tap", "gap": 0.45, "caps": ["And that quick tap | on the *knee?*"], "tts": "And that quick tap on the knee?"},
+ {"id": "iron", "gap": 0.35, "caps": ["An old commentary says:", "don't touch feet | like *red-hot IRON.*"], "tts": "An old commentary says: don't touch feet like red hot iron!"},
+ {"id": "palm", "gap": 0.4, "caps": ["Lay your | *whole palms* down.", "*Gently.*"], "tts": "Lay your whole palms down. Gently."},
+ {"id": "life", "gap": 0.4, "caps": ["Do it this way, | says *Baudhayana,*", "if you want | a *LONG LIFE.*"], "tts": "Do it this way, says बौधायन, if you want a long life."},
+ {"id": "elder", "gap": 0.35, "caps": ["And what does | every elder say,", "when you bow?"], "tts": "And what does every elder say, when you bow?"},
+ {"id": "jeete", "gap": 0.7, "speaker": "roopa_hi_narration", "lang": "hi-IN", "pace": 0.92, "caps": ["“*जीते रहो।*”"], "tts": "जीते रहो।"},
+ {"id": "guru", "gap": 0.75, "caps": ["This rule was written | for your *GURU.*", "But someone | ranks even *higher.*"], "tts": "This rule was written for your guru. But someone ranks even higher."},
+ {"id": "rank", "gap": 0.35, "caps": ["Manu says: | one *FATHER* outranks", "a *hundred* teachers."], "tts": "Manu says: one father outranks a hundred teachers."},
+ {"id": "maa", "gap": 0.35, "caps": ["And one *MOTHER…*", "a *THOUSAND* fathers."], "tts": "And one mother... a thousand fathers."},
+ {"id": "today", "gap": 0.8, "caps": ["So today, touch | your *Maa's* feet.", "The *RIGHT* way."], "tts": "So today, touch your माँ's feet. The right way."},
+ {"id": "ask", "gap": 0.45, "caps": ["Now cross your hands.", "Which one's on *TOP?*", "*LEFT* or *RIGHT?*"], "tts": "Now, cross your hands. Which one's on top? Left, or right?"}
+]}
