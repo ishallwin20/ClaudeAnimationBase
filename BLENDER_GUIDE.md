@@ -31,6 +31,8 @@ for what makes a 3D reel land (one hero subject, bright readable light, fewer an
 | `blender/rk/clay_cast.py` | the clay cast: `munna()` (a boy of ten, mustard kurta), `munna_hands()`, `munna_legs()` (backward feet in tied leather jootis: hide `jooti`/`cords` per foot), `dadi()` (old widow, white saree with the pallu as a hood, wrinkles), `dadi_hand()`, `chudail()` (pale grey-blue, glowing eyes, kohl and kohl tears, sindoor, long hair as a curtain, red bridal saree, backward feet with payal), `chudail_hand()`. Each is built at the origin facing -Y; key its root empty per shot |
 | `blender/rk/hut.py` | a village mud hut at night, both sides of one door: inside (y > 0) diya-lit, haze, matka, trunk; the plank door with cracks, a 10 cm gap under it and a sliding iron sankal (`bolt`), hinged inward (`door`); outside a moonlit lane (Ground054), thatch eave, fog, far huts, a bare tree, the moon, a trail of backward footprints. Moon az ~0–40 shines in through the door (az 180 puts the whole lane in the hut's shadow) |
 | `blender/rk/bedroom.py` | a bedroom seen from above or inside: `room()` (tiled floor, cut-away walls, a barred window whose shadow falls on the bed), `bed()` (wooden, on one pivot: `turn(t, deg)`, head north at 0), `blanket(over, mat)` (a quilt computed over the sleeper), `quilt_mat()` (block-printed razai), `side_table()`, `rug()`, `chappals()`, `compass()` (a ring of light with N E S W, `heat(t, 'N', 'red'|'gold'|'dim')`), `cushion()`, `cloth_mat()`, `tile_mat()`. First used by ad 158 |
+| `blender/rk/storm.py` | a storm at sea: `Ocean` (spectral waves with foam; scale the object to make giants), `StormSky` (thunderclouds on a dome, `flash` lights them from inside, `warm` 1 = sunrise), `Fog` (distance haze inside every material; the horizon takes its colour, so the sea has no edge), `bolt()` (a forked lightning bolt). First used by ad 159 |
+| `blender/rk/surasa.py` | `Maw`: a colossal demoness's head sculpted in numpy as a distance field and meshed by OpenVDB (~5 s), with one jaw bone, needle teeth, a forked tongue, burning slit eyes (`eye`), hair and a cobra hood. A pattern for any creature: change `_sdf` |
 | `src/cine_plates.js` | the overlay side: `plates(dir, lastT)` (each frame waits for its plate), `drawPlate`, `plateImage(t)` (covers), `trackAt(k, t)`, `band`, `fadeWin`, `srcTag`, `pin3d`, `bigWord`, `plateFlash` |
 | `tools/bl_tl.mjs` | `node tools/bl_tl.mjs <name>` → `out/<name>_bl/tl.json`, the reel's timeline (from `<name>_vo.js` + `<name>_tl.js`) for the Blender script |
 | `tools/bl_assets.sh` | fetches the CC0 scans into `assets/bl/` (not in git, ~125 MB): ambientCG Tiles144, Ground054, Rock030, Bricks083/084; Poly Haven kloofendal_48d (day), kloppenheim_06 (dawn), evening_road_01 (evening). `bash tools/bl_assets.sh <ambientCG id>` or `sky:<polyhaven name>` for more |
@@ -177,3 +179,11 @@ when a reel needs them, so the next reel gets them too.
   donkey's ears; curve them outward and up.
 - An unlit emissive marker (strength 0) renders black, not invisible: hide it until it lights.
 - Judge motion on a small full run first (`--pct=33 --spp=12`, .4 s a frame) and look for frame-to-frame jumps away from the cuts.
+
+## Creatures, giants and statues (ad 159, Surasa)
+- **Set the whole scene from one function of time** (`people.on_frame(pose)`) instead of keys: no shot can leak into the next, and any frame renders alone, so three Blenders can split the reel.
+- What frightens: hollow black sockets with SMALL eyes, thin lips, long teeth visible with the mouth shut, dead grey skin with dark creases. Big round eyes and thick lips read as a toad.
+- A static statue GLB carries a hero if the camera, scale and light do the acting: shape-key sway on the tail, tilt for flight (positive pitch leans FORWARD), scale jumps on the spoken numbers.
+- A size change needs a fixed thing in frame: shrinking him while the camera followed looked like nothing at all.
+- Someone holy you can't model well: a silhouette against a huge sun.
+- Cost: ~2.8 s a plate at 1080x1920 with three Blenders at once (54 min for 1,134); the GPU is the limit.
