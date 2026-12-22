@@ -1,0 +1,22 @@
+{
+ "name": "vira",
+ "defaults": { "speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.18 },
+ "lines": [
+  { "id": "hook", "t": 0.1, "caps": ["*SHIVA* tore out | ONE lock of his hair.", "And the *GODS* | ran for their lives."], "tts": "Shiva tore out one lock of his hair. And the gods ran for their lives!" },
+  { "id": "sati", "gap": 0.35, "caps": ["His wife, *SATI,* | was dead."], "tts": "His wife, सती, was dead." },
+  { "id": "dak", "gap": 0.25, "caps": ["Her own father, *DAKSHA,*", "had insulted Shiva | in front of everyone.", "She could not bear it."], "tts": "Her own father, दक्ष, had insulted Shiva in front of everyone. She could not bear it." },
+  { "id": "bit", "gap": 0.45, "caps": ["When Shiva heard…", "he bit his lip.", "He tore out | one lock.", "It burned like *LIGHTNING.*"], "tts": "When Shiva heard, he bit his lip. He tore out one lock. It burned like lightning." },
+  { "id": "stood", "gap": 0.35, "caps": ["He threw it down…", "and it *STOOD UP.*"], "tts": "He threw it down. And it stood up." },
+  { "id": "vira", "gap": 0.6, "caps": ["*VIRABHADRA.*", "As tall as the sky.", "A *THOUSAND* arms."], "tts": "वीरभद्र! As tall as the sky. A thousand arms." },
+  { "id": "ask1", "gap": 0.4, "caps": ["“What should I do?”", "“End *DAKSHA.* | And his yagna.”"], "tts": "What should I do? End दक्ष. And his यज्ञ." },
+  { "id": "dark", "gap": 0.5, "caps": ["At the yagna, | the sky went *BLACK.*"], "tts": "At the यज्ञ, the sky went black." },
+  { "id": "teeth", "gap": 0.35, "caps": ["One god had | laughed at Shiva.", "He lost his *TEETH.*"], "tts": "One god had laughed at Shiva. He lost his teeth." },
+  { "id": "eyes", "gap": 0.25, "caps": ["One had signalled | with his eyes.", "He lost his *EYES.*"], "tts": "One had signalled with his eyes. He lost his eyes." },
+  { "id": "weap", "gap": 0.4, "caps": ["But Daksha?", "*NO* weapon | could cut him."], "tts": "But दक्ष? No weapon could cut him." },
+  { "id": "head", "gap": 0.35, "caps": ["So he took his head", "the way the yagna | took its *animals.*", "And threw it | in the *FIRE.*"], "tts": "So he took his head, the way the यज्ञ took its animals. And threw it in the fire." },
+  { "id": "calm", "gap": 1.0, "caps": ["The gods came back, | begging.", "And Shiva… *smiled.*"], "tts": "The gods came back, begging. And Shiva, smiled.", "pace": 1.05 },
+  { "id": "child", "gap": 0.35, "caps": ["“They are like *children,*” | he said."], "tts": "They are like children, he said.", "pace": 1.0 },
+  { "id": "goat", "gap": 0.4, "caps": ["He gave Daksha | his *LIFE* back.", "But his head was ash.", "So he got… | a *GOAT’S.*"], "tts": "He gave दक्ष his life back. But his head was ash. So he got, a goat's." },
+  { "id": "ask", "gap": 0.5, "caps": ["Would *YOU* | have forgiven him?"], "tts": "Would you have forgiven him?" }
+ ]
+}
