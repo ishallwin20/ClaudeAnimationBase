@@ -162,3 +162,4 @@ when a reel needs them, so the next reel gets them too.
   CPU: look at modifiers before cutting samples.
 - Hands decide a first-person shot: place the shoulders by hand (`sh=`) so the wrists reach, and show what is about to be touched on frame 0.
 - `node render.mjs --sheet` doesn't wait for plates (it repeats the first one): check a plate reel with `--stills`.
+- Many lamps: `sc.eevee.shadow_pool_size = '1024'`. "Shadow buffer full" in the log means walls lose their shadows on some frames and shimmer (ad 156).
