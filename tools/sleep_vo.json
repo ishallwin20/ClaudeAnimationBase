@@ -1,0 +1,19 @@
+{
+ "name": "sleep",
+ "defaults": { "speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.2 },
+ "lines": [
+  { "id": "hook", "t": 0.1, "caps": ["Last night, you slept | the *WRONG WAY.*"], "tts": "Last night, you slept the wrong way!" },
+  { "id": "if", "gap": 0.3, "caps": ["If your head was | to the *NORTH.*", "Or the *WEST.*"], "tts": "If your head was to the north. Or the west." },
+  { "id": "never", "gap": 0.45, "caps": ["The *Markandeya Purana* | says: *NEVER.*", "Not north. | Not west."], "tts": "The मार्कण्डेय पुराण says: never. Not north. Not west." },
+  { "id": "ill", "gap": 0.4, "caps": ["The *Vishnu Purana* | says why:", "it brings *ILLNESS.*"], "tts": "The विष्णु पुराण says why: it brings illness." },
+  { "id": "turn", "gap": 0.5, "caps": ["So *turn* your bed."], "tts": "So, turn your bed." },
+  { "id": "south", "gap": 0.35, "caps": ["*SOUTH:* the star | of *Agastya.*"], "tts": "South: the star of अगस्त्य." },
+  { "id": "east", "gap": 0.35, "caps": ["Or *EAST:* | *Indra's* side."], "tts": "Or east: Indra's side." },
+  { "id": "surgeon", "gap": 0.5, "caps": ["Even ancient *SURGEONS* | did this.", "In *Sushruta's* ward, | every patient's head", "faced *EAST.*"], "tts": "Even ancient surgeons did this. In सुश्रुत's ward, every patient's head faced east." },
+  { "id": "weapon", "gap": 0.35, "caps": ["With a *WEAPON* | beside the bed."], "tts": "With a weapon beside the bed." },
+  { "id": "demon", "gap": 0.55, "caps": ["Because at night, he says, | *DEMONS* come.", "They can smell | the *blood.*"], "tts": "Because at night, he says, demons come. They can smell the blood." },
+  { "id": "gods", "gap": 0.6, "caps": ["And the *EAST?*", "That's where | the *GODS* live.", "Even lying down, | you could *bow* to them."], "tts": "And the east? That's where the gods live. Even lying down, you could bow to them." },
+  { "id": "phone", "gap": 0.55, "caps": ["Tonight, open the *compass* | on your phone.", "Lay it on | your *PILLOW.*"], "tts": "Tonight, open the compass on your phone. Lay it on your pillow." },
+  { "id": "ask", "gap": 0.5, "caps": ["Where does | *YOUR* head point?", "North, south, | *east,* or west?"], "tts": "Where does your head point? North, south, east, or west?" }
+ ]
+}
