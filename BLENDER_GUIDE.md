@@ -151,3 +151,14 @@ Temple architecture (other sanctums, sections of a gopuram, a vimana), "why is i
 events (equinox alignments, Kiranotsav, Konark), objects in a shrine (lamps, a kalash, the casket's contents), a temple
 built stone by stone (`core.rise`). Add new sets to `blender/rk/` (a Dravida vimana, a ghat, a Nandi in black stone)
 when a reel needs them, so the next reel gets them too.
+
+## Rigged people (`rk/people.py`, first used in ad 156, touching feet)
+- `Person(name, glb, height)` loads one of the owner's rigged GLBs and poses it in WORLD space: `begin()`, `hips()`, `turn()`,
+  `aim()`, `arm()` (IK to a wrist, with the elbow's side and the palm's direction), `leg()`, then `apply()`. Pose per frame through
+  `people.on_frame(fn)`. `only(piece, …)` keeps just the sleeves for a first-person shot; `recolor()` / `plain()` calm a loud print.
+- The GLBs wear shoes: `bare_foot()` puts a bare foot there (CC0, Blender Studio human base meshes v1.4.1 from download.blender.org/demo/asset-bundles/human-base-meshes/, unpacked to `assets/bl/feet/`, not in git), `foot_mat(alta=…, hot=…)`, `payal()`.
+- **Call `people.bake_subsurf()` just before `core.run()`.** A live SUBSURF on a skinned mesh rebuilds its tables every frame:
+  15 s a frame at ANY resolution, 2.4 s once baked. If a frame is as slow at 20 % size as at full size, the cost is on the
+  CPU: look at modifiers before cutting samples.
+- Hands decide a first-person shot: place the shoulders by hand (`sh=`) so the wrists reach, and show what is about to be touched on frame 0.
+- `node render.mjs --sheet` doesn't wait for plates (it repeats the first one): check a plate reel with `--stills`.
