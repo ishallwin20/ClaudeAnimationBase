@@ -12,7 +12,8 @@ const TL = (() => {
   // the syllables, measured on the takes (tat sa vi tur va re ṇyam · va re ṇi yam)
   [0, .66, 1.08, 1.52, 1.88, 2.36, 2.92].forEach((d, i) => T['Y' + (i + 1)] = LN.tat.a + d);
   [0, .5, 1.08, 1.54].forEach((d, i) => T['N' + (i + 1)] = LN.va.a + d);
-  // the chant: each line, and the word SAVITUR in it
+  // the chant: the opening (om bhūr bhuvaḥ svaḥ, measured on the take), then the verse's three lines
+  [0, 1.04, 1.86, 2.60].forEach((d, i) => T['O' + (i + 1)] = LN.om.a + d);
   [0, 2.0, 4.3].forEach((d, i) => T['C' + (i + 1)] = LN.chant.a + d); T.CEND = LN.chant.end;
   Object.assign(T, { SEVEN: LN.seven.a, SHOULD: Wd('seven', 'eight'), RHYTHM: Wd('metre', 'rhythm'), THREE: Wd('metre', 'three'), BEATS: Wd('metre', 'eight'), WHERE: LN.where.a, GO: Wd('where', 'go'),
     RULE: LN.rule.a, HIDING: Wd('rule', 'hiding'), STRETCH: Wd('rule', 'stretch'), VA: LN.va.a, EIGHT: LN.eight.a, FIND: LN.name.a, NOT: LN.not.a, NOT_E: LN.not.end, SAVITUR: Wd('who', 'savitur'), SUN: LN.sun.a, BEFORE: Wd('sun', 'before'), RISES: Wd('sun', 'rises'),

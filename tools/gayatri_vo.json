@@ -97,8 +97,18 @@
    "tts": "Now, find गायत्री's name in the mantra."
   },
   {
+   "id": "om",
+   "gap": 0.25,
+   "lang": "hi-IN",
+   "pace": 1.0,
+   "caps": [
+    "om bhur bhuvah svah"
+   ],
+   "tts": "ओम् भूर्भुवः स्वः"
+  },
+  {
    "id": "chant",
-   "gap": 0.35,
+   "gap": 0.224,
    "lang": "hi-IN",
    "pace": 0.95,
    "caps": [
@@ -156,11 +166,11 @@
    "id": "ask",
    "gap": 0.6,
    "caps": [
-    "Now chant | the first line.",
+    "Now chant the | *Tat Savitur* line.",
     "Do *YOU* say *SEVEN…*",
     "or *EIGHT?*"
    ],
-   "tts": "Now chant the first line. Do you say seven... or eight?"
+   "tts": "Now chant the तत् सवितुर line. Do you say seven... or eight?"
   }
  ]
 }

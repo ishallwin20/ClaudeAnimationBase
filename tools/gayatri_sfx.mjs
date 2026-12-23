@@ -58,7 +58,7 @@ T.at(TL.S4 - .45, whoosh(.5, 200, 3800, 1), .10, 0); T.at(TL.S4 + .02, mixb(boom
 for (let i = 0; i < 26; i++) T.at(TL.S4 + .1 + i * .035, poof(.8, .9 + rnd() * .5), .045, rnd() * 1.8 - .9);
 // 5 the search
 T.at(TL.FIND + .1, pop(.7), .08, 0); for (let i = 0; i < 7; i++) T.at(TL.FIND + .28 + i * .08, click(.8), .05, -.3 + i * .1);
-[TL.C1, TL.C2, TL.C3].forEach(t => T.at(t, templeBell(ROOT + 24, .5), .035, 0));
+[TL.O1, TL.C1, TL.C2, TL.C3].forEach(t => T.at(t, templeBell(ROOT + 24, .5), .035, 0));
 T.at(TL.NOT + .1, mixb(tone(.16, 220, { type: 'tri', e: env.pluck(12) }), drum(70, .6, .3)), .11, 0); T.at(TL.NOT + .27, tone(.24, 165, { type: 'tri', e: env.pluck(9) }), .10, 0);
 // 6 Savitur, the sun
 T.at(TL.SAVITUR - .1, mixb(templeBell(ROOT + 24, .8), shimmer(1.4, [86, 90, 93, 98].map(n => note(n - 50 + ROOT)), .5, .07)), .09, 0);
@@ -72,7 +72,7 @@ T.at(TL.S10, cloth(.4), .05, 0); T.at(TL.NOW + .08, pop(.8), .10, 0); T.at(TL.AS
 T.at(TL.CARD - .3, whoosh(.7, 400, 3200), .13, 0); for (let k = 0; k < 3; k++) T.at(TL.CARD + .8 + k * .2, pop(.8, 1 + k * .15), .11, (k - 1) * .4);
 T.write('assets/gayatri_sfx.wav');
 
-// ---------- 3. the mix (the chant gets a little river-temple echo) ----------
+// ---------- 3. the mix (the verse gets a little river-temple echo; not the opening: an echo turns its last word, svaḥ, into "swaha") ----------
 const L = VO.lines, ch = `between(t,${f3(L.chant.a - .05)},${f3(L.chant.end + .1)})`;
 execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', 'assets/gayatri_vo.wav', '-i', 'assets/gayatri_sfx.wav', '-i', 'assets/gayatri_score_cut.wav', '-filter_complex',
   `[0:a]volume=1.2,apad=whole_dur=${D},asplit=3[v][vk][vc];[vc]volume='if(${ch},.5,0)':eval=frame,aecho=.8:.7:90|190|330|520:.45|.34|.24|.15,atrim=0:${D}[ve];[1:a]volume=1.5[s];[2:a]volume='if(gte(t,${f3(TL.CARD)}),1.0,if(between(t,${f3(TL.MAA - .05)},${f3(TL.S10)}),0.6,if(between(t,${f3(TL.S4)},${f3(TL.S5)}),.6,0.5)))':eval=frame[m0];[m0][vk]sidechaincompress=threshold=0.04:ratio=3:attack=40:release=420:makeup=1[m];[v][ve][s][m]amix=inputs=4:normalize=0:duration=longest,apad=whole_dur=${D},atrim=0:${D},loudnorm=I=-14:TP=-1.5:LRA=11[o]`,

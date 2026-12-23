@@ -2,6 +2,7 @@
 // out/gayatri_plates/p<frame>.jpg); this page lays each plate down and draws the 2D layer: captions, the eight syllable
 // slots over the eight fingers, the search for Gayatri's name in the verse, sources, the ask and the ₹999 card.
 // Facts (STORYBOARD.md): Rigveda 3.62.10 as handed down has 7 + 8 + 8 syllables; a gayatri foot has 8 (Brihadaranyaka Up. 5.14.1);
+// Manu 2.81 names Om + the three vyahritis apart from the three-footed Savitri: the opening is not one of the three lines.
 // Pingala 3.2 "iyādipūraṇaḥ" and Halayudha's example on it, "tat savitur vareṇiyam"; Sayana on RV 5.81.4 (Savitr before the rising).
 LOOK.bloom = .05; LOOK.vignette = .42; LOOK.grain = .04;
 const CAPY = 1410;
@@ -13,7 +14,7 @@ VO.caps.forEach(k => {
   const o = { y: k.y ?? CAPY, at: k.at };
   if (k.id === 'tat') o.at = Y;
   if (k.id === 'va') o.at = N;
-  if (k.id === 'chant') return;       // the chant has its verse on screen
+  if (k.id === 'om' || k.id === 'chant') return;       // the chant has its verse on screen
   say(k.a, k.b, k.text, o);
 });
 plates(window.PLATE_DIR || 'out/gayatri_plates', TL.CARD);   // PLATE_DIR: small preview plates (out/gayatri_bl/prev.html)
@@ -63,8 +64,11 @@ function verseLine(c, words, y, t, k, size = 58, hot = -1, hotAt = 0) {
   words.forEach((d, i) => { const on = seg(t, d[1] - .05, d[1] + .12), h = i === hot && t >= hotAt;
     text(c, d[0], x + w[i] / 2, y, `${size}px ${DEVA}`, h ? '#FFC23A' : on > .5 ? '#FFE9BC' : 'rgba(255,243,220,.55)', { alpha: k, glow: [h ? 'rgba(255,120,10,1)' : 'rgba(8,6,20,.95)', h ? 40 : 18] }); x += w[i] + gap; });
 }
+const OPENING = 'ॐ भूर्भुवः स्वः';
 const C1 = TL.C1, C2 = TL.C2, C3 = TL.C3;
 const VERSE = [[['तत्', C1], ['सवितुर्', C1 + .4], ['वरेण्यं', C1 + 1.05]], [['भर्गो', C2], ['देवस्य', C2 + .5], ['धीमहि', C2 + 1.2]], [['धियो', C3], ['यो', C3 + .45], ['नः', C3 + .75], ['प्रचोदयात्', C3 + 1.2]]];
+// the opening, chanted before the verse and not one of its three lines
+const OPEN = [['ॐ', TL.O1], ['भूर्भुवः', TL.O2], ['स्वः', TL.O4]];
 // a search field: "Gayatri", then the count of what it found
 function search(c, t, a, b, y) {
   const k = fadeWin(t, a, b, .22); if (k <= 0) return; const no = t >= TL.NOT + .12, s = .8 + .2 * popK(t - a), sh = no ? Math.sin((t - TL.NOT) * 55) * 14 * Math.exp(-(t - TL.NOT - .12) * 7) : 0;
@@ -89,6 +93,9 @@ SHOTS.push({ a: 0, b: TL.CARD + .4, draw(c, u, t) {
   // 3 the rhythm: three lines of eight, and the lamp that stays dark
   if (t >= TL.S2 && t < TL.S3) for (let i = 0; i < 3; i++) { const a = TL.BEATS - .1 + i * .14, k = fadeWin(t, a, TL.WHERE + .15, .2); if (k > 0) text(c, '8', 540 + (i - 1) * 230, 530, '700 150px Cinzel', GOLD, { alpha: k, pop: t - a, glow: ['rgba(20,8,0,.95)', 34] }); }
   { const k = fadeWin(t, TL.BEATS + .7, TL.S3, .2), p = trackAt('dark', t); if (k > 0) { const z = 58 + 9 * Math.sin(t * 8) + 100 * seg(t, TL.WHERE + .3, TL.S3); c.save(); c.globalAlpha = k; c.strokeStyle = RED; c.lineWidth = 6; c.shadowColor = RED; c.shadowBlur = 18; c.beginPath(); c.ellipse(p[0], p[1], z, z * .62, 0, 0, 7); c.stroke(); c.restore(); } }
+  // the opening everyone knows, set apart above the three lines of lamps
+  { const a = TL.RHYTHM - .3, k = fadeWin(t, a, TL.WHERE + .15, .25); if (k > 0) { const p0 = trackAt('r0a', t), p1 = trackAt('r0b', t), y = Math.min(p0[1], p1[1]) - 120;
+    text(c, OPENING, 540, y, `62px ${DEVA}`, '#FFE9BC', { alpha: k, pop: t - a, glow: ['rgba(8,6,20,.95)', 22] }); text(c, 'the opening, then the verse:', 540, y + 58, 'italic 36px Marcellus', CREAM, { alpha: .9 * k, glow: ['rgba(0,0,0,.95)', 14] }); } }
   // 4 the rule
   srcTag(c, 'PINGALA · CHANDAḤSŪTRA 3.2', t, TL.RULE - .05, TL.VA - .25, 460);
   const g = fadeWin(t, TL.RULE + .5, TL.VA - .25);
@@ -97,8 +104,10 @@ SHOTS.push({ a: 0, b: TL.CARD + .4, draw(c, u, t) {
   if (t < TL.S5) { plateFlash(c, t, N[3], '255,200,110', .2, 6); plateFlash(c, t, TL.S4 + .04, '255,205,120', .26, 4.5); }
   bigWord(c, '8', t, TL.EIGHT - .02, TL.S5, 560, { font: '700 190px Cinzel', glow: 'rgba(160,60,0,.95)' });
   // 5 find her name
-  const vk = fadeWin(t, TL.C1 - .4, TL.S7 - .02, .3);
-  if (vk > 0) { band(c, 520, 900, .42 * vk); VERSE.forEach((l, i) => verseLine(c, l, 620 + i * 92, t, vk, i === 2 ? 54 : 60)); }
+  const vk = fadeWin(t, TL.O1 - .4, TL.S7 - .02, .3);
+  if (vk > 0) { band(c, 500, 900, .42 * vk); verseLine(c, OPEN, 574, t, vk, 50);
+    c.save(); c.globalAlpha = .55 * vk; c.strokeStyle = GOLD; c.lineWidth = 2; c.beginPath(); c.moveTo(430, 618); c.lineTo(650, 618); c.stroke(); c.restore();
+    VERSE.forEach((l, i) => verseLine(c, l, 668 + i * 80, t, vk, i === 2 ? 52 : 56)); }
   search(c, t, TL.FIND + .1, TL.S7 - .02, 475);
   // 6 Savitur
   const sk = fadeWin(t, TL.S7 + .02, TL.S8, .25);
@@ -115,6 +124,7 @@ SHOTS.push({ a: 0, b: TL.CARD + .4, draw(c, u, t) {
   // 9 the ask
   const ak = fadeWin(t, TL.NOW, TL.CARD + .4); band(c, 380, 700, .6 * ak);
   bigWord(c, 'SAY IT NOW', t, TL.NOW + .1, TL.CARD + .4, 480, { font: '700 92px Cinzel', spacing: 4 });
+  text(c, 'तत् सवितुर् वरेण्यं', 540, 600, `76px ${DEVA}`, GOLD, { alpha: fadeWin(t, TL.NOW + .3, TL.CARD + .4, .25), glow: ['rgba(20,8,0,.95)', 26] });
   chip(c, 'SEVEN', 'va · ren · yam', 312, 1190, t, TL.ASK7, 1); chip(c, 'EIGHT', 'va · re · ni · yam', 768, 1190, t, TL.ASK8, 2);
 } });
 // ---------- the card: the New Year sale (all 9 books ₹999 till 31 Dec) ----------

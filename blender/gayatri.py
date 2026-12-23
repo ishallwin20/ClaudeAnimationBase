@@ -289,7 +289,7 @@ s = cuts[3]; DAWN(s, .25, .9); core.expo(s, .55); rig(s); cam(s, (1.35, 7.75, .7
 DARK.light_up(s, .10)
 lamps.field_R(DRIFT, 0, 0., 'CONSTANT'); lamps.field_R(DRIFT, s + .15, 2., 'LINEAR'); lamps.field_R(DRIFT, s + 1.0, 50.)
 # S5 the boy in the river, side on
-s = cuts[4]; DAWN(s, .32, 1.); core.expo(s, .5); rig(s, rim=20, fill=5); cam(s, (-1.45, 1.25, .74), (0, .12, .55), lens=36, fstop=2.8); cam(E(4), (-1.22, 1.12, .70), (0, .13, .56), lens=38)
+s = cuts[4]; DAWN(s, .32, 1.); core.expo(s, .5); rig(s, rim=20, fill=5); cam(s, (-1.45, 1.25, .74), (0, .12, .60), lens=36, fstop=2.8); cam(E(4), (-1.24, 1.13, .71), (0, .13, .625), lens=37)   # head low: four lines of text over it
 # S6 from behind him: the glow he chants to
 s = cuts[5]; DAWN(s, .36, 1.05); core.expo(s, .45); rig(s, rim=14); cam(s, (.36, -2.5, .95), (0, 2., .62), lens=33, fstop=5.6, focus=2.5); cam(E(5), (.16, -1.9, .92), (0, 2., .66), lens=33, focus=1.9)
 DAWN(T['S7'] - 1 / FPS, .36, 1.05)
