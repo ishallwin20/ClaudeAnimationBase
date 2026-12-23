@@ -1,0 +1,18 @@
+{
+ "name": "onehand",
+ "defaults": { "speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.18 },
+ "lines": [
+  { "id": "hook", "t": 0.1, "caps": ["This *ONE* salute wipes out | every *GOOD* thing | you've ever done."], "tts": "This one salute wipes out every good thing you've ever done." },
+  { "id": "know", "gap": 0.5, "caps": ["You know it.", "Scooter. *Temple.* | *ONE* hand."], "tts": "You know it. Scooter. Temple. One hand." },
+  { "id": "verse", "gap": 0.6, "caps": ["An old verse | says it *plainly.*", "All the good you've done | since *BIRTH...*", "*gone.*", "Because you saluted | with *ONE* hand."], "tts": "An old verse says it plainly. All the good you've done since birth... gone. Because you saluted with one hand." },
+  { "id": "past", "gap": 0.6, "caps": ["So is it better | to just *ride past?*"], "tts": "So is it better to just ride past?" },
+  { "id": "no", "gap": 0.35, "caps": ["*NO.*", "The verse right before it | warns *those* people too."], "tts": "No. The verse right before it warns those people too." },
+  { "id": "none", "gap": 0.6, "caps": ["But what if you have | *NO* hands?", "*GAJENDRA,* king of | the elephants, had none."], "tts": "But what if you have no hands? गजेन्द्र, king of the elephants, had none." },
+  { "id": "croc", "gap": 0.55, "caps": ["A *CROCODILE* had him | by the leg.", "He fought for | a *THOUSAND* years.", "And he was *losing.*"], "tts": "A crocodile had him by the leg. He fought for a thousand years. And he was losing." },
+  { "id": "lotus", "gap": 0.7, "caps": ["So he picked | a *LOTUS.*", "And raised the only thing | he had. His *TRUNK.*"], "tts": "So he picked a lotus. And raised the only thing he had. His trunk." },
+  { "id": "came", "gap": 1.1, "caps": ["And *VISHNU* came. | *HIMSELF.*", "He got down | from *Garuda,*", "and pulled him *OUT.*"], "tts": "And विष्णु came. Himself. He got down from गरुड़, and pulled him out." },
+  { "id": "only", "gap": 0.9, "caps": ["Gajendra gave God | the *ONLY* hand he had.", "*YOU* have *two.*"], "tts": "गजेन्द्र gave God the only hand he had. You have two." },
+  { "id": "stop", "gap": 0.7, "caps": ["So next time... | *STOP.*", "Ten seconds.", "*BOTH* hands."], "tts": "So next time... stop. Ten seconds. Both hands." },
+  { "id": "ask", "gap": 1.0, "caps": ["Be *honest.*", "Till today: | *ONE* or *TWO?*"], "tts": "Be honest. Till today: one, or two?" }
+ ]
+}
