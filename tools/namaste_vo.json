@@ -1,0 +1,18 @@
+{
+ "name": "namaste",
+ "defaults": { "speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.18 },
+ "lines": [
+  { "id": "hook", "t": 0.1, "y": 478, "caps": ["You've been greeting | *GOD* like a *FRIEND.*"], "tts": "You've been greeting God like a friend." },
+  { "id": "look", "gap": 0.8, "y": 478, "caps": ["Look at your *hands.*", "They're at your *CHEST.*"], "tts": "Look at your hands. They're at your chest." },
+  { "id": "muni", "gap": 0.45, "caps": ["*Bharata Muni,* the sage", "who wrote the book | on *dance,*", "gave namaste | *THREE* places."], "tts": "भरत मुनि, the sage who wrote the book on dance, gave नमस्ते three places." },
+  { "id": "chest", "gap": 0.45, "caps": ["The *chest* is | for a *FRIEND.*"], "tts": "The chest is for a friend." },
+  { "id": "face", "gap": 0.45, "caps": ["The *face* is | for your *GURU.*"], "tts": "The face is for your guru." },
+  { "id": "god", "gap": 0.5, "y": 478, "caps": ["And for *GOD?*"], "tts": "And for God?" },
+  { "id": "head", "gap": 0.9, "caps": ["Your *HEAD.*"], "tts": "Your head." },
+  { "id": "hanu", "gap": 1.35, "caps": ["That's how *HANUMAN* | first stood before *Sita.*", "Hands on | his *head.*", "And he asked her: | are you a *GODDESS?*"], "tts": "That's how Hanuman first stood before Sita. Hands on his head. And he asked her: are you a goddess?" },
+  { "id": "arj", "gap": 0.7, "caps": ["And *ARJUNA?*", "For years, he called | Krishna... *\"friend.\"*"], "tts": "And अर्जुन? For years, he called Krishna: friend." },
+  { "id": "saw", "gap": 0.6, "caps": ["Then he saw who | his friend *really WAS.*"], "tts": "Then he saw who his friend really was." },
+  { "id": "sorry", "gap": 1.8, "caps": ["He folded his hands, | *trembling.*", "And said | *SORRY.*"], "tts": "He folded his hands, trembling. And said sorry." },
+  { "id": "ask", "gap": 0.9, "y": 1420, "caps": ["So in the temple, where | do *YOUR* hands go?", "Chest, face, | or *head?*"], "tts": "So in the temple, where do your hands go? Chest, face, or head?" }
+ ]
+}
