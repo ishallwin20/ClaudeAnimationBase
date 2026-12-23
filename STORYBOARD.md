@@ -37,3 +37,15 @@ the diya, three knocks, heartbeats, payal, whisper bed, the latch scrape, the do
 2. `blender -b --factory-startup -P blender/ulte.py -- --frames=0:96 --pct=67 --spp=20` → out/ulte_plates (~4 s a plate)
 3. `node tools/ulte_sfx.mjs` → assets/ulte_mix.wav
 4. `node render.mjs --frames` then `--encode --out=out/ulte_out/ulte.mp4`; cover: `node render.mjs --page=cover.html --stills=0`
+
+# 2nd cut: `ulte2` (22 Dec 2026, 48.5 s)
+The first cut's trial averaged 6 s of watch time: the ghost appeared at 9.5 s after a near-black door shot. This cut:
+- **Hook in 7 s:** her face on frame 0 (0) · down to the backward feet (1.85) · her garlanded photo (4.3) · Munna (5.9) ·
+  three knocks (7.0) · her eye at the crack (7.65). Dadi says the lore in one line (9.6–15). Own feet at 27.7 (was 60).
+- **Then:** her grief (29.75) · Dadi (34.95) · bolt (38) · door opens on her shape (39.75) · two hands (41.45) · follow; his
+  eyes light amber (44.45) and the last frame loops into hers.
+- **New:** `clay_cast.churel()`, `clay_people.weather()` (pores, spots, cracks, stains), mouths that move, brighter light.
+- **Facts used:** as above (Crooke 1896); the rest is fiction.
+- **Make it:** `node tools/sarvam_tts.mjs --script=tools/ulte2_vo.json` → `blender/ulte2.py` (`--portrait` once, then
+  `--frames=0:48.5 --pct=67 --spp=20`, ~28 min) → `node tools/ulte2_sfx.mjs` →
+  `node render.mjs --page=ulte2.html --clip --out=out/ulte2_out/ulte2.mp4`; cover `--page=ulte2_cover.html --stills=0`.
