@@ -36,6 +36,8 @@ for what makes a 3D reel land (one hero subject, bright readable light, fewer an
 | `blender/rk/shiva.py` | `Shiva`: the owner's statue GLB made to act in close-up: the dented sockets smoothed, real eyes with moving lids, a third eye that opens and burns, a bitten lip, a smile (`face(lid, look, third, bite, smile, glow, calm)`) |
 | `blender/rk/virabhadra.py` | `Virabhadra`: a giant with a thousand arms that fan out in waves (`pose(t, spread)`), lit eyes, fangs, a skull garland, hair of fire. Reusable: `statue()` (a many-part GLB as one mesh), `Body` (man_body.fbx with bare hands that grip), `Tongues` (fire), `weapons()`, `skull()` |
 | `blender/rk/yagna.py` | a great yagna: ground, `Altar` with a live fire, `pandal` of posts and garlands, `Tailor` + `Crowd` (small gods in antariya and mukut who run, laugh, bow, point, sit), `Motes` (embers, snow, ash, sparks), `veiled()` (a woman in a saree from behind, burning in from her edges), `yupa()`, `goat_head()`, `peak()` (Kailash) |
+| `blender/rk/macro.py` | **objects in extreme close-up** (no people; 1 unit = 10 cm so shadows and focus behave): `gold` (scratched, bumped), `gem_mat`, `pearl_mat`, `pearl_hero`, `paduka` (wood inlaid with gold), `nupura` (an anklet of little bells), `signet` (Ram's ring, any word on the plate), flowers, marigolds, petals, veined leaves, `strands` (hair, silk threads), `dust`; `Swarm` (thousands of small meshes in one object, moved every frame from numpy), `NT` (terse shader nodes), `mono` (a smooth curve through points), `hdri`, `area`, `spot` |
+| `blender/rk/sabha.py` | a royal hall in macro units: `court()` (by day: white marble, blue sky, a palace, flags, blossom trees, fountains, doves that burst up at `tb`; returns `fn(t, blow)`), `hall()` (sunrise: lotus-ringed halo window, oil lamps, sun shafts), and the parts `pillar`, `halo_window`, `Lamps`, `palace`, `Tree`, `Banners`, `Doves`, `marble` |
 | `src/cine_plates.js` | the overlay side: `plates(dir, lastT)` (each frame waits for its plate), `drawPlate`, `plateImage(t)` (covers), `trackAt(k, t)`, `band`, `fadeWin`, `srcTag`, `pin3d`, `bigWord`, `plateFlash` |
 | `tools/bl_tl.mjs` | `node tools/bl_tl.mjs <name>` → `out/<name>_bl/tl.json`, the reel's timeline (from `<name>_vo.js` + `<name>_tl.js`) for the Blender script |
 | `tools/bl_assets.sh` | fetches the CC0 scans into `assets/bl/` (not in git, ~125 MB): ambientCG Tiles144, Ground054, Rock030, Bricks083/084; Poly Haven kloofendal_48d (day), kloppenheim_06 (dawn), evening_road_01 (evening). `bash tools/bl_assets.sh <ambientCG id>` or `sky:<polyhaven name>` for more |
@@ -203,3 +205,20 @@ when a reel needs them, so the next reel gets them too.
 - **No gore:** the blow is a line of light and a cut to black while the voice finishes; teeth on the ground and a rolling mukut say the rest.
 - **Read a model's credit from its GLB** (`asset.extras`: author, licence) for the caption.
 - Preview the whole reel first at `--pct=25 --spp=6` (~8 min with three Blenders): it showed every pop before the hour of full plates.
+
+## Objects in close-up, and one thing turning into the next (reel/ramayan-objects)
+A whole story told by objects, without a person: it avoids faces and hands, the kit's weakest area.
+- **Gold needs a cool background.** Gold on a golden hall disappeared (owner); on soft blue and white with shallow focus it is magical.
+- **Matching shapes across a cut is not enough** (owner: "feels separate"). The object itself must become the next one: dots swirl into the pearl
+  that docks in the necklace, a glow runs round the anklet and it is the ring, the ring catches fire. Put the throw or the path in one small shared
+  module that both shots import, so the object sits on the same pixels, and let the first shot run on a few frames under the second.
+- **Two far places join with one camera move, not a prop.** An unexplained ember falling into a black sea read as a mistake. Instead: render set A from its last
+  camera several times as wide (scene-linear EXR, `sensor_fit = 'VERTICAL'`), stand it on a card in set B at the matching distance, and pull straight back.
+  Render it again with `film_transparent` and `color_mode = 'RGBA'` (JPEG settings drop the alpha silently) for when the sky changes behind it, and lay it down
+  premultiplied (Emission + Transparent of 1 - alpha; image `alpha_mode = 'CHANNEL_PACKED'`), or additive flames vanish.
+- **A card reflected in the sea:** screen-space rays miss it. In the water's own material, reflect the view ray, find where it meets the card and look the picture up there.
+- **Look for accidents before the full render is called done:** smoke that makes a face, a moon left in a day sky, and one-frame jumps (`signalstats` YAVG from frame to
+  frame; anything big away from a cut is a leftover key: `K` holds its value until the next key, so an old one inside a new move snaps).
+- **Fire near the lens** goes in its own pass: EEVEE blurs transparent cards by the depth of what lies behind them.
+- All plates of a shot must share one pixel format (yuvj420p), or ffmpeg restarts its filters in the middle of the shot.
+- A wordless reel: one short Lyria cue per shot, all in one key, beats one long prompt, which never lands on the cuts.
