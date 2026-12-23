@@ -41,6 +41,8 @@ for what makes a 3D reel land (one hero subject, bright readable light, fewer an
 | `blender/rk/yagna.py` | a great yagna: ground, `Altar` with a live fire, `pandal` of posts and garlands, `Tailor` + `Crowd` (small gods in antariya and mukut who run, laugh, bow, point, sit), `Motes` (embers, snow, ash, sparks), `veiled()` (a woman in a saree from behind, burning in from her edges), `yupa()`, `goat_head()`, `peak()` (Kailash) |
 | `blender/rk/macro.py` | **objects in extreme close-up** (no people; 1 unit = 10 cm so shadows and focus behave): `gold` (scratched, bumped), `gem_mat`, `pearl_mat`, `pearl_hero`, `paduka` (wood inlaid with gold), `nupura` (an anklet of little bells), `signet` (Ram's ring, any word on the plate), flowers, marigolds, petals, veined leaves, `strands` (hair, silk threads), `dust`; `Swarm` (thousands of small meshes in one object, moved every frame from numpy), `NT` (terse shader nodes), `mono` (a smooth curve through points), `hdri`, `area`, `spot` |
 | `blender/rk/sabha.py` | a royal hall in macro units: `court()` (by day: white marble, blue sky, a palace, flags, blossom trees, fountains, doves that burst up at `tb`; returns `fn(t, blow)`), `hall()` (sunrise: lotus-ringed halo window, oil lamps, sun shafts), and the parts `pillar`, `halo_window`, `Lamps`, `palace`, `Tree`, `Banners`, `Doves`, `marble` |
+| `blender/rk/mandir.py` | the inside of a lamp-lit marble shrine, in metres (the people kit's scale): `murti(name, glb, height, at)` (a many-part statue GLB joined, thinned and cached), `Shrine(at)` (steps, fluted pillars, a cusped arch, velvet, bells; `.halo`, `.dress` with garlands, `.lamps(t, k)` lights them from the middle outwards), `Garlands`, `petals_on`, `PetalFall`, `cusped` (an arch outline). First used by ad 161 |
+| `blender/rk/vishwarupa.py` | the form Krishna showed Arjuna: `Vishwarupa()` (a body full of stars, seven faces, arms that fan open with `pose(t, spread)`; `.inner` and `.rim` dim him), `ThousandSuns(at, R, r)` (a sunflower spiral of suns with a rayed glow), `cosmos_mat`. First used by ad 161 |
 | `src/cine_plates.js` | the overlay side: `plates(dir, lastT)` (each frame waits for its plate), `drawPlate`, `plateImage(t)` (covers), `trackAt(k, t)`, `band`, `fadeWin`, `srcTag`, `pin3d`, `bigWord`, `plateFlash` |
 | `tools/bl_tl.mjs` | `node tools/bl_tl.mjs <name>` → `out/<name>_bl/tl.json`, the reel's timeline (from `<name>_vo.js` + `<name>_tl.js`) for the Blender script |
 | `tools/bl_assets.sh` | fetches the CC0 scans into `assets/bl/` (not in git, ~125 MB): ambientCG Tiles144, Ground054, Rock030, Bricks083/084; Poly Haven kloofendal_48d (day), kloppenheim_06 (dawn), evening_road_01 (evening). `bash tools/bl_assets.sh <ambientCG id>` or `sky:<polyhaven name>` for more |
@@ -242,3 +244,22 @@ A whole story told by objects, without a person: it avoids faces and hands, the 
 - **Fire near the lens** goes in its own pass: EEVEE blurs transparent cards by the depth of what lies behind them.
 - All plates of a shot must share one pixel format (yuvj420p), or ffmpeg restarts its filters in the middle of the shot.
 - A wordless reel: one short Lyria cue per shot, all in one key, beats one long prompt, which never lands on the cuts.
+
+## First-person hands, a murti, silhouettes (ad 161, namaste)
+- **Your own hands** (`Devotee(pov=True)` in `blender/namaste.py` on `ad/161-namaste`): pin the shoulders under a camera at eye height (`sh`), hide everything but the
+  body mesh, put the elbows out, and give the hands their own small lights, or folded hands read as a thin dark stalk. Bend the thumbs along the fingers.
+- **A match cut on the hands:** the same pose and ONE camera move keyed across both shots; two separate moves drift ~20 px by the cut.
+- **Sleeves:** tubes on the arm bones with folds, plus the same material on the shirt mesh, or the two reds differ.
+- **Hands above the head:** those tubes balloon there (owner: "looks weird"). `Devotee(fit=True)` cuts the sleeves from his own arm skin instead (weld the texture seam, smooth,
+  push out ~1.5 cm, dye) and draws the shirt's short sleeve in under them. Rest the wrists ON the crown, not above it.
+- **A smile:** `people.smile(p, k)` carves one (the GLB heads have no mouth shapes); without it a friendly man looks stern.
+- **`Tailor` figures:** `nm=1` joins the palms at any height, `gap` parts them (15 meshes in a row = hands folding), `shrug` for hands above the head, `shaven`, `mk` the
+  crown's height. Their faces are crude: turn them away, or light them only from behind.
+- **Borrow a head:** a posed `Tailor` body (`head=False`) with the head of a sculpted GLB gives Hanuman a real face in a pose the statue doesn't have.
+  Cut the old head by following the mesh out from the skull: a plain cylinder cut also takes bites out of raised forearms. Smooth the low-poly body (subdivide) and
+  cover the wrists with gold kadas (`me['wrists']` has the elbow and wrist points).
+- **No good model for a goddess? Make her a pure silhouette** (owner, for Sita): near-black, no gloss, the moon behind her, and tell the beat with light (the moon turns gold, a halo opens).
+- **A silhouette needs bright mist behind the legs** (a low haze box and a big light behind it), not only a moon behind the head.
+- **A giant should arrive:** hold him dark for a moment, then ramp the stars, the rim, the sky and the lights together over ~1 s.
+- Light ground under a far sun glares white at a grazing angle: set `Specular IOR Level` to 0.
+- One shot = one small scene (`@shot`), rendered side by side with `tools/<name>_render.sh`; points the overlay needs go in `PTS` and are joined by `tools/<name>_track.mjs`.

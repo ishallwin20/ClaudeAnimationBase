@@ -27,7 +27,8 @@ class Altar:
 
 
 # the poses: hips height, lean (forward), twist; wrists R/L as offsets from the shoulders, ankles aR/aL from the floor under the hips;
-# head = nod (+ down); pole = where the elbows go
+# head = nod (+ down); pole = where the elbows go (x is outwards); nm = the palms joined at (R.y, R.z) from the middle of the shoulders (gap: half the space between the wrists); shrug lifts
+# the shoulders (radians) for hands above the head; mk = the crown's height (1; .4 = a low one, so hands on the head can be seen; 0 = none); mw = the mantle's width at the shoulders; shaven = no moustache; pants = the dhoti wrapped round each leg
 POSES = {
     'shield': dict(hips=.80, lean=-.30, twist=.1, R=(-.06, -.34, .32), L=(.14, -.30, .30), aR=(-.24, .36, .09), aL=(.20, -.26, .09), head=-.3),
     'fall': dict(hips=.34, lean=-.65, twist=.2, R=(-.30, .30, -.46), L=(.12, -.38, .30), aR=(-.22, -.62, .09), aL=(.22, -.44, .09), head=-.2),
@@ -63,11 +64,12 @@ class Tailor:
         q = POSES[pose] if isinstance(pose, str) else pose; b = self.b; b.begin(); b.hips((0, 0, q['hips'])); extra = []; X = V((1, 0, 0))
         for s, w in (('Spine', .4), ('Spine1', .35), ('Spine2', .25)): b.turn(s, X, q['lean'] * w); b.turn(s, (0, 0, 1), q['twist'] * w)
         b.turn('Neck', X, q.get('head', 0) * .4); b.turn('Head', X, q.get('head', 0) * .6)
+        if q.get('shrug'): [b.turn(sd + 'Shoulder', (0, 1, 0), (1 if sd == 'Right' else -1) * q['shrug']) for sd in ('Right', 'Left')]
         for sd in ('Right', 'Left'):
             s = b.pos(sd + 'Arm'); sg = -1 if sd == 'Right' else 1; w = s + V(q[sd[0]]); fi = pa = None
-            if q.get('nm'): c = (b.pos('RightArm') + b.pos('LeftArm')) / 2; w = c + V((sg * .028, q[sd[0]][1], q[sd[0]][2])); fi, pa = (0, -.25, 1), (-sg, 0, 0)
+            if q.get('nm'): c = (b.pos('RightArm') + b.pos('LeftArm')) / 2; w = c + V((sg * q.get('gap', .028), q[sd[0]][1], q[sd[0]][2])); fi, pa = (0, -.25, 1), (-sg, 0, 0)
             if q.get('pt') and sd == 'Right': fi, pa = V(q['R']), (0, 0, -1)
-            b.arm(sd, w, s + V((sg * .6, .30, -.45)), fi, pa, curl=(.05, 1.3, 1.35, 1.35) if q.get('pt') and sd == 'Right' else .06 if q.get('nm') else .35)
+            po = q.get('pole', (.6, .30, -.45)); b.arm(sd, w, s + V((sg * po[0], po[1], po[2])), fi, pa, curl=(.05, 1.3, 1.35, 1.35) if q.get('pt') and sd == 'Right' else .06 if q.get('nm') else .35)
         for sd in ('Right', 'Left'):
             sg = -1 if sd == 'Right' else 1; u = b.pos(sd + 'UpLeg'); pole = u + (V((0, -1.2, .1)) if not q.get('kn') else V((sg * .25, -.7, -1.)) if q['kn'] == 1 else V((sg * 1.2, -.5, .1))); b.leg(sd, V(q['a' + sd[0]]), pole)
         b.apply(); bpy.context.view_layer.update(); H = b.pos('Head'); hp = b.pos('Hips'); kn = [b.pos(s + 'Leg') for s in ('Right', 'Left')]; an = [b.pos(s + 'Foot') for s in ('Right', 'Left')]; hq = (b.pos('HeadTop_End') - H).normalized(); m = self.cloth[cloth]
@@ -78,7 +80,7 @@ class Tailor:
                 if prev: [bm.faces.new((prev[i], prev[(i + 1) % 90], rg[(i + 1) % 90], rg[i])) for i in range(90)]
                 prev = rg
             o = core.obj_from_bm(nm, bm, m, 'csrc', smooth=True); s_ = o.modifiers.new('s', 'SOLIDIFY'); s_.thickness = .012; extra.append(o)
-        if q['hips'] > .92 and not q.get('run'):              # standing: a long pleated antariya, one fall of cloth, with a gold hem and sash
+        if q['hips'] > .92 and not q.get('run') and not q.get('pants'):              # standing: a long pleated antariya, one fall of cloth, with a gold hem and sash
             km = (kn[0] + kn[1]) / 2; am = (an[0] + an[1]) / 2; kw = abs(kn[0].x - kn[1].x) / 2; aw = abs(an[0].x - an[1].x) / 2; kd = abs(kn[0].y - kn[1].y) / 2; ad = abs(an[0].y - an[1].y) / 2; lo = am + V((0, .0, .03))
             K_ = [(hp + V((0, 0, .12)), (.175, .135)), (hp + V((0, .012, .0)), (.205, .178)), (hp.lerp(km, .5) + V((0, .008, 0)), (kw * .5 + .168, kd * .5 + .195)), (km, (kw + .125, kd + .150)), (km.lerp(lo, .55), (kw * .5 + aw * .5 + .125, kd * .5 + ad * .5 + .145)), (lo, (aw + .135, ad + .155))]
             K2 = []
@@ -87,31 +89,37 @@ class Tailor:
         else:
             for i in (0, 1): pipe('dhoti', [(hp + V((0, .008, .11)), (.185, .150)), (hp.lerp(kn[i], .12) + V((0, .012, .03)), (.190, .180)), (hp.lerp(kn[i], .35) + V((0, .006, .02)), (.170, .165)), (hp.lerp(kn[i], .7), (.145, .150)), (kn[i], (.128, .135)), (kn[i].lerp(an[i], .45), (.115, .125)), (kn[i].lerp(an[i], .80), (.105, .118))], m, .05)
         if q['hips'] < .6: g_ = V((hp.x, hp.y, 0)); lean_ = V((0, .03, 0)); pipe('seat', [(hp + V((0, .0, .13)), (.178, .140)), (hp + V((0, .012, .04)), (.205, .180)), (g_ + lean_ + V((0, 0, max(.10, hp.z - .10))), (.235, .215)), (g_ + lean_ + V((0, 0, .05)), (.255, .235)), (g_ + lean_ + V((0, 0, .008)), (.262, .242))], m, .05)      # sitting or kneeling: the cloth falls round him to the ground
-        pipe('sash', [(hp + V((0, 0, .155)), (.172, .132)), (hp + V((0, 0, .10)), (.186, .150))], self.gold if kind != 'rishi' else m, .012)
+        pipe('sash', [(hp + V((0, 0, .155)), (.180, .139)), (hp + V((0, 0, .10)), (.196, .159))], self.gold if kind != 'rishi' else m, .012)
         def ball(r, loc, sc=(1, 1, 1)): bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=14, radius=r); o = core.obj_from_bm('chair', bm, self.hair, 'csrc', loc=loc, smooth=True); o.scale = sc; extra.append(o); return o
         if head:
             D = (b.W @ b._m(b.B['Head'])) @ self.H0.inverted(); rq = D.to_quaternion(); at = lambda x, y, z: D @ (self.p0 + V((x, y, z)))      # head space: measured on the rest pose
             def bit(r, c, sc, tilt=0.): o = ball(r, at(*c), sc); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = rq @ Matrix.Rotation(tilt, 3, 'Y').to_quaternion(); return o
             bit(.112, (0, -.022, .158), (1, .98, 1))
-            for sg in (-1, 1): bit(1., (sg * .033, -.1420, .113), (.0125, .0045, .0055)); bit(1., (sg * .034, -.1535, .134), (.0195, .006, .0042), sg * .16); bit(1., (sg * .017, -.1550, .041), (.0215, .009, .0062), sg * (.35 if kind != 'king' else -.30))
+            for sg in (-1, 1): bit(1., (sg * .033, -.1420, .113), (.0125, .0045, .0055)); bit(1., (sg * .034, -.1535, .134), (.0195, .006, .0042), sg * .16); q.get('shaven') or bit(1., (sg * .017, -.1550, .041), (.0215, .009, .0062), sg * (.35 if kind != 'king' else -.30))
             if kind == 'rishi': bit(.062, (0, -.02, .285), (1, 1, 1)); bit(.055, (0, -.125, -.018), (.9, .6, 1.5))
-            else:
-                k = 1.30 if kind == 'king' else 1.; o = core.lathe('cmukut', [(.108, 0), (.120, .025), (.110, .05), (.116, .075), (.098, .12 * k), (.100, .145 * k), (.072, .20 * k), (.074, .222 * k), (.030, .28 * k), (.034, .30 * k), (.001, .35 * k)], self.gold, 'csrc', loc=at(0, -.036, .172), segs=48, part=False); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = rq; o.scale = (1.07, 1.09, 1); extra.append(o)
+            elif q.get('mk', 1):
+                k = q.get('mk', 1.30 if kind == 'king' else 1.); o = core.lathe('cmukut', [(.108, 0), (.120, .025), (.110, .05), (.116, .075), (.098, .12 * k), (.100, .145 * k), (.072, .20 * k), (.074, .222 * k), (.030, .28 * k), (.034, .30 * k), (.001, .35 * k)], self.gold, 'csrc', loc=at(0, -.036, .172), segs=48, part=False); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = rq; o.scale = (1.07, 1.09, 1); extra.append(o)
         if kind in ('king', 'deva') and head:              # a gold collar and a shawl over the shoulders
             nk = b.pos('Neck'); o = core.lathe('collar', [(.080, .03), (.100, .02), (.135, -.02), (.150, -.05), (.140, -.055), (.095, -.01)], self.gold, 'csrc', loc=nk + V((0, -.01, .0)), segs=24, part=False); extra.append(o)
         if kind == 'king':
             nk = b.pos('Neck'); bm = bmesh.new(); prev = None                                     # a mantle down his back
             for j in range(22):
                 v = j / 21; rg = []
-                for i in range(61): u = -1 + i / 30; ph = u * 1.55; w = 1 + .30 * v; x = math.sin(ph) * .205 * w; y = math.cos(ph) * (.125 + .10 * v) + .012 + (.014 + .020 * v) * math.sin(u * 21 + 1.2 * math.sin(v * 3)); z = nk.z + .015 - .085 * abs(u) ** 1.6 * (1 - v) - 1.02 * v; rg.append(bm.verts.new((nk.x + x, nk.y + y - .02, max(z, .015 + .01 * math.sin(u * 21)))))
+                for i in range(61): u = -1 + i / 30; ph = u * 1.55; w = 1 + .30 * v; mw = q.get('mw', 1.); x = math.sin(ph) * .205 * w * (1 + (mw - 1) * (1 - v)); y = math.cos(ph) * (.125 * mw + .10 * v) + .012 + (.014 + .020 * v) * math.sin(u * 21 + 1.2 * math.sin(v * 3)); z = nk.z + .015 - .085 * abs(u) ** 1.6 * (1 - v) - 1.02 * v; rg.append(bm.verts.new((nk.x + x, nk.y + y - .02, max(z, .015 + .01 * math.sin(u * 21)))))
                 if prev: [bm.faces.new((prev[i], prev[i + 1], rg[i + 1], rg[i])) for i in range(60)]
                 prev = rg
             o = core.obj_from_bm('mantle', bm, self.cloth[(cloth + 3) % 5], 'csrc', smooth=True); s_ = o.modifiers.new('s', 'SOLIDIFY'); s_.thickness = .010; extra.append(o)
         for x in b.mesh.values(): x.data.materials[0] = self.skin[skin]
         bpy.context.view_layer.update(); fz = people.freeze(list(b.mesh.values()) + extra, 'fig', 'csrc', drop=False); [bpy.data.objects.remove(x) for x in extra]; me = fz.data; bpy.data.objects.remove(fz)
-        if not head:
-            bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.delete(bm, geom=[v for v in bm.verts if (v.co - H).dot(hq) > .015 and (v.co - H).length < .45 and abs(v.co.x - H.x) < .16], context='VERTS'); bm.to_mesh(me); bm.free()
-        me['neck'] = list(b.pos('Neck')); self.made[key] = me; return me
+        if not head:                                       # only the piece joined to the head goes: arms raised beside or above it stay whole
+            hl = (b.pos('HeadTop_End') - H).length + .03
+            bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0002); near = {v for v in bm.verts if .015 < (v.co - H).dot(hq) < hl and (v.co - H - hq * (v.co - H).dot(hq)).length < .16}; gone = set(); todo = [v for v in near if (v.co - H - hq * .10).length < .115]
+            while todo:
+                v = todo.pop()
+                if v in gone: continue
+                gone.add(v); todo += [e.other_vert(v) for e in v.link_edges if e.other_vert(v) in near]
+            bmesh.ops.delete(bm, geom=list(gone), context='VERTS'); bm.to_mesh(me); bm.free()
+        me['neck'] = list(b.pos('Neck')); me['wrists'] = [c for sd in ('Right', 'Left') for bn in ('ForeArm', 'Hand') for c in b.pos(sd + bn)]; self.made[key] = me; return me
     def runner(self, kind, cloth, skin, n=12): return [self.mesh(running(i / n), kind, cloth, skin) for i in range(n)]
     def done(self):
         for o in list(self.b.mesh.values()) + [self.b.rig, self.b.root]: o.hide_render = True

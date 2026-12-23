@@ -208,6 +208,19 @@ def close_eyes(p, k=1., sides=('Left', 'Right')):
             o.data.update()
 
 
+def smile(p, k=1.):
+    """A closed-mouth smile carved into the head mesh (these GLBs have no mouth shapes): the corners go up and out, the cheeks lift, the
+    lower lids rise a little. The mouth is found from the upper teeth. Call once, right after Person() (before or after close_eyes)."""
+    bpy.context.view_layer.update(); o = p.mesh['AvatarHead']; M = o.matrix_world; Mi = M.inverted(); t = p.mesh['AvatarTeethUpper']; ps = [t.matrix_world @ v.co for v in t.data.vertices]
+    cx = (min(q.x for q in ps) + max(q.x for q in ps)) / 2; mz = min(q.z for q in ps) + .004; g = lambda d, s_: math.exp(-(d / s_) ** 2)
+    for v in o.data.vertices:
+        q = M @ v.co; x = q.x - cx; a = abs(x); z = q.z - mz; sg = 1 if x > 0 else -1
+        if q.y > p.mesh['AvatarLeftEyeball'].matrix_world.translation.y + 9 or a > .075 or abs(z) > .075: continue
+        c = g(a - .027, .013) * g(z, .013); ch = g(a - .040, .016) * g(z - .022, .016); mid = g(a, .016) * g(z, .010)
+        v.co = Mi @ (q + V((sg * (.0050 * c + .0015 * ch), -.0035 * ch + .0020 * c, .0085 * c + .0050 * ch - .0012 * mid)) * k)
+    o.data.update()
+
+
 def wink_key(p, side='Left'):
     """A shape key that shuts one eye: returns set(k), k 0 open .. 1 shut. Call right after Person(), like close_eyes."""
     ms = [p.mesh[k] for k in ('AvatarHead', 'AvatarEyelashes')]; was = [[v.co.copy() for v in o.data.vertices] for o in ms]; close_eyes(p, 1., (side,)); ks = []
