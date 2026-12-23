@@ -1,6 +1,3 @@
-// config.js: project settings.
-//   duration: the video's length in seconds.
-//   bpm:      the rhythm that bounces, dances and pulse() follow. Clawd always moves to some beat; if the video has music,
-//             set this to the song's tempo, and set offset to the time in seconds of its first downbeat.
-//   w, h:     canvas size in pixels (default 1920×1080). This project is a 9:16 Instagram reel.
-const PROJECT = { duration: 11, bpm: 120, offset: 0, w: 1080, h: 1920 };
+// config.js: project settings for the squirrel of Ram Setu (reel/squirrel-setu): Blender plates under the Cinematic 2D layer.
+const PROJECT = { duration: 42.7917, w: 1080, h: 1920, audio: 'assets/squirrel_mix.wav',
+  fonts: ['700 68px Cinzel', '700 150px Cinzel', '700 92px Cinzel', '700 110px Cinzel', '700 64px Cinzel', 'italic 40px Marcellus', 'italic 62px Marcellus', '500 30px Poppins'] };
