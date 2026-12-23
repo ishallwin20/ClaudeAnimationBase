@@ -101,3 +101,47 @@ def landscape(sky=None, g='land'):
     _, hzc, hzs = mountains(g)
     if sky: sky.haze, sky.hazek = hzc, hzs
     return gr
+
+
+class Heavens:
+    """One procedural sky from starry night (d = 0) to sunrise (d = 1), the glow at compass direction `sun` (a unit vector: east
+    is +X), with a 'flat' switch that swaps it for one plain ambient colour (interiors). set(t, d, k, flat, col) keys it.
+    Grown from ad 157's Dawn; first used by ad 158."""
+    def __init__(self, sun=(1, 0, .02), stars=1.):
+        w = bpy.data.worlds.new('heavens'); core.sc.world = w; w.use_nodes = True; N = w.node_tree.nodes; L = w.node_tree.links
+        def M(op, a, b=None, clamp=False):
+            m = N.new('ShaderNodeMath'); m.operation = op; m.use_clamp = clamp
+            for i, v in enumerate((a, b)):
+                if v is None: continue
+                if isinstance(v, (int, float)): m.inputs[i].default_value = v
+                else: L.new(v, m.inputs[i])
+            return m.outputs[0]
+        def ramp(f, stops):
+            r = N.new('ShaderNodeValToRGB'); L.new(f, r.inputs[0]); e = r.color_ramp.elements
+            while len(e) < len(stops): e.new(.5)
+            for x, (p, c) in zip(e, stops): x.position = p; x.color = (*c, 1)
+            return r.outputs[0]
+        def mix(f, a, b, mode='MIX'):
+            x = N.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = mode
+            if isinstance(f, (int, float)): x.inputs[0].default_value = f
+            else: L.new(f, x.inputs[0])
+            L.new(a, x.inputs[6]); L.new(b, x.inputs[7]); return x.outputs[2]
+        def glow(k, col):
+            c = N.new('ShaderNodeVectorMath'); c.operation = 'SCALE'; c.inputs[0].default_value = col; L.new(k, c.inputs['Scale']); return c.outputs[0]
+        tc = N.new('ShaderNodeTexCoord'); nr = N.new('ShaderNodeVectorMath'); nr.operation = 'NORMALIZE'; L.new(tc.outputs['Generated'], nr.inputs[0])
+        sp = N.new('ShaderNodeSeparateXYZ'); L.new(nr.outputs[0], sp.inputs[0]); z = M('MAXIMUM', sp.outputs[2], 0.)
+        self.d = N.new('ShaderNodeValue'); d = self.d.outputs[0]; self.flat = N.new('ShaderNodeValue'); self.col = N.new('ShaderNodeRGB'); self.bg = N['Background']
+        night = ramp(z, [(0, (.055, .085, .17)), (.10, (.030, .052, .125)), (.35, (.012, .024, .075)), (1, (.004, .010, .040))])
+        morn = ramp(z, [(0, (.86, .34, .08)), (.08, (.60, .25, .13)), (.24, (.24, .21, .32)), (1, (.05, .11, .28))])
+        out = mix(d, night, morn)
+        vo = N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 95; L.new(nr.outputs[0], vo.inputs['Vector']); wn = N.new('ShaderNodeTexWhiteNoise'); wn.noise_dimensions = '3D'; L.new(vo.outputs['Position'], wn.inputs['Vector'])
+        st = M('MULTIPLY', M('SUBTRACT', 1., M('MULTIPLY', vo.outputs['Distance'], 11.), True), M('POWER', wn.outputs['Value'], 7.))
+        out = mix(1., out, glow(M('MULTIPLY', M('MULTIPLY', st, M('SUBTRACT', 1., M('MULTIPLY', d, 2.), True)), 5. * stars), (.85, .92, 1.)), 'ADD')
+        dt = N.new('ShaderNodeVectorMath'); dt.operation = 'DOT_PRODUCT'; L.new(nr.outputs[0], dt.inputs[0]); dt.inputs[1].default_value = Vector(sun).normalized(); c = M('MAXIMUM', dt.outputs['Value'], 0.)
+        wide = M('MULTIPLY', M('MULTIPLY', M('POWER', c, 20.), M('MULTIPLY', d, .75)), M('SUBTRACT', 1., M('MULTIPLY', z, 2.0), True)); tight = M('MULTIPLY', M('POWER', c, 240.), M('MULTIPLY', d, 2.4))
+        out = mix(1., out, glow(wide, (1., .32, .05)), 'ADD'); out = mix(1., out, glow(tight, (1., .50, .14)), 'ADD')
+        out = mix(self.flat.outputs[0], out, self.col.outputs[0]); L.new(out, self.bg.inputs[0])
+
+    def set(self, t, d=0., k=1., flat=0., col=(.24, .32, .52), interp='CONSTANT'):
+        K(self.d.outputs[0], 'default_value', t, d, interp); K(self.bg.inputs[1], 'default_value', t, k, interp)
+        K(self.flat.outputs[0], 'default_value', t, flat, 'CONSTANT'); K(self.col.outputs[0], 'default_value', t, (*col, 1), interp)

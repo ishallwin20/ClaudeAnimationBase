@@ -61,6 +61,51 @@ def cloth(name, hexcol, weave=1.):
     return toy.felt(name, hexcol, rough=.85, sheen=.35, fuzz=.5 * weave, scale=260., var=.10, fiber=.14)
 
 
+def weather(m, pores=0., spots=None, cracks=None, darks=(), pore_scale=220.):
+    """Age or ruin a clay skin: layers added over a felt() material, in object space (the skull's object = the head's
+    own space). pores: a fine pitted bump; spots (hex, scale, amount): freckles or age spots; cracks (hex, scale,
+    amount): dark veins that also cut the bump; darks [(centre, radius, amount, hex)]: soft stains (eye sockets)."""
+    nt = m.node_tree; N = nt.nodes; L = nt.links; b = N['Principled BSDF']
+    tc = [n for n in N if n.bl_idname == 'ShaderNodeTexCoord'][0].outputs['Object']
+    col = b.inputs['Base Color'].links[0].from_socket
+    nl = b.inputs['Normal'].links; nrm = nl[0].from_socket if nl else None
+    def rng(sock, a, c, x, y):
+        r = N.new('ShaderNodeMapRange'); r.interpolation_type = 'SMOOTHSTEP'
+        for k, v in zip(('From Min', 'From Max', 'To Min', 'To Max'), (a, c, x, y)): r.inputs[k].default_value = v
+        L.new(sock, r.inputs['Value']); return r.outputs['Result']
+    def tint(fac, hexc):
+        nonlocal col
+        x = N.new('ShaderNodeMix'); x.data_type = 'RGBA'; L.new(fac, x.inputs['Factor'])
+        L.new(col, x.inputs['A']); x.inputs['B'].default_value = (*toy.lin(hexc), 1); col = x.outputs['Result']
+    def bump(h, k, d):
+        nonlocal nrm
+        x = N.new('ShaderNodeBump'); x.inputs['Strength'].default_value = k; x.inputs['Distance'].default_value = d
+        L.new(h, x.inputs['Height'])
+        if nrm: L.new(nrm, x.inputs['Normal'])
+        nrm = x.outputs['Normal']
+    if pores:
+        v = N.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = pore_scale; L.new(tc, v.inputs['Vector'])
+        bump(rng(v.outputs['Distance'], .0, .45, 0, 1), pores, .0012)
+    if spots:
+        v = N.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = spots[1]; L.new(tc, v.inputs['Vector'])
+        n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = spots[1] * .22; L.new(tc, n.inputs['Vector'])
+        k = N.new('ShaderNodeMath'); k.operation = 'MULTIPLY'
+        L.new(rng(v.outputs['Distance'], .12, .3, spots[2], 0), k.inputs[0]); L.new(rng(n.outputs['Fac'], .48, .58, 0, 1), k.inputs[1])
+        tint(k.outputs[0], spots[0])
+    if cracks:
+        n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = cracks[1] * .9; n.inputs['Detail'].default_value = 3; L.new(tc, n.inputs['Vector'])
+        w = N.new('ShaderNodeVectorMath'); w.operation = 'MULTIPLY_ADD'; w.inputs[1].default_value = (.05,) * 3
+        L.new(n.outputs['Color'], w.inputs[0]); L.new(tc, w.inputs[2])
+        v = N.new('ShaderNodeTexVoronoi'); v.feature = 'DISTANCE_TO_EDGE'; v.inputs['Scale'].default_value = cracks[1]; L.new(w.outputs['Vector'], v.inputs['Vector'])
+        tint(rng(v.outputs['Distance'], .0, .045, cracks[2], 0), cracks[0]); bump(rng(v.outputs['Distance'], 0, .04, 0, 1), min(1, 1.1 * cracks[2]), .003)
+    for c, r, k, hexc in darks:
+        d = N.new('ShaderNodeVectorMath'); d.operation = 'DISTANCE'; d.inputs[1].default_value = c; L.new(tc, d.inputs[0])
+        tint(rng(d.outputs['Value'], r * .55, r, k, 0), hexc)
+    L.new(col, b.inputs['Base Color'])
+    if nrm: L.new(nrm, b.inputs['Normal'])
+    return m
+
+
 def glossy(name, hexcol, rough=.18, coat=.6):
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (*toy.lin(hexcol), 1); b.inputs['Roughness'].default_value = rough
@@ -230,7 +275,7 @@ class Face:
 
 def build_head(name, P, cname):
     """A clay head at the origin (neck base at 0, face to -Y) from a parameter dict P; returns (Face, root, parts).
-    P keys: skin (mat), lid (mat), eye (mat), brow (mat), mouth (mat), H (head centre z), cr (cranium radii a, b, c),
+    P keys: carve [((x, y, z), (half-sizes), negative?)] extra clay; skin (mat), lid (mat), eye (mat), brow (mat), mouth (mat), H (head centre z), cr (cranium radii a, b, c),
     jaw (radii), jawz, chin, nose ('kid'|'old'|'fine'), ear, er (eye radius), ex, ez (eye placement), etilt, brow_w,
     brow_r, wrinkles (0..1), cheek (0..1)."""
     S = P.get('scale', 1.)
@@ -259,6 +304,7 @@ def build_head(name, P, cname):
         hc.s((0, -b * .92, nz + c * .2), (0, -b * 1.02, nz), a * .055)
         hc.e((0, -b * 1.0, nz - c * .01), (a * .13, b * .13, c * .1))
     for s in (-1, 1): hc.e((s * a * .085, -b * .94, nz - c * .05), (a * .06, b * .07, c * .05))
+    for co, size, neg in P.get('carve', ()): hc.e(co, size, neg=neg)      # extra lumps and hollows (sockets, gaunt cheeks)
     put(hc.o, cname); hc.o.parent = pv
     face = Face(); face.pivot = pv; face.scale = S
     bpy.context.view_layer.update()

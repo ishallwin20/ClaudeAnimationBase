@@ -278,7 +278,7 @@ def run(out_default, end_t, cam=None, track=None, track_js=None):
             bpy.ops.render.render(write_still=True); print('STILL %.2f done %.1fs' % (t, time.time() - t0))
     elif 'frames' in A:
         a, b = [float(x) for x in A['frames'].split(':')]
-        for f in range(F(a), F(b) + 1):
+        for f in range(F(a), F(b) + 1, int(A.get('step', 1))):   # --step=2: every other frame, for a rough
             fn = os.path.join(OUT, 'p%05d.jpg' % (f - 1))
             if os.path.exists(fn) and 'force' not in A: continue
             sc.frame_set(f); sc.render.filepath = fn; bpy.ops.render.render(write_still=True)

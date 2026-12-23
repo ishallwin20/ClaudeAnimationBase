@@ -30,6 +30,17 @@ for what makes a 3D reel land (one hero subject, bright readable light, fewer an
 | `blender/rk/clay_people.py` | **claymation people** (the Coraline/Laika look, EEVEE): `Clay` with true sizes (`e`/`b`/`s`: a lone metaball shows only ~.575 of its radius), `skin`/`cloth`/`hair_mat` (sculpted grooves), `eye_mat` (iris and pupil painted by angle so they turn with the ball; `glow` makes the iris emit, keyable), `Eye` (ball + upper/lower lid shells: lid angles up -60 open, +90 shut; lo 72 open), `build_head(P)` → `Face` with `expr(t, up, lo, look, brow, mouth, head)`, `blink(t)`, `talk(env, a, b)` (the jaw blob opens with a voice envelope), `hand()` (fingers curl per finger, bony knuckles, long nails), `foot(backward=)` |
 | `blender/rk/clay_cast.py` | the clay cast: `munna()` (a boy of ten, mustard kurta), `munna_hands()`, `munna_legs()` (backward feet in tied leather jootis: hide `jooti`/`cords` per foot), `dadi()` (old widow, white saree with the pallu as a hood, wrinkles), `dadi_hand()`, `chudail()` (pale grey-blue, glowing eyes, kohl and kohl tears, sindoor, long hair as a curtain, red bridal saree, backward feet with payal), `chudail_hand()`. Each is built at the origin facing -Y; key its root empty per shot |
 | `blender/rk/hut.py` | a village mud hut at night, both sides of one door: inside (y > 0) diya-lit, haze, matka, trunk; the plank door with cracks, a 10 cm gap under it and a sliding iron sankal (`bolt`), hinged inward (`door`); outside a moonlit lane (Ground054), thatch eave, fog, far huts, a bare tree, the moon, a trail of backward footprints. Moon az ~0–40 shines in through the door (az 180 puts the whole lane in the hut's shadow) |
+| `blender/rk/sculpt.py` | **clay people sculpted** (the second generation, better than `clay_people.py`: start here): distance fields in numpy, meshed by OpenVDB, cached in `out/clay_cache` (a head ~20 s the first time, then instant). `Head(name, P, cname)`: real lids, lips, nostrils and ears in one mesh, painted in a vertex colour, every expression a shape key: `expr(t, look=(yaw, pitch), head=(yaw, pitch, roll), wide, squint, droop, open, smile, frown, oo, bup, bsad, bmad)`, `talk(env, a, b)`, `blink(t)`. Also `hand(curl=, spread=, thumb=, nl=)`, `foot(twist=)`, `limb`, `gown`, `field_mesh` (any distance field to a mesh), `keys`, `cloth`, `skin` |
+| `blender/rk/clay_family.py` | the cast on `sculpt.py`: `munna()`, `kid(0..2)` (village boys), `dadi()`, `dadi_feet(twists=)`, `churel()`, `maa()` (alive, red saree), `jooti()`. Each is a `Figure`: `reach(name, side, elbow, wrist, fingers, palm)` poses an arm in WORLD space, `arm(...)` in the figure's own; both return the arm's parts, so they can be hidden or swung. Turntable: `blender -b --factory-startup -P blender/clay_look.py -- --who=dadi --view=face` (`full`, `feet`, `side`, `hands`) |
+| `blender/rk/village.py` | village things: `thali(food=)`, `charpai`, `quilt` (a patchwork over a sleeper, breathes), `bundle` (a newborn), `garland`, `photo(img)`, `cradle`, `seated` (a woman on the floor from the side), `Prints` + `trail` (real footprints pressed into sand), `rain`, `leaves` (a tree's shadow), `nimbu` (lime and chillies), `upla` (dung cakes), `bat`, `laddoo`, `patla`, `lantern`, `turned` (a lathe) |
+| `blender/rk/bedroom.py` | a bedroom seen from above or inside: `room()` (tiled floor, cut-away walls, a barred window whose shadow falls on the bed), `bed()` (wooden, on one pivot: `turn(t, deg)`, head north at 0), `blanket(over, mat)` (a quilt computed over the sleeper), `quilt_mat()` (block-printed razai), `side_table()`, `rug()`, `chappals()`, `compass()` (a ring of light with N E S W, `heat(t, 'N', 'red'|'gold'|'dim')`), `cushion()`, `cloth_mat()`, `tile_mat()`. First used by ad 158 |
+| `blender/rk/storm.py` | a storm at sea: `Ocean` (spectral waves with foam; scale the object to make giants), `StormSky` (thunderclouds on a dome, `flash` lights them from inside, `warm` 1 = sunrise), `Fog` (distance haze inside every material; the horizon takes its colour, so the sea has no edge), `bolt()` (a forked lightning bolt). First used by ad 159 |
+| `blender/rk/surasa.py` | `Maw`: a colossal demoness's head sculpted in numpy as a distance field and meshed by OpenVDB (~5 s), with one jaw bone, needle teeth, a forked tongue, burning slit eyes (`eye`), hair and a cobra hood. A pattern for any creature: change `_sdf` |
+| `blender/rk/shiva.py` | `Shiva`: the owner's statue GLB made to act in close-up: the dented sockets smoothed, real eyes with moving lids, a third eye that opens and burns, a bitten lip, a smile (`face(lid, look, third, bite, smile, glow, calm)`) |
+| `blender/rk/virabhadra.py` | `Virabhadra`: a giant with a thousand arms that fan out in waves (`pose(t, spread)`), lit eyes, fangs, a skull garland, hair of fire. Reusable: `statue()` (a many-part GLB as one mesh), `Body` (man_body.fbx with bare hands that grip), `Tongues` (fire), `weapons()`, `skull()` |
+| `blender/rk/yagna.py` | a great yagna: ground, `Altar` with a live fire, `pandal` of posts and garlands, `Tailor` + `Crowd` (small gods in antariya and mukut who run, laugh, bow, point, sit), `Motes` (embers, snow, ash, sparks), `veiled()` (a woman in a saree from behind, burning in from her edges), `yupa()`, `goat_head()`, `peak()` (Kailash) |
+| `blender/rk/macro.py` | **objects in extreme close-up** (no people; 1 unit = 10 cm so shadows and focus behave): `gold` (scratched, bumped), `gem_mat`, `pearl_mat`, `pearl_hero`, `paduka` (wood inlaid with gold), `nupura` (an anklet of little bells), `signet` (Ram's ring, any word on the plate), flowers, marigolds, petals, veined leaves, `strands` (hair, silk threads), `dust`; `Swarm` (thousands of small meshes in one object, moved every frame from numpy), `NT` (terse shader nodes), `mono` (a smooth curve through points), `hdri`, `area`, `spot` |
+| `blender/rk/sabha.py` | a royal hall in macro units: `court()` (by day: white marble, blue sky, a palace, flags, blossom trees, fountains, doves that burst up at `tb`; returns `fn(t, blow)`), `hall()` (sunrise: lotus-ringed halo window, oil lamps, sun shafts), and the parts `pillar`, `halo_window`, `Lamps`, `palace`, `Tree`, `Banners`, `Doves`, `marble` |
 | `src/cine_plates.js` | the overlay side: `plates(dir, lastT)` (each frame waits for its plate), `drawPlate`, `plateImage(t)` (covers), `trackAt(k, t)`, `band`, `fadeWin`, `srcTag`, `pin3d`, `bigWord`, `plateFlash` |
 | `tools/bl_tl.mjs` | `node tools/bl_tl.mjs <name>` → `out/<name>_bl/tl.json`, the reel's timeline (from `<name>_vo.js` + `<name>_tl.js`) for the Blender script |
 | `tools/bl_assets.sh` | fetches the CC0 scans into `assets/bl/` (not in git, ~125 MB): ambientCG Tiles144, Ground054, Rock030, Bricks083/084; Poly Haven kloofendal_48d (day), kloppenheim_06 (dawn), evening_road_01 (evening). `bash tools/bl_assets.sh <ambientCG id>` or `sky:<polyhaven name>` for more |
@@ -146,8 +157,88 @@ light) but EEVEE with raytracing and volumetrics was moodier and good enough; th
 - A threshold step taller than the door gap blocks a "peek under the door" shot; per-shot fill lights (a cool bounce,
   a warm one) carry faces the moon or diya can't reach.
 
+### Lessons from the 2nd cut and Part 2 (scripts on `reel/ulte-pair-2`: `blender/ulte3.py`, `tools/ulte3_render.sh`)
+- **One small scene per shot** (`@shot('s07', 19.05, 23.25)` in blender/ulte3.py): each shot builds only what its camera sees, in 1–12 s, so
+  shots can be fixed alone, looked at as stills and rendered side by side: `tools/ulte3_render.sh stills s07 .05/.5/.95`, then `plates`.
+- **See the motion before the final render:** all 930 plates at `--pct=25 --spp=5 --out=out/ulte3_prev` take ~4 min. Tile every 4th one with
+  ffmpeg. Stills hid a ball crossing a face; the strip showed it at once.
+- **EEVEE settings:** `volumetric_tile_size '8'`, 48 volume samples, `shadow_ray_count 1`, `shadow_step_count 6` halve a frame's time at the
+  same 32 samples with no visible loss. The GPU is the limit: four Blenders are as good as eight.
+- A mesh with a `painted` material but no `paint` attribute renders black. Lights glow as balls in the haze: `volume_factor = .06`.
+- A thing "without a shadow" (`visible_shadow = False`) needs every part switched off, arms too: do it after the figure is posed.
+- `cp.weather(mat, pores, spots, cracks, darks)` gives a clay skin pores, freckles, veins and eye-socket stains. The old faces' `talk()` only
+  shows with `expr(mouth='open')`; the `sculpt.py` heads have no such catch.
+- **Hands holding a wrist:** `Figure.grip(name, side, elbow, centre, axis, across)` wraps four fingers round a forearm (fitted, not guessed). For every
+  new hand pass `flip=True`: without it the thumb is on the wrong side. `fat=.8, spread=40` gives separate, spread fingers.
+- **Footprints:** seen from low down the toes hide behind the near rim; look down at ~65° and use `Prints(cell=.0034)` when their direction matters.
+- Hide the fog volume in outdoor close-ups (it greys the face), and check that the first 10 s aren't near black.
+- `render.mjs --sheet` is safe with plates now that each frame waits for its own.
+
 ## Ideas the kit is ready for
 Temple architecture (other sanctums, sections of a gopuram, a vimana), "why is it built this way" explainers, sunlight
 events (equinox alignments, Kiranotsav, Konark), objects in a shrine (lamps, a kalash, the casket's contents), a temple
 built stone by stone (`core.rise`). Add new sets to `blender/rk/` (a Dravida vimana, a ghat, a Nandi in black stone)
 when a reel needs them, so the next reel gets them too.
+
+## Rigged people (`rk/people.py`, first used in ad 156, touching feet)
+- `Person(name, glb, height)` loads one of the owner's rigged GLBs and poses it in WORLD space: `begin()`, `hips()`, `turn()`,
+  `aim()`, `arm()` (IK to a wrist, with the elbow's side and the palm's direction), `leg()`, then `apply()`. Pose per frame through
+  `people.on_frame(fn)`. `only(piece, …)` keeps just the sleeves for a first-person shot; `recolor()` / `plain()` calm a loud print.
+- The GLBs wear shoes: `bare_foot()` puts a bare foot there (CC0, Blender Studio human base meshes v1.4.1 from download.blender.org/demo/asset-bundles/human-base-meshes/, unpacked to `assets/bl/feet/`, not in git), `foot_mat(alta=…, hot=…)`, `payal()`.
+- **Call `people.bake_subsurf()` just before `core.run()`.** A live SUBSURF on a skinned mesh rebuilds its tables every frame:
+  15 s a frame at ANY resolution, 2.4 s once baked. If a frame is as slow at 20 % size as at full size, the cost is on the
+  CPU: look at modifiers before cutting samples.
+- Hands decide a first-person shot: place the shoulders by hand (`sh=`) so the wrists reach, and show what is about to be touched on frame 0.
+- `node render.mjs --sheet` waits for each frame's plate (since ad 160), so a contact sheet shows the real picture. To check the overlay
+  before the full plates exist, load the page with `window.PLATE_DIR` set to a folder of small preview plates (`--pct=25`).
+- Many lamps: `sc.eevee.shadow_pool_size = '1024'`. "Shadow buffer full" in the log means walls lose their shadows on some frames and shimmer (ad 156).
+
+## Sleepers, wards and towns (ad 158, sleep direction)
+- `people.close_eyes(p)` shuts a GLB's eyes (they have no blink shapes: the lid is rolled round the eyeball), `p.lie(loc, yaw)` lays the
+  person on the back (head north at yaw 0), `people.head_bandage(p, mat)` cuts a cloth strip from the head's own mesh.
+- **`people.freeze(objs, name, g, decimate=)` turns posed people, quilts and beds into one static mesh:** nothing to skin per frame, and
+  linked copies are nearly free. Ad 158 has a ward of 8 cots and a town of ~560 rooms at 1.9 s a frame.
+- Blender's cloth solver kept gathering a quilt at the ankles; `bedroom.blanket()` samples the body from above and tents it instead.
+- `world.Heavens` is one sky from starry night to sunrise, with a `flat` switch for interiors.
+- **Shadow demons:** flat cut-outs with `visible_camera = False` in front of a small cold spot (soft size .016) throw big moving
+  shadows on a wall. Work backwards from where the head should be on the WALL to place the cut-out. Straight horns read as a
+  donkey's ears; curve them outward and up.
+- An unlit emissive marker (strength 0) renders black, not invisible: hide it until it lights.
+- Judge motion on a small full run first (`--pct=33 --spp=12`, .4 s a frame) and look for frame-to-frame jumps away from the cuts.
+
+## Creatures, giants and statues (ad 159, Surasa)
+- **Set the whole scene from one function of time** (`people.on_frame(pose)`) instead of keys: no shot can leak into the next, and any frame renders alone, so three Blenders can split the reel.
+- What frightens: hollow black sockets with SMALL eyes, thin lips, long teeth visible with the mouth shut, dead grey skin with dark creases. Big round eyes and thick lips read as a toad.
+- A static statue GLB carries a hero if the camera, scale and light do the acting: shape-key sway on the tail, tilt for flight (positive pitch leans FORWARD), scale jumps on the spoken numbers.
+- A size change needs a fixed thing in frame: shrinking him while the camera followed looked like nothing at all.
+- Someone holy you can't model well: a silhouette against a huge sun.
+- Cost: ~2.8 s a plate at 1080x1920 with three Blenders at once (54 min for 1,134); the GPU is the limit.
+
+## Gods in close-up, crowds and a god as tall as the sky (ad 160, Virabhadra)
+- **A scanned statue's eyes are only a smeared texture** and look broken up close: smooth the socket (on WELDED points, or the skin tears at the
+  scan's seams), paint the smear over with skin, then set in real eyeballs with lids. The owner asked for exactly this.
+- **One hidden body can be a thousand arms:** one arm posed a few ways, frozen, and instanced in rings; only the rings' angles move.
+- **Scale needs people:** the same giant reads as huge only with a tiny altar and running figures in frame, and a low camera.
+- **A glow that fills a figure turns her into a pale cut-out.** Drive the emission by `Facing ^ 5`, so she stays dark and her edges burn.
+- **Hold a lit thing up close without the hand:** a fist near the lens is a blurred lump. Let the burning lock leave the frame at the top.
+- **Swap crowds on the beat, never on a fade** (calm court → fleeing court at the word BLACK): a swap halfway through a dissolve pops.
+- **No gore:** the blow is a line of light and a cut to black while the voice finishes; teeth on the ground and a rolling mukut say the rest.
+- **Read a model's credit from its GLB** (`asset.extras`: author, licence) for the caption.
+- Preview the whole reel first at `--pct=25 --spp=6` (~8 min with three Blenders): it showed every pop before the hour of full plates.
+
+## Objects in close-up, and one thing turning into the next (reel/ramayan-objects)
+A whole story told by objects, without a person: it avoids faces and hands, the kit's weakest area.
+- **Gold needs a cool background.** Gold on a golden hall disappeared (owner); on soft blue and white with shallow focus it is magical.
+- **Matching shapes across a cut is not enough** (owner: "feels separate"). The object itself must become the next one: dots swirl into the pearl
+  that docks in the necklace, a glow runs round the anklet and it is the ring, the ring catches fire. Put the throw or the path in one small shared
+  module that both shots import, so the object sits on the same pixels, and let the first shot run on a few frames under the second.
+- **Two far places join with one camera move, not a prop.** An unexplained ember falling into a black sea read as a mistake. Instead: render set A from its last
+  camera several times as wide (scene-linear EXR, `sensor_fit = 'VERTICAL'`), stand it on a card in set B at the matching distance, and pull straight back.
+  Render it again with `film_transparent` and `color_mode = 'RGBA'` (JPEG settings drop the alpha silently) for when the sky changes behind it, and lay it down
+  premultiplied (Emission + Transparent of 1 - alpha; image `alpha_mode = 'CHANNEL_PACKED'`), or additive flames vanish.
+- **A card reflected in the sea:** screen-space rays miss it. In the water's own material, reflect the view ray, find where it meets the card and look the picture up there.
+- **Look for accidents before the full render is called done:** smoke that makes a face, a moon left in a day sky, and one-frame jumps (`signalstats` YAVG from frame to
+  frame; anything big away from a cut is a leftover key: `K` holds its value until the next key, so an old one inside a new move snaps).
+- **Fire near the lens** goes in its own pass: EEVEE blurs transparent cards by the depth of what lies behind them.
+- All plates of a shot must share one pixel format (yuvj420p), or ffmpeg restarts its filters in the middle of the shot.
+- A wordless reel: one short Lyria cue per shot, all in one key, beats one long prompt, which never lands on the cuts.

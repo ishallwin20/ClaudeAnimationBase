@@ -45,6 +45,8 @@ const FX = {
   asura: 'asetrate=48000*0.78,aresample=48000,atempo=1.282,lowshelf=g=4:f=180,aecho=0.8:0.6:45|110:0.25|0.15,apad=pad_dur=0.6',
   // horror: a sweet voice with a hollow double a fifth down and a cold room (the chudail); an old woman's quaver (dadi)
   chudail: 'asplit[a][b];[b]asetrate=48000*0.75,aresample=48000,atempo=1.3333,volume=0.32[lo];[a][lo]amix=inputs=2:normalize=0,highpass=f=120,aecho=0.8:0.62:55|120|210:0.30|0.20|0.12,apad=pad_dur=1.0',
+  // the same mother once we know her: the voice alone, warm, a soft room
+  maa: 'lowshelf=g=2:f=220,aecho=0.8:0.5:60|130:0.16|0.09,apad=pad_dur=0.8',
   dadi: 'asetrate=48000*0.93,aresample=48000,atempo=1.0753,vibrato=f=5.5:d=0.10,apad=pad_dur=0.3',
 };
 const applyFx = (inp, fx, out) => ff(['-i', inp, '-filter_complex', `[0:a]${FX[fx || 'none'] || fx}[o]`, '-map', '[o]', '-ar', String(SR), '-ac', '1', out]);
