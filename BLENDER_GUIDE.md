@@ -43,6 +43,10 @@ for what makes a 3D reel land (one hero subject, bright readable light, fewer an
 | `blender/rk/sabha.py` | a royal hall in macro units: `court()` (by day: white marble, blue sky, a palace, flags, blossom trees, fountains, doves that burst up at `tb`; returns `fn(t, blow)`), `hall()` (sunrise: lotus-ringed halo window, oil lamps, sun shafts), and the parts `pillar`, `halo_window`, `Lamps`, `palace`, `Tree`, `Banners`, `Doves`, `marble` |
 | `blender/rk/mandir.py` | the inside of a lamp-lit marble shrine, in metres (the people kit's scale): `murti(name, glb, height, at)` (a many-part statue GLB joined, thinned and cached), `Shrine(at)` (steps, fluted pillars, a cusped arch, velvet, bells; `.halo`, `.dress` with garlands, `.lamps(t, k)` lights them from the middle outwards), `Garlands`, `petals_on`, `PetalFall`, `cusped` (an arch outline). First used by ad 161 |
 | `blender/rk/vishwarupa.py` | the form Krishna showed Arjuna: `Vishwarupa()` (a body full of stars, seven faces, arms that fan open with `pose(t, spread)`; `.inner` and `.rim` dim him), `ThousandSuns(at, R, r)` (a sunflower spiral of suns with a rayed glow), `cosmos_mat`. First used by ad 161 |
+| `blender/rk/squirrel.py` | **seeing through a small animal's eyes** (1 unit = 10 cm): `Eye` (a first-person camera with yaw, pitch, roll), `Paws` (two furry forelimbs, every strand computed per frame; `wet`, `sandy`, `curl`; paw pads), `Whole` (an Indian palm squirrel sitting up, whose three stripes light one by one), `fur_mat`, `every(fn)` (poses motion-blur sub-steps too) |
+| `blender/rk/setu.py` | Ram Setu from the ground: `Causeway` (boulders with a height map), `Slab` (a flat stone with a crack you can fill with sand), `sea`, `peak` (a hilltop in flower), `Vanara` (a furred giant who walks, with footfall times), `Dust`, `Petals` |
+| `blender/rk/shore.py` | a tropical shore and its small comic creatures: `Beach`, `burrow`, `Wave` (a breaker to run into), `Undersea`, `palm`, `coconut`, `Crab` (claws, stalk eyes, attitude), `Fish` (goggle eyes), `Gulls`, `Butterfly`, `Spray` |
+| `blender/rk/avatar_ram.py` | `Ram`: a dark, gold-edged figure against the sun (topknot, a pleated ochre dhoti, an uttariya with a gold hem, bow, no face); `crouch(at, t, wrist)` kneels him on both knees (`front='Left'`/`'Right'` raises that knee) and puts an open, lit hand where you want it |
 | `src/cine_plates.js` | the overlay side: `plates(dir, lastT)` (each frame waits for its plate), `drawPlate`, `plateImage(t)` (covers), `trackAt(k, t)`, `band`, `fadeWin`, `srcTag`, `pin3d`, `bigWord`, `plateFlash` |
 | `tools/bl_tl.mjs` | `node tools/bl_tl.mjs <name>` → `out/<name>_bl/tl.json`, the reel's timeline (from `<name>_vo.js` + `<name>_tl.js`) for the Blender script |
 | `tools/bl_assets.sh` | fetches the CC0 scans into `assets/bl/` (not in git, ~125 MB): ambientCG Tiles144, Ground054, Rock030, Bricks083/084; Poly Haven kloofendal_48d (day), kloppenheim_06 (dawn), evening_road_01 (evening). `bash tools/bl_assets.sh <ambientCG id>` or `sky:<polyhaven name>` for more |
@@ -280,3 +284,19 @@ A whole story told by objects, without a person: it avoids faces and hands, the 
 - Lamps held in a row need one `yaw`, or their flames point every way.
 - **`core.run` skips plates that already exist** ("RENDER DONE 0.0s"): delete a shot's plates before you render it again, then its `out/frames`.
 - 14 samples and 24 look the same at full size in these scenes. A preview at `--pct=30 --spp=6 --step=2` takes about 6 minutes for a one-minute reel; do it before the full render.
+
+## First-person reels (reel/squirrel-setu)
+- **Scale:** 1 unit = 10 cm, eye .8 up, 16.5 mm lens on a 36 mm tall frame, shutter .34, f/1.6. Pose everything from one function of time through `squirrel.every`.
+- **What sells the POV** is the arms: they gallop, stretch in a leap, clasp under the chin, pat, cover the eyes. Give every shot a job for the hands.
+- **A crowd of gags needs one regular.** The crab turns up in most shots and reacts to what you do. One comic creature per shot, close to the lens, big eyes.
+- **Look up at a giant only from in front.** For a sole coming down, override `Vanara.foot`: hang it over the lens for half a second, then drop it.
+- **Sand must be the colour of sand after lighting:** grains with a base of .5 or more go white in a 4.8 sun and look like spots. Use about (.4, .3, .18), many and tiny, and tint the coat too (`sandy`).
+- **A reflection** is a real animal standing under a transparent, rippled plane with a painted sky below it. No mirror needed.
+- **A silhouette's face:** a gold rim draws the mannequin's features. Switch the rim off near the head and keep it on the hair.
+- **A cloth over a mannequin:** never push the skin outwards along its normals (it crumples). Cast rays from inside the body, smooth the distances and lay a pleated band on them, bound to the nearest skin (`Ram._dress`). Kneel a robed figure on both knees: a raised knee towards a low lens fills the frame.
+- **Turn a palm with the whole arm:** share the roll between upper arm, forearm and wrist, or the wrist pinches.
+- **A big tail hides the back.** When the stripes are the payoff, swing the tail well to one side and look at the cover frame first.
+- **Loop:** render .6 s before the first frame of shot 1, put it at the end, and close the eyelids (drawn in 2D) over the join. The score must loop too: lay the last piece so that it runs straight into the first one, at the same gain, and never open on a song's silent intro (`tools/squirrel_sfx.py`).
+- **Anything the lens can hit** (rubble too) must be in the height map, or the clearance check passes while the camera goes through a stone.
+- Hair keeps the bounds of its first frame: store strands relative to an object that travels with them.
+- **Speed (16 GB Mac):** two Blenders at 75 %, 12 samples take 2.5 to 6 s a frame each. 9,500 strands are enough for a distant vanara. One shot crashed when swap was high: use a loop that starts Blender again (finished frames are skipped).
