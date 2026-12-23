@@ -2,24 +2,29 @@
 
 Eight objects tell the whole Ramayan. Each one turns into the next on a matched shape. No voiceover, no faces. Blender macro shots, 9:16,
 music + SFX. Idea from the owner's reference (x_india_progression.mp4: Indian objects, each match-cut into the next, the first one back at the end).
-STATUS: storyboard only, NOTHING RENDERED beyond the 8 s test of shot 6 (owner, 23 Dec: "looks so good"). Owner starts in the morning.
+STATUS (23 Dec, 10:50): second cut FINISHED: the owner loved the first two joins and the last one, and asked for three better ones: the deer's dots gather into the pearl of Sita's necklace (s3 -> s4); the anklet lifts off the rock and turns into Ram's ring where the tear fell (s5 -> s6, one throw shared in `blender/ro/toss.py`, 12-frame dissolve with the ring on the same pixels); the ring itself catches fire (s6 rendered twice, `--ver=a|b`, laid together by `tools/robj_ring.py`). First cut kept in `out/ro/v1/`.
+STATUS (23 Dec, 10:00): first cut FINISHED, `out/robj_out/` (63 s, cover, captions), waiting for the owner to watch it; comp `tools/robj_comp.sh`, sound `tools/robj_sfx.py` (score cut from Lyria cues, `tools/robj_cue_*.txt`), text `tools/robj_text/`, output `out/robj_out/`. Two renders at once give no speed-up and swap.
+STATUS (23 Dec, later): the owner found the first bow scene too yellow ("diminishes bow") and wants it as magical as the falling jewels of shot 4: gold in crisp light on soft blue and white. The hall is now `sabha.court()` (the old sunrise hall stays as `sabha.hall()`).
+STATUS (23 Dec): the owner approved the stills and my three picks ("looks good ... all good otherwise") and asked for a more beautiful bow, since it opens the reel.
+The bow and its hall are rebuilt (`blender/ro/s1_bow.py`, kit `blender/rk/sabha.py`), and a rough moving version of all eight shots exists: `out/ramayan_objects_rough.mp4`
+(59 s, 720p, 12 fps, silent, no end card). Waiting for the owner's OK on the rough before the full render.
 Test files: `blender/ringtest.py`, `blender/ringfire_sim.py`, `tools/ringtest_sfx.py`, `tools/ringtest_comp.sh` → `out/ringtest/ring_to_lanka_test.mp4`.
 
 ## The shape
 - **The promise:** frame 0 says there is no person in it. **The payoff:** in the last shot someone arrives. Two feet step into the padukas: "Until he came home."
 - **The padukas return** (shots 2 and 8), like the lattu in the reference.
-- **All six kandas pass in order.** A small label marks each one: BALA · AYODHYA · ARANYA · KISHKINDHA · SUNDARA · YUDDHA. No other text.
+- **All six kandas pass in order.** A small label marks each one, by its full name (owner): Bal Kand · Ayodhya Kand · Aranya Kand · Kishkindha Kand · Sundar Kand · Yuddha Kand. No other text.
 
 ## Shots (59 s + a 4 s card)
 | # | time | kanda | the object | what we see | turns into the next by |
 |---|---|---|---|---|---|
-| 1 | 0–7 | BALA | **Shiva's bow** | Frame 0: the huge bow already bent, its string drawn, garlands and sandalwood paste on it, dust in one shaft of light. Hook text up. The string creaks. Silence. It breaks in the MIDDLE, like thunder. Slow splinters; the garland tears | one white flower falls out of the dust, and keeps falling |
+| 1 | 0–7 | BALA | **Shiva's bow** | Frame 0: the huge bow already bent, its string drawn, garlands and sandalwood paste on it, hung in a bright white marble palace court at noon (blue sky, silk flags, blossom, doves, fountains, a lotus pool; owner, 23 Dec: contrast, not gold on gold). Everything is sharp, then the focus slides on to the bow and golden sparks climb it. Hook text up. The string creaks. Silence. It breaks in the MIDDLE, like thunder. Slow splinters; the garland tears; the day drains out of the court | one white flower falls out of the dust, and keeps falling |
 | 2 | 7–13.5 | AYODHYA | **The padukas** | The flower lands on wooden padukas edged in gold, alone on a throne, a white canopy above, a chowrie sweeping past. The light crosses the room again and again: years. The flower dries | push in on the round gold knob; it becomes a round silver spot |
-| 3 | 13.5–20 | ARANYA | **The golden deer** | Never the whole animal: a golden flank with hundreds of silver dots, a blue hoof on a leaf, a gem-tipped horn, an ear that flicks. It hears something. It bolts: streaks of gold | the deer goes, its silver spots stay in the air and become stars |
-| 4 | 20–26 | ARANYA | **Sita's jewels** | The stars are jewels, falling through cloud. A huge shadow passes. A gold silk cloth tumbles by. Last, one anklet, turning, flashing like a ring of lightning | the anklet hits rock and rolls away on its rim |
-| 5 | 26–32.5 | KISHKINDHA | **The anklet** | It rolls through mountain grass, wobbles, rings, lies still. A single drop falls on it: a tear. We never see whose | the drop shakes it; the circle tips up and is now a gold ring, falling |
-| 6 | 32.5–41 | SUNDARA | **Ram's ring, then fire** | THE TEST: the ring falls on ashoka leaves, "राम" reads, the camera looks through it, its inside glows; cut to the burning loop of rag; focus pulls to golden Lanka; we fly through as it burns | one ember drifts down, into the dark sea |
-| 7 | 41–49.5 | YUDDHA | **The bridge** | The ember hisses out. A beat of black water. Then a boulder smashes in. Another. Trees still in flower. The camera climbs and climbs: a straight line across the whole ocean, like the parting in hair | the line fills with petals; it is a road |
+| 3 | 13.5–20 | ARANYA | **The golden deer** | Never the whole animal: a golden flank with hundreds of silver dots, a blue hoof on a leaf, a gem-tipped horn, an ear that flicks. It hears something. It bolts: streaks of gold | the deer goes, its silver spots stay in the air like stars, swirl together and make one pearl |
+| 4 | 20–26 | ARANYA | **Sita's jewels** | The pearl rises and settles under the ruby of Sita's necklace; the camera pulls back: her jewels, falling through cloud. A huge shadow passes. A gold silk cloth tumbles by. Last, one anklet, turning, flashing like a ring of lightning | the anklet hits rock and rolls away on its rim |
+| 5 | 26–32.5 | KISHKINDHA | **The anklet** | It rolls through mountain grass, wobbles, rings, lies still. A single drop falls on it: a tear. We never see whose | where the tear fell the gold glows; the glow runs round the hoop as it lifts and turns, its bells draw in, and it is Ram's ring, falling |
+| 6 | 32.5–41 | SUNDARA | **Ram's ring, then fire** | THE TEST: the ring falls on ashoka leaves, "राम" reads, the camera looks through it, its inside glows white-hot, small flames catch on it and grow, and it is the burning loop of rag; focus pulls to golden Lanka; we fly through as it burns | the camera pulls straight back over the sea; the whole burning city and its fire in the water |
+| 7 | 41–49.5 | YUDDHA | **The bridge** | Still pulling back: night turns to morning on the water, Lanka sinks into the haze. Then a boulder smashes into that same sea. Another. Trees still in flower. The camera climbs and climbs: a straight line across the whole ocean, like the parting in hair | the line fills with petals; it is a road |
 | 8 | 49.5–59 | YUDDHA | **The padukas again** | Sunrise. A royal road strewn with flowers of five colours, flags. The padukas are set down on the petals. Stillness. Two feet step in. Text: "Until he came home." | hold; card |
 | | 59–63 | | card | follow first, then the current book offer (New Year sale, 9 books ₹999, only till 31 Dec: ask after that) | |
 
@@ -47,13 +52,27 @@ Test files: `blender/ringtest.py`, `blender/ringfire_sim.py`, `tools/ringtest_sf
 4. **No "राम" written on the bridge stones:** not in this chapter.
 
 ## Ours, not the text's
-Every transition; the flower that falls from the bow and dries on the padukas; the tear landing on the anklet; the ember that meets the sea; the shadow over the clouds.
+Every transition; the flower that falls from the bow and dries on the padukas; the dots becoming a pearl; the tear landing on the anklet, and the anklet becoming the ring; Lanka's fire in the sea and the night turning to morning; the shadow over the clouds.
 Caption: say the ring falls as Tulsidas tells it, and the rest follows Valmiki.
 
 ## Owner to decide (my pick first)
 1. **The ending:** real feet for ~2 s, from behind the heels, soft focus (the only person, and the payoff). Or only their shadow falling over the padukas (safer: feet are hard for us).
 2. **The ring:** keep it falling, as Tulsidas has it, credited in the caption. Or lay it down gently, closer to Valmiki, where Hanuman hands it over.
 3. **Kanda labels:** small and on. Or no text at all between the hook and the end.
+
+**Decided** (owner OK, 23 Dec): real feet, the ring falls, small kanda labels.
+Shot 8 is seen from the FRONT, not from behind the heels as first planned: the same view as shot 2, so the padukas "return", with the sunrise behind him.
+He wears an ochre bark cloth: he has not yet bathed or changed (that is 128, after 127.52); Valmiki does not describe his clothes in 127, so this is inferred.
+
+## Running it
+`blender/ro/s1_bow.py` ... `s8_return.py`, each on its own clock from 0. `Blender -b --factory-startup -P blender/ro/<shot>.py -- --stills=0,2.5 --pct=40` or `--frames=a:b`.
+Shot 4 needs `out/ro/silk.npz` first (`silk_sim.py`, ~1 min). Shot 6 needs the fire sims (`blender/ringfire_sim.py`; near flames: `--pass=fire`, screened on; finer fire: `--ringtag=ring150`)
+and `--spp=40` (embers). Shot 3 has `--lite` (thin fur) for quick checks. Measured at full size, one process, 24 samples: shot 3 3.2 s a frame, shot 8 4.5 s, shot 7 5.8 s.
+
+## Joins (checked in the rough)
+4-frame dissolves on the matched shapes, a hard cut from Lanka to the sea. Flower to flower; gold knob to silver spot; stars to jewels; the anklet keeps its place on screen, drops, bounces,
+rolls; anklet circle to the ring seen face-on; petal line on the sea to the petal road. Shot 8: the light dims as his shadow comes over the padukas, then a CUT to a lower angle where he
+steps in (before this he popped into the frame). `--step=2` renders every other frame for a rough.
 
 ## Look (from the test)
 - Macro world built big (ring 1 unit wide), 50 mm, very shallow focus; gold with fine scratches and beading; a cool key, a warm light that grows inside the shot.
@@ -87,3 +106,9 @@ for the last step. Real silence just before the bow breaks and just before the f
 
 ## Caption seed
 "Can you tell the whole Ramayan without showing a single person?" Ask: "Which object gave you goosebumps?" Pinned comment: the eight objects with their kandas.
+
+**Third cut (23 Dec, owner: the burning thing falling into the sea at 41 s "feels a bit off"):** the ember is gone. Shots 6 and 7 are now one move: 52 frames
+(`s7_bridge.py --pull`) replace shot 6's last 17 plates and shot 7's first 35. The city is shot 6 itself, rendered 4.2 times as wide on scene-linear EXR (`s6_ring.py --pano=4.2`, and
+`--matte` for the city alone on a clear film) and stood on a card 146 m out; the sea's own material looks up its mirror image. Same length, so the music keeps its beats. The smoke and the red moon stay with the night (by day the smoke made a face).
+
+Scans it needs besides the default set: `bash tools/bl_assets.sh Wood066`, `Fabric030`, `PaintedPlaster017`. The end card is the last 4.17 s of ad 160 (`out/vira_out/vira.mp4`, not in git).
