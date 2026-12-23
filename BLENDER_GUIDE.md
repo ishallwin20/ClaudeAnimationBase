@@ -263,3 +263,20 @@ A whole story told by objects, without a person: it avoids faces and hands, the 
 - **A giant should arrive:** hold him dark for a moment, then ramp the stars, the rim, the sky and the lights together over ~1 s.
 - Light ground under a far sun glares white at a grazing angle: set `Specular IOR Level` to 0.
 - One shot = one small scene (`@shot`), rendered side by side with `tools/<name>_render.sh`; points the overlay needs go in `PTS` and are joined by `tools/<name>_track.mjs`.
+
+## Animals, a lotus lake, a town road, Garuda (ad 162, the one-hand salute)
+- **`rk/beasts.py`: rigged animals.** `Elephant(h=3.0)` and `Croc(L=4.2)` pose like `people.Person` (`place`, `begin`, ..., `apply`). The trunk takes a few
+  keys along its length, `trunk([(u, elevation, azimuth), ...])`: write each pose once (`TR` in `blender/onehand.py` on `ad/162-books-one-hand`) and blend them. `ears=.66` shrinks the African ears,
+  so he reads as an Indian elephant. Give him slow `sway`, a head that follows the trunk and flapping ears, or he looks like a statue.
+- **`rk/lotus_lake.py`:** `Water` has rings, churn and foam computed per frame; `Spray` throws drops (`burst`) or lets them run off a moving point (`stream`). Drops must be
+  small and stretched by speed: at 1.6 cm they read as hail. `lotus`, `lotuses`, `pads`, `trikuta` make the rest of the set.
+- **`rk/garuda.py`:** a god with no good model, made only for silhouette: `Garuda.flap`, `vishnu()` (two Tailor poses joined give four arms), `Chakra`. Put a `glory` disc behind him and
+  drop the sky light to about .13. He must be BIG on his mount (scale 2.25): at 1.1 he read as an ornament.
+- **`rk/street.py`:** a small-town road with a temple on the left, a scooter with a live speedometer, a helmet.
+- **One hand to the forehead reads as a soldier's salute** if the fingers meet the brow from the side. Bring the wrist in front of the face, then down to the heart.
+- **Joined hands on a scooter** hide behind the headlight from the front: lift them (`RIDE` in the same file) and shoot from 40 degrees to the side.
+- **A lifetime as lamps:** `lamps.field` with `field_R` on a log curve; the same shot in reverse is the payoff.
+- **A god's arm:** the teenager GLB has skin only below the elbow. Use `virabhadra.Body` (the whole body) and delete all but the arm.
+- Lamps held in a row need one `yaw`, or their flames point every way.
+- **`core.run` skips plates that already exist** ("RENDER DONE 0.0s"): delete a shot's plates before you render it again, then its `out/frames`.
+- 14 samples and 24 look the same at full size in these scenes. A preview at `--pct=30 --spp=6 --step=2` takes about 6 minutes for a one-minute reel; do it before the full render.
