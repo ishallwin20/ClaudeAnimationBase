@@ -3,6 +3,7 @@
 # it to place the character per shot), and the loose parts (hands, feet) as root empties to key on their own.
 #   munna(): a boy of ten in a mustard kurta; his legs and feet (backward, or in tied leather jootis) separately
 #   dadi(): an old widow in a white saree, the pallu over her head; deep-set eyes, wrinkles; her two hands
+#   churel(): the same mother made to frighten: gaunt, cracked, amber eyes in black sockets, teeth (the 2nd cut)
 #   chudail(): the mother who died in childbirth: pale grey-blue clay, glowing pale eyes, sindoor, long black hair,
 #              a red bridal saree, backward feet with silver payal; full figure, and her reaching hand
 # First used by reel/chudail-ulte-pair.
@@ -111,7 +112,7 @@ def munna_legs(cname='munna_legs'):
         pj.e((0, .008, .21), (.036, .036, .03)); pj.s((0, .008, .21), (0, .008, .42), .033); pj.o.parent = f
         # the jooti: a round leather pouch over the foot, its mouth gathered at the ankle by a cord
         jc = cp.clay(cname + '_j%d' % s, m['leather'], cname, res=.003)
-        jc.e((0, .02, .03), (.04, .1, .034)); jc.e((0, .0, .06), (.036, .045, .03))
+        jc.e((0, .02, .03), (.04, .1, .034)); jc.e((0, .0, .06), (.036, .045, .03)); jc.e((0, .1, .026), (.034, .05, .026))   # covers the toes
         jc.o.parent = f; out['jooti'].append(jc.o)
         cords = []
         for k in range(3):
@@ -291,6 +292,90 @@ def chudail(cname='chudail'):
         f, _ = cp.foot(cname + '_ft%d' % s, m['c_skin'], cname, r=.03, L=.16, backward=True, shin=.2)
         f.location = (s * .06, 0, -1.42); f.parent = body; feet.append(f)
         py = toy.beads(cname + '_payal%d' % s, [(math.cos(a_) * .03, math.sin(a_) * .03, .05) for a_ in [i / 30 * 2 * math.pi for i in range(31)]], .0045, m['silver'])
+        cp.put(py, cname); py.parent = f
+    return dict(face=face, root=root, body=body, feet=feet, hair=hair, P=P)
+
+
+def churel(cname='churel'):
+    """The chudail made to frighten (reel/chudail-ulte-pair, the 2nd cut): a gaunt grey head with cracked skin, eyes
+    burning amber in black sockets, a too-wide mouth of teeth that opens with the voice (face.jawtalk), wet hair over the
+    face, and a torn saree that stops at the shins so her backward feet show."""
+    m = mats(); a, b, c = .09, .098, .124; H = .145; ex, ez = .04, .012
+    sk = cp.weather(cp.skin('ch_skin', '#A7ABA0', sss=.12), pores=.5, cracks=('#2B2A30', 15, .62), spots=('#5E5A58', 34, .5),
+                    darks=[((s * ex, -b * .86, H + ez), .05, .93, '#120D10') for s in (-1, 1)] + [((0, -b * .9, H - c * .62), .036, .6, '#2A1418')])
+    lid = cp.skin('ch_lid', '#2A2226')
+    eye = cp.eye_mat('ch_eye', '#FF8E14', pupil=.15, iris=.54, glow=3.2, ring_hex='#4A1204', sclera_hex='#150D0A')
+    P = dict(skin=sk, lid=lid, eye=eye, brow=m['brow'], mouth=m['c_lip'], mouthin=m['mouthin'], H=H, cr=(a, b, c), jaw=(.055, .068, .088),
+             jawz=.6, chin=1.1, cheek=0, neck=.022, nose='fine', nosez=.2, er=.026, ex=ex, ez=ez, sink=.62, brow_r=.0032, brow_z=1.55, brow_w=.04,
+             mouthz=.62, mouth_w=.034, etilt=-6,
+             carve=[((s * .042, -b * .98, H + ez), (.026, .024, .026), True) for s in (-1, 1)]          # sockets
+                 + [((s * .064, -b * .74, H - c * .42), (.02, .034, .032), True) for s in (-1, 1)]       # hollow cheeks
+                 + [((s * .052, -b * .7, H - c * .12), (.014, .024, .011), False) for s in (-1, 1)])      # cheekbones
+    face, root, skull = cp.build_head(cname, P, cname)
+    # the mouth: a dark hollow, a fixed upper row of teeth and a lower row that drops with the voice
+    tooth = cp.weather(toy.felt('tooth', '#CFC3A0', rough=.35, sheen=0, fuzz=.1), darks=()); mz = H - c * .62
+    hollow = face.jaw; l0, n0 = face.surface.hit(0, mz)
+    hollow.location = l0 + Vector((0, .004, 0)); hollow.scale = (.031, .012, .011); hollow['s0'] = tuple(hollow.scale)
+    low = cp.empty(cname + '_low', (0, 0, 0), face.pivot, cname); rnd = random.Random(8)
+    for row, par in ((1, face.pivot), (-1, low)):
+        for i in range(9):
+            x = (i - 4) * .0062; l, n = face.surface.hit(x, mz + row * .004)
+            if l is None: continue
+            h = .0088 * (1.25 if i in (2, 6) else 1) * rnd.uniform(.8, 1.15) * (1 - .06 * abs(i - 4))
+            t = cp.blob('%s_t%d%d' % (cname, row, i), l + Vector((0, -.0005, 0)), (.0031, .0028, h), tooth, cname, rot=(0, rnd.uniform(-.14, .14), 0), segs=16)
+            t.parent = par
+    def jaw(t, o, interp='LINEAR'):
+        hollow.scale = (.031 * (1 - .12 * o), .012, .009 + .02 * o); K_ = core.K
+        K_(hollow, 'scale', t, tuple(hollow.scale), interp); K_(hollow, 'location', t, (l0.x, l0.y + .004, mz - .009 * o), interp)
+        K_(low, 'location', t, (0, .004 * o, -.024 * o), interp)
+    def jawtalk(env, t0, t1, k=1.):
+        t = t0
+        while t < t1: jaw(t, min(1, env(t) * k)); t += 1 / core.FPS
+        jaw(t1, 0)
+    face.setjaw = jaw; face.jawtalk = jawtalk; jaw(0, 0)
+    for k in list(face.mouths):                       # no clay lip line on her: the teeth are the mouth
+        if k != 'open':
+            o = face.mouths.pop(k); o.hide_render = True
+            if o.animation_data: o.animation_data_clear(); o.hide_render = True
+    face.jaw.hide_render = False
+    if face.jaw.animation_data and face.jaw.animation_data.action:
+        for f in core.fcurves_of(face.jaw.animation_data.action):
+            if 'hide' in f.data_path:
+                for kp in f.keyframe_points: kp.co[1] = 0
+    face.mouths = {}
+    hair, cap = long_hair(cname + '_hair', face, P, m['c_hair'], cname, n=120, length=.62, front=.55, seed=11)
+    # wet strands stuck across the face
+    for i, pts in enumerate(([(-.02, .1), (-.03, .05), (-.024, -.01), (-.032, -.07), (-.028, -.12)], [(-.03, .1), (-.052, .05), (-.062, -.02), (-.05, -.09)],
+                             [(.026, .1), (.05, .06), (.066, .0), (.058, -.06), (.045, -.11)], [(.01, .11), (.018, .06), (.013, .02), (.02, -.03)],
+                             [(-.045, .085), (-.07, .02), (-.066, -.05), (-.052, -.12)])):
+        p3 = [l + n * .003 for l, n in (face.surface.hit(x, H + z) for x, z in pts) if l is not None]
+        if len(p3) > 2: o = cp.rope('%s_wet%d' % (cname, i), p3, .0024, m['c_hair'], cname, r1=.0009, segs=8); o.parent = face.pivot
+    sp = cp.rope(cname + '_sind', [(0, -b * .78, H + c * .92), (0, -b * .4, H + c * 1.03), (0, 0, H + c * 1.03)], .004, m['sindoor'], cname); sp.parent = face.pivot
+    l, n = face.surface.hit(0, H + c * .45); bi = cp.blob(cname + '_bindi', l + n * .001, (.0075, .003, .0075), m['bindi'], cname); bi.parent = face.pivot
+    for s in (-1, 1):                                  # kohl tears, hidden until keyed
+        pts = [l2 + n2 * .0012 for l2, n2 in (face.surface.hit(s * x, H + z) for x, z in ((.042, -.018), (.045, -.045), (.043, -.075), (.04, -.105))) if l2 is not None]
+        o = cp.rope(cname + '_kt%d' % s, pts, .0034, m['kohl_tear'], cname, r1=.0014); o.parent = face.pivot; o.hide_render = True; face.tears.append(o)
+    # the body: thin shoulders, arms, the saree
+    body = cp.empty(cname + '_body', (0, 0, 0), root, cname)
+    bl = cp.clay(cname + '_torso', m['blouse'], cname, res=.005)
+    bl.e((0, .02, -.14), (.11, .07, .11)); bl.e((0, .015, -.04), (.06, .045, .04)); bl.e((0, .02, -.3), (.09, .06, .08)); bl.o.parent = body
+    for s in (-1, 1):
+        ar = cp.clay(cname + '_arm%d' % s, sk, cname, res=.004)
+        ar.s((s * .1, .03, -.08), (s * .13, .03, -.34), .02); ar.s((s * .13, .03, -.34), (s * .12, .0, -.6), .016); ar.o.parent = body
+    prof = [(.0, -1.12), (.175, -1.12), (.185, -1.08), (.175, -.9), (.15, -.65), (.12, -.45), (.1, -.36), (.0, -.36)]
+    skt = toy.lathe(cname + '_skirt', prof, m['saree_r'], segs=160); cp.put(skt, cname); skt.parent = body
+    for v in skt.data.vertices:                         # pleats that deepen to the hem, a torn edge
+        x, y, z = v.co; r = math.hypot(x, y); th = math.atan2(y, x); k = max(0, min(1, (-z - .4) / .7))
+        if r > 1e-4:
+            q = 1 + .07 * k * math.sin(th * 19 + 1.3 * math.sin(th * 3)); v.co.x = x * q; v.co.y = y * q
+            if z < -1.05: v.co.z += .03 * abs(math.sin(th * 7)) * abs(math.sin(th * 17 + 1))
+    pf = toy.rope(cname + '_pfall', [(.1, .02, -.02), (.085, -.055, -.05), (.02, -.075, -.16), (-.045, -.068, -.28), (-.075, -.035, -.42)], .046, m['saree_r'], flat=.2); cp.put(pf, cname); pf.parent = body
+    pb = cp.rope(cname + '_pb', [(.05, -.065, -.05), (-.015, -.088, -.17), (-.075, -.078, -.3)], .0035, m['border_r'], cname); pb.parent = body
+    feet = []
+    for s in (-1, 1):
+        f, _ = cp.foot(cname + '_ft%d' % s, sk, cname, r=.032, L=.17, backward=True, shin=.42)
+        f.location = (s * .068, 0, -1.42); f.parent = body; feet.append(f)
+        py = toy.beads(cname + '_payal%d' % s, [(math.cos(q) * .029, math.sin(q) * .029, .075) for q in [i / 30 * 2 * math.pi for i in range(31)]], .0045, m['silver'])
         cp.put(py, cname); py.parent = f
     return dict(face=face, root=root, body=body, feet=feet, hair=hair, P=P)
 
