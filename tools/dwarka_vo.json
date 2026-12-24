@@ -1,0 +1,17 @@
+{
+ "name": "dwarka",
+ "defaults": { "speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.2 },
+ "lines": [
+  { "id": "hook", "t": 0.1, "caps": ["The sea swallowed | *KRISHNA's* entire city.", "Except *ONE* house."], "tts": "The sea swallowed Krishna's entire city. Except one house." },
+  { "id": "still", "gap": 0.45, "caps": ["And the *Vishnu Purana* says | the sea *STILL* can't enter it.", "Even *TODAY.*"], "tts": "And the विष्णु पुराण says the sea still can't enter it. Even today." },
+  { "id": "land", "gap": 0.55, "caps": ["Krishna had asked | the *ocean* for land.", "The water stepped *back...*", "and *DWARKA* rose."], "tts": "Krishna had asked the ocean for land. The water stepped back... and द्वारका rose." },
+  { "id": "left", "gap": 0.6, "caps": ["Then he *left* this world.", "And the sea | came *BACK.*"], "tts": "Then he left this world. And the sea came back." },
+  { "id": "out", "gap": 0.5, "caps": ["*ARJUNA* led | everyone out.", "And every step | they left behind...", "went *UNDER.*"], "tts": "अर्जुन led everyone out. And every step they left behind... went under." },
+  { "id": "dive", "gap": 0.65, "caps": ["*Divers* went | looking for it.", "They found | cut stone *blocks.*", "And more than *120* | stone *ANCHORS.*"], "tts": "Divers went looking for it. They found cut stone blocks. And more than a hundred and twenty stone anchors." },
+  { "id": "proof", "gap": 0.45, "caps": ["Krishna's city?", "One archaeologist | said *YES.*", "Another team said *NO:* | an old *harbour.*"], "tts": "Krishna's city? One archaeologist said yes. Another team said no: an old harbour." },
+  { "id": "turn", "gap": 0.6, "caps": ["But they were all looking | for what the sea *TOOK.*", "The Purana talks about | what it *COULDN'T.*"], "tts": "But they were all looking for what the sea took. The पुराण talks about what it couldn't." },
+  { "id": "temple", "gap": 0.7, "caps": ["*THIS* stands | there today.", "Devotees believe | it's built on | Krishna's *OWN* house."], "tts": "This stands there today. Devotees believe it's built on Krishna's own house." },
+  { "id": "tide", "gap": 0.55, "caps": ["The sea is | right *there.*", "Twice a day, the tide | climbs towards the steps.", "And twice a day...", "it goes *BACK.*"], "tts": "The sea is right there. Twice a day, the tide climbs towards the steps. And twice a day... it goes back." },
+  { "id": "ask", "gap": 0.8, "caps": ["Been to *Dwarka?* | Say *YES.*", "Still waiting? Say | *JAI DWARKADHISH.*"], "tts": "Been to द्वारका? Say yes. Still waiting? Say जय द्वारकाधीश." }
+ ]
+}
