@@ -5,6 +5,8 @@
 #   skin_tone(p, ...)  Indian skin, age (veins and tendons on the hands), a fine grain for close-ups
 #   racket(...)        an electric mosquito racket (metres): frame, two grids, handle, a lamp; .arc(t, k) crackles
 #   fan(...)           a ceiling fan (.turn(deg)); candle(...); blob_shadow
+#   Plume(cam)         warm breath as a mosquito senses it (or steam): .puff(t, mouth, direction, beats); Veil(...) a sheet over a face that breathes
+#   strip(...)         a blister strip of tablets; genda(pts) marigolds with real petals, for a close-up
 # First used by reel/khoon-1.
 import bpy, bmesh, math, random
 import numpy as np
@@ -214,3 +216,62 @@ def candle(loc, g='candle', h=.085, r=.0115, energy=2.2, lit=True):
     x, y, z = loc; lathe('lid', [(0, 0), (.036, .0), (.040, .006), (.038, .007), (.034, .002), (0, .002)], st, g, loc=loc, segs=48, part=False); lathe('wax', [(r * 1.5, .002), (r * 1.1, .010), (r, .02), (r * .98, h - .004), (r * .86, h), (r * .5, h - .003), (0, h - .003)], w, g, loc=loc, segs=32, part=False)
     core.rod('wick', (x, y, z + h - .003), (x + .001, y, z + h + .008), .0008, mats.principled(g + '_wk', (.02, .02, .02), .9), g); fm = mats.emit_mat(g + '_fl', (1, .50, .13), 14); f = lathe('flame', [(0, 0), (.0040, .004), (.0052, .009), (.0036, .018), (.0012, .028), (0, .032)], fm, g, loc=(x, y, z + h + .004), segs=20, part=False); f.visible_shadow = False
     lt = core.point_light(g + '_l', (x, y, z + h + .022), energy, (1, .56, .24), .012, g); return lt, f
+
+
+# ------------------------------------------------------------------ breath
+class Plume:
+    """Soft glowing puffs. cam = the camera object they turn to. puff() is a function of time: call it every frame."""
+    def __init__(self, cam, n=26, col=(1, .40, .10), strength=2.2, g='plume', seed=1):
+        self.cam, self.n, self.col, self.rs = cam, n, col, np.random.RandomState(seed); m = bpy.data.materials.new(g); m.use_nodes = True; k = NT(m, clear=True); out = k('OutputMaterial'); tr = k('BsdfTransparent'); em = k('Emission'); oi = k('ObjectInfo'); k.l(oi.outputs['Color'], em.inputs[0]); em.inputs[1].default_value = strength; self.strength = em.inputs[1]; tc = k('TexCoord')
+        def M(op, a, b=0., clamp=False):
+            q = k('Math', dict(operation=op, use_clamp=clamp))
+            for i, v in enumerate((a, b)):
+                if isinstance(v, (int, float)): q.inputs[i].default_value = v
+                else: k.l(v, q.inputs[i])
+            return q.outputs[0]
+        ln = k('VectorMath', dict(operation='LENGTH')); k.l(tc.outputs['Object'], ln.inputs[0]); fall = M('POWER', M('SUBTRACT', 1., ln.outputs['Value'], True), 1.6); ad = k('VectorMath', dict(operation='ADD')); sc = k('CombineXYZ'); k.l(M('MULTIPLY', oi.outputs['Random'], 57.), sc.inputs[2]); k.l(tc.outputs['Object'], ad.inputs[0]); k.l(sc.outputs[0], ad.inputs[1]); nz = k('TexNoise', Scale=1.9, Detail=5., Distortion=1.1); k.l(ad.outputs[0], nz.inputs['Vector']); wisp = M('MULTIPLY', M('SUBTRACT', nz.outputs[0], .30, True), 3.0, True); a = M('MULTIPLY', M('MULTIPLY', fall, wisp), oi.outputs['Alpha'], True)
+        mx = k('MixShader'); k.l(a, mx.inputs[0]); k.l(tr.outputs[0], mx.inputs[1]); k.l(em.outputs[0], mx.inputs[2]); k.l(mx.outputs[0], out.inputs[0]); m.surface_render_method = 'BLENDED'
+        me = bpy.data.meshes.new(g); me.from_pydata([(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [], [(0, 1, 2, 3)]); me.materials.append(m); self.o = []
+        for i in range(n * 2): o = bpy.data.objects.new('%s%d' % (g, i), me); coll(g).objects.link(o); o.visible_shadow = False; o.rotation_mode = 'QUATERNION'; o.hide_render = o.hide_viewport = True; self.o.append(o)
+        self.j = self.rs.normal(0, 1, (n * 2, 4))
+    def puff(self, t, mouth, d, beats, L=.34, r0=.018, r1=.12, up=.10, life=1.7, a=.55, blow=.45, wob=.05):
+        d = V(d).normalized(); mouth = V(mouth); cp = self.cam.matrix_world.translation
+        for o in self.o: o.hide_render = o.hide_viewport = True
+        for q, tb in enumerate(beats):
+            for i in range(self.n):
+                o = self.o[(q % 2) * self.n + i]; j = self.j[(q % 2) * self.n + i]; u = t - tb - blow * i / self.n
+                if not 0 < u < life: continue
+                e = 1 - math.exp(-u * 2.3); reach = L * (1 - .55 * i / self.n); p = mouth + d * reach * e + V((0, 0, up * u ** 1.3)) + V((j[0], j[1], j[2])) * wob * e; r = r0 + (r1 - r0) * (1 - math.exp(-u * 1.5)) * (1 + .25 * j[3] * .5); o.location = p; o.scale = (r, r, r); z = (cp - p).normalized(); o.rotation_quaternion = z.to_track_quat('Z', 'Y') @ __import__('mathutils').Quaternion((0, 0, 1), j[3] * 3 + u * .5 * j[0]); o.color = (*self.col, a * min(1, u / .10) * (1 - u / life) ** 1.4); o.hide_render = o.hide_viewport = False
+
+
+class Veil:
+    """A sheet lying over a face (a lying Person): .breathe(k) sucks it in at the mouth (k 1) or lets it swell (k -1). mouth = its (x, y)."""
+    def __init__(self, over, mat, box_, mouth, cell=.0034, it=70, folds=.0035, g='veil', seed=1, gape=.0, soft=None):
+        self.o, self.top = drape(over, mat, box_, g=g, cell=cell, it=it, folds=folds, seed=seed, thick=.0014); n = len(self.o.data.vertices); P = np.empty(n * 3, np.float32); self.o.data.vertices.foreach_get('co', P); self.P = P.reshape(-1, 3).copy(); x, y = self.P[:, 0] - mouth[0], self.P[:, 1] - mouth[1]; r = np.hypot(x, y * 1.2); th = np.arctan2(y, x); self.pit = np.exp(-(x / .0185) ** 2 - (y / .0125) ** 2); self.wide = np.exp(-(r / .050) ** 2); self.cr = np.cos(th * 11 + 1.3 * np.sin(th * 3)) * np.exp(-((r - .034) / .017) ** 2); self.P[:, 2] -= gape * self.pit      # gape: the mouth under it is a little open
+        if soft is not None:                                                     # below this y (the throat, the collar) the cloth hangs loose
+            nx = len(np.arange(box_[0], box_[1], cell)); Z = self.P[:, 2].reshape(-1, nx); w = np.clip((soft - self.P[:, 1].reshape(-1, nx)) / .03, 0, 1); w = w * w * (3 - 2 * w)
+            for _ in range(140): p = np.pad(Z, 1, mode='edge'); Z = Z + w * (.25 * (p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]) - Z)
+            self.P[:, 2] = Z.ravel()
+    def breathe(self, k):
+        i, o = max(0., k), max(0., -k); Q = self.P.copy(); Q[:, 2] += -.0135 * i * self.pit - .0040 * i * self.wide + .0017 * i * self.cr + o * (.0085 * self.wide + .0030 * self.pit); self.o.data.vertices.foreach_set('co', Q.ravel()); self.o.data.update()
+    def z(self, x, y): i = np.argmin((self.P[:, 0] - x) ** 2 + (self.P[:, 1] - y) ** 2); co = self.o.data.vertices[int(i)].co; return float(co.z)
+
+
+def strip(loc, yaw=0., n=(5, 2), g='strip', used=(1, 2, 7)):
+    """A blister strip of tablets lying flat; the used ones are torn open."""
+    fo = mats.principled(g + '_foil', (.72, .74, .78), .30, 1.); pl = mats.principled(g + '_pl', (.80, .10, .08), .25, coat=.8); dk = mats.principled(g + '_dk', (.06, .06, .07), .7); e = bpy.data.objects.new(g + '_e', None); coll(g).objects.link(e); O = [box('foil', (0, 0, .0008), (.016 * n[0] + .010, .016 * n[1] + .008, .0012), fo, g, bevel=.0006, part=False)]
+    for i in range(n[0] * n[1]): x, y = (i % n[0] - (n[0] - 1) / 2) * .016, (i // n[0] - (n[1] - 1) / 2) * .016; q = mq._ell((x, y, .0012), (.0058, .0058, .0010 if i in used else .0042), 20, 12); O.append(mq._mesh('tab', q[0], q[1], dk if i in used else pl, g))
+    for o in O: o.parent = e
+    e.location = loc; e.rotation_euler = (0, 0, yaw); return e
+
+
+def genda(pts, g='genda', r=.020, n=150, seed=5, cols=((1., .30, .01), (1., .46, .02))):
+    """Marigolds for a close-up: real petals, ruffled and packed on a dome (gainda() is for flowers a metre away)."""
+    rs = np.random.RandomState(seed); U, W_ = [q.ravel() for q in np.meshgrid(np.linspace(-1, 1, 7), np.linspace(0, 1, 6))]; F0 = [(i * 7 + j, i * 7 + j + 1, (i + 1) * 7 + j + 1, (i + 1) * 7 + j) for i in range(5) for j in range(6)]; Ps, Fs, Cs = [], [], []; o = 0
+    for x, y, z in pts:
+        k = rs.uniform(.85, 1.15); col = np.array(cols[rs.randint(len(cols))]); tw = rs.uniform(0, 6.3)
+        for i in range(n):
+            c = 1 - 1.05 * (i + .5) / n; a = tw + i * 2.39996; sr = math.sqrt(max(0, 1 - c * c)); d = np.array([sr * math.cos(a), sr * math.sin(a), c]); t_ = np.array([math.cos(a) * c, math.sin(a) * c, -sr]); e_ = t_ * .80 + d * (.42 + .75 * c ** 3) + rs.normal(0, .10, 3); e_ /= np.linalg.norm(e_); s_ = np.cross(d, e_); s_ /= np.linalg.norm(s_); up = np.cross(e_, s_); up *= np.sign(up.dot(d) + 1e-6)
+            L_ = r * k * rs.uniform(.42, .56) * (.55 + .45 * sr); w = r * k * .21 * (.45 + .75 * W_ ** .7) * (.6 + .4 * sr); ruf = r * .050 * np.sin(U * 6 + rs.uniform(0, 6)) * W_ ** 2; P = np.array([x, y, z]) + d * (r * k * .62) + e_[None] * (W_ * L_ * (1 - .14 * U * U * W_))[:, None] + s_[None] * (U * w)[:, None] + up[None] * (ruf + r * .10 * W_ ** 2 - r * .06 * U * U)[:, None]; Ps.append(P); Fs += [tuple(v + o for v in f) for f in F0]; o += len(P); Cs.append(col[None] * (.45 + .62 * W_[:, None]) * rs.uniform(.85, 1.12))
+    for x, y, z in pts: q = mq._ell((x, y, z), (r * .66, r * .66, r * .62), 20, 12); Ps.append(q[0]); Fs += [tuple(v + o for v in f) for f in q[1]]; o += len(q[0]); Cs.append(np.tile(np.array(cols[0]) * .45, (len(q[0]), 1)))
+    m = bpy.data.materials.new(g); m.use_nodes = True; k = NT(m); a = k('Attribute', dict(attribute_name='Col')); k.l(a.outputs['Color'], k.p.inputs['Base Color']); k.p.inputs['Roughness'].default_value = .72; k.p.inputs['Specular IOR Level'].default_value = .2; k.p.inputs['Subsurface Weight'].default_value = .15; k.p.inputs['Subsurface Radius'].default_value = (.004, .002, .001); return mq._mesh(g, np.concatenate(Ps), Fs, m, g, col=np.clip(np.concatenate(Cs), 0, 1))

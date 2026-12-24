@@ -315,3 +315,17 @@ A whole story told by objects, without a person: it avoids faces and hands, the 
 - **Hands on things:** place props from the finger bones after posing, never from the wrist target: the arm may not reach it. If a hand hovers, bring the body nearer.
 - **A hidden identity:** check every frame for hair, face and clothes that give it away or, worse, contradict the later reveal.
 - **Each shot is its own small scene** (`@shot(name, t0, t1)`), so shots render side by side: `tools/khoon1_render.sh`. A 30 % preview of a 56 s reel takes about 2 minutes.
+
+### Added for Part 2 (reel/khoon-2)
+- **`rk/khoon.py`** holds the series' sets and people, so a new part starts from them: `night_room`, `Crime`, `day(dark=)`, `Mourner`, `the_killer`, `ring`, a police
+  `lineup` (`.lamp(n, k)`, `.pose(t)`), `skin_set`. The runner sets `khoon.cam`.
+- **Mosquito:** `drink(col, k)` changes what glows in her belly, `bib()` ties on a napkin, `belly_at(u, ph)` gives a point on her belly (for bubbles), `copy(X)` makes a
+  linked relative: twenty of them cost little to build, but a frame with all of them is the slowest macro.
+- **Ghar:** `Plume` (a visible breath or steam: `puff(t, from, dir, times)`), `Veil` (a sheet over a face that breathes: `breathe(k)`; `gape` opens the mouth under it,
+  `soft` lets it hang loose below the chin), `genda` (marigolds with real petals for a close-up; `gainda` is for a metre away), `strip` (tablets).
+- **A sheet over a face** only reads as a face from nearly straight above with one low, raking light. A woven bump turns into corduroy or moire: leave it out.
+- **A faceless head** works from the front; in profile the mask balloons.
+- **Samples cost time in a straight line.** At full size 10 samples look the same as 20 in a wide, sharp shot (11.5 s against 22 s a frame); macros with a deep blur
+  want 14. The GPU is the limit: it already sits at 99 % with two Blenders running, so run two, not three, on a 16 GB Mac. Stopped renders resume where they were.
+- **"Shadow buffer full" in a render log means shadows blink** on and off between frames (it hit the five-lamp line-up). Give that shot `eevee.shadow_pool_size = '1024'`
+  and `eevee.shadow_resolution_scale = .7`, and check neighbouring plates with an amplified difference: a flicker shows as whole patches, movement only as edges.

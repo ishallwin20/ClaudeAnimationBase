@@ -248,6 +248,30 @@ class Mosquito:
         if img is not None: self.node('eye', 'see_img').image = img
         self.node('eye', 'see').outputs[0].default_value = k
     def objs(self): return [o for o in core.objs(self.g) if o.type == 'MESH']
+    def drink(self, col, k=1.):
+        """What is in her belly: blend the blood towards another colour (whisky, cola, tea). Call it every frame."""
+        nt = self.M['belly'].node_tree; r = [n for n in nt.nodes if n.type == 'VALTORGB'][0].color_ramp.elements; mx = [n for n in nt.nodes if n.type == 'MIX'][0].inputs[7]
+        if not hasattr(self, '_blood'): self._blood = ([tuple(e.color) for e in r], tuple(mx.default_value))
+        for e, b, s in zip(r, self._blood[0], (.05, .42, .86, 1.)): e.color = tuple(b[i] + (min(1, col[i] * s + (.10 if s == 1. else 0)) - b[i]) * k for i in range(3)) + (1,)
+        mx.default_value = tuple(self._blood[1][i] + (col[i] * .13 - self._blood[1][i]) * k for i in range(3)) + (1,)
+    def bib(self, a=(.84, .82, .76), b=(.62, .05, .05)):
+        """A checked napkin tied round her neck: she is about to eat."""
+        nu, nv = 61, 61; u, v = [q.ravel() for q in np.meshgrid(np.linspace(-1, 1, nu), np.linspace(0, 1, nv))]; hw = .135 * (1 - v) ** .8 + .012; x = u * hw; z = -.050 - .225 * v + .085 * u * u * (1 - v) ** 2; y = -.190 - .050 * np.sin(v * 2.6) + .075 * u * u * (1 - .5 * v) + .010 * np.sin(u * 7 + v * 4) * (.3 + v)
+        c = np.array(a)[None] * np.ones((nu * nv, 1)); s1 = (np.floor((u * hw / .135 + 5) * 3.6) % 2)[:, None]; s2 = (np.floor(v * 8.) % 2)[:, None]; c = c * (1 - .5 * (s1 + s2)) + np.array(b)[None] * .5 * (s1 + s2); F = [(i * nu + j, i * nu + j + 1, (i + 1) * nu + j + 1, (i + 1) * nu + j) for i in range(nv - 1) for j in range(nu - 1)]
+        m = bpy.data.materials.new(self.g + '_bib'); m.use_nodes = True; n = NT(m); at = n('Attribute', dict(attribute_name='Col')); n.l(at.outputs['Color'], n.p.inputs['Base Color']); n.p.inputs['Roughness'].default_value = .85; n.p.inputs['Specular IOR Level'].default_value = .15; tc = n('TexCoord'); w = n('TexNoise', Scale=140.); n.l(tc.outputs['Object'], w.inputs['Vector']); bp = n('Bump', Strength=.25, Distance=.003); n.l(w.outputs[0], bp.inputs['Height']); n.l(bp.outputs[0], n.p.inputs['Normal'])
+        o = self._put(_mesh('bib', np.stack([x, y, z], 1), F, m, self.g, col=c), self.root); q = o.modifiers.new('s', 'SOLIDIFY'); q.thickness = .006; a_ = np.linspace(0, 2 * math.pi, 40); P, F, _, _ = _tube(np.stack([.058 * np.cos(a_), -.176 + .012 * np.sin(a_), -.034 + .058 * np.sin(a_)], 1), np.full(40, .0095), 10, cap=False); O = [o, self._put(_mesh('bibr', P, F, m, self.g, col=np.tile(a, (len(P), 1))), self.root)]
+        for sx in (-1, 1): P, F, _, _ = _tube([(0, -.150, .030), (sx * .035, -.130, .075), (sx * .085, -.105, .098)], [.010, .020, .004], 12); O.append(self._put(_mesh('bibk', P * np.array([1, 1, 1]), F, m, self.g, col=np.tile(b, (len(P), 1))), self.root))
+        self.bibs = O; return O
+    def belly_at(self, u, ph, full=1., out=0.):
+        """A world point on her belly (u 0 waist .. 1 tip, ph 0 = top), `out` off the skin."""
+        p = _belly(np.array([u]), np.array([ph]), full)[0] - np.array([0, .13, -.015]); q = V(p); c = V((0, p[1], p[2] * 0 - .13 * u ** 1.4)); return self.abd.matrix_world @ (q + (q - c).normalized() * out)
+    def copy(self, X, g='kin'):
+        """A linked duplicate of her as she stands now, moved by the matrix X; returns its parent empty (turn it, shake it)."""
+        bpy.context.view_layer.update(); e = bpy.data.objects.new(g, None); core.coll(g).objects.link(e); Ri = self.root.matrix_world.inverted()
+        for o in self.objs():
+            if o.hide_render: continue
+            d = o.copy(); d.parent = e; d.matrix_parent_inverse = Matrix(); core.coll(g).objects.link(d); M = Ri @ o.matrix_world; d.rotation_mode = 'QUATERNION'; d.matrix_basis = M
+        e.matrix_world = X; return e
 
     @staticmethod
     def on(p, n=(0, 0, 1), fwd=(0, -1, 0), lift=STAND):
