@@ -1,0 +1,108 @@
+{
+ "name": "horseprayer",
+ "defaults": {
+  "speaker": "girish_en_devotional",
+  "lang": "en-IN",
+  "pace": 1.2
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "t": 0.1,
+   "caps": [
+    "A saint hid a *HORSE...* | inside a *PRAYER.*"
+   ],
+   "tts": "A saint hid a horse... inside a prayer."
+  },
+  {
+   "id": "feet",
+   "gap": 6.85,
+   "caps": [
+    "It's a prayer to | the Lord's *SANDALS.*",
+    "It begs:",
+    "*TAKE ME* | to His feet."
+   ],
+   "tts": "It's a prayer to the Lord's sandals. It begs... take me to His feet."
+  },
+  {
+   "id": "put",
+   "gap": 0.45,
+   "caps": [
+    "Now put a *CHESS HORSE* | on the first letter."
+   ],
+   "tts": "Now put a chess horse... on the first letter."
+  },
+  {
+   "id": "two",
+   "gap": 0.62,
+   "caps": [
+    "Two steps. | One to the side."
+   ],
+   "tts": "Two steps. One to the side."
+  },
+  {
+   "id": "wait",
+   "caps": [
+    "*WAIT.* | It's *speaking.*",
+    "That's a *SECOND* prayer...",
+    "hidden inside | the first."
+   ],
+   "tts": "Wait. It's speaking. That's a second prayer... hidden inside the first.",
+   "gap": 4.55
+  },
+  {
+   "id": "every",
+   "caps": [
+    "*Every* square touched.",
+    "*None* of them twice."
+   ],
+   "tts": "Every square touched. None of them twice.",
+   "gap": 9.2
+  },
+  {
+   "id": "euler",
+   "gap": 0.45,
+   "caps": [
+    "Mathematicians call it | the *KNIGHT'S TOUR.*",
+    "*Euler* studied it | in 1759."
+   ],
+   "tts": "Mathematicians call it the Knight's Tour. Oiler studied it in seventeen fifty-nine."
+  },
+  {
+   "id": "desika",
+   "gap": 0.45,
+   "caps": [
+    "*VEDANTA DESIKA* | had already | *prayed* with it...",
+    "*400 years* before."
+   ],
+   "tts": "वेदान्त देशिक had already prayed with it... four hundred years before."
+  },
+  {
+   "id": "look",
+   "gap": 0.6,
+   "caps": [
+    "But look | where the horse *stopped.*"
+   ],
+   "tts": "But look where the horse stopped."
+  },
+  {
+   "id": "name",
+   "gap": 0.45,
+   "caps": [
+    "The prayer said, | take me to *Him.*",
+    "And the last square...",
+    "is inside | *HIS NAME.*"
+   ],
+   "tts": "The prayer said, take me to Him. And the last square... is inside His name."
+  },
+  {
+   "id": "save",
+   "gap": 3.1,
+   "caps": [
+    "*Save* this.",
+    "And trace it | with your *finger.*"
+   ],
+   "tts": "Save this. And trace it with your finger."
+  }
+ ]
+}
