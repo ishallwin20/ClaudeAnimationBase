@@ -329,3 +329,16 @@ A whole story told by objects, without a person: it avoids faces and hands, the 
   want 14. The GPU is the limit: it already sits at 99 % with two Blenders running, so run two, not three, on a 16 GB Mac. Stopped renders resume where they were.
 - **"Shadow buffer full" in a render log means shadows blink** on and off between frames (it hit the five-lamp line-up). Give that shot `eevee.shadow_pool_size = '1024'`
   and `eevee.shadow_resolution_scale = .7`, and check neighbouring plates with an amplified difference: a flicker shows as whole patches, movement only as edges.
+
+## A city in the sea (ad 163, Dwarka)
+- **`rk/dwarka.py`**: `Mason` collects boxes, columns, lathes and spires into ONE mesh with several materials, so a palace costs one object; `hall(seed)` makes seven
+  different palaces and `City` lays down 200 linked copies (`put(fn)` raises, sinks or tilts them). `house()` is the lamp-lit house under a spire, `lamps()` its light.
+- **A sea with a hole in it:** `Well(R)` is one numpy sheet (wall, lip, open sea) set every frame: `w(t, level, push, at, wide)`; `push` leans the lip in and lets it go;
+  `towers(city)` breaks foam round every tower that still stands out. `Flat(box, bed)` is a sea over a sloping bed with a foam line; its `surge(X, Y)` is a wall of water coming.
+- **`Drown`**: one shared node group on every material: below `level` a thing melts into the sea's colour, except inside the well. It is what makes drowned roofs readable from above.
+- **The sea is a glow, not a shader trick:** a `glow` attribute (thin water lets light through) near the lip, plus `foam`, both written per vertex. Keep the sun's `specular_factor` near .1 or the waves sparkle like snow.
+- **Backlight:** the sun in every `*_puresky` HDRI sits at u = .60. `M.hdri(name, k, -128)` puts it straight ahead (+Y); put the lamp at az 180 to match.
+- **People:** `March(T, n)` walks a crowd towards the camera (`walking(ph)` poses, eight a cycle); `odhni(me, mat)` wraps a Tailor figure in a veil, so a crowd is not all men. `krishna(T)` is a silhouette from behind with a peacock feather.
+- **Under water** (1 unit = 10 cm, `shore.Undersea`): `anchor`, `grapnel`, `ringstone`, `ell`, `block` to the measurements of Gaur et al. 2004. Set the world to the haze colour at the horizon (z 0), or a dark band shows; raise `top` above the camera. A torch that wanders does more than a diver figure (a code-made diver looked odd).
+- **Speed:** a transparent sea costs ~.36 s a sample at full size; 8 samples look like 14. An opaque one is three times faster. Touch only the vertices near a thing in per-frame numpy.
+- To stop a render, stop its `xargs` first, or it starts the next shot.
