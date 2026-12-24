@@ -300,3 +300,18 @@ A whole story told by objects, without a person: it avoids faces and hands, the 
 - **Anything the lens can hit** (rubble too) must be in the height map, or the clearance check passes while the camera goes through a stone.
 - Hair keeps the bounds of its first frame: store strands relative to an object that travels with them.
 - **Speed (16 GB Mac):** two Blenders at 75 %, 12 samples take 2.5 to 6 s a frame each. 9,500 strands are enough for a distant vanara. One shot crashed when swap was high: use a loop that starts Blender again (finished frames are skipped).
+
+## A mosquito, and a house as she sees it (reel/khoon-1, "ख़ून की गवाह")
+- **`rk/mosquito.py`** is an Aedes female built from code: facetted eyes, feathered antennae, scaled banded legs, a needle in a sheath, a belly that fills with
+  glowing blood. One unit = her body (about 6 mm); she faces -Y. `m.pose(t, at, rot, k, full, glow, bite, fly, rub, head, prob, ant, buzz, feet)` does everything;
+  `Mosquito.on(point, normal, fwd)` stands her on any surface; `m.see(k, image)` shows an image in every facet of her eyes. `blender/mosquito_look.py` is the turntable.
+- **She acts with** her head (yaw, pitch, roll), her needle, her antennae and her forelegs. `rub` reads as plotting. In flight the wings are a smear with soft edges;
+  regular streaks in it look like a paper fan.
+- **Macro light:** a warm key from behind and to one side, a cool rim, a dark world colour and a few far emissive balls for bokeh. A table under her must have
+  almost no specular, or it turns into a white glare.
+- **`rk/ghar.py`:** `Skin` (a patch of skin at her scale: `z`, `bite`, `welt`), `skin_tone`, `faceless(p)` (a smooth mask over a GLB person's face, its colour
+  sampled from the head's own texture), `bald(p)` (hair is painted on the men's head texture), `racket()` (`hold(person)` seats it in a closed fist, `arc(t, k)`
+  sparks), `fan`, `candle`, `cloth` (white cotton that stays white), `drape` (a sheet that keeps the shape of what lies under it), `gainda` (marigolds).
+- **Hands on things:** place props from the finger bones after posing, never from the wrist target: the arm may not reach it. If a hand hovers, bring the body nearer.
+- **A hidden identity:** check every frame for hair, face and clothes that give it away or, worse, contradict the later reveal.
+- **Each shot is its own small scene** (`@shot(name, t0, t1)`), so shots render side by side: `tools/khoon1_render.sh`. A 30 % preview of a 56 s reel takes about 2 minutes.
