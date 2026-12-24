@@ -47,6 +47,9 @@ for what makes a 3D reel land (one hero subject, bright readable light, fewer an
 | `blender/rk/setu.py` | Ram Setu from the ground: `Causeway` (boulders with a height map), `Slab` (a flat stone with a crack you can fill with sand), `sea`, `peak` (a hilltop in flower), `Vanara` (a furred giant who walks, with footfall times), `Dust`, `Petals` |
 | `blender/rk/shore.py` | a tropical shore and its small comic creatures: `Beach`, `burrow`, `Wave` (a breaker to run into), `Undersea`, `palm`, `coconut`, `Crab` (claws, stalk eyes, attitude), `Fish` (goggle eyes), `Gulls`, `Butterfly`, `Spray` |
 | `blender/rk/avatar_ram.py` | `Ram`: a dark, gold-edged figure against the sun (topknot, a pleated ochre dhoti, an uttariya with a gold hem, bow, no face); `crouch(at, t, wrist)` kneels him on both knees (`front='Left'`/`'Right'` raises that knee) and puts an open, lit hand where you want it |
+| `blender/rk/horse.py` | `Horse`: a white porcelain horse with a gold mane that comes alive (Poly Haven's CC0 statue, given bones and skinned in numpy): poses `REAR`, `CROUCH`, `FLY`, `REACH`, `STAND`, `BOW`, mixed with `blend`; `put(loc, yaw, pose, lift, aura=, mid=)`. First used in reel/horse-prayer |
+| `blender/rk/akshara.py` | **letters as things**: `Letters` (Devanagari syllables as raised gold, from `tools/aksharas.py`), `Board` (8 x 4 squares with a syllable on each), `Rings`, `Tiles`, `Threads` (light that lands, marks a square, arcs), `Page` (a verse hung in the air); `Hall` (a Dravida hall by lamplight with rearing stone horses, a kolam, a gopuram at dusk in the door), `Sanctum` (the padukas on a lotus seat), `palm_leaves` + `stylus` |
+| `tools/aksharas.py` | shapes Devanagari syllables with HarfBuzz into clean outlines (JSON) for `Letters`: Blender's own text object breaks conjuncts |
 | `src/cine_plates.js` | the overlay side: `plates(dir, lastT)` (each frame waits for its plate), `drawPlate`, `plateImage(t)` (covers), `trackAt(k, t)`, `band`, `fadeWin`, `srcTag`, `pin3d`, `bigWord`, `plateFlash` |
 | `tools/bl_tl.mjs` | `node tools/bl_tl.mjs <name>` → `out/<name>_bl/tl.json`, the reel's timeline (from `<name>_vo.js` + `<name>_tl.js`) for the Blender script |
 | `tools/bl_assets.sh` | fetches the CC0 scans into `assets/bl/` (not in git, ~125 MB): ambientCG Tiles144, Ground054, Rock030, Bricks083/084; Poly Haven kloofendal_48d (day), kloppenheim_06 (dawn), evening_road_01 (evening). `bash tools/bl_assets.sh <ambientCG id>` or `sky:<polyhaven name>` for more |
@@ -342,3 +345,17 @@ A whole story told by objects, without a person: it avoids faces and hands, the 
 - **Under water** (1 unit = 10 cm, `shore.Undersea`): `anchor`, `grapnel`, `ringstone`, `ell`, `block` to the measurements of Gaur et al. 2004. Set the world to the haze colour at the horizon (z 0), or a dark band shows; raise `top` above the camera. A torch that wanders does more than a diver figure (a code-made diver looked odd).
 - **Speed:** a transparent sea costs ~.36 s a sample at full size; 8 samples look like 14. An opaque one is three times faster. Touch only the vertices near a thing in per-frame numpy.
 - To stop a render, stop its `xargs` first, or it starts the next shot.
+
+## Letters, a horse and a lamp-lit hall (reel/horse-prayer)
+The `tools/horseprayer_*` files named here are on the branch `reel/horse-prayer`; the statue comes from `bash tools/bl_assets.sh model:horse_statue_01`.
+- **Devanagari in 3D:** never Blender's text object (it does not shape: स्थि, त्पा, न्न fall apart). `tools/aksharas.py <font> <out.json> [--fat=.017] "स्थि रा ..."` shapes with HarfBuzz, cuts the counters and joins
+  overlapping strokes (shapely), and `Letters().mesh(syl)` extrudes. Tiro Devanagari Sanskrit made fatter reads best as cast gold.
+- **Light per object:** `lit_gold`, `light_mat` and `add_mat` take their emission from the object's own colour (`o.color`), so one material lights 32 letters separately, every frame, with no keyframes.
+  Keep the gold's emission under ~1: above that AgX turns it pink and flat.
+- **A statue that moves:** `rk/horse.py` shows the recipe for any single-mesh statue: cut the base, place bones, take Blender's heat weights once (cached), skin in numpy. Clear the shape keys or the mesh ignores you.
+- **One scene as a function of time:** `frame(t)` sets everything, so shots, stills and two render processes need no keyframes. Shot changes only switch collections and exposure.
+- **A lamp close to a flat, thin thing** burns a hard white patch (its highlight, not a shadow bug): `light.data.specular_factor = 0`. To find a stray light, hide lights one by one (`hide_render`): energies set in the frame handler come back.
+- **Speed:** here a frame cost ~.5 s + .22 s a sample; 11 samples look like 16. Shutter .16 for a galloping horse, .42 smears it.
+- **The tune does the same trick:** `tools/horseprayer_tune.py` finds one melody that works in two orders; `tools/horseprayer_mix.py` re-sings a Sarvam take on given notes with the WORLD vocoder (`Clip.sing`), and makes a veena, tanpura, mridangam and hooves in numpy.
+  For Sanskrit, write the take in Kannada or Telugu script: in Devanagari the voice drops the final a.
+- **Blender 5.3 can segfault mid-render** (EEVEE, `render_read_result`; five times in 1,374 plates here). Plates are skipped when they exist, so loop until the log says RENDER DONE (`tools/horseprayer_render.sh`), and count the plates before compositing.
