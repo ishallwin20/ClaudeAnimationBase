@@ -359,3 +359,28 @@ The `tools/horseprayer_*` files named here are on the branch `reel/horse-prayer`
 - **The tune does the same trick:** `tools/horseprayer_tune.py` finds one melody that works in two orders; `tools/horseprayer_mix.py` re-sings a Sarvam take on given notes with the WORLD vocoder (`Clip.sing`), and makes a veena, tanpura, mridangam and hooves in numpy.
   For Sanskrit, write the take in Kannada or Telugu script: in Devanagari the voice drops the final a.
 - **Blender 5.3 can segfault mid-render** (EEVEE, `render_read_result`; five times in 1,374 plates here). Plates are skipped when they exist, so loop until the log says RENDER DONE (`tools/horseprayer_render.sh`), and count the plates before compositing.
+
+## Pilgrims, the eighteen steps, a hill of lights (reel/sabarimala-home)
+`blender/rk/sabari.py`: Sabarimala, but most of it is any southern pilgrimage. Look sheet: `blender/sabhome_look.py --view=face|walk|climb|sit|crowd`.
+- **`Pilgrim('appa')`**: a father on his vratam from the owner's GLB: black shirt, a mundu, a rudraksha mala with a gold ॐ locket and a tulsi mala, ash stripes with
+  sandal and kumkum, a beard of 30,000 short hairs, bare feet, the irumudi. **`Pilgrim(name, 'bare')`** is a bare-backed man for a crowd seen from behind (short mundu,
+  mala, bundle, `bag=`). Poses: `pose()`, `walk(at, yaw, ph)`, `climb(foot0, yaw, ph, rise, run)`, `sit(at, yaw, seat)`; arms by name (`'hang' 'bundle' 'heart' 'lap'`),
+  a tuple, or `('mix', a, b, u)`.
+- **`Mundu`** is rebuilt every frame from the hips, knees and ankles, so one cloth stands, walks, climbs and sits. Two things made it look right: smooth the radius
+  profile (a slope change at the knee shades as a hard line across the cloth), and delete the body's faces under it (skin pokes through a stride otherwise).
+- Things worn (beads, locket, ash, beard) are fitted once by ray-casting on the resting body, then carried by the head or chest bone. Keep a beard off the ears
+  (find the ear from the widest points of the head).
+- **A mala must hang when he bends**: carried rigidly by the chest bone it sinks into the belly at about 15 degrees of lean. `_swing()` moves each bead out by its depth below the
+  collar and the tilt of the chest (`HANG0` = the tilt it ignores).
+- A GLB person with shoes has a **strip of skin at the ankle** between trousers and shoe: delete `AvatarBody` below the knee when you give them `bare_foot`.
+- `irumudi()`, `bundle_mat()` (a woven check: without it a tied bundle reads as a pumpkin), `chappals(loc, yaw, col)`: colour, brightness and a red glow come from the
+  object (`o.color`, alpha, `pass_index`), so forty-five pairs light and pulse one by one from two meshes. `banana_leaf()`, `coconut()`, `tumbler()`, `razor()`,
+  `cigarettes()`, `stethoscope()`, `om_locket()`.
+- Sets: `home()` (a doorway with a mango-leaf toran, a step, a lane) with `dawn_sky()`; `Hill()` (a forested hill with a zigzag of climbers' lamps and a gold roof,
+  `H(t)` each frame; lift the lamps above the trees or they vanish); `Stair()` (stone steps through a forest, lamp posts, a parapet to sit on: put the haze lamps'
+  `volume_factor` at 0 or they show as blobs); `Steps18()` (the gold steps, tiger and elephant, granite walls, the blue Tat Tvam Asi board: light its `.letters` through
+  `o.color`; at dusk, never at noon); `sanctum()` (a gold door with lamps and only light inside: no murti).
+- **Looking straight down:** the camera's roll follows the tiny offset between its place and its target. Keep that offset the same way round in both shots of a cut, or the
+  picture turns 180°.
+- **A rough pass with `--step=2`** starts on odd frames in half the shots, so half the shots show the shot before them in a contact sheet: fill the gaps first.
+- Malayalam works through `tools/aksharas.py` with the system's Malayalam Sangam MN (save one face out of the .ttc first); the outlines are in `assets/sabhome/aksharas.json`.
