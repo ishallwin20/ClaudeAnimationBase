@@ -384,3 +384,13 @@ The `tools/horseprayer_*` files named here are on the branch `reel/horse-prayer`
   picture turns 180°.
 - **A rough pass with `--step=2`** starts on odd frames in half the shots, so half the shots show the shot before them in a contact sheet: fill the gaps first.
 - Malayalam works through `tools/aksharas.py` with the system's Malayalam Sangam MN (save one face out of the .ttc first); the outlines are in `assets/sabhome/aksharas.json`.
+
+## A temple the sea breaks, and the ground cut open (reel/murugan-tsunami)
+- **`rk/kovil.py`** builds a small Tamil shrine as stones that stay apart. `p = Parts(); vimana(p, 'brick', 'plaster', w, h); mandapa(p, …); p.build(name, group, at)`, then move every stone from numpy: `p.rise(t, t0, t1)` lays it course by
+  course, `p.smash(t, ts, way, speed, push, keep)` sends a wall of water through (stones whose foot is under `keep` stay standing), `p.smash(50, 0, …)` once = a ruin. Textures ride on the stones (attribute `rest`). Glow and dark panels vanish when hit.
+- Eaves and domes must be `shell()` (curved stones), never one `plan()`: a dome that breaks off whole looks like a hat. For a ruin seen close use `step=.62` and one brick material: pale trim turns into grey crystals.
+- `surge(y0, H, t)` = a wall of water for `dwarka.Flat` that comes at the camera; bring its foam up with a wrapper when the calm sea around it should have none. Over a flat bed sink the calm level well under the ground: thin puddles show the grid's triangles.
+- The cutaway: `strata_mat(layers, shells=)` colours the ground by height, `Slab.put(top)` is a block whose surface can rise, `Slice.put(t, top, ground)` a sea cut by the same knife (foam on its front, rubble seen through it). Things in the wall may stick out
+  only ~10 cm, or they shade the layer below. Give the block 13 m or more of depth, or the frame shows its underside.
+- `velstone` (the granite spear), `boulder(face=)` + `Inscription(rock, rows)` (Tamil words from `tools/aksharas.py` laid on the rock, dark until `lit(k, sweep)`). Glowing letters on sunlit stone lose to it: dim the sun and the sky as they light.
+- `lampstand`, `Kazhanju` (gold balls that fall into a dish and stay), `weed(m)` (green on whatever faces the sky). `core.Sun` keys its energy: `animation_data_clear()` before you drive it by hand.
