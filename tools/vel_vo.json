@@ -1,0 +1,16 @@
+{
+ "name": "vel",
+ "defaults": { "speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.2 },
+ "lines": [
+  { "id": "hook", "t": 0.1, "caps": ["The sea destroyed | *MURUGAN's* temple. *TWICE.*", "Then a *TSUNAMI* | gave it back."], "tts": "The sea destroyed मुरुगन's temple. Twice. Then a tsunami gave it back." },
+  { "id": "back", "gap": 0.45, "caps": ["*26 December, 2004.*", "Near *Mahabalipuram,* | the sea pulled *BACK...*", "half a *kilometre.*"], "tts": "Twenty-sixth December, two thousand four. Near महाबलिपुरम, the sea pulled back... half a kilometre." },
+  { "id": "row", "gap": 0.4, "caps": ["On the bare seabed, | people saw a straight | line of *ROCKS.*", "Then the water | came *back.*", "It took *THOUSANDS* | of lives."], "tts": "On the bare seabed, people saw a straight line of rocks. Then the water came back. It took thousands of lives." },
+  { "id": "rock", "gap": 0.75, "caps": ["And where it had dragged | the *sand* away...", "one rock had | *WRITING* on it."], "tts": "And where it had dragged the sand away... one rock had writing on it." },
+  { "id": "lamp", "gap": 0.45, "caps": ["A king had given *GOLD,*", "so that a lamp for *Murugan* | would burn...", "*FOREVER.*"], "tts": "A king had given gold, so that a lamp for मुरुगन would burn... forever." },
+  { "id": "sand", "gap": 0.6, "caps": ["But there was | *NO* temple.", "Only *SAND.*"], "tts": "But there was no temple. Only sand." },
+  { "id": "dig", "gap": 0.45, "caps": ["So they *DUG.*", "First came *GRANITE.* | About a *thousand* years old.", "And under it... *BRICK.*", "More than *1,500* years old."], "tts": "So they dug. First came granite. About a thousand years old. And under it... brick. More than fifteen hundred years old." },
+  { "id": "why", "gap": 0.5, "caps": ["Between them lay | a layer of *SEA SAND.*", "The sea had *broken* it.", "They built it again. | On *TOP.*", "The sea broke it *again.*", "They built it | *AGAIN.*"], "tts": "Between them lay a layer of sea sand. The sea had broken it. They built it again. On top. The sea broke it again. They built it again." },
+  { "id": "vel", "gap": 0.75, "caps": ["And at its entrance, | they found *THIS.*", "His *VEL.*", "Carved in *STONE.*"], "tts": "And at its entrance, they found this. His वेल. Carved in stone." },
+  { "id": "ask", "gap": 0.8, "caps": ["That king wanted the lamp | to burn *forever.*", "It went *OUT.*", "*Light* it again.", "Write | *VETRIVEL MURUGAN.*"], "tts": "That king wanted the lamp to burn forever. It went out. Light it again. Write वेट्रीवेल मुरुगन." }
+ ]
+}

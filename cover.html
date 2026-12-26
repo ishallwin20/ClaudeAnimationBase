@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Murugan temple · cover</title>
+<!-- The picture is rendered in Blender (blender/vel.py → out/vel_plates); cine.js draws each plate and the
+     reel's 2D layer (captions, labels, the card) over it. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Marcellus&family=Poppins:wght@500;700&family=Noto+Serif+Tamil:wght@700&display=block">
+<style>
+  html, body { margin: 0; background: #1b1820; color: #eee; font: 13px system-ui, sans-serif; }
+  main { padding: 12px; display: grid; gap: 8px; }
+  #out { width: auto; max-width: min(100%, 1280px); max-height: 85vh; height: auto; background: #000; }
+  .bar { display: flex; gap: 10px; align-items: center; max-width: 1280px; }
+  #scrub { flex: 1; }
+  #tt { font-variant-numeric: tabular-nums; min-width: 190px; }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="out" width="1080" height="1920"></canvas>
+  <div class="bar"><input id="scrub" type="range" min="0" max="59.45" step="0.0417" value="0"><span id="tt">loading…</span></div>
+</main>
+<script src="src/config.js"></script>
+<script src="src/cine.js"></script>
+<script src="src/cine_sets.js"></script>
+<script src="src/cine_plates.js"></script>
+<script src="src/scenes/rk_images.js"></script>
+<script src="src/scenes/vel_vo.js"></script>
+<script src="src/scenes/vel_tl.js"></script>
+<script src="src/scenes/vel.js"></script>
+<script src="src/scenes/vel_cover.js"></script>
+</body>
+</html>
