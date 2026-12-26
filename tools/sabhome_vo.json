@@ -1,0 +1,19 @@
+{
+ "name": "sabhome",
+ "defaults": { "speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.18 },
+ "lines": [
+  { "id": "hook", "t": 0.1, "caps": ["Someone you love | is wearing *THIS* mala?", "Send them this | *BEFORE* they climb."], "tts": "Someone you love is wearing this... माला? Send them this, before they climb." },
+  { "id": "lost", "gap": 0.55, "caps": ["Last season, *45* pilgrims | went up to *AYYAPPA...*", "and never came *home.*"], "tts": "Last season, forty-five pilgrims went up to अय्यप्पा... and never came home." },
+  { "id": "heart", "gap": 0.6, "caps": ["For *44* of them, | it was the *HEART.*"], "tts": "For forty-four of them, it was the heart." },
+  { "id": "check", "gap": 0.65, "caps": ["So before he leaves, | check *FOUR* things."], "tts": "So before he leaves, check four things." },
+  { "id": "med", "gap": 0.45, "caps": ["*ONE.* His medicines.", "The vratam gives up | *many* things.", "His *BP tablet* | is *NOT* one of them."], "tts": "One. His medicines. The व्रतम gives up many things. His B P tablet is not one of them." },
+  { "id": "legs", "gap": 0.55, "caps": ["*TWO.* His legs.", "Start walking *NOW.* | Not at the foot of the hill."], "tts": "Two. His legs. Start walking now. Not at the foot of the hill." },
+  { "id": "doc", "gap": 0.55, "caps": ["*THREE.* His doctor.", "A heart attack, | a stent, a surgery?", "Ask *BEFORE* the climb."], "tts": "Three. His doctor. A heart attack, a stent, a surgery? Ask before the climb." },
+  { "id": "pace", "gap": 0.55, "caps": ["*FOUR.* His pace.", "Eat first. *Rest* often.", "The hill isn't | going *anywhere.*"], "tts": "Four. His pace. Eat first. Rest often. The hill isn't going anywhere." },
+  { "id": "tight", "gap": 0.6, "caps": ["And if his chest | feels *TIGHT?*", "*STOP.* Sit down. | Call this number."], "tts": "And if his chest feels tight? Stop. Sit down. Call this number." },
+  { "id": "tat", "gap": 0.9, "caps": ["Because above that shrine, | it is *written:*", "*TAT TVAM ASI.*", "*YOU* are that."], "tts": "Because above that shrine, it is written: तत् त्वम् असि. You are that." },
+  { "id": "same", "gap": 0.6, "caps": ["The one he's climbing | to *see...*", "is also the one | *CLIMBING.*"], "tts": "The one he's climbing to see... is also the one climbing." },
+  { "id": "home", "gap": 0.8, "caps": ["So bring him *HOME.*"], "tts": "So bring him home." },
+  { "id": "ask", "gap": 1.2, "caps": ["Send this | to *YOUR* Swami."], "tts": "Send this to your Swami." }
+ ]
+}
