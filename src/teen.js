@@ -17,9 +17,11 @@
 //     face:  eyes (Narad's 'normal' | 'look' | 'wide' | 'closed' | 'happy' | 'smug' | 'angry', else Clawd's: 'teary',
 //            'sad', 'cry', …), lookX / lookY, brow (-1 cross .. 1 raised), mouth (Narad's: 'smile' | 'grin' | 'flat' |
 //            'frown' | 'O' | 'open' | 'sheepish' | 'scream' | 'yawn', else Clawd's: 'wobble', 'chew', …), blush,
-//            tears 0..1 (streams down both cheeks), bags 0..1 (dark circles), sweat, specs ('round' | 'square'), seed
+//            tears 0..1 (streams down both cheeks), worry 0..1, wet 0..1 (tears welling on his own eyes: see narada.js), bags 0..1 (dark circles), sweat, specs ('round' | 'square'), seed
 //     hair:  hair 'messy' (default: a mop with a fringe that falls over the forehead) | 'neat' (side-parted, combed) |
 //            'spiky' | 'curly' | 'locks' (parted in the middle, falling to the shoulders: a prince of the epics)
+//     older: stache 0..1 (a young man's thin moustache), stubble 0..1; onFace(u, sw) (head space, over the face: a plaster),
+//            chest(u, sw) (body space, over the clothes, under the arms)
 //     own face: face 'long' (a narrower, longer head), eyeShape 'almond' (narrower eyes set wider), tilak (a red line
 //            on the forehead; pal.tilak), so a second boy on the rig doesn't share Rohan's face
 //     dress: dress 'school' (default: a white half-sleeve shirt with a crest on the pocket, a loose maroon striped tie,
@@ -152,8 +154,11 @@ function teen(x, y, u, o = {}) {
     }
     rs('nose');
     inkLine(P([[.02, -19.15], [-.13, -18.6], [.18, -18.5]]), sw * .55, C.skinDk, 'inkfine', .5);
+    if (o.stubble) { rs('stubble'); for (let i = 0; i < 26; i++) { const a = hash(i * 3.1) * Math.PI, r = .55 + hash(i * 7.7) * .45; paint(ellPts(Math.cos(a) * 2.15 * r * u, (-17.75 + Math.sin(a) * .95 * r) * u, .065 * u, .065 * u, 5), { wash: C.hair, washOp: 120 * o.stubble, ink: null }); } }
+    if (o.stache) { rs('stache'); paint(P([[-1.05, -18.12], [-.5, -18.38], [0, -18.24], [.5, -18.38], [1.05, -18.12], [.7, -18.06], [0, -18.1], [-.7, -18.06]]), { wash: C.hair, washOp: 255 * clamp(o.stache), ink: null, curv: .4 }); }
     rs('mouth');
     naradaMouth_(u, o, sw, -17.75, .9);
+    if (o.onFace) { rs('onface'); o.onFace(u, sw); }
     const tr = clamp(o.tears || 0);
     if (tr > 0) { rs('tears'); for (const s of [-1, 1]) { const len = .6 + tr * 1.6; paint(ribbon(P([[s * 1.2, -19.2], [s * 1.3, -19.2 + len * .5], [s * 1.25, -19.2 + len]]), .16 * u, .3 * u), { wash: C.tear, washOp: 220, ink: null }); paint(ellPts(s * 1.25 * u, (-19.2 + len + .1) * u, .2 * u, .24 * u, 8), { wash: C.tear, ink: null }); } }
     if (o.sweat) { rs('sweat'); paint(P([[2.5, -22.2], [2.85, -21.3], [2.5, -20.9], [2.15, -21.3]]), { wash: '#9ED0F0', ink: INK, sw: sw * .4, curv: .6 }); }
@@ -260,6 +265,8 @@ function teen(x, y, u, o = {}) {
       }
     }
     if (o.bag) { rs('straps'); for (const s of [-1, 1]) paint(ribbon(P([[s * 1.6, shY - .1], [s * 2.1, -14.0], [s * 2.3, -12.4]]), .55 * u, .45 * u), { wash: C.bag, ink: INK, sw: sw * .5 }); }
+
+    if (o.chest) { rs('chest'); o.chest(u, sw); }
 
     // ---- head
     push(); headT(); drawHead(); pop();

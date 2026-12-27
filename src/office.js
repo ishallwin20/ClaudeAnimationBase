@@ -12,10 +12,12 @@
 //     arms:  handL / handR [x, y] in u (default hanging), bendL / bendR (1 = elbow out, both sides), armL / armR hooks
 //            (hand space: a pen, a mug, a box), pray 0..1
 //     face:  eyes ('normal' | 'look' | 'wide' | 'closed' | 'happy' | 'tired' (half lids) are her own, else Clawd's),
-//            lookX / lookY, brow (-1 cross .. 1 raised), mouth ('smile' is her own, else Clawd's), blush, bags 0..1
+//            lookX / lookY, brow (-1 cross .. 1 raised), mouth ('smile' is her own, else Clawd's), blush, worry 0..1 (the brows' inner
+//            ends lift: pleading), wet 0..1 (tears welling on her own eyes; past .5 they run), tears 0..1 (streams), bags 0..1
 //            (dark circles under the eyes), specs (round glasses), sweat, seed
 //     hair:  hair 'bun' (default) | 'open' (down to the shoulders) | 'pony' (a high ponytail that swings) | 'low' (a low
-//            bun at the nape, for a saree), messy 0..1 (loose strands, a lopsided bun)
+//            bun at the nape, for a saree) | 'braids' (a schoolgirl's two plaits with ribbons, over her shoulders; pal.ribbon),
+//            messy 0..1 (loose strands, a lopsided bun)
 //     dress: dress 'kurta' (default) | 'saree' (a cotton saree: pleats to the ankle, a blouse with short sleeves, the
 //            pallu across the chest to the left shoulder and down her back; pal.saree / sareeDk / sareeLt / border /
 //            blouse / blouseDk) | 'gym' (a fitted tee with short sleeves, track pants with a side stripe, sneakers;
@@ -23,6 +25,10 @@
 //            by default (lanyard: true / watch: true bring them back)
 //     wife:  sindoor (true: red in the parting), mangalsutra (true: black beads and a gold pendant), bangles (a colour,
 //            or [colour, colour]: glass bangles on both wrists)
+//     drape: dupatta (a colour: a V across the chest, its ends falling behind the shoulders; dupattaDk) , veil 0..1 (a
+//            chunni over her head with a gold border, falling behind the shoulders: pal.veil / veilDk / border)
+//     hooks: hat(u, sw) (head space, last: a cap), onFace(u, sw) (head space, over the face), chest(u, sw) (body space,
+//            over the dress, under the arms: a garland)
 //     look:  pal (overrides MGH: kurta, kurtaDk, print, pant, shoe, lanyard, …; another woman on the same body),
 //            lanyard (default true), bindi (default true), emote + emoteK + emoteAge, boilKey, noShadow, swMul
 //   Helpers: meghaHead(x, y, u, o), meghaHand(x, y, u, o, s), meghaEye(x, y, u, o, s) → world [x, y].
@@ -35,7 +41,12 @@
 //   armL / armR hooks, eyes / mouth / brow / lookX / lookY / blush / sweat (Narad's face: his eyes 'normal' | 'look' |
 //   'wide' | 'closed' | 'happy' | 'smug' | 'angry', mouths 'smile' | 'grin' | 'smug' | 'flat' | 'frown' | 'O' | 'open'
 //   | …), blazer (default true), tie (default true), moustache (default true; false: a clean upper lip, a young man),
-//   stubble 0..1 (a light beard shadow), belly 0..1 (default .5), pal (overrides BOS: suit, shirt, tie, …;
+//   stubble 0..1 (a light beard shadow), belly 0..1 (default .5),
+//   a village elder (src/village.js): kurta (true: a long kurta to the knee in pal.shirt over a dhoti in pal.trouser),
+//   jacket (a colour: a sleeveless bandi over it), pagdi (a colour: a wound turban; pagdiDk, tail: false), stache
+//   'handlebar' (big, curled up at the ends; pal.stache), age 0..1 (lines, grey brows), sit (1: cross-legged on the
+//   ground or a khatiya; everything above the waist drops by 8.6u, as narada()), hat(u, sw) (head space, last: a police
+//   cap), onFace(u, sw), chest(u, sw) (body space, over the clothes), pal (overrides BOS: suit, shirt, tie, …;
 //   a colleague in a checked shirt with blazer: false), emote, boilKey, noShadow, swMul.
 //   Helpers: bossHead(x, y, u, o), bossHand(x, y, u, o, s) → world [x, y].
 const MGH = {
@@ -101,7 +112,18 @@ function megha(x, y, u, o = {}) {
       inkLine(P([[2.6, -22.3], [3.3 + sway * .5, -20.2], [3.25 + sway, -17.8]]), sw * .4, C.hairLt, 'inkfine', .5);
     }
     if (o.hair === 'low') paint(ellPts(1.2 * u, -17.9 * u, 1.5 * u, 1.1 * u, 16, J), { wash: C.hair, ink: INK, sw: sw * .7 });   // the low bun, peeking past the neck
+    if (o.veil) {   // the chunni behind: over the head, falling behind the shoulders
+      rs('veilback');
+      const vs = Math.sin(T * 1.3) * .12 + hs * .3;
+      paint(P([[-3.2, -19.2], [-3.25, -21.6], [-2.2, -23.2], [0, -23.75], [2.2, -23.2], [3.25, -21.6], [3.2, -19.2], [3.7, -16.6], [4.1 + vs, -13.2], [3.2 + vs, -12.4], [2.5, -15.2], [-2.5, -15.2], [-3.2 - vs, -12.4], [-4.1 - vs, -13.2], [-3.7, -16.6]]),
+        { wash: C.veil, fill: C.veilDk, fillOp: 70, tex: .6, ink: INK, sw: sw * .75, curv: .4 });
+      for (const q of [-1, 1]) inkLine(P([[q * (3.2 + vs * q), -12.6], [q * (4.0 + vs * q), -13.3]]), sw * 1.5, C.border, 'ink', 0);
+    }
     pop();
+    if (o.dupatta) {   // its two ends behind the shoulders
+      rs('dupback');
+      for (const q of [-1, 1]) paint(ribbon(P([[q * 2.2, -16.6], [q * 3.0, -14.2], [q * 3.3 + hs * .3, -11.4], [q * 3.5 + hs * .7, -8.6]]), 1.3 * u, 1.5 * u), { wash: o.dupatta, fill: o.dupattaDk || C.kurtaDk, fillOp: 50, tex: .5, ink: INK, sw: sw * .7 });
+    }
     if (sar) {   // the pallu falling down her back from the left shoulder
       rs('pallback');
       paint(ribbon(P([[-2.4, -16.4], [-3.3, -14], [-3.6 + hs * .3, -11], [-3.9 + hs * .6, -8.6]]), 1.9 * u, 1.8 * u), { wash: C.saree, fill: C.sareeDk, fillOp: 90, tex: .6, ink: INK, sw: sw * .75 });
@@ -198,6 +220,25 @@ function megha(x, y, u, o = {}) {
       inkLine(P([[-.32, -12.4], [.32, -12.4]]), sw * .3, '#8A8A90', 'inkfine', 0);
     }
 
+    if (o.dupatta) {   // the V across the chest
+      rs('dupatta');
+      paint(ribbon(P([[-2.35, -16.85], [-1.5, -14.9], [0, -14.0], [1.5, -14.9], [2.35, -16.85]]), 1.15 * u, 1.15 * u), { wash: o.dupatta, fill: o.dupattaDk || C.kurtaDk, fillOp: 40, tex: .5, ink: INK, sw: sw * .65 });
+      inkLine(P([[-1.9, -16.3], [-1.1, -14.7], [0, -14.05], [1.1, -14.7], [1.9, -16.3]]), sw * .4, o.dupattaDk || C.kurtaDk, 'inkfine', .5);
+    }
+    if (o.chest) { rs('chest'); o.chest(u, sw); }
+    if (o.hair === 'braids') {   // two plaits over her shoulders, a ribbon bow at the end of each
+      rs('braids');
+      for (const q of [-1, 1]) {
+        const bs = Math.sin(T * 1.8 + q) * .1 + hs * .5, br = P([[q * 2.7 + hx * .4, -18.9], [q * 3.15 + hx * .2, -17.2], [q * 2.95 + bs, -15.2], [q * 2.7 + bs * 1.3, -13.2]]);
+        paint(ribbon(br, 1.05 * u, .7 * u), { wash: C.hair, ink: INK, sw: sw * .7 });
+        const BC = through(br); for (let k = 2; k < BC.length - 1; k += 2) { const [bx, by] = BC[k]; inkLine([[bx - .4 * u, by - .2 * u], [bx, by + .2 * u], [bx + .4 * u, by - .2 * u]], sw * .45, C.hairLt, 'inkfine', .3); }
+        const ex = (q * 2.7 + bs * 1.3) * u, ey = -13.0 * u, rb = C.ribbon || '#D2283A';
+        for (const z of [-1, 1]) paint([[ex, ey], [ex + z * .75 * u, ey - .45 * u], [ex + z * .8 * u, ey + .35 * u]], { wash: rb, ink: INK, sw: sw * .45, curv: .3 });
+        paint(ellPts(ex, ey, .2 * u, .22 * u, 8), { wash: rb, ink: INK, sw: sw * .35 });
+        paint(P([[q * 2.7 + bs * 1.3 - .25, -12.8], [q * 2.7 + bs * 1.3 + .25, -12.8], [q * 2.7 + bs * 1.3 + .1, -12.0], [q * 2.7 + bs * 1.3 - .1, -12.0]]), { wash: C.hair, ink: INK, sw: sw * .4 });
+      }
+    }
+
     // ---- head
     push(); headT();
     rs('head');
@@ -215,6 +256,11 @@ function megha(x, y, u, o = {}) {
     inkLine(P([[-2.3, -21.6], [-1.4, -22.3], [-.6, -22.5]]), sw * .45, C.hairLt, 'inkfine', .5);
     if (o.sindoor) { rs('sindoor'); inkLine(P([[-.42, -22.85], [-.36, -22.3]]), sw * 1.3, C.sindoor, 'ink', 0); }
     if (o.hair === 'pony') { rs('scrunchie'); paint(ellPts(1.5 * u, -23.0 * u, .42 * u, .5 * u, 10, 0, .5), { wash: C.tee, ink: INK, sw: sw * .4 }); }
+    if (o.veil) {   // the chunni's front edge over the crown of her head, a gold border
+      rs('veilfront');
+      paint(ribbon(P([[-3.05, -18.9], [-3.0, -21.0], [-2.0, -22.6], [0, -23.2], [2.0, -22.6], [3.0, -21.0], [3.05, -18.9]]), 1.0 * u, .75 * u), { wash: C.veil, fill: C.veilDk, fillOp: 50, tex: .6, ink: INK, sw: sw * .7 });
+      inkLine(P([[-2.65, -19.0], [-2.5, -20.8], [-1.65, -22.05], [0, -22.6], [1.65, -22.05], [2.5, -20.8], [2.65, -19.0]]), sw * 1.6, C.border, 'ink', .5);
+    }
     if (!o.hair || o.hair === 'bun') {   // the bun, on top and a little to one side; messy pulls it askew and lets strands loose
       rs('bun');
       const bx = .5 + ms * .6, by = -23.25 + ms * .15;
@@ -249,23 +295,25 @@ function megha(x, y, u, o = {}) {
       const blink = ((T * .9 + (o.seed || 0) * 1.7 + 1.6) % 3.3) < .12;
       [-1, 1].forEach((s, i) => {
         const k = (o.squint || 0) > .5 ? 'closed' : kinds[i], ex = s * 1.1 * u, ey = -19.7 * u, wide = k === 'wide', tired = k === 'tired';
-        const bry = -20.55 - (wide ? .3 : 0) - Math.max(0, br) * .3, inner = br < 0 ? -br * .3 : br > 0 ? -br * .1 : 0;   // cross pulls the inner end down
-        inkLine(P([[s * .6, bry + inner], [s * 1.1, bry - .2], [s * 1.65, bry + (tired ? .15 : 0)]]), sw * .6, C.hair, 'inkfine', .5);
+        const bry = -20.55 - (wide ? .3 : 0) - Math.max(0, br) * .3, inner = (br < 0 ? -br * .3 : br > 0 ? -br * .1 : 0) - clamp(o.worry || 0) * .42;   // cross pulls the inner end down
+        inkLine(P([[s * .6, bry + inner], [s * 1.1, bry - .2], [s * 1.65, bry + (tired ? .15 : 0) + clamp(o.worry || 0) * .18]]), sw * (o.worry ? .85 : .6), C.hair, 'inkfine', .5);
         if (k === 'closed' || k === 'happy' || (blink && !wide)) {
           const c = k === 'happy' ? -.25 : .2;
           inkLine([[ex - .55 * u, ey], [ex, ey + c * u], [ex + .55 * u, ey]], sw * 1.1, INK, 'ink', .5);
           inkLine([[ex + s * .5 * u, ey], [ex + s * .75 * u, ey - .15 * u]], sw * .6, INK, 'inkfine', 0);
           return;
         }
-        const rx = (wide ? .62 : .55) * u, ry = (wide ? .58 : .4) * u;
+        const rx = (wide ? .62 : .55) * u, ry = (wide ? .58 : o.wet ? .47 : .4) * u;
         paint(ellPts(ex, ey, rx, ry, 16), { wash: C.white, ink: null });
         paint(ellPts(ex + lx, ey + ly + (tired ? .08 * u : 0), .3 * u, .36 * u, 12), { wash: C.eye, ink: null });
         paint(ellPts(ex + lx - .1 * u, ey + ly - .12 * u + (tired ? .1 * u : 0), .1 * u, .11 * u, 8), { wash: C.white, ink: null });
         if (tired) {   // heavy lids: skin over the top half
           const l0 = ey - ry * .05;
           paint([[ex - rx * 1.2, ey - ry * 1.5], [ex + rx * 1.2, ey - ry * 1.5], [ex + rx * 1.2, l0], [ex - rx * 1.2, l0]], { wash: col, ink: null });
-          inkLine([[ex - rx * 1.05, l0 + .03 * u], [ex + rx * 1.05, l0 - .02 * u], [ex + s * rx * 1.35, l0 - .2 * u]].map(([a, b]) => [s < 0 ? 2 * ex - a : a, b]), sw * 1.2, INK, 'ink', .4);
-        } else inkLine([[ex - rx * 1.05, ey + ry * .1], [ex - rx * .3, ey - ry * 1.05], [ex + rx * .5, ey - ry * 1], [ex + rx * 1.15, ey - ry * .3], [ex + s * rx * 1.4, ey - ry * .8]].map(([a, b]) => [s < 0 ? 2 * ex - a : a, b]), sw * 1.2, INK, 'ink', .5);
+          inkLine([[ex - rx * 1.05, l0 + .03 * u], [ex + rx * 1.05, l0 - .02 * u], [ex + rx * 1.35, l0 - .2 * u]].map(([a, b]) => [s < 0 ? 2 * ex - a : a, b]), sw * 1.2, INK, 'ink', .4);
+        } else if (o.worry) inkLine([[ex - rx * .95, ey - ry * .75], [ex - rx * .3, ey - ry * 1.1], [ex + rx * .45, ey - ry * .95], [ex + rx * 1.1, ey - ry * .1], [ex + rx * 1.35, ey + ry * .05]].map(([a, b]) => [s < 0 ? 2 * ex - a : a, b]), sw * .95, INK, 'ink', .5);   // worried: the lid slopes down and out, no flick
+        else inkLine([[ex - rx * 1.05, ey + ry * .1], [ex - rx * .3, ey - ry * 1.05], [ex + rx * .5, ey - ry * 1], [ex + rx * 1.15, ey - ry * .3], [ex + rx * 1.4, ey - ry * .8]].map(([a, b]) => [s < 0 ? 2 * ex - a : a, b]), sw * 1.2, INK, 'ink', .5);
+        if (o.wet) wetEye(ex, ey, rx, ry, u, clamp(o.wet), s);
       });
     } else { push(); translate(0, -19.7 * u); scale(.44); translate(0, 6 * u); eyes(u, o, sw / .44 * .85, [-1, 1], 0); pop(); }
     if (o.specs) {
@@ -283,7 +331,11 @@ function megha(x, y, u, o = {}) {
       inkLine(P([[-.55, -18.32], [0, -18.02], [.55, -18.32]]), sw * .6, INK, 'inkfine', .6);
     } else { push(); translate(0, -18.3 * u); scale(.36); translate(0, 4.3 * u); mouth(u, o.mouth, sw / .36 * .8); pop(); }
     if (o.sweat) { rs('sweat'); paint(P([[2.3, -22.2], [2.65, -21.4], [2.3, -21.0], [1.95, -21.4]]), { wash: '#9ED0F0', ink: INK, sw: sw * .4, curv: .6 }); }
+    const tr = clamp(o.tears || 0);
+    if (tr > 0) { rs('tears'); for (const q of [-1, 1]) { const len = .5 + tr * 1.5; paint(ribbon(P([[q * 1.15, -19.25], [q * 1.25, -19.25 + len * .5], [q * 1.2, -19.25 + len]]), .15 * u, .28 * u), { wash: '#9ED0F0', washOp: 225, ink: null }); paint(ellPts(q * 1.2 * u, (-19.2 + len) * u, .19 * u, .23 * u, 8), { wash: '#9ED0F0', ink: null }); } }
+    if (o.onFace) { rs('onface'); o.onFace(u, sw); }
     pop();
+    if (o.hat) { rs('hat'); o.hat(u, sw); }
     pop();
 
     // ---- arms, last: 3/4 sleeves, a thin watch on the left wrist
@@ -345,19 +397,23 @@ function boss(x, y, u, o = {}) {
   const dy = (o.dy || 0) * u, sq = (o.sq || 0) + (o.take || 0), sw = clamp(u / 20, .4, 2) * (o.swMul || 1), J = u * .04;
   const { col, dk, lt } = tintCols({ ...o, col: o.col || C.skin, dk: o.dk || C.skinDk, lt: o.lt || C.skinLt });
   const P = pts => U(pts, u), INK = C.ink, wk = o.walk, hx = clamp(o.hx || 0, -1, 1), lean = o.lean || 0;
-  const pf = clamp(o.puff || 0), bl = clamp(o.belly ?? .5), bz = o.blazer !== false;
+  const pf = clamp(o.puff || 0), bl = clamp(o.belly ?? .5), kt = !!o.kurta, bz = o.blazer !== false && !kt, sit = !!o.sit;
 
-  if (!o.noShadow) { rs('shadow'); paint(ellPts(x, y + u * .1, u * 4.4, u * .9, 22), { fill: PAL.ink, fillOp: 80, bleed: .25, tex: .3, border: .1, ink: null }); }
+  if (!o.noShadow) { rs('shadow'); paint(ellPts(x, y + u * .1, u * (sit ? 6.4 : 4.4), u * .9, 22), { fill: PAL.ink, fillOp: 80, bleed: .25, tex: .3, border: .1, ink: null }); }
   push();
   translate(x, y + dy);
   if (o.rot) rotate(o.rot);
   scale((o.flip ? -1 : 1) * (1 + sq * .6), 1 - sq);
-  const upper = f => { push(); translate(0, -12 * u); rotate(lean * .07); translate(0, 12 * u); f(); pop(); };
+  const upper = f => { push(); if (sit) translate(0, NRD_SIT * u); translate(0, -12 * u); rotate(lean * .07); translate(0, 12 * u); f(); pop(); };
   const headT = () => { translate(hx * .5 * u, -pf * .3 * u); translate(0, -18 * u); if (o.htilt) rotate(o.htilt); rotate(-pf * .06); scale(NRD_HS); translate(0, 18 * u); };
 
   // ---- trousers and shoes
   rs('legs');
-  for (const s of [-1, 1]) {
+  if (sit) {   // cross-legged: the dhoti over the knees, a foot under each
+    for (const s of [-1, 1]) paint(ellPts(s * 2.5 * u, -.35 * u, 1.25 * u, .5 * u, 14, J, s * .1), { wash: col, fill: dk, fillOp: 40, tex: .5, ink: INK, sw: sw * .7 });
+    paint(P([[-5.6, -.4], [-6.0, -1.7], [-4.4, -3.4], [-2, -4.0], [0, -3.6], [2, -4.0], [4.4, -3.4], [6.0, -1.7], [5.6, -.4], [3.2, -.9], [0, -.5], [-3.2, -.9]]), { wash: C.trouser, fill: C.trouserDk, fillOp: 60, tex: .6, ink: INK, sw: sw * .85, curv: .4 });
+    for (const s of [-1, 1]) inkLine(P([[s * 5.2, -1.4], [s * 2.6, -1.9], [s * .4, -1.2]]), sw * .5, C.trouserDk, 'inkfine', .5);
+  } else for (const s of [-1, 1]) {
     const l = wk == null ? 0 : Math.max(0, Math.sin((wk + (s < 0 ? 0 : .5)) * TAU)) * .8, cx = s * 1.3;
     paint(P([[cx - 1.05, -12.2], [cx + 1.05, -12.2], [cx + .85, -.8 - l], [cx - .85, -.8 - l]]), { wash: C.trouser, fill: C.trouserDk, fillOp: 60, tex: .5, ink: INK, sw: sw * .8 });
     inkLine(P([[cx, -11], [cx, -1.2 - l]]), sw * .4, C.trouserDk, 'inkfine', 0);   // the crease
@@ -369,17 +425,30 @@ function boss(x, y, u, o = {}) {
     // ---- shirt, belly, belt
     rs('shirt');
     push(); translate(0, -14.6 * u); scale(1 + pf * .12, 1 + pf * .05); translate(0, 14.6 * u);
+    if (kt) {   // ---- a long kurta to the knee (to the lap when he sits), a buttoned placket, a bandi over it
+      const hs = wk == null ? 0 : Math.sin(wk * TAU) * .25, hem = sit ? -11.2 : -6.0;
+      const kb = P([[-3.0, -17.0], [3.0, -17.0], [3.25, -14.6], [3.0 + bl * .6, -13.0], [3.1 + bl * .5, -11.4], ...(sit ? [] : [[3.5 + bl * .3 + hs, hem]]), ...(sit ? [] : [[-3.5 - bl * .3 + hs, hem]]), [-3.1 - bl * .5, -11.4], [-3.0 - bl * .6, -13.0], [-3.25, -14.6]]);
+      paint(kb, { wash: C.shirt, fill: C.shirtDk, fillOp: 55, tex: .5, ink: INK, sw: sw * .85, curv: .2 });
+      inkLine(P([[0, -16.6], [0, -13.2]]), sw * .5, C.shirtDk, 'inkfine', 0);
+      for (const yy of [-15.9, -15.0, -14.1]) paint(ellPts(.02 * u, yy * u, .12 * u, .12 * u, 6), { wash: C.gold, ink: null });
+      if (!sit) for (const k of [-1.7, 1.6]) inkLine(P([[k * .8, -11.8], [k + hs * .5, hem + .5]]), sw * .45, C.shirtDk, 'inkfine', .3);
+      if (o.jacket) for (const s of [-1, 1]) {
+        paint(P([[s * 3.1, -17.05], [s * 1.0, -17.05], [s * .7, -14.6], [s * .95, -11.3], [s * (3.15 + bl * .55), -11.1], [s * (3.1 + bl * .6), -13.0], [s * 3.3, -14.8]]), { wash: o.jacket, fill: mixCol(o.jacket, '#000000', .3), fillOp: 60, tex: .6, ink: INK, sw: sw * .8, curv: .15 });
+        paint(P([[s * 1.4, -14.0], [s * 2.6, -14.0], [s * 2.6, -13.7], [s * 1.4, -13.7]]), { wash: mixCol(o.jacket, '#000000', .3), ink: null });
+      }
+    } else {
     const torso = P([[-3.0, -17.0], [3.0, -17.0], [3.2, -14.6], [2.9 + bl * .5, -13.0], [2.8 + bl * .3, -11.8], [-2.8 - bl * .3, -11.8], [-2.9 - bl * .5, -13.0], [-3.2, -14.6]]);
     paint(torso, { wash: C.shirt, fill: C.shirtDk, fillOp: 50, tex: .5, ink: INK, sw: sw * .85, curv: .3 });
     if (o.pal && o.pal.check) for (let i = -3; i <= 3; i++) { inkLine(P([[i * .9, -16.8], [i * .95, -12]]), sw * .35, o.pal.check, 'inkfine', 0); inkLine(P([[-3, -16 + Math.abs(i) * 0 + (i + 3) * .7], [3, -16 + (i + 3) * .7]]), sw * .35, o.pal.check, 'inkfine', 0); }
     for (const yy of [-15.6, -14.4, -13.2]) paint(ellPts(0, yy * u, .1 * u, .1 * u, 6), { wash: C.shirtDk, ink: null });
     paint(rrPts(-2.9 * u, -12.35 * u, 5.8 * u, .55 * u, .2 * u), { wash: C.belt, ink: INK, sw: sw * .5 });
     paint(rrPts(-.4 * u, -12.42 * u, .8 * u, .68 * u, .1 * u), { wash: C.gold, ink: INK, sw: sw * .4 });
+    }
     rs('neck');
     paint(P([[-.95, -18.4], [.95, -18.4], [1.0, -16.9], [-1.0, -16.9]]), { wash: col, fill: dk, fillOp: 60, tex: .5, ink: INK, sw: sw * .6 });
     paint(P([[-1.3, -17.3], [0, -16.6], [-.4, -16.0], [-1.25, -16.6]]), { wash: C.shirt, ink: INK, sw: sw * .5 });   // collar points
     paint(P([[1.3, -17.3], [0, -16.6], [.4, -16.0], [1.25, -16.6]]), { wash: C.shirt, ink: INK, sw: sw * .5 });
-    if (o.tie !== false) {
+    if (o.tie !== false && !kt) {
       rs('tie');
       paint(P([[-.38, -16.75], [.38, -16.75], [.28, -16.15], [-.28, -16.15]]), { wash: C.tie, ink: INK, sw: sw * .45 });
       paint(P([[-.3, -16.15], [.3, -16.15], [.62, -12.9], [0, -12.3], [-.62, -12.9]]), { wash: C.tie, fill: C.tieDk, fillOp: 50, tex: .4, ink: INK, sw: sw * .55 });
@@ -396,6 +465,7 @@ function boss(x, y, u, o = {}) {
       inkLine(P([[-2.75, -15.0], [-1.55, -15.0]]), sw * .5, C.suitDk, 'inkfine', 0);
       paint(ellPts(1.25 * u, -12.2 * u, .16 * u, .16 * u, 8), { wash: '#C8C8D0', ink: INK, sw: sw * .3 });
     }
+    if (o.chest) { rs('chest'); o.chest(u, sw); }
     pop();
 
     // ---- head
@@ -421,11 +491,26 @@ function boss(x, y, u, o = {}) {
     inkLine(P([[.02, -19.9], [-.15, -19.3], [.2, -19.2]]), sw * .6, C.skinDk, 'inkfine', .5);
     rs('moustache');
     if (o.stubble) for (let i = 0; i < 26; i++) { const a = hash(i * 3.1) * Math.PI, r = .55 + hash(i * 7.7) * .45; paint(ellPts(Math.cos(a) * 2.3 * r * u, (-18.3 + Math.sin(a) * 1.1 * r) * u, .07 * u, .07 * u, 5), { wash: C.hair, washOp: 120 * o.stubble, ink: null }); }
-    if (o.moustache !== false) paint(P([[-1.25, -18.95], [-.6, -19.2], [0, -19.05], [.6, -19.2], [1.25, -18.95], [.9, -18.75], [0, -18.85], [-.9, -18.75]]), { wash: C.hair, ink: INK, sw: sw * .4, curv: .4 });
+    if ((o.age || 0) > 0) { rs('age'); for (const s of [-1, 1]) { inkLine(P([[s * .95, -19.35], [s * 1.5, -18.75], [s * 1.55, -18.1]]), sw * .5 * o.age, C.skinDk, 'inkfine', .5); inkLine(P([[s * 2.0, -20.3], [s * 2.45, -20.05]]), sw * .45 * o.age, C.skinDk, 'inkfine', 0); } inkLine(P([[-.9, -22.35], [0, -22.5], [.9, -22.35]]), sw * .45 * o.age, C.skinDk, 'inkfine', .4); }
+    if (o.stache === 'handlebar') {   // a big moustache, thick at the middle, its ends curled up over the cheeks
+      const mc = C.stache || C.hair;
+      for (const s of [-1, 1]) paint(P([[0, -19.3], [s * .7, -19.45], [s * 1.5, -19.05], [s * 2.15, -19.25], [s * 2.45, -19.9], [s * 2.2, -20.15], [s * 2.1, -19.75], [s * 1.8, -19.6], [s * 2.55, -19.95], [s * 2.35, -18.95], [s * 1.6, -18.5], [s * .7, -18.6], [0, -18.95]]), { wash: mc, ink: INK, sw: sw * .5, curv: .4 });
+      inkLine(P([[-1.3, -18.95], [-.4, -19.1]]), sw * .35, C.hairLt, 'inkfine', .3); inkLine(P([[1.3, -18.95], [.4, -19.1]]), sw * .35, C.hairLt, 'inkfine', .3);
+    } else if (o.moustache !== false) paint(P([[-1.25, -18.95], [-.6, -19.2], [0, -19.05], [.6, -19.2], [1.25, -18.95], [.9, -18.75], [0, -18.85], [-.9, -18.75]]), { wash: C.hair, ink: INK, sw: sw * .4, curv: .4 });
     rs('mouth');
     naradaMouth_(u, o, sw, -18.3, 1);
     if (o.sweat) { rs('sweat'); paint(P([[2.6, -23], [3, -22.1], [2.6, -21.7], [2.25, -22.1]]), { wash: '#9ED0F0', ink: INK, sw: sw * .4, curv: .6 }); }
+    if (o.onFace) { rs('onface'); o.onFace(u, sw); }
     pop();
+    if (o.pagdi) {   // a wound turban: a band low on the brow, crossing folds, a puffed crown, a tail over the shoulder
+      rs('pagdi');
+      const pc = o.pagdi, pd = o.pagdiDk || mixCol(pc, '#000000', .28), pl = mixCol(pc, '#FFFFFF', .35);
+      if (o.tail !== false) paint(ribbon(P([[2.6, -22.4], [3.7, -20.6], [3.9, -18.4], [3.5 + Math.sin(T * 1.6) * .1, -16.2]]), 1.0 * u, 1.3 * u), { wash: pc, fill: pd, fillOp: 60, tex: .5, ink: INK, sw: sw * .65 });
+      paint(P([[-3.55, -21.9], [-3.95, -23.6], [-3.2, -25.5], [-1.4, -26.6], [.6, -26.7], [2.6, -25.8], [3.85, -24.0], [3.55, -21.9], [1.8, -22.7], [0, -22.95], [-1.8, -22.7]]), { wash: pc, fill: pd, fillOp: 55, tex: .6, ink: INK, sw: sw * .85, curv: .4 });
+      for (const [a, b, c] of [[[-3.7, -23.0], [-.6, -24.6], [2.4, -26.0]], [[-3.0, -25.2], [.4, -24.4], [3.7, -23.0]], [[-3.8, -23.9], [-1.0, -25.7], [.8, -26.6]], [[-2.2, -22.8], [1.0, -23.7], [3.8, -24.4]]]) inkLine(P([a, b, c]), sw * .6, pd, 'inkfine', .5);
+      inkLine(P([[-2.4, -25.2], [-.8, -26.0]]), sw * .9, pl, 'inkfine', .4);
+    }
+    if (o.hat) { rs('hat'); o.hat(u, sw); }
     pop();
 
     // ---- arms: sleeves to the wrist, a white cuff, a gold watch on the left

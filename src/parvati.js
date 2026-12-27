@@ -20,6 +20,8 @@
 //           YSD_PAL is Yashoda, Krishna's mother: a rani-pink saree, a teal blouse, an orange odhni)
 //   hooks:  behind(u, sw) (body space, drawn first: extra arms, a halo), crown(u, sw, C) (a function draws another
 //           crown in head space in place of the mukut: Lakshmi's kirita)
+//   ghunghat 0..1 (with veil: 1): the veil drawn down over her face, .3 to the brows, .7 to the nose, 1 to the chin; it's
+//           thin cloth, so her eyes show through (veilOp 0..255, default 165); lift: 0..1 raises its edge on one side
 //   mother: crown: false (no mukut: a woman of Gokul), veil 0..1 (an odhni over her head and shoulders, pal.veil /
 //           veilDk), eyeStars 0..1 (starlight in her eyes: what she saw in her son's mouth)
 //   face:   face = { … } gives another woman her own face (all optional; {} is Parvati's):
@@ -258,6 +260,14 @@ function parvati(x, y, u, o = {}) {
       for (const s of [-1, 1]) inkLine(P([[s * (cat ? 1.98 : 1.9), -19.9], [s * 2.7, -19.65]]), sw * .7, fc, 'ink', 0);
     }
     pop();
+    if (o.ghunghat) {   // the veil drawn down over her face: thin cloth with a gold border, her eyes showing through
+      rs('ghunghat');
+      const g = clamp(o.ghunghat), lf = clamp(o.lift || 0) * 1.8, by = lerp(-21.3, -16.8, g), sy = Math.sin(T * 1.4 + (o.seed || 0)) * .07, top = Math.min(-20.6, by - .4);
+      paint(P([[-3.1, top], [-2.95, -21.5], [-2.0, -22.6], [0, -23.1], [2.0, -22.6], [2.95, -21.5], [3.1, top], [3.0 + sy, by - lf], [1.5 + sy, by + .3 - lf * .6], [sy, by + .4 - lf * .2], [-1.5 + sy, by + .3], [-3.0 + sy, by]]),
+        { wash: C.veil || C.saree, washOp: o.veilOp ?? 165, fill: C.veilDk || C.sareeDk, fillOp: 35, tex: .5, ink: INK, sw: sw * .7, curv: .3 });
+      inkLine(P([[3.0 + sy, by - lf], [1.5 + sy, by + .3 - lf * .6], [sy, by + .4 - lf * .2], [-1.5 + sy, by + .3], [-3.0 + sy, by]]), sw * 1.9, C.gold, 'ink', .5);
+      for (const k of [-1.6, 0, 1.6]) inkLine(P([[k * .6, -22.6], [k + sy * .5, by - .2 - (k > 0 ? lf * .6 : 0)]]), sw * .35, C.veilDk || C.sareeDk, 'inkfine', .3);
+    }
     pop();
 
     // ---- arms, last

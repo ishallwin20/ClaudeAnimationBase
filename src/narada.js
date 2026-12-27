@@ -23,8 +23,8 @@
 //           hooks (upright, at the hands), veena (default true)
 //   face:   eyes ('normal' / 'look' / 'wide' / 'closed' / 'happy' / 'smug' / 'angry' are his own; every other kind is
 //           Clawd's: heart, swirl, …), lookX / lookY, brow (-1 stern .. 1 raised), mouth ('smile' / 'grin' / 'smug' /
-//           'flat' / 'frown' / 'O' / 'open' / 'scream' / 'sheepish' / 'yawn' (+ yawnK 0..1) are his own, else Clawd's), squint, blush, sweat,
-//           seed, tint + tintK; monkey 0..1 (> .5: the monkey face, same eyes and mouths)
+//           'flat' / 'frown' / 'O' / 'open' / 'scream' / 'sheepish' / 'yawn' (+ yawnK 0..1) are his own, else Clawd's), squint, blush, sweat, worry 0..1 (the brows' inner ends lift), wet 0..1
+//           (tears welling on his own eyes; past .5 one runs down each cheek), seed, tint + tintK; monkey 0..1 (> .5: the monkey face, same eyes and mouths)
 //   extras: hat(u, sw) (head space, over the topknot: a sprouting tree of pride), headBehind(u, sw) (head space, under
 //           the head and over the torso: Panchmukhi Hanuman's other four faces), behind(u, sw) (body space, drawn
 //           first: Hanuman's tail in hanuman.js, Ram's bow), chest(u, sw) (body space, over the torso
@@ -313,7 +313,16 @@ function naradaEyes(u, o, sw, lidCol, e0, rx0, ry0, browCol) {
       paint([[ex - rx * 1.2, top], [ex + rx * 1.2, top], [ex + rx * 1.2, l0 - tilt], [ex - rx * 1.2, l0 + tilt]], { wash: lidCol, ink: null });
       inkLine([[ex - rx * 1.05, l0 + tilt], [ex + rx * 1.05, l0 - tilt]], sw * 1.3, INK, 'ink', 0);
     } else inkLine([[ex - rx * 1.05, ey - ry * .1], [ex - rx * .3, ey - ry * 1.05], [ex + rx * .4, ey - ry * 1.05], [ex + rx * 1.1, ey - ry * .2]], sw * 1.3, INK, 'ink', .5);
+    if (o.wet) wetEye(ex, ey, rx, ry, u, clamp(o.wet), s);
   });
+  if (o.wet && kinds[0] === 'closed') [-1, 1].forEach(s => wetEye(s * -e0[0] * u, (e0[1] - .3) * u, rx0 * u, ry0 * u, u, clamp(o.wet), s));
+}
+// tears welling along the lower rim of an eye at (ex, ey) (rx, ry its size); past k .5 one runs down the cheek
+function wetEye(ex, ey, rx, ry, u, k, s) {
+  const J = Math.sin(T * 6 + s) * .03 * u, P0 = [[ex - rx * .92, ey + ry * .3], [ex, ey + ry * .62 + J], [ex + rx * .92, ey + ry * .3], [ex + rx * .55, ey + ry * 1.05], [ex, ey + ry * 1.25], [ex - rx * .55, ey + ry * 1.05]];
+  paint(P0, { wash: '#A8DAF6', washOp: 235, ink: null, curv: .5 });
+  paint(ellPts(ex - rx * .3, ey + ry * .78, rx * .2, ry * .14, 8), { wash: '#FFFFFF', ink: null });
+  if (k > .5) { const L = (k - .5) * 3.4 * u, x0 = ex + s * rx * .35, y0 = ey + ry * 1.0; paint(ribbon([[x0, y0], [x0 + s * .1 * u, y0 + L * .5], [x0 + s * .06 * u, y0 + L]], .14 * u, .3 * u), { wash: '#A8DAF6', washOp: 230, ink: null }); paint(ellPts(x0 + s * .06 * u, y0 + L, .2 * u, .25 * u, 10), { wash: '#A8DAF6', ink: null }); paint(ellPts(x0 + s * .02 * u, y0 + L - .04 * u, .06 * u, .08 * u, 6), { wash: '#FFFFFF', ink: null }); }
 }
 // his mouths, centred at y my (head u); k scales them (the monkey's are wider)
 function naradaMouth_(u, o, sw, my, k = 1) {
