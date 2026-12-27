@@ -394,3 +394,14 @@ The `tools/horseprayer_*` files named here are on the branch `reel/horse-prayer`
   only ~10 cm, or they shade the layer below. Give the block 13 m or more of depth, or the frame shows its underside.
 - `velstone` (the granite spear), `boulder(face=)` + `Inscription(rock, rows)` (Tamil words from `tools/aksharas.py` laid on the rock, dark until `lit(k, sweep)`). Glowing letters on sunlit stone lose to it: dim the sun and the sky as they light.
 - `lampstand`, `Kazhanju` (gold balls that fall into a dish and stay), `weed(m)` (green on whatever faces the sky). `core.Sun` keys its energy: `animation_data_clear()` before you drive it by hand.
+
+## A Harappan port, a goddess of stones, sealings (reel/lothal)
+- **`rk/lothal.py`**, in metres: the dock at Lothal on Rao's plan (`dock_walls()`, `wharf()`, `Water(t, river, front)`: the river runs down a dry basin), the warehouse podium with its twelve surviving blocks or all sixty-four (`warehouse(old)`),
+  a town that stands up from its own ruins (`Town.rise(t, t0, dur)`, date palms included), `cargo()`, `Porters`, `ship(name, g, L, sail, stripe, seed)`. `Land.past` (0 today, 1 then) turns the mudflat green.
+- **`Shrine()`** (1 unit = 10 cm; scale `.root` for metres): worn sandstone mullers thick with vermilion, a red chunri with a gold edge, marigolds, a ring of old bricks, a lamp. `.gods` can be taken away while `.ring` stays. `deri()` = a small
+  limewashed wayside shrine with a flag. `ghost_mat()` = things made of light at their edges, for what is no longer there (fade its keyed value).
+- **`sealing(seed, res)`**: clay pressed by a real seal: the photograph's brightness becomes the relief. Rake the light across it (a small area lamp low at the side) or it reads flat.
+- **`soil(name, sc, a, b, cell=, deep=)`**: trodden earth with cracks. Seen close, use small cells (`cell=6.5`) and shallow cracks (`deep=.4`): big deep ones read as tree roots. From the air keep the two colours close, or the ground looks mouldy.
+- **Labourers as silhouettes against a low sun** (`men()` in `blender/lothal.py`, `pagdi()` for the turban) hold up where the code-built people in colour look like dolls.
+- **A plan reads from above:** the twelve blocks said nothing at eye height; from 23 m up, looking down, they are a warehouse.
+- The Gulf's muddy water looks like land in a satellite picture: `tools/lothal_photos.py sea` tints it (and the credit says so).
