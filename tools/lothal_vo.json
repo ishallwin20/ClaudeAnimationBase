@@ -1,0 +1,18 @@
+{
+ "name": "lothal",
+ "defaults": { "speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.2 },
+ "lines": [
+  { "id": "hook", "t": 0.1, "caps": ["They moved a *GODDESS* | to dig this mound.", "Days later, | a man was *DEAD.*"], "tts": "They moved a goddess to dig this mound. Days later, a man was dead." },
+  { "id": "stop", "gap": 0.5, "caps": ["The diggers | *STOPPED* work.", "They said | she was *ANGRY.*"], "tts": "The diggers stopped work. They said she was angry." },
+  { "id": "who", "gap": 0.5, "caps": ["She was just | a few *STONES.*", "*VAHANVATI MAA...*", "the goddess | of the *SEA.*"], "tts": "She was just a few stones. वहाणवटी माँ... the goddess of the sea." },
+  { "id": "far", "gap": 0.5, "caps": ["But the sea is | *THIRTY* kilometres away.", "So who put her | *HERE?*"], "tts": "But the sea is thirty kilometres away. So who put her here?" },
+  { "id": "dig", "gap": 0.6, "caps": ["They gave her | a new *home.*", "Then they dug | where she had been | *SITTING.*"], "tts": "They gave her a new home. Then they dug where she had been sitting." },
+  { "id": "seals", "gap": 0.5, "caps": ["*FIFTY* clay seals. | In two hours.", "Each one, once pressed | on *CARGO.*"], "tts": "Fifty clay seals. In two hours. Each one, once pressed on cargo." },
+  { "id": "dock", "gap": 0.5, "caps": ["She was sitting | on a *WAREHOUSE.*", "And in front of her... | a brick *DOCK,*", "longer than | two football fields."], "tts": "She was sitting on a warehouse. And in front of her... a brick dock, longer than two football fields." },
+  { "id": "city", "gap": 0.7, "caps": ["This was *LOTHAL.*", "More than four thousand | years ago...", "the *SHIPS* | came in here."], "tts": "This was लोथल. More than four thousand years ago... the ships came in here." },
+  { "id": "doubt", "gap": 2.3, "caps": ["Some scholars said: | just a water *TANK.*", "Then in *2024,* | satellites traced | an old *RIVER...*", "right up to Lothal."], "tts": "Some scholars said: just a water tank. Then in twenty twenty-four, satellites traced an old river... right up to लोथल." },
+  { "id": "rao", "gap": 0.6, "caps": ["And the man | who dug it?", "Years later, he dug beside | *KRISHNA'S* temple | in *Dwarka.*", "And that trail... | went into the *SEA.*"], "tts": "And the man who dug it? Years later, he dug beside Krishna's temple in द्वारका. And that trail... went into the sea." },
+  { "id": "stay", "gap": 0.9, "caps": ["Lothal's real name | is *LOST.*", "The ships are gone. | The sea is gone.", "*SHE* is still here."], "tts": "लोथल's real name is lost. The ships are gone. The sea is gone. She is still here." },
+  { "id": "ask", "gap": 0.8, "caps": ["Which goddess guards | *YOUR* village?", "Write her *NAME.*"], "tts": "Which goddess guards your village? Write her name." }
+ ]
+}
