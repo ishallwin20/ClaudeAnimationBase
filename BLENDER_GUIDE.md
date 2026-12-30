@@ -49,6 +49,7 @@ for what makes a 3D reel land (one hero subject, bright readable light, fewer an
 | `blender/rk/avatar_ram.py` | `Ram`: a dark, gold-edged figure against the sun (topknot, a pleated ochre dhoti, an uttariya with a gold hem, bow, no face); `crouch(at, t, wrist)` kneels him on both knees (`front='Left'`/`'Right'` raises that knee) and puts an open, lit hand where you want it |
 | `blender/rk/horse.py` | `Horse`: a white porcelain horse with a gold mane that comes alive (Poly Haven's CC0 statue, given bones and skinned in numpy): poses `REAR`, `CROUCH`, `FLY`, `REACH`, `STAND`, `BOW`, mixed with `blend`; `put(loc, yaw, pose, lift, aura=, mid=)`. First used in reel/horse-prayer |
 | `blender/rk/akshara.py` | **letters as things**: `Letters` (Devanagari syllables as raised gold, from `tools/aksharas.py`), `Board` (8 x 4 squares with a syllable on each), `Rings`, `Tiles`, `Threads` (light that lands, marks a square, arcs), `Page` (a verse hung in the air); `Hall` (a Dravida hall by lamplight with rearing stone horses, a kolam, a gopuram at dusk in the door), `Sanctum` (the padukas on a lotus seat), `palm_leaves` + `stylus` |
+| `blender/rk/hand.py` | **one acting hand in close-up** (the teenager GLB's, in metres): `Hand(paste=('Ring',))` with a red kalava, a cotton sleeve and paste painted on the fingertips you name; `pose()`, `put('Ring', point)` lands that fingertip exactly on a point, `frozen()` for a crowd of hands |
 | `tools/aksharas.py` | shapes Devanagari syllables with HarfBuzz into clean outlines (JSON) for `Letters`: Blender's own text object breaks conjuncts |
 | `src/cine_plates.js` | the overlay side: `plates(dir, lastT)` (each frame waits for its plate), `drawPlate`, `plateImage(t)` (covers), `trackAt(k, t)`, `band`, `fadeWin`, `srcTag`, `pin3d`, `bigWord`, `plateFlash` |
 | `tools/bl_tl.mjs` | `node tools/bl_tl.mjs <name>` → `out/<name>_bl/tl.json`, the reel's timeline (from `<name>_vo.js` + `<name>_tl.js`) for the Blender script |
@@ -421,3 +422,14 @@ The `tools/horseprayer_*` files named here are on the branch `reel/horse-prayer`
 - **`Post`** = bloom, colour fringe, vignette and `fog()` (from the mist pass: cheap air, no volume needed) in Blender's own compositor.
 - **Speed (M4):** 1.5 to 3 s a frame at 1080 x 1920. What cost most: motion blur evaluates everything again for each sub-step (turn it on only where things move fast), and strands of light that move and cast shadows (`visible_shadow = False` halves the frame). Two
   Blenders at once were no faster and filled the swap. Blender 5.3 crashed once in `render_read_result`: run each shot in a loop until every frame is there.
+
+## One hand that acts (ad 165, tilak)
+- **`rk/hand.py`**: `h = Hand(paste=('Index', 'Middle', 'Ring', 'Thumb'))`, in metres, only the arm below the elbow is kept. `h.pose(w, f, p, curl=, spread=, thumb=, bend={'Index': (j1, j2, j3)}, elbow=)`: `w` the wrist, `f` the way the fingers point, `p` the way the
+  palm faces. `h.put('Ring', at, f=, p=, rel=)` moves the wrist until that fingertip sits exactly on `at` (water, a wick, soil, a forehead). `h.tip(f)` and `h.pad(f)` give points for a glow or a label. `palm_for(f, thumb)` finds the palm for a wanted thumb side,
+  `fold_thumb()` lays the thumb over folded fingers. `kalava=False`, `tone=`, `sleeve=` vary it. The model is in the owner's library (`assets/glb`, not in git).
+- **One finger raised from a closed fist reads as a rude sign**, the middle and the ring finger most of all. Keep the other fingers loose and half bent, so it is a dab and not a gesture.
+- **Bring a reaching hand down from above with its back to us.** Coming at the camera, it shows the inside of an empty sleeve.
+- **Bend each finger on one hinge axis.** Taken again at every joint, the axis flips past 90 degrees and the finger opens.
+- **Labels on fingers:** write the fingertips' screen positions to a track (`tools/tilak_render.sh track s10`, `tools/tilak_track.mjs`) and hang the pills on them in the overlay.
+- **A person putting tilak on you** works from a child's height with the eyes out of the frame: the smile, the bowl and the finger coming to the lens carry it, and a code-lit face is not studied.
+- **Speed (M4):** ten shots, 896 plates at 1080 x 1920, about 28 minutes with three Blenders at once.
