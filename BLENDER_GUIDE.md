@@ -405,3 +405,19 @@ The `tools/horseprayer_*` files named here are on the branch `reel/horse-prayer`
 - **Labourers as silhouettes against a low sun** (`men()` in `blender/lothal.py`, `pagdi()` for the turban) hold up where the code-built people in colour look like dolls.
 - **A plan reads from above:** the twelve blocks said nothing at eye height; from 23 m up, looking down, they are a warehouse.
 - The Gulf's muddy water looks like land in a satellite picture: `tools/lothal_photos.py sea` tints it (and the credit says so).
+
+## Ravana lifts Kailash: a glowing titan, a god made of space, lightning (reel/kailash-lift)
+- **`rk/titan.py`**: `Titan(name, g)`, a sculpted body on a Mixamo-named rig (CC0 Blender Studio base meshes, `assets/bl/feet/`), posed in world space like `people.Person`. `rim_skin()` = a dark body whose edges and veins burn; `cosmic_skin()` = a body you look
+  into, nebula and stars under a white edge (`low` = how high up the body the lightning climbs, `inner`, `rim`, `wash`). `Head()` has teeth, a tongue, fangs, hair, a beard and `.mouth(roar, snarl)`.
+- **`rk/dashanan.py`**: Ravana. `R.pose(q)` with `POSES` (squat, stand, crush, low, kneel; `mix(a, b, u)` blends), `R.fan(k)` spreads ten heads and twenty arms, `R.palm(side)` = where the mountain rests. `Dhoti(R).bake(act, t0, t1, file)` simulates the pleated
+  skirt once over the acting (45 s a shot), `put(t)` plays it back. Kneeling makes the skirt a pillar: use `low`.
+- **`rk/mahadev.py`**: Shiva in lalitasana. His trishul is `assets/glb/trident.glb` (the owner's library, not in git). **Pose at scale 1, then enlarge** (`S.T.at(loc, 0, 2.4)`, and set `S.tri.matrix_world` again): the limb solver does not know the scale and folds the leg away.
+- **`rk/kailash.py`**: `peak()` (Kailash with ledges and the south gully), `himalaya()`, `clouds()`, `Ceiling` (the torn underside; its height is over the palms), `ground()` (a slab that cracks with fire out to a radius), `lifted()` (the mountain seen from outside,
+  with its broken cliff), `wall()`, `Debris`, `Embers`, `Smoke` (puff cards), `picture()`, `planet()`, `shock()`. Textures: `python tools/kailash_tex.py`.
+- **Lightning:** `web(rs, a, b, H, off)` grows a forked bolt over any height function, `Net` makes it tubes, `bolt_mat()` has sockets for strength, reach (it runs outwards), time and flicker. Keep it thin (.003) and the strength under 8, or the bloom turns it into white
+  sausages. A bolt laid on a ceiling is hidden from a camera at face height: give a close-up a `wall()`.
+- **Rocks that fall near the lens** can fill the whole frame for a few frames: keep them out of the lane between the camera and the figure, and look at every frame of a shot in a contact sheet before the film is done. An area lamp just above the ground leaves
+  a straight edge on the snow where its plane meets it: put it under the ground.
+- **`Post`** = bloom, colour fringe, vignette and `fog()` (from the mist pass: cheap air, no volume needed) in Blender's own compositor.
+- **Speed (M4):** 1.5 to 3 s a frame at 1080 x 1920. What cost most: motion blur evaluates everything again for each sub-step (turn it on only where things move fast), and strands of light that move and cast shadows (`visible_shadow = False` halves the frame). Two
+  Blenders at once were no faster and filled the swap. Blender 5.3 crashed once in `render_read_result`: run each shot in a loop until every frame is there.
