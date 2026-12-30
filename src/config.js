@@ -1,6 +1,4 @@
-// config.js: project settings.
-//   duration: the video's length in seconds.
-//   bpm:      the rhythm that bounces, dances and pulse() follow. Clawd always moves to some beat; if the video has music,
-//             set this to the song's tempo, and set offset to the time in seconds of its first downbeat.
-//   w, h:     canvas size in pixels (default 1920×1080). This project is a 9:16 Instagram reel.
-const PROJECT = { duration: 11, bpm: 120, offset: 0, w: 1080, h: 1920 };
+// config.js: project settings for the Tilak reel (ad 165): Blender plates under the Cinematic 2D layer.
+const PROJECT = { duration: 42.2, w: 1080, h: 1920, audio: 'assets/tilak_mix.wav',
+  fonts: ['700 56px Cinzel', '700 64px Cinzel', '700 62px Cinzel', '700 58px Cinzel', '700 110px Cinzel', '700 92px Cinzel', 'italic 62px Marcellus', '46px "Tiro Devanagari Sanskrit"', '150px "Tiro Devanagari Sanskrit"',
+    '700 58px Poppins', '700 52px Poppins', '700 46px Poppins', '700 42px Poppins', '700 38px Poppins', '700 34px Poppins', '500 36px Poppins', '500 30px Poppins'] };

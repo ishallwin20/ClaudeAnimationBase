@@ -1,0 +1,16 @@
+{
+ "name": "tilak",
+ "defaults": { "speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.18 },
+ "lines": [
+  { "id": "hook", "t": 0.1, "caps": ["The *FINGER* you use | for *TILAK* decides | what you *GET.*"], "tts": "The finger you use for तिलक decides what you get." },
+  { "id": "look", "gap": 0.45, "caps": ["Look at your *hand.*", "The *SKANDA PURANA* gives | *FOUR* of these fingers", "four different *GIFTS.*"], "tts": "Look at your hand. The स्कन्द पुराण gives four of these fingers, four different gifts." },
+  { "id": "ring", "gap": 0.6, "caps": ["The *RING* finger | gives *PEACE.*"], "tts": "The ring finger gives peace." },
+  { "id": "mid", "gap": 0.95, "caps": ["The *MIDDLE* finger, | a *LONG LIFE.*"], "tts": "The middle finger, a long life." },
+  { "id": "thumb", "gap": 0.95, "caps": ["The *THUMB,* | *NOURISHMENT.*"], "tts": "The thumb, nourishment." },
+  { "id": "idx", "gap": 1.0, "caps": ["And the finger we | *POINT* at people with?"], "tts": "And the finger we point at people with?" },
+  { "id": "mok", "gap": 0.55, "caps": ["That one gives | *MOKSHA.*", "*FREEDOM* itself."], "tts": "That one gives मोक्ष. Freedom itself." },
+  { "id": "gopi", "gap": 1.1, "caps": ["The verse is about | *GOPICHANDAN:*", "the sacred clay | of *KRISHNA'S* Dwarka."], "tts": "The verse is about गोपीचंदन: the sacred clay of Krishna's द्वारका." },
+  { "id": "turn", "gap": 0.6, "caps": ["So the next time someone | puts a *tilak* on you...", "*WATCH* their finger.", "That's what they're | wishing for *YOU.*"], "tts": "So the next time someone puts a तिलक on you, watch their finger. That's what they're wishing for you." },
+  { "id": "ask", "gap": 0.7, "caps": ["Which finger does | your *MOTHER* use?"], "tts": "Which finger does your mother use?" }
+ ]
+}
