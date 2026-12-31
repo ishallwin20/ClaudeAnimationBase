@@ -433,3 +433,21 @@ The `tools/horseprayer_*` files named here are on the branch `reel/horse-prayer`
 - **Labels on fingers:** write the fingertips' screen positions to a track (`tools/tilak_render.sh track s10`, `tools/tilak_track.mjs`) and hang the pills on them in the overlay.
 - **A person putting tilak on you** works from a child's height with the eyes out of the frame: the smile, the bowl and the finger coming to the lens carry it, and a code-lit face is not studied.
 - **Speed (M4):** ten shots, 896 plates at 1080 x 1920, about 28 minutes with three Blenders at once.
+
+## A pilgrim's mountain, flown in one take (ad 166, Vaishno Devi)
+- **`rk/yatra.py`**: `World` turns real elevation data and a real OpenStreetMap footpath into a mountain with a paved, railed, lamp-lit trail cut into it (`pad()` levels ground for a building; `over=True` when the pad must win over the trail). `Kit`, `house`, `shop`, `signboard` build the town,
+  `people()` / `Yatris` walk hundreds of low-cost pilgrims along the path, `Sprites` are glows, motes, spray and beams, `Light` holds a table of times of day. Credit OpenStreetMap on the end card.
+- **`Flight`**: the camera is one spline through knots `k(time, eye, target, lens)`, timed from the voiceover's words (`tools/bl_tl.mjs`). `at(u, lateral, height)` gives a point along the trail, so the camera follows the street and cannot drift into a wall.
+- **Going indoors in one take:** the caves are separate sets far away; the camera flies at a dark mouth, the exposure dips for about ten frames, and it comes out in the set. Give the camera its own soft lamp inside, or the crawl is black.
+- **Always make a small motion preview before the full render** (25 %, 8 fps, about five minutes): stills between the knots hid a stall wall, a gate pillar and a tree that the flight went through.
+- **A fast turn needs its own blur.** `--track` writes how far the picture slides each frame (`pan`), and the overlay smears the plate along it (`flightPlate` in `src/scenes/vaishno.js`); without it a whip-pan is a row of different places. Measure brightness and difference frame to frame over all the plates: it finds pops that stills miss.
+- **A halo card stands behind the figure**, away from the camera, or it cuts the body in two when the camera comes close.
+- **Speed (M4, 16 GB):** two Blenders, never three (the scene is large and the third only fills the swap).
+- **Sound:** measure where every layer sounds before listening for anything else. `adelay` at the end of a long ffmpeg chain did nothing, and a crowd's shout sat on top of the hook; place late sounds by joining them to silence.
+
+## A poster cover (ad 166)
+
+The cover is its own picture, not a frame of the film. The files named here are on the branch `ad/166-books-vaishnodevi`. `blender/vaishno_cover.py` builds one scene (a temple square on, a winding stepped road, two
+people from behind in front, snow peaks) and renders it with a clear sky in about 30 s (Cycles, 110 samples), then runs a light brush filter
+(`scene_paint.png`). `src/scenes/vaishno_cover.js` draws the rest in 2D: linen night sky, gold sun and clouds, paper hills, foil lettering (`foilText()`).
+Keep the camera level and move the horizon with `shift_y`, so the temple stands straight. A short question goes on top, the huge name at the bottom, both in y 240–1680.
