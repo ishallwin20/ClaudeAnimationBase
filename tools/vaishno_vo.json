@@ -1,0 +1,21 @@
+{
+ "name": "vaishno",
+ "defaults": { "speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.16 },
+ "lines": [
+  { "id": "hook", "t": 0.1, "caps": ["Why does the | *VAISHNO DEVI* yatra | stop at these places?", "Because *MAA* | stopped there first.", "She was being | *FOLLOWED.*"], "tts": "Why does the वैष्णो देवी यात्रा stop at these places? Because माँ stopped there first. She was being followed." },
+  { "id": "stay", "gap": 0.35, "caps": ["And the last stop | *ISN'T HERS.*", "Watch till *THE END.*"], "tts": "And the last stop isn't hers. Watch till the end.", "pace": 1.3 },
+  { "id": "katra", "t": 9.759, "caps": ["At a village feast | near *KATRA,*", "a man named *BHAIRON* | wanted to marry her.", "She walked away, | to this *mountain.*", "He *followed.*"], "tts": "At a village feast near कटरा, a man named भैरों wanted to marry her. She walked away, to this mountain. He followed." },
+  { "id": "bang", "gap": 0.9, "caps": ["First stop: | *BANGANGA.*", "Her companion | was thirsty.", "So she shot an *ARROW* | into the ground...", "and *WATER* came out."], "tts": "First stop: बाणगंगा. Her companion was thirsty. So she shot an arrow into the ground, and water came out." },
+  { "id": "char", "gap": 1.2, "caps": ["Next: | *CHARAN PADUKA.*", "Here she *turned around,*", "to see if he was | still coming."], "tts": "Next: चरण पादुका. Here she turned around, to see if he was still coming." },
+  { "id": "was", "gap": 0.75, "caps": ["He *WAS.*"], "tts": "He was.", "pace": 1.0 },
+  { "id": "ardh", "gap": 1.1, "caps": ["So at *ARDHKUWARI,* | she hid in a cave.", "For *NINE MONTHS.*", "You still crawl | through it.", "It's called *GARBH JOON.* | The womb."], "tts": "So at अर्धकुंवारी, she hid in a cave. For nine months. You still crawl through it. It's called गर्भ जून. The womb." },
+  { "id": "tired", "t": 39.18, "caps": ["Are you *TIRED,* walking | all these steps?", "Just say:"], "tts": "Are you tired, walking all these steps? Just say:", "pace": 1.32 },
+  { "id": "bhaw", "t": 44.068, "caps": ["And here, | at the *HOLY CAVE,*", "she stopped walking.", "She *turned...*", "and cut off | his *HEAD.*"], "tts": "And here, at the holy cave, she stopped walking. She turned... and cut off his head." },
+  { "id": "fell", "gap": 1.3, "caps": ["It fell on *that hill,*", "a kilometre and | a half away."], "tts": "It fell on that hill, a kilometre and a half away." },
+  { "id": "pind", "gap": 0.9, "caps": ["Inside the cave, | there is no statue.", "*MAA* is here as | *THREE PINDIS.*", "*Maha Kali.*", "*Maha Lakshmi.*", "*Maha Saraswati.*"], "tts": "Inside the cave, there is no statue. माँ is here as three पिंडी. महाकाली. महालक्ष्मी. महासरस्वती.", "pace": 1.08 },
+  { "id": "forg", "gap": 1.0, "caps": ["And *BHAIRON?*", "Dying, he asked her | to *FORGIVE* him.", "She did."], "tts": "And भैरों? Dying, he asked her to forgive him. She did.", "pace": 1.1 },
+  { "id": "last", "gap": 0.7, "caps": ["She made his temple | the *LAST STOP* | of her own yatra."], "tts": "She made his temple the last stop of her own यात्रा." },
+  { "id": "ask", "gap": 1.3, "caps": ["They say you go only | when *MAA CALLS.*", "Has she called | *YOU* yet?"], "tts": "They say you go only when माँ calls. Has she called you yet?" },
+  { "id": "follow", "gap": 2.1, "caps": ["Follow me for more | stories like this."], "tts": "Follow me, for more stories like this." }
+ ]
+}
