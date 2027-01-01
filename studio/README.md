@@ -39,7 +39,7 @@ so no audit is needed; the limit is 100 uploads a day.
   sign-in. Only the channel in `HANDLES` (`yt.mjs`) is accepted, so a reel can't land on a personal channel. The project must be
   "In production" (not "Testing", whose sign-ins die after 7 days); Google shows an "unverified app" page, which is ours.
 - A video goes out now, at a set time (`publishAt`; the page offers the next free evening at 7 pm) or as private. The cover is
-  added once YouTube has processed it. "Made for kids" must be answered each time.
+  added once YouTube has processed it. The form starts on "Now, for everyone" and "not made for kids" (owner, 1 Jan 2027).
 - It looks for the same title on the channel first; if the line drops it carries on from where it stopped, and never starts again
   by itself. `test-yt.mjs` checks all this against a pretend Google.
 - Videos already on the channel by 1 Jan 2027 were matched by hand (25 of its 33).
