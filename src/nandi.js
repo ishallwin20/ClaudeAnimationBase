@@ -11,7 +11,8 @@
 //   pose:   walk (phase: the legs step in diagonal pairs and the body bobs), nod (radians: + lowers the muzzle),
 //           kneel 0..1 (the front legs fold and the chest comes down), lift 0..1 (rears: the front hooves leave the
 //           ground), dx, dy (in u), sq, rot, flip
-//   parts:  ear (radians, a flick), tail (-1..1; default a slow swish), bell (radians, the bell's swing),
+//   parts:  ear (radians, a flick), tail (-1..1; default a slow swish), tailPts ([[x, y], …] in u: the tail reaches along
+//           these points instead, to grab or wave), bell (radians, the bell's swing),
 //           wind 0..1 (ears, tail and garland stream to his back), snow 0..1 (snow piled on his back, head and horn),
 //           snort 0..1 (the progress of two steam puffs from his nostril), cloth / garland (false to leave them off)
 //   face:   eyes ('normal' | 'closed' | 'happy' | 'wide' | 'determined'), lookX / lookY (-1..1), seed (blink timing)
@@ -91,6 +92,12 @@ function nandi(x, y, u, o = {}) {
   // ---- behind: the tail, the far legs
   tilt(() => {
     rs('tail');
+    if (o.tailPts) {   // the tail reaching for something: body-local points, the tuft at the last one
+      const a = o.tailPts, [ax, ay] = a[a.length - 1], [bx, by] = a[a.length - 2];
+      paint(ribbon(P([[-4.6, -7.6], [-5.9, -7.3], ...a]), .6 * u, .36 * u), { wash: col, ink: INK, sw: sw * .7 });
+      paint(ellPts(ax * u, ay * u, .5 * u, .8 * u, 12, J, Math.atan2(ay - by, ax - bx) - Math.PI / 2), { wash: NC.tuft, ink: INK, sw: sw * .5 });
+      return;
+    }
     const ts = o.tail ?? Math.sin(T * 1.8) * .5, tx = -7 + ts * 1.2 - wind * 2.6 + flut * .3, ty = -3 - wind * 2.6;
     const tail = [[-6.1, -7.5], [-7.2 - wind * .8, -5.6 - wind * .8], [tx, ty]];
     paint(ribbon(P(tail), .5 * u, .28 * u), { wash: col, ink: INK, sw: sw * .7 });
@@ -111,6 +118,7 @@ function nandi(x, y, u, o = {}) {
     paint(body, { wash: col, ink: null, curv: .5 });
     paint(P([[-5.8, -4.6], [-4, -3.4], [0, -3.1], [3.4, -3.5], [5.2, -4.6], [3, -4.5], [0, -4.2], [-3.5, -4.4]]), { fill: dk, fillOp: 120, bleed: .1, tex: .5, border: .4, ink: null, curv: .5 });
     paint(body, { ink: INK, sw, curv: .5 });
+    if (o.tailPts) inkLine(P([[-5.95, -6.9], [-6.2, -6.3], [-6.35, -5.4], [-6.3, -4.7]]), sw, INK, 'ink', .5);   // the rump's outline closes where the hanging tail would hide it
     inkLine(P([[5.5, -6.9], [5.75, -5.9], [5.5, -4.9]]), sw * .5, NC.warm, 'inkfine', .5);   // dewlap folds
     inkLine(P([[4.9, -6.4], [5.1, -5.5], [4.8, -4.6]]), sw * .5, NC.warm, 'inkfine', .5);
     inkLine(P([[1.7, -9.3], [2.6, -10.1], [3.6, -9.5]]), sw * .5, NC.warm, 'inkfine', .5);   // the hump
