@@ -313,7 +313,7 @@ async function setup() {
   paperG = makePaper(); grainC = makeGrain(); glowTex = makeGlowTex(); letG = createGraphics(W, H); letG.pixelDensity(1);
   outC = document.getElementById('out'); outC.width = W; outC.height = H; outC.style.aspectRatio = W + ' / ' + H; outX = outC.getContext('2d');
   await document.fonts.load('100px ' + LETTER_FONT);
-  await Promise.all((PROJECT.fonts || []).map(f => document.fonts.load(f)));
+  await Promise.all((PROJECT.fonts || []).map(f => document.fonts.load(f, 'Aa₹ कोऽ')));   // the sample text pulls in the Devanagari subset too
   await Promise.all(Object.values(PICS).map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));   // not decode(): it stalls in a background tab
   window.ready = true;
   if (!location.search.includes('render')) devUI();
