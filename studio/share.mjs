@@ -3,6 +3,8 @@
 // and nothing else: not Reel Desk, not any other file. The address is never logged or saved.
 import fs from 'node:fs';
 import http from 'node:http';
+import https from 'node:https';
+import dns from 'node:dns';
 import { randomBytes } from 'node:crypto';
 import { spawn } from 'node:child_process';
 
@@ -25,7 +27,19 @@ export function serve(files) {                          // { name: [path, type] 
   return { server, paths, fetched: (n) => got[paths[n]] || 0 };
 }
 
+// Is the link up for the world? Public DNS is asked directly: if a name is looked up a moment too early, macOS remembers "no such
+// address" and would go on saying so long after it works for everyone else.
+const servers = ['1.1.1.1', '8.8.8.8'].map((a) => { const r = new dns.promises.Resolver({ timeout: 3000, tries: 1 }); r.setServers([a]); return r; });
+async function answers(link) {
+  const u = new URL(link), ip = await Promise.any(servers.map((r) => r.resolve4(u.hostname))).then((a) => a[0], () => null);
+  if (!ip) return fetch(link, { method: 'HEAD', signal: AbortSignal.timeout(5e3) }).then((r) => r.ok, () => false);   // a network that blocks public DNS
+  return new Promise((ok) => { const q = https.request({ host: ip, servername: u.hostname, path: u.pathname, method: 'HEAD', headers: { host: u.hostname }, timeout: 6000 }, (r) => { r.resume(); ok(r.statusCode === 200); }); q.on('error', () => ok(false)); q.on('timeout', () => q.destroy()); q.end(); });
+}
+
 export async function open(files) {
+  for (let i = 1; ; i++) { try { return await openOnce(files); } catch (e) { console.log(`link, try ${i}: ${e.message}`); if (i === 3 || !BIN) throw e; } }
+}
+async function openOnce(files) {
   if (!BIN) throw new Error('cloudflared isn’t installed.');
   const { server, paths, fetched } = serve(files); await new Promise((ok, no) => { server.on('error', no); server.listen(0, '127.0.0.1', ok); });
   if (BIN === 'local') return { urls: Object.fromEntries(Object.entries(paths).map(([n, p]) => [n, `http://127.0.0.1:${server.address().port}${p}`])), fetched, close: () => { server.close(); server.closeAllConnections(); } };   // for the tests
@@ -38,9 +52,8 @@ export async function open(files) {
       const see = (d) => { s = (s + d).slice(-2e4); url ||= (/https:\/\/[a-z0-9-]+\.trycloudflare\.com/.exec(s.replace(/https:\/\/api\.trycloudflare\.com/g, '')) || [])[0]; up ||= /Registered tunnel connection/.test(s); if (url && up) { clearTimeout(late); ok(url); } };
       t.stdout.on('data', see); t.stderr.on('data', see); t.on('error', no); t.on('close', () => { clearTimeout(late); no(new Error('The temporary link didn’t open.')); });
     });
-    // the name takes a few seconds to spread; asking too early makes this Mac remember "no such address" for a while
     let ok = false;
-    for (let i = 0; i < 12 && !ok; i++) { await new Promise((r) => setTimeout(r, i ? 3000 : 6000)); ok = await fetch(base + Object.values(paths)[0], { method: 'HEAD', signal: AbortSignal.timeout(8e3) }).then((r) => r.ok, () => false); }
+    for (let i = 0; i < 10 && !ok; i++) { await new Promise((r) => setTimeout(r, i ? 2000 : 4000)); ok = await answers(base + Object.values(paths)[0]); }
     if (!ok) throw new Error('The temporary link opened but didn’t answer.');
     return { urls: Object.fromEntries(Object.entries(paths).map(([n, p]) => [n, base + p])), fetched, close };
   } catch (e) { close(); throw e; }
