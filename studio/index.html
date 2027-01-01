@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reel Desk</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232E5F5A'/><path d='M12 9l11 7-11 7z' fill='%23FBE0CF'/></svg>">
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1f2b29;--soft:#5f6d6a;--line:#e0dad0;--teal:#2e5f5a;--teal-ink:#fff;--tint:#e3eeec;--orange:#c2410c;--warn:#fdebdc;--bad:#a61b1b;--shadow:0 1px 2px #0001,0 8px 24px #0000000d;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#141918;--card:#1d2422;--ink:#ecf0ee;--soft:#a3b0ac;--line:#323c39;--teal:#7fc4b9;--teal-ink:#10201d;--tint:#243532;--orange:#ffab7a;--warn:#3a2a1e;--bad:#ff9d9d;--shadow:none;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Kohinoor Devanagari",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+main{max-width:1060px;margin:0 auto;padding:24px 20px 80px}
+header{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin-bottom:20px}h1{font-size:20px;margin:0}
+.nums{display:flex;flex-wrap:wrap;gap:4px 24px;color:var(--soft)}.nums b{color:var(--ink);font-size:20px;font-variant-numeric:tabular-nums;margin-right:5px}
+header .b{margin-left:auto}
+.b{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;white-space:nowrap}.b:hover{border-color:var(--teal)}
+.b.p{background:var(--teal);color:var(--teal-ink);border-color:var(--teal);font-weight:600}.b.s{padding:4px 10px;font-size:13.5px}.b.t{border-color:transparent;background:none;color:var(--soft)}.b.t:hover{color:var(--ink);text-decoration:underline}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}@media(max-width:800px){.two{grid-template-columns:1fr}}
+.next{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:16px;box-shadow:var(--shadow);min-height:216px}
+.next>img{width:104px;height:185px;object-fit:cover;border-radius:8px;background:var(--line);cursor:pointer;flex:none}
+.next h2{font-size:13.5px;color:var(--soft);font-weight:600;margin:0 0 6px}.next h3{font-size:17px;line-height:1.3;margin:0 0 6px;overflow-wrap:anywhere}.next p{margin:0 0 10px;color:var(--soft)}
+.next .in{display:flex;flex-direction:column;min-width:0;flex:1}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.warn{background:var(--warn);color:var(--orange);border-radius:8px;padding:6px 10px;font-size:13.5px;margin:0 0 10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 4px;align-items:center;margin-bottom:10px}.tab{border:0;background:none;padding:7px 12px;border-radius:8px;color:var(--soft)}.tab[aria-pressed=true]{background:var(--tint);color:var(--ink);font-weight:600}
+.bar input{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 11px;width:210px}
+.hint{color:var(--soft);margin:4px 2px 12px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-top-width:0}.row:first-child{border-radius:12px 12px 0 0;border-top-width:1px}.row:last-child{border-radius:0 0 12px 12px}.row:only-child{border-radius:12px}
+.row img{width:44px;height:78px;object-fit:cover;border-radius:5px;background:var(--line);display:block;cursor:pointer}
+.row .ti{background:none;border:0;padding:0;text-align:left;font-weight:600;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .ti:hover{text-decoration:underline}
+.meta{color:var(--soft);font-size:13.5px;display:flex;flex-wrap:wrap;gap:2px 12px}.meta .w{color:var(--orange)}
+.row .acts{margin:0;justify-content:flex-end;max-width:380px}
+@media(max-width:700px){.row{grid-template-columns:44px minmax(0,1fr)}.row .acts{grid-column:2;justify-content:flex-start}.row .ti{white-space:normal}.bar input{margin-left:0;width:100%}}
+.more{display:block;margin:14px auto}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(960px,96vw);max-height:94vh;border-radius:16px;box-shadow:0 20px 80px #0006}dialog::backdrop{background:#0009}
+.det{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;padding:20px}@media(max-width:760px){.det{grid-template-columns:1fr}.det video{max-width:240px}}
+.det video{width:100%;aspect-ratio:9/16;background:#000;border-radius:10px;display:block}.det h2{font-size:20px;line-height:1.3;margin:0 36px 6px 0;overflow-wrap:anywhere}
+.x{position:absolute;right:14px;top:14px;border:0;background:none;font-size:24px;line-height:1;padding:6px 10px;color:var(--soft)}
+section{border-top:1px solid var(--line);padding:14px 0}section h3{margin:0 0 8px;font-size:15px}
+pre{white-space:pre-wrap;font:inherit;font-size:14px;margin:0 0 8px;max-height:150px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-wrap:anywhere}
+.f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.f input,.f select{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px}.f input[type=url]{flex:1;min-width:180px}
+ol{margin:0 0 10px;padding-left:20px;color:var(--soft)}
+#toast{position:fixed;inset:auto auto 24px 50%;margin:0;border:0;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 16px;display:flex;gap:14px;align-items:center;max-width:92vw;z-index:9}#toast[hidden]{display:none}#toast button{background:none;border:0;color:inherit;text-decoration:underline;font-weight:600;padding:0}
+.empty{padding:36px;text-align:center;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:12px}
+</style></head><body>
+<main><header><h1>Reel Desk</h1><div class="nums" id="nums"></div><button class="b s" id="rescan">Look for new videos</button></header>
+<div class="two" id="next"></div>
+<div class="bar" id="bar"></div><p class="hint" id="hint"></p><div id="list"></div></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status" popover="manual" hidden></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s);let D,tab=null,q='',shown=40,openId=null;
+const h=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(v==null||v===false)continue;if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else if(a==='class')e.className=v;else e.setAttribute(a,v===true?'':v)}e.append(...k.flat().filter(x=>x!=null&&x!==false));return e};
+const V=id=>D.videos.find(v=>v.id===id),enc=encodeURIComponent;
+const dt=s=>s?new Date(s+(s.length===10?'T12:00':'')).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:s.slice(0,4)===D.today.slice(0,4)?undefined:'numeric'}):'';
+const made=v=>dt(new Date(v.made-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10));
+const num=n=>n>=1e6?(n/1e6).toFixed(1).replace('.0','')+'M':n>=1e3?Math.round(n/1e3)+'k':''+n,len=s=>s?`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`:'';
+async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{}).catch(()=>{throw Error('Reel Desk has stopped. Open the Reel Desk app again.')});const j=await r.json().catch(()=>({}));if(j.waiting)return j;if(!r.ok)throw Error(j.error||'That didn’t work.');return j}
+let tt;function toast(m,undo){const t=$('#toast');t.hidden=false;t.replaceChildren(h('span',{},m),undo?h('button',{onclick:()=>{t.hidePopover();t.hidden=true;undo()}},'Undo'):'');if(t.matches(':popover-open'))t.hidePopover();t.showPopover();clearTimeout(tt);tt=setTimeout(()=>{if(t.matches(':popover-open'))t.hidePopover();t.hidden=true},undo?9000:3500)}
+const safe=f=>async(...a)=>{try{await f(...a)}catch(e){toast(e.message)}};
+const mark=safe(async(id,patch,msg)=>{const r=await api('/api/update',{id,patch});D=r;draw();if(openId)detail(openId);toast(msg,()=>{const b=r.before;mark(id,{ig:b.ig.date===undefined?{...b.ig,date:null}:b.ig,yt:b.yt,postBy:b.postBy||null,account:b.account},'Put back as it was.')})});
+const copy=safe(async(text,what)=>{await navigator.clipboard.writeText(text);toast(what+' copied.')});
+const reveal=safe(async id=>{await api('/api/reveal',{id})});
+const P={main:id=>mark(id,{ig:{state:'main'}},'Marked as a normal reel, posted today.'),trial:id=>mark(id,{ig:{state:'trial'}},'Marked as a trial reel, posted today.'),
+ // while sorting old ones we don't know the day, so don't claim today
+ wasMain:id=>mark(id,{ig:{state:'main',date:null}},'Marked as posted.'),wasTrial:id=>mark(id,{ig:{state:'trial',date:null}},'Marked as a trial reel.'),todo:id=>mark(id,{ig:{state:'todo'}},'Added to “To post”.'),skip:id=>mark(id,{ig:{state:'skip'}},'Won’t be suggested for Instagram.'),
+ yt:id=>mark(id,{yt:{state:'posted'}},'Marked as on YouTube.'),ytSkip:id=>mark(id,{yt:{state:'skip'}},'Won’t be suggested for YouTube.'),ytTodo:id=>mark(id,{yt:{state:'todo'}},'Back in the YouTube list.')};
+const ytStart=safe(async id=>{const v=V(id);if(v.yt.state==='posted'&&!confirm('This one is already marked as on YouTube. Upload it again?'))return;await navigator.clipboard.writeText(v.youtube.title);window.open('https://www.youtube.com/upload','_blank','noopener');await api('/api/reveal',{id});detail(id,'yt');toast('Title copied. Drag the file from Finder into YouTube.')});
+const igStart=safe(async id=>{const v=V(id);if(v.caption)await navigator.clipboard.writeText(v.caption);await api('/api/reveal',{id});detail(id,'ig');toast(v.caption?'Caption copied, and the file is showing in Finder.':'The file is showing in Finder. It has no caption file.')});
+const B=(t,f,c='')=>h('button',{class:'b '+c,onclick:f},t),img=(v)=>h('img',{src:'/thumb/'+enc(v.id),alt:'',loading:'lazy',onclick:()=>detail(v.id)});
+const due=v=>{if(!v.postBy)return'';const n=Math.round((new Date(v.postBy)-new Date(D.today))/864e5);return n<0?`Was meant for ${dt(v.postBy)}`:n===0?'Meant for today':n===1?'Meant for tomorrow':`Post by ${dt(v.postBy)}`};
+function card(kind){const ig=kind==='ig',v=V(ig?D.next:D.ytNext),name=ig?'Post this next on Instagram':'Put this next on YouTube';
+ if(!v)return h('div',{class:'next'},h('div',{class:'in'},h('h2',{},name),h('h3',{},ig&&D.counts.ask?`First, sort ${D.counts.ask} videos`:'All done'),h('p',{},ig&&D.counts.ask?'I can’t tell whether these went out. Say which ones did, and whatever is left becomes your posting list.':'Nothing is waiting here.'),ig&&D.counts.ask?h('div',{class:'acts'},B('Start sorting',()=>{tab='ask';draw();$('#bar').scrollIntoView({behavior:'smooth'})},'p')):''));
+ const why=ig?due(v)||`Made ${made(v)}`:v.views?`${num(v.views)} views on Instagram`:`Made ${made(v)}`;
+ return h('div',{class:'next'},img(v),h('div',{class:'in'},h('h2',{},name),h('h3',{},v.title),h('p',{},[why,len(v.secs),v.account!=='therishikatha'?'@'+v.account:''].filter(Boolean).join(', ')),v.warn?h('p',{class:'warn'},v.warn.text):'',h('div',{class:'acts'},ig?[B('Get it ready',()=>igStart(v.id),'p'),B('Posted',()=>P.main(v.id)),B('Posted as trial',()=>P.trial(v.id))]:[B('Upload to YouTube',()=>ytStart(v.id),'p'),B('Done',()=>P.yt(v.id)),B('Skip',()=>P.ytSkip(v.id),'t')])))}
+const igWord=v=>({main:'On Instagram'+(v.ig.date?' since '+dt(v.ig.date):''),trial:'Trial reel'+(v.ig.date?', '+dt(v.ig.date):''),todo:'Not on Instagram',ask:'Instagram: not sure',skip:'Not for Instagram'})[v.ig.state];
+const ytWord=v=>({posted:'On YouTube',todo:'Not on YouTube',skip:'Not for YouTube'})[v.yt.state];
+const TABS={ask:['To sort',v=>v.ig.state==='ask'],todo:['To post',v=>v.ig.state==='todo'],yt:['YouTube',v=>v.yt.state==='todo'],all:['All',()=>true]};
+const HINT={ask:'Made, but I can’t tell if they went out. One click each.',todo:'Waiting for Instagram: dates coming up first, then the newest. Videos showing an ended offer are last.',yt:'Not on YouTube yet: your biggest Instagram hits first. Festival reels and ended offers are last.',all:'Everything you’ve finished, newest first.'};
+function acts(v){if(tab==='ask')return[B('Posted',()=>P.wasMain(v.id),'s'),B('Trial reel',()=>P.wasTrial(v.id),'s'),B('Not yet',()=>P.todo(v.id),'s'),B('Never will',()=>P.skip(v.id),'s t')];
+ if(tab==='todo')return[B('Get it ready',()=>igStart(v.id),'s'),B('Posted',()=>P.main(v.id),'s'),B('Trial reel',()=>P.trial(v.id),'s')];
+ if(tab==='yt')return[B('Upload',()=>ytStart(v.id),'s'),B('Done',()=>P.yt(v.id),'s'),B('Skip',()=>P.ytSkip(v.id),'s t')];return[B('Open',()=>detail(v.id),'s')]}
+function draw(){const c=D.counts;if(!tab)tab=c.ask?'ask':c.igTodo?'todo':'yt';
+ $('#nums').replaceChildren(...[[c.made,'videos made'],[c.ig,'on Instagram'],[c.yt,'on YouTube'],[c.igTodo,'waiting to post']].map(([n,t])=>h('span',{},h('b',{},n),t)));
+ $('#next').replaceChildren(card('ig'),card('yt'));
+ let s=$('#q');if(!s){s=h('input',{id:'q',type:'search',placeholder:'Search','aria-label':'Search videos',oninput:e=>{q=e.target.value.toLowerCase();shown=40;list()}});$('#bar').append(s)}
+ $('#bar').querySelectorAll('.tab').forEach(e=>e.remove());s.before(...Object.entries(TABS).map(([k,[t,f]])=>h('button',{class:'tab','aria-pressed':String(k===tab),onclick:()=>{tab=k;shown=40;draw()}},`${t} (${D.videos.filter(f).length})`)));list()}
+function list(){const order=tab==='todo'?D.igOrder.map(V):tab==='yt'?D.ytOrder.map(V):D.videos.filter(TABS[tab][1]),L=order.filter(v=>!q||(v.title+' '+v.id+' '+v.caption).toLowerCase().includes(q));
+ $('#hint').textContent=HINT[tab]+(D.working?` Reading end cards for old prices: ${D.working.done} of ${D.working.of}.`:'');
+ $('#list').replaceChildren(L.length?h('div',{},L.slice(0,shown).map(v=>h('div',{class:'row'},img(v),h('div',{style:'min-width:0'},h('button',{class:'ti',title:v.title,onclick:()=>detail(v.id)},v.title),h('div',{class:'meta'},h('span',{},'Made '+made(v)),v.account!=='therishikatha'?h('span',{},'@'+v.account):'',v.views?h('span',{},num(v.views)+' views'):'',tab==='all'?[h('span',{},igWord(v)),h('span',{},ytWord(v))]:'',due(v)&&v.ig.state!=='main'&&v.ig.state!=='trial'?h('span',{class:'w'},due(v)):'',v.seasonal&&tab!=='all'?h('span',{},'For '+v.seasonal):'',v.warn?.level==='ended'&&tab!=='all'?h('span',{class:'w',title:v.warn.text},'Shows an ended offer'):'')),h('div',{class:'acts'},acts(v))))):h('div',{class:'empty'},q?'Nothing matches that search.':tab==='ask'?'All sorted.':'Nothing waiting here.'),L.length>shown?B(`Show more (${L.length-shown} left)`,()=>{shown+=60;list()},'more'):'')}
+function detail(id,focus){const v=V(id),d=$('#dlg');const same=openId===id&&d.open,vid=same&&$('video',d);openId=id;
+ const link=(key,host,val)=>h('form',{class:'f',onsubmit:e=>{e.preventDefault();const f=new FormData(e.target),u=f.get('u').trim();mark(id,{[key]:{state:key==='yt'?'posted':f.get('s'),date:f.get('d')||null,url:u||null}},'Saved.')}},key==='ig'?h('select',{name:'s','aria-label':'Kind of reel'},h('option',{value:'main',selected:v.ig.state!=='trial'},'Normal reel'),h('option',{value:'trial',selected:v.ig.state==='trial'},'Trial reel')):'',h('input',{type:'date',name:'d','aria-label':'Date posted',value:val.date||(['main','trial','posted'].includes(val.state)?'':D.today)}),h('input',{type:'url',name:'u','aria-label':'Link to the post',placeholder:host+' link (optional)',value:val.url||''}),B(['main','trial','posted'].includes(val.state)?'Save':'Mark as posted',null,'p'));
+ const video=vid||h('video',{src:'/video/'+enc(id),poster:v.hasCover?'/cover/'+enc(id):'/thumb/'+enc(id),controls:true,preload:'metadata',playsinline:true});
+ const ig=h('section',{id:'s-ig'},h('h3',{},'Instagram: '+igWord(v).replace(/^Instagram: /,'')),v.askNote?h('p',{class:'hint'},v.askNote):'',v.caption?[h('pre',{tabindex:0},v.caption),h('div',{class:'f'},B('Copy caption',()=>copy(v.caption,'Caption'),'s'),v.pinned?B('Copy pinned comment',()=>copy(v.pinned,'Pinned comment'),'s'):'')]:h('p',{class:'hint'},'There’s no captions.txt for this one.'),link('ig','Instagram',v.ig),h('div',{class:'f'},v.ig.state!=='todo'?B('Not posted yet',()=>P.todo(id),'s t'):'',v.ig.state!=='skip'?B('Never post this',()=>P.skip(id),'s t'):'',v.ig.url?h('a',{href:v.ig.url,target:'_blank',rel:'noopener'},'Open on Instagram'):''));
+ const yt=h('section',{id:'s-yt'},h('h3',{},'YouTube: '+ytWord(v).toLowerCase().replace('youtube','YouTube')),v.yt.state==='todo'?h('ol',{},h('li',{},'Press “Upload to YouTube”. It copies the title, shows the file in Finder and opens YouTube.'),h('li',{},'Drag the file in, paste the title, then copy the description from here.'),h('li',{},'Publish, then press “Mark as posted”.')):'',v.captionMissing?h('p',{class:'warn'},'This early reel has no caption file, so check the title before you use it.'):'',v.secs>180?h('p',{class:'warn'},'Longer than 3 minutes, so YouTube won’t treat it as a Short.'):'',h('pre',{},v.youtube.title),h('pre',{tabindex:0},v.youtube.description),h('div',{class:'f'},B('Upload to YouTube',()=>ytStart(id),'s p'),B('Copy title',()=>copy(v.youtube.title,'Title'),'s'),B('Copy description',()=>copy(v.youtube.description,'Description'),'s')),link('yt','YouTube',v.yt),h('div',{class:'f'},v.yt.state!=='todo'?B('Not on YouTube yet',()=>P.ytTodo(id),'s t'):'',v.yt.state!=='skip'?B('Skip YouTube for this one',()=>P.ytSkip(id),'s t'):'',v.yt.url?h('a',{href:v.yt.url,target:'_blank',rel:'noopener'},'Open on YouTube'):''));
+ const left=vid?vid.parentNode:h('div',{},video);
+ const right=h('div',{},h('h2',{id:'dt'},v.title),h('div',{class:'meta'},['Made '+made(v),len(v.secs),v.views?num(v.views)+' views on Instagram':'',v.file].filter(Boolean).map(t=>h('span',{},t))),v.warn?h('p',{class:'warn',style:'margin-top:10px'},v.warn.text):'',h('div',{class:'f',style:'margin-bottom:14px'},B('Show file in Finder',()=>reveal(id),'s'),h('label',{},'Post by ',h('input',{type:'date',value:v.postBy||'',onchange:e=>mark(id,{postBy:e.target.value||null},e.target.value?'Date saved.':'Date removed.')})),h('label',{},'Account ',h('select',{onchange:e=>mark(id,{account:e.target.value},'Account changed.')},['therishikatha','crimes.lenore'].map(a=>h('option',{value:a,selected:a===v.account},'@'+a))))),ig,yt);
+ if(vid){const old=left.nextSibling;const y=d.scrollTop;old.replaceWith(right);d.scrollTop=y}else d.replaceChildren(h('button',{class:'x','aria-label':'Close',onclick:()=>d.close()},'×'),h('div',{class:'det'},left,right));
+ if(!d.open)d.showModal();if(focus)$('#s-'+focus,d).scrollIntoView({block:'start'})}
+$('#dlg').addEventListener('close',()=>{openId=null;$('#dlg').replaceChildren()});$('#dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+$('#rescan').onclick=safe(async()=>{const n=D.counts.made;D=await api('/api/rescan',{});draw();const k=D.counts.made-n;toast(k>0?`Found ${k} new ${k===1?'video':'videos'}.`:'No new videos.');poll()});
+async function poll(){while(D.working){await new Promise(r=>setTimeout(r,2500));try{D=await api('/api/state');draw()}catch{return}}}
+setInterval(()=>fetch('/api/ping').catch(()=>{}),60e3);
+(async()=>{try{let n=0;while((D=await api('/api/state')).waiting){if(n++===2)$('#list').replaceChildren(h('div',{class:'empty'},'macOS is asking if Reel Desk can use your Desktop folder, where your videos are. Click Allow and they’ll show up here.'));await new Promise(r=>setTimeout(r,700))}$('#list').replaceChildren();draw();poll()}catch(e){$('#list').replaceChildren(h('div',{class:'empty'},e.message))}})();
+</script></body></html>

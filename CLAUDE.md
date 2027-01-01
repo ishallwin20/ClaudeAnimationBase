@@ -63,6 +63,8 @@ project makes Instagram reels, mostly for Rishi Katha (rishikatha.com, @therishi
 - **Deliver each reel in one folder, `out/<name>_out/`** (owner, Oct 2026): the MP4 (`<name>.mp4`), the cover
   (`cover.png`, from the reel's `cover.html`, the title inside the 3:4 grid crop y 240–1680) and `captions.txt` (the
   Instagram caption, then the pinned comment at the bottom). Every reel gets a cover.
+- **Reel Desk** ([studio/README.md](studio/README.md), Jan 2027) tracks which finished reels are posted to Instagram and YouTube. After
+  delivering a reel, run `node studio/server.mjs --scan` so it shows up there and in the owner's evening reminder.
 
 ## Books (Navagraha series, from Oct 2026)
 - Kids' picture books (ages 3–10), one per graha, drawn in the **Painted** style; the **Storybook** style is meant for the
