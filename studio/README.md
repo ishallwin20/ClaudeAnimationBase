@@ -32,4 +32,16 @@ configuration "Reel Desk posting" with `instagram_basic`, `instagram_content_pub
   about 35 seconds of processing, so reels over about 40 seconds often fail that way.
 - Not possible through the API: Instagram's own music and pinning a comment.
 
-Next steps: @crimes.lenore, one-click YouTube once Google has audited the API project.
+## YouTube
+Through the YouTube Data API. Since 2 November 2026 uploads from projects Google hasn't audited are no longer locked to private,
+so no audit is needed; the limit is 100 uploads a day.
+- **Connect YouTube** takes the `client_secret_….json` of a desktop app from our own Google Cloud project, then opens Google's
+  sign-in. Only the channel in `HANDLES` (`yt.mjs`) is accepted, so a reel can't land on a personal channel. The project must be
+  "In production" (not "Testing", whose sign-ins die after 7 days); Google shows an "unverified app" page, which is ours.
+- A video goes out now, at a set time (`publishAt`; the page offers the next free evening at 7 pm) or as private. The cover is
+  added once YouTube has processed it. "Made for kids" must be answered each time.
+- It looks for the same title on the channel first; if the line drops it carries on from where it stopped, and never starts again
+  by itself. `test-yt.mjs` checks all this against a pretend Google.
+- Videos already on the channel by 1 Jan 2027 were matched by hand (25 of its 33).
+
+Next steps: @crimes.lenore, scheduling many videos for YouTube in one go.

@@ -7,6 +7,7 @@ import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as desk from './lib.mjs';
 import * as ig from './ig.mjs';
+import * as yt from './yt.mjs';
 import * as post from './post.mjs';
 import { canShare } from './share.mjs';
 
@@ -21,6 +22,12 @@ async function checkInstagram() {
   for (const [name, id] of Object.entries(desk.state.instagram || {})) n += desk.fromInstagram(ig.match(await ig.posts(id, desk.state.instagramChecked && new Date(desk.state.instagramChecked - 7 * 864e5)), desk.view().videos.filter((v) => v.account === name)));
   return n;
 }
+async function checkYouTube() {
+  let n = 0;
+  for (const [name, c] of Object.entries(desk.state.youtube || {})) n += desk.fromYouTube(yt.match(await yt.videos(c.uploads), desk.view().videos.filter((v) => v.account === name)));
+  return n;
+}
+const BACK = `http://127.0.0.1:${PORT}/youtube`;       // where Google sends the browser after Allow
 const view = () => ({ ...desk.view(), posting: post.job, canShare: canShare() });
 const json = (res, code, o) => { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };
 const body = (req) => new Promise((ok, no) => { let s = ''; req.on('data', (c) => { s += c; if (s.length > 1e5) { no(new Error('Too long.')); req.destroy(); } }); req.on('end', () => { try { ok(JSON.parse(s || '{}')); } catch { no(new Error('Bad request.')); } }); });
@@ -62,11 +69,19 @@ const server = http.createServer(async (req, res) => {
       if (p === '/api/instagram/forget') { if (post.busy()) throw new Error('A video is being posted. Wait for it to finish.'); await ig.forget(); delete desk.state.instagram; delete desk.state.instagramSince; delete desk.state.instagramChecked; desk.save(); return json(res, 200, view()); }
       if (p === '/api/instagram/post') { post.start(q); return json(res, 200, view()); }
       if (p === '/api/instagram/seen') { post.clear(); return json(res, 200, view()); }
+      if (p === '/api/youtube/begin') return json(res, 200, { go: await yt.begin(q.file, BACK) });
+      if (p === '/api/youtube/check') return json(res, 200, { found: await checkYouTube(), ...view() });
+      if (p === '/api/youtube/forget') { if (post.busy()) throw new Error('A video is being posted. Wait for it to finish.'); await yt.forget(); delete desk.state.youtube; delete desk.state.youtubeChecked; desk.save(); return json(res, 200, view()); }
+      if (p === '/api/youtube/post') { post.startYouTube(q); return json(res, 200, view()); }
       if (p === '/api/rescan') { desk.scan(); desk.save(); desk.probeAll(log); return json(res, 200, view()); }
       if (p === '/api/reveal') { const v = desk.find(q.id); if (!v) throw new Error('That video is no longer in out/.'); execFile('open', ['-R', v.file]); return json(res, 200, {}); }
       return json(res, 404, { error: 'Not found' });
     }
     if (p === '/') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'content-security-policy': "default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'" }); return res.end(page); }
+    if (p === '/youtube') {                              // back from Google: the code is used once, and dropped from the address
+      let m = 'ok'; try { desk.state.youtube = await yt.finish(new URL(req.url, 'http://x').searchParams); desk.save(); await checkYouTube().catch((e) => log('youtube: ' + e.message)); } catch (e) { m = e.message; }
+      res.writeHead(303, { location: '/?youtube=' + encodeURIComponent(m), 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' }); return res.end();
+    }
     if (p === '/api/ping') return json(res, 200, {});
     if (p === '/api/state') return json(res, 200, view());
     const m = /^\/(thumb|cover|video)\/(.+)$/.exec(p), v = m && desk.find(m[2]);

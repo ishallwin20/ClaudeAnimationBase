@@ -168,12 +168,12 @@ export function view() {
     const s = state.videos[v.id], p = state.probe[v.file] || {};
     const warn = offerWarning(p.key === probeKey(v) ? p.card : '', v.caption);
     return { id: v.id, title: v.title, made: v.made, size: v.size, secs: p.secs || null, file: path.relative(REPO, v.file), hasCover: !!v.cover, caption: v.caption, pinned: v.pinned, views: v.views, seasonal: v.seasonal, warn,
-      account: s.account, ig: s.ig, yt: s.yt, postBy: s.postBy || null, unsure: !!s.posting, connected: !!state.instagram?.[s.account], askNote: s.ig.state !== 'ask' ? null : state.instagram?.[s.account] && state.instagramChecked ? 'Instagram’s list doesn’t show it. It may have gone out as a trial reel or with a different caption, or not at all.' : v.askNote, youtube: forYouTube(v.caption, s.account, v.title), captionMissing: !v.caption };
+      account: s.account, ig: s.ig, yt: s.yt, postBy: s.postBy || null, unsure: !!s.posting, ytUnsure: !!s.uploading, ytConnected: !!state.youtube?.[s.account], connected: !!state.instagram?.[s.account], askNote: s.ig.state !== 'ask' ? null : state.instagram?.[s.account] && state.instagramChecked ? 'Instagram’s list doesn’t show it. It may have gone out as a trial reel or with a different caption, or not at all.' : v.askNote, youtube: forYouTube(v.caption, s.account, v.title), captionMissing: !v.caption };
   });
   const live = (x) => x.state === 'main' || x.state === 'trial' || x.state === 'posted';
   const c = { made: list.length, ig: list.filter((v) => live(v.ig)).length, trial: list.filter((v) => v.ig.state === 'trial').length, yt: list.filter((v) => live(v.yt)).length,
     ask: list.filter((v) => v.ig.state === 'ask').length, igTodo: list.filter((v) => v.ig.state === 'todo').length, ytTodo: list.filter((v) => v.yt.state === 'todo').length };
-  return { videos: list, counts: c, next: igQueue(list)[0]?.id || null, igOrder: igQueue(list).map((v) => v.id), ytNext: ytQueue(list)[0]?.id || null, ytOrder: ytQueue(list).map((v) => v.id), today: day(), instagram: state.instagram ? { accounts: Object.keys(state.instagram), checked: state.instagramChecked || null, keyDays: keyDays() } : null, postedToday: list.some((v) => v.ig.date === day()), working: progress };
+  return { videos: list, counts: c, next: igQueue(list)[0]?.id || null, igOrder: igQueue(list).map((v) => v.id), ytNext: ytQueue(list)[0]?.id || null, ytOrder: ytQueue(list).map((v) => v.id), today: day(), instagram: state.instagram ? { accounts: Object.keys(state.instagram), checked: state.instagramChecked || null, keyDays: keyDays() } : null, youtube: state.youtube ? { channels: Object.values(state.youtube).map((c) => c.handle), checked: state.youtubeChecked || null } : null, postedToday: list.some((v) => v.ig.date === day()), working: progress };
 }
 // Instagram: a date coming up (or just missed) first, then the newest; videos with a dead offer go last.
 function igQueue(list) {
@@ -206,6 +206,7 @@ export function update(id, patch) {
   part('ig', IGS, /(^|\.)instagram\.com$/); part('yt', YTS, /(^|\.)(youtube\.com|youtu\.be)$/);
   if ('postBy' in patch) { if (patch.postBy && !isDate(patch.postBy)) throw new Error('That date isn’t valid.'); if (patch.postBy) n.postBy = patch.postBy; else delete n.postBy; }
   if (patch.account) { if (!ACC.includes(patch.account)) throw new Error('Unknown account.'); n.account = patch.account; }
+  if (patch.yt) delete n.uploading;
   if (patch.ig) delete n.posting;                       // you've said what happened
   state.videos[id] = n; save();
   return before;
@@ -222,6 +223,12 @@ export function fromInstagram(hits, whole = true) {
   if (whole) state.instagramChecked = Date.now();
   save();
   return n;
+}
+
+export function fromYouTube(hits) {
+  let n = 0;
+  for (const h of hits) { const s = state.videos[h.id]; if (!s) continue; if (s.yt.state === 'todo') { s.yt = { state: 'posted', url: h.url, date: day(new Date(h.when)) }; delete s.uploading; n++; } else if (s.yt.state === 'posted') s.yt.url ||= h.url; }
+  state.youtubeChecked = Date.now(); save(); return n;
 }
 
 // ---------- pictures, lengths and the words on each end card ----------
