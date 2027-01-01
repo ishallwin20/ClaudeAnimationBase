@@ -1,0 +1,21 @@
+{
+ "name": "newyears",
+ "defaults": { "speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.2 },
+ "lines": [
+  { "id": "hook", "t": 0.1, "caps": ["Broke your New Year | *RESOLUTION* | already?", "India gives you | *ELEVEN MORE* | *CHANCES.*", "Because India has | *ELEVEN MORE* New Years | in 2027."], "tts": "Broke your New Year resolution already? India gives you eleven more chances. Because India has eleven more New Years, in twenty twenty seven." },
+  { "id": "watch", "gap": 0.3, "caps": ["Watch till *THE END.*", "The last one was *MOVED...* | by a *KING.*"], "tts": "Watch till the end. The last one was moved, by a king." },
+  { "id": "feb", "gap": 0.45, "caps": ["*Seventh February.*", "*LOSAR,* in Sikkim | and Tawang."], "tts": "Seventh February. लोसर, in Sikkim and तवांग." },
+  { "id": "mar", "gap": 0.4, "caps": ["*Twenty-first March.*", "Day and night are *equal,* | and it's *NAVROZ.*", "The very next day,", "the *Government of India's* | own calendar | starts its year."], "tts": "Twenty first March. Day and night are equal, and it's नवरोज़. The very next day, the Government of India's own calendar starts its year." },
+  { "id": "apr", "gap": 0.45, "caps": ["Then comes *APRIL.*", "*THREE* New Years, | in *nine days.* Why?"], "tts": "Then comes April. Three New Years, in nine days. Why?" },
+  { "id": "moon", "gap": 0.4, "caps": ["Some of us follow | the *MOON.*", "*UGADI.*", "*GUDI PADWA.*", "*NAVREH,* in Kashmir.", "*CHEIRAOBA,* in Manipur."], "tts": "Some of us follow the Moon. उगादि. गुड़ी पाड़वा. नवरेह, in Kashmir. चैराओबा, in Manipur." },
+  { "id": "sun", "gap": 0.45, "caps": ["And some of us | follow the *SUN.*", "*BAISAKHI.*", "*PUTHANDU.*", "*PANA SANKRANTI.*", "And by the next sunrise,", "*VISHU.*", "*POILA BOISHAKH.*", "*BIHU.*"], "tts": "And some of us follow the Sun. बैसाखी. पुथांडु. पणा संक्रांति. And by the next sunrise, विषु. पोइला बोइशाख. बिहू." },
+  { "id": "jul", "gap": 0.5, "caps": ["*Fifth July.*", "In *KUTCH,* the year | begins with the *RAIN.*"], "tts": "Fifth July. In कच्छ, the year begins with the rain." },
+  { "id": "aug", "gap": 0.45, "caps": ["*Fifteenth August.*", "The whole country | hoists the *flag.*", "And Parsis say | *NAVROZ MUBARAK.* Again."], "tts": "Fifteenth August. The whole country hoists the flag. And Parsis say, नवरोज़ मुबारक. Again." },
+  { "id": "ker", "gap": 0.4, "caps": ["That same week, *KERALA* | starts its second New Year."], "tts": "That same week, Kerala starts its second New Year." },
+  { "id": "oct", "gap": 0.45, "caps": ["*Thirtieth October.*", "The day after Diwali, | *GUJARAT* says", "*SAAL MUBARAK.*"], "tts": "Thirtieth October. The day after दिवाली, Gujarat says, साल मुबारक." },
+  { "id": "lad", "gap": 0.5, "caps": ["And the last one? | *LADAKH.*", "They say a *KING* | was going to *WAR.*", "But an *oracle* told him: | not before New Year.", "So he celebrated | New Year...", "*TWO MONTHS EARLY.*", "And Ladakh | *still does.*"], "tts": "And the last one? Ladakh. They say a king was going to war. But an oracle told him, not before New Year. So he celebrated New Year, two months early. And Ladakh still does." },
+  { "id": "res", "gap": 1.4, "caps": ["So if your resolution | breaks *tomorrow,*", "*DON'T WORRY.*"], "tts": "So if your resolution breaks tomorrow, don't worry.", "take": "assets/vo/newyears_res_trim.wav", "hold": 1.2 },
+  { "id": "ask", "gap": 1.15, "caps": ["Which New Year | is *YOURS?*"], "tts": "Which New Year is yours?" },
+  { "id": "follow", "gap": 1.5, "caps": ["Follow me for more | stories like this."], "tts": "Follow me, for more stories like this." }
+ ]
+}

@@ -1,6 +1,3 @@
-// config.js: project settings.
-//   duration: the video's length in seconds.
-//   bpm:      the rhythm that bounces, dances and pulse() follow. Clawd always moves to some beat; if the video has music,
-//             set this to the song's tempo, and set offset to the time in seconds of its first downbeat.
-//   w, h:     canvas size in pixels (default 1920×1080). This project is a 9:16 Instagram reel.
-const PROJECT = { duration: 11, bpm: 120, offset: 0, w: 1080, h: 1920 };
+// config.js: project settings for "India has ELEVEN more New Years" (real photographs under the Cinematic 2D layer).
+const PROJECT = { duration: 82.6, w: 1080, h: 1920, audio: 'assets/newyears_mix.wav',
+  fonts: ['700 56px Cinzel', '700 74px Cinzel', '700 86px Cinzel', '700 92px Cinzel', '700 113px Cinzel', '700 62px Cinzel', '700 46px Cinzel', '500 23px Poppins', '500 34px Poppins', '700 24px Poppins', '700 32px Poppins', '700 34px Poppins', '700 38px Poppins', '700 42px Poppins', '700 50px Poppins', '700 52px Poppins'] };
