@@ -1,0 +1,18 @@
+{
+ "name": "kanya_en",
+ "defaults": { "speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.2 },
+ "lines": [
+  { "id": "hook", "t": 0.1, "caps": ["*KANYADAAN* does NOT mean | *GIVING YOUR DAUGHTER AWAY.*"], "tts": "कन्यादान does not mean giving your daughter away." },
+  { "id": "donate", "gap": 0.45, "caps": ["But *DAAN* means | *DONATING…*", "So did her father just… | *DONATE HER?!*"], "tts": "But दान means donating. So did her father just... donate her?" },
+  { "id": "rule", "gap": 0.7, "caps": ["An old commentary on | the *WEDDING RITUAL* says:", "a real daan has | *ONE CONDITION.*", "What you gave is | *NO LONGER YOURS.*"], "tts": "An old commentary on the wedding ritual says: a real दान has one condition. What you gave is no longer yours." },
+  { "id": "cow", "gap": 0.45, "caps": ["Give away a cow, | and it's *NOT YOUR COW* anymore."], "tts": "Give away a cow, and it's not your cow anymore." },
+  { "id": "still", "gap": 0.6, "caps": ["But a *DAUGHTER?*", "Even *AFTER* the wedding, | her father still says:", "“She is | *MY DAUGHTER.*”"], "tts": "But a daughter? Even after the wedding, her father still says: she is my daughter." },
+  { "id": "so", "gap": 0.9, "caps": ["So this daan was | *NEVER LITERAL.*"], "tts": "So this दान was never literal." },
+  { "id": "who", "gap": 0.55, "caps": ["Then *WHO* | gave her?"], "tts": "Then who gave her?" },
+  { "id": "mantra", "gap": 0.6, "caps": ["The *WEDDING MANTRA* | asks the same thing.", "*WHO* gave?", "To *WHOM?*"], "tts": "The wedding mantra asks the same thing. Who gave? To whom?" },
+  { "id": "love", "gap": 0.8, "caps": ["And it answers:", "*LOVE* gave.", "To *LOVE.*"], "tts": "And it answers. Love gave... to Love." },
+  { "id": "para", "gap": 1.2, "caps": ["So if anyone calls a daughter | *“PARAYA DHAN”…*", "*SEND THEM THIS.*"], "tts": "So if anyone calls a daughter पराया धन, send them this.", "hold": 0.5 },
+  { "id": "ask", "gap": 0.6, "caps": ["Papa, is she *STILL YOURS?*", "Comment | *HAMESHA.*"], "tts": "Papa, is she still yours? Comment हमेशा.", "hold": 0.8 },
+  { "id": "card", "gap": 0.9, "caps": ["Follow Rishi Katha for the story behind every ritual."], "tts": "Follow ऋषि कथा, for the story behind every ritual." }
+ ]
+}

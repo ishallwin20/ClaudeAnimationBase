@@ -1,0 +1,18 @@
+{
+ "name": "kanya_hi",
+ "defaults": { "speaker": "simran_hi_latenight", "model": "bulbul:v4-flash", "lang": "hi-IN", "pace": 1.15 },
+ "lines": [
+  { "id": "hook", "t": 0.1, "caps": ["*KANYADAAN* ka matlab | *BETI KO DAAN KARNA NAHI HAI.*"], "tts": "कन्यादान का मतलब, बेटी को दान करना नहीं है।" },
+  { "id": "donate", "gap": 0.45, "caps": ["Par *DAAN* ka matlab | toh *DE DENA* hota hai na?", "Toh kya Papa ne beti ko… | *DAAN KAR DIYA?!*"], "tts": "पर दान का मतलब तो, दे देना होता है ना? तो क्या पापा ने बेटी को... दान कर दिया?" },
+  { "id": "rule", "gap": 0.7, "caps": ["Vivah sanskar ki ek | *PURANI TIKA* kehti hai:", "asli daan ki | *EK HI SHART* hai.", "Jo diya, woh ab | *AAPKA NAHI RAHA.*"], "tts": "विवाह संस्कार की एक पुरानी टीका कहती है: असली दान की, एक ही शर्त है। जो दिया, वो अब आपका नहीं रहा।" },
+  { "id": "cow", "gap": 0.45, "caps": ["Gaay daan ki, | toh gaay ab *AAPKI NAHI.*"], "tts": "गाय दान की, तो गाय अब आपकी नहीं।" },
+  { "id": "still", "gap": 0.6, "caps": ["Par *BETI?*", "Shaadi ke *BAAD BHI* | Papa yahi kehte hain:", "“Ye | *MERI BETI HAI.*”"], "tts": "पर बेटी? शादी के बाद भी, पापा यही कहते हैं: ये मेरी बेटी है।" },
+  { "id": "so", "gap": 0.9, "caps": ["Yaani ye *ASLI DAAN* | tha hi *NAHI.*"], "tts": "यानी ये, असली दान था ही नहीं।" },
+  { "id": "who", "gap": 0.55, "caps": ["Toh phir beti di | *KISNE?*"], "tts": "तो फिर, बेटी दी किसने?" },
+  { "id": "mantra", "gap": 0.6, "caps": ["Shaadi ka *MANTRA* bhi | yahi poochhta hai.", "*KISNE* diya?", "*KISKO* diya?"], "tts": "शादी का मंत्र भी यही पूछता है। किसने दिया? किसको दिया?" },
+  { "id": "love", "gap": 0.8, "caps": ["Aur jawaab deta hai:", "*PREM* ne diya.", "*PREM* ko diya."], "tts": "और जवाब देता है: प्रेम ने दिया। प्रेम को दिया।" },
+  { "id": "para", "gap": 1.2, "caps": ["Toh koi beti ko | *“PARAYA DHAN”* kahe…", "*USE YE BHEJ DENA.*"], "tts": "तो कोई बेटी को पराया धन कहे, उसे ये भेज देना।", "hold": 0.5 },
+  { "id": "ask", "gap": 0.6, "caps": ["Papa, beti *AAJ BHI* | aapki hai na?", "Comment karo: | *HAMESHA.*"], "tts": "पापा, बेटी आज भी आपकी है ना? कमेंट करो: हमेशा।", "hold": 0.8 },
+  { "id": "card", "gap": 0.9, "caps": ["Aisi aur kahaniyon ke liye Rishi Katha ko follow karo."], "tts": "ऐसी और कहानियों के लिए, ऋषि कथा को फॉलो करो।" }
+ ]
+}
