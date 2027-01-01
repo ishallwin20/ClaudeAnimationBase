@@ -1,0 +1,23 @@
+{
+ "name": "cern",
+ "defaults": { "speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.18 },
+ "lines": [
+  { "id": "hook", "t": 0.1, "caps": ["Why does the world's | biggest particle | *PHYSICS LAB*", "have a statue | of *SHIVA?*"], "tts": "Why does the world's biggest particle physics lab have a statue of शिव?" },
+  { "id": "real", "gap": 0.35, "caps": ["This is *REAL.*", "It stands at *CERN,* | in Switzerland.", "*INDIA* gifted it | in 2004."], "tts": "This is real. It stands at CERN, in Switzerland. India gifted it in two thousand four." },
+  { "id": "stay", "gap": 0.35, "caps": ["But why is he | *DANCING?*", "Watch till *THE END.*", "The answer is a *hundred* | *metres* underground."], "tts": "But why is he dancing? Watch till the end. The answer is a hundred metres underground." },
+  { "id": "tun", "gap": 0.7, "caps": ["Down here is a tunnel, | *27 KILOMETRES* long.", "Its magnets are kept | *colder* than | *OUTER SPACE.*"], "tts": "Down here is a tunnel, twenty seven kilometres long. Its magnets are kept colder than outer space." },
+  { "id": "race", "gap": 0.45, "caps": ["Inside, *PROTONS* race", "at almost the | *SPEED OF LIGHT.*", "Eleven thousand laps.", "Every *SECOND.*"], "tts": "Inside, protons race at almost the speed of light. Eleven thousand laps. Every second." },
+  { "id": "meet", "gap": 0.5, "caps": ["And then...", "they *MEET.*"], "tts": "And then... they meet.", "pace": 1.0 },
+  { "id": "born", "gap": 1.7, "caps": ["Out of that crash, | *NEW* particles are *BORN.*", "Made from *pure energy.*", "And most are *GONE* | before you can blink."], "tts": "Out of that crash, new particles are born. Made from pure energy. And most are gone, before you can blink." },
+  { "id": "seen", "gap": 0.55, "caps": ["Creation.", "Destruction.", "Again and again.", "Now look | at *SHIVA.*"], "tts": "Creation. Destruction. Again and again. Now look at शिव.", "pace": 1.08 },
+  { "id": "drum", "gap": 1.0, "caps": ["In this hand, | a *DRUM.*", "*Creation.*"], "tts": "In this hand, a drum. Creation.", "pace": 1.1 },
+  { "id": "fire", "gap": 0.6, "caps": ["In this hand, | *FIRE.*", "*Destruction.*"], "tts": "In this hand, fire. Destruction.", "pace": 1.1 },
+  { "id": "palm", "gap": 0.6, "caps": ["This palm says:", "do *NOT* be afraid."], "tts": "This palm says: do not be afraid.", "pace": 1.1 },
+  { "id": "foot", "gap": 0.6, "caps": ["And this lifted *FOOT?*", "*Freedom.*"], "tts": "And this lifted foot? Freedom.", "pace": 1.1 },
+  { "id": "chola", "gap": 0.8, "caps": ["*CHOLA* artists cast him | like this, in bronze,", "about a *THOUSAND* | years ago."], "tts": "चोला artists cast him like this, in bronze, about a thousand years ago." },
+  { "id": "did", "gap": 0.5, "caps": ["Did they know | about *protons?*", "*No.*", "But they saw a universe | that never stands still...", "and they called it | a *DANCE.*"], "tts": "Did they know about protons? No. But they saw a universe that never stands still. And they called it, a dance." },
+  { "id": "plaq", "gap": 0.7, "caps": ["And the plaque at CERN | quotes a physicist:", "For the modern | physicists, then,", "*SHIVA'S DANCE* | is the dance of", "*SUBATOMIC MATTER.*"], "tts": "And the plaque at CERN quotes a physicist: For the modern physicists, then, शिव's dance, is the dance of subatomic matter.", "pace": 1.12 },
+  { "id": "ask", "gap": 0.8, "caps": ["If you didn't | know this,", "write | *HAR HAR MAHADEV.*"], "tts": "If you didn't know this, write हर हर महादेव." },
+  { "id": "follow", "gap": 1.9, "caps": ["Follow me for more | science and Hinduism."], "tts": "Follow me, for more science and Hinduism." }
+ ]
+}
