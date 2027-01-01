@@ -451,3 +451,15 @@ The cover is its own picture, not a frame of the film. The files named here are 
 people from behind in front, snow peaks) and renders it with a clear sky in about 30 s (Cycles, 110 samples), then runs a light brush filter
 (`scene_paint.png`). `src/scenes/vaishno_cover.js` draws the rest in 2D: linen night sky, gold sun and clouds, paper hills, foil lettering (`foilText()`).
 Keep the camera level and move the horizon with `shift_y`, so the temple stands straight. A short question goes on top, the huge name at the bottom, both in y 240–1680.
+
+## Nataraja and a particle collider (ad 167, CERN Shiva)
+
+First used by `blender/cern.py`, one flight in six connected worlds. The reel's own files (`blender/cern.py`, `src/scenes/cern.js`, `tools/cern_sfx.mjs`, the poster) are on the branch `ad/167-books-cern-shiva`.
+- **`rk/nataraja.py`: Shiva Nataraja from a museum's CC0 scan** of a real Chola bronze (Cleveland 1930.331). `N = Nataraja(g, H, at)`; `N.at('drum' | 'fire' | 'palm' | 'foot' | 'dwarf' | 'face' | …)` gives the place in the scene, so the camera and lamps find his hands. `N.set(gild, heat, rim)` goes from museum bronze (0) to temple gold (1); `N.grow` lets his locks out; `N.dance(t, k, beat)`. `Flames` burns on his ring (`ring()`, `on` 0..1 lights it round) or in a hand (`put()`). A real scan beats anything modelled here: look for a CC0 one first (Cleveland, Minneapolis, the Met).
+- **Shoot him from in front or a little above.** From below, the lifted leg makes an undignified frame. The open palm reads only from his right and low (`palm` marks).
+- **`rk/collider.py`:** `Shaft`, `Tunnel` (curved, blue magnets, one cut open to fly into), `Pipe` (inside the beam), `RingMap` (the 27 km ring in light on real elevation, `beams(a, b)`), `Detector`, `Tracks` (a collision: `put(t, cam)`, camera-facing ribbons, slow the time for slow motion).
+- **Wagon wheels:** repeated marks rushing past the camera seem to stand still or run back when they move about one spacing a frame; space them unevenly or let them stretch.
+- **A flash or a silence is a cut you can hide in:** the worlds change at a magnet's mouth, a white flash, the dark of the detector.
+- **Speed:** 18 samples look the same as 28 here; ~1.3 s a frame. Set `shadow_pool_size` to '1024' when Blender says "Shadow buffer full".
+- **Sound:** single-pass `loudnorm` lifts silences and flattens booms. `tools/cern_sfx.mjs` measures, then uses one fixed gain and a limiter.
+- **The poster** is the same scene in another state (`--cover=out.png`): the collision stands behind him, because in front its tracks bury him.
