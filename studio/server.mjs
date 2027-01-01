@@ -6,6 +6,8 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as desk from './lib.mjs';
+import * as ig from './ig.mjs';
+import * as post from './post.mjs';
 
 const PORT = +(process.env.REELDESK_PORT || 4747), HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
 const page = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'index.html'));
@@ -13,6 +15,12 @@ const log = (m) => console.log(m);
 
 if (process.argv.includes('--scan')) { desk.scan(); desk.save(); await desk.probeAll(log); const c = desk.view().counts; log(`${c.made} videos, ${c.igTodo} waiting for Instagram, ${c.ask} to sort, ${c.ytTodo} not on YouTube.`); process.exit(0); }
 
+async function checkInstagram() {
+  let n = 0;
+  for (const [name, id] of Object.entries(desk.state.instagram || {})) n += desk.fromInstagram(ig.match(await ig.posts(id, desk.state.instagramChecked && new Date(desk.state.instagramChecked - 7 * 864e5)), desk.view().videos.filter((v) => v.account === name)));
+  return n;
+}
+const view = () => ({ ...desk.view(), posting: post.job });
 const json = (res, code, o) => { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };
 const body = (req) => new Promise((ok, no) => { let s = ''; req.on('data', (c) => { s += c; if (s.length > 1e5) { no(new Error('Too long.')); req.destroy(); } }); req.on('end', () => { try { ok(JSON.parse(s || '{}')); } catch { no(new Error('Bad request.')); } }); });
 function file(req, res, f, type) {
@@ -35,7 +43,7 @@ const begin = () => fs.promises.readdir(desk.OUT).then(() => { desk.scan(); desk
   .catch((e) => { problem = /EPERM|EACCES/.test(e.code) ? 'macOS isn’t letting Reel Desk read your Desktop folder. Turn it on in System Settings, Privacy & Security, Files & Folders, Reel Desk. Then open Reel Desk again.' : e.message; log(problem); });
 
 let last = Date.now();                                  // an open page checks in every minute
-if (process.argv.includes('--auto-stop')) setInterval(() => { if (Date.now() - last > 10 * 60e3 && !(ready && desk.view().working)) process.exit(0); }, 30e3);
+if (process.argv.includes('--auto-stop')) setInterval(() => { if (Date.now() - last > 10 * 60e3 && !post.busy() && !(ready && desk.view().working)) process.exit(0); }, 30e3);
 
 const server = http.createServer(async (req, res) => {
   last = Date.now();
@@ -47,14 +55,19 @@ const server = http.createServer(async (req, res) => {
       const o = req.headers.origin;
       if (!o || !HOSTS.has(o.replace(/^http:\/\//, '')) || !/^application\/json/.test(req.headers['content-type'] || '')) { res.writeHead(403); return res.end(); }
       const q = await body(req);
-      if (p === '/api/update') { const before = desk.update(q.id, q.patch || {}); return json(res, 200, { before, ...desk.view() }); }
-      if (p === '/api/rescan') { desk.scan(); desk.save(); desk.probeAll(log); return json(res, 200, desk.view()); }
+      if (p === '/api/update') { const before = desk.update(q.id, q.patch || {}); return json(res, 200, { before, ...view() }); }
+      if (p === '/api/instagram/connect') { const mine = await ig.connect(q.key); desk.state.instagram = mine; desk.state.instagramSince = Date.now(); delete desk.state.instagramChecked; desk.save(); return json(res, 200, { found: await checkInstagram(), ...view() }); }
+      if (p === '/api/instagram/check') return json(res, 200, { found: await checkInstagram(), ...view() });
+      if (p === '/api/instagram/forget') { if (post.busy()) throw new Error('A video is being posted. Wait for it to finish.'); await ig.forget(); delete desk.state.instagram; delete desk.state.instagramSince; delete desk.state.instagramChecked; desk.save(); return json(res, 200, view()); }
+      if (p === '/api/instagram/post') { post.start(q); return json(res, 200, view()); }
+      if (p === '/api/instagram/seen') { post.clear(); return json(res, 200, view()); }
+      if (p === '/api/rescan') { desk.scan(); desk.save(); desk.probeAll(log); return json(res, 200, view()); }
       if (p === '/api/reveal') { const v = desk.find(q.id); if (!v) throw new Error('That video is no longer in out/.'); execFile('open', ['-R', v.file]); return json(res, 200, {}); }
       return json(res, 404, { error: 'Not found' });
     }
     if (p === '/') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'content-security-policy': "default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'" }); return res.end(page); }
     if (p === '/api/ping') return json(res, 200, {});
-    if (p === '/api/state') return json(res, 200, desk.view());
+    if (p === '/api/state') return json(res, 200, view());
     const m = /^\/(thumb|cover|video)\/(.+)$/.exec(p), v = m && desk.find(m[2]);
     if (v && m[1] === 'thumb') return file(req, res, await desk.thumb(v), 'image/jpeg');
     if (v && m[1] === 'cover' && v.cover) return file(req, res, v.cover, 'image/png');

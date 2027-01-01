@@ -159,18 +159,21 @@ export function scan() {
 let cache = [];
 export const find = (id) => cache.find((v) => v.id === id);
 
+// Meta's key stops working 60 days after it was made
+const keyDays = () => (state.instagramSince ? Math.ceil((state.instagramSince + 60 * 864e5 - Date.now()) / 864e5) : null);
+
 // ---------- what the page sees ----------
 export function view() {
   const list = cache.map((v) => {
     const s = state.videos[v.id], p = state.probe[v.file] || {};
     const warn = offerWarning(p.key === probeKey(v) ? p.card : '', v.caption);
     return { id: v.id, title: v.title, made: v.made, size: v.size, secs: p.secs || null, file: path.relative(REPO, v.file), hasCover: !!v.cover, caption: v.caption, pinned: v.pinned, views: v.views, seasonal: v.seasonal, warn,
-      account: s.account, ig: s.ig, yt: s.yt, postBy: s.postBy || null, askNote: s.ig.state === 'ask' ? v.askNote : null, youtube: forYouTube(v.caption, s.account, v.title), captionMissing: !v.caption };
+      account: s.account, ig: s.ig, yt: s.yt, postBy: s.postBy || null, unsure: !!s.posting, connected: !!state.instagram?.[s.account], askNote: s.ig.state !== 'ask' ? null : state.instagram?.[s.account] && state.instagramChecked ? 'Instagram’s list doesn’t show it. It may have gone out as a trial reel or with a different caption, or not at all.' : v.askNote, youtube: forYouTube(v.caption, s.account, v.title), captionMissing: !v.caption };
   });
   const live = (x) => x.state === 'main' || x.state === 'trial' || x.state === 'posted';
   const c = { made: list.length, ig: list.filter((v) => live(v.ig)).length, trial: list.filter((v) => v.ig.state === 'trial').length, yt: list.filter((v) => live(v.yt)).length,
     ask: list.filter((v) => v.ig.state === 'ask').length, igTodo: list.filter((v) => v.ig.state === 'todo').length, ytTodo: list.filter((v) => v.yt.state === 'todo').length };
-  return { videos: list, counts: c, next: igQueue(list)[0]?.id || null, igOrder: igQueue(list).map((v) => v.id), ytNext: ytQueue(list)[0]?.id || null, ytOrder: ytQueue(list).map((v) => v.id), today: day(), postedToday: list.some((v) => v.ig.date === day()), working: progress };
+  return { videos: list, counts: c, next: igQueue(list)[0]?.id || null, igOrder: igQueue(list).map((v) => v.id), ytNext: ytQueue(list)[0]?.id || null, ytOrder: ytQueue(list).map((v) => v.id), today: day(), instagram: state.instagram ? { accounts: Object.keys(state.instagram), checked: state.instagramChecked || null, keyDays: keyDays() } : null, postedToday: list.some((v) => v.ig.date === day()), working: progress };
 }
 // Instagram: a date coming up (or just missed) first, then the newest; videos with a dead offer go last.
 function igQueue(list) {
@@ -203,8 +206,22 @@ export function update(id, patch) {
   part('ig', IGS, /(^|\.)instagram\.com$/); part('yt', YTS, /(^|\.)(youtube\.com|youtu\.be)$/);
   if ('postBy' in patch) { if (patch.postBy && !isDate(patch.postBy)) throw new Error('That date isn’t valid.'); if (patch.postBy) n.postBy = patch.postBy; else delete n.postBy; }
   if (patch.account) { if (!ACC.includes(patch.account)) throw new Error('Unknown account.'); n.account = patch.account; }
+  if (patch.ig) delete n.posting;                       // you've said what happened
   state.videos[id] = n; save();
   return before;
+}
+
+// what the accounts themselves say: only fills in what wasn't known, and never undoes a mark you made
+export function fromInstagram(hits, whole = true) {
+  let n = 0;
+  for (const h of hits) {
+    const s = state.videos[h.id]; if (!s) continue;
+    if (['ask', 'todo'].includes(s.ig.state)) { s.ig = { state: s.posting?.trial ? 'trial' : 'main', url: h.url, date: day(new Date(h.when)) }; delete s.posting; n++; }
+    else if (['main', 'trial'].includes(s.ig.state)) { s.ig.url ||= h.url; s.ig.date ||= day(new Date(h.when)); }
+  }
+  if (whole) state.instagramChecked = Date.now();
+  save();
+  return n;
 }
 
 // ---------- pictures, lengths and the words on each end card ----------
@@ -249,7 +266,8 @@ export function writeReminder() {
   if (!cache.length) return;
   const d = view(), v = d.videos.find((x) => x.id === d.next), y = d.videos.find((x) => x.id === d.ytNext);
   const clean = (s) => s.replace(/["\\\n\r`$]/g, '').trim(), n = d.counts;
-  const lines = [];
+  const lines = [], k = d.instagram?.keyDays;
+  if (k != null && k <= 7) lines.push(k > 0 ? `The Instagram key runs out in ${k} ${k === 1 ? 'day' : 'days'}. Make a new one on Meta’s page.` : 'The Instagram key has run out. Make a new one on Meta’s page.');
   if (v) lines.push(`${n.igTodo} ${n.igTodo === 1 ? 'video is' : 'videos are'} waiting for Instagram. Next: ${clean(v.title)}`);
   else if (n.ask) lines.push(`${n.ask} videos need a quick “did I post this?”`);
   if (y) lines.push(`Next for YouTube: ${clean(y.title)}`);

@@ -22,7 +22,7 @@ if (!m) { console.error('Give the time like --at=18:30'); process.exit(1); }
 if (!fs.existsSync(path.join(here, '../render.mjs'))) { console.error('Run this from the repo: node studio/install.mjs'); process.exit(1); }
 
 fs.mkdirSync(path.join(APP, 'app'), { recursive: true }); fs.mkdirSync(path.dirname(PLIST), { recursive: true });
-for (const f of ['server.mjs', 'lib.mjs', 'index.html', 'seed.json', 'endcard.swift']) fs.copyFileSync(path.join(here, f), path.join(APP, 'app', f));
+for (const f of ['server.mjs', 'lib.mjs', 'ig.mjs', 'post.mjs', 'index.html', 'seed.json', 'endcard.swift']) fs.copyFileSync(path.join(here, f), path.join(APP, 'app', f));
 fs.writeFileSync(path.join(APP, 'config.json'), JSON.stringify({ repo: path.resolve(here, '..') }, null, 1));
 // a tiny app: it runs the server, which opens the page and stops by itself a few minutes after the page is closed
 const C = path.join(LAUNCH, 'Contents'); fs.rmSync(LAUNCH, { recursive: true, force: true }); fs.mkdirSync(path.join(C, 'MacOS'), { recursive: true });
