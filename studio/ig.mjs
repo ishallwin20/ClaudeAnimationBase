@@ -71,23 +71,40 @@ export function match(list, videos) {
 
 // ---------- posting ----------
 const need = async () => { const k = await readKey(); if (!k) throw new Error('Instagram isn’t connected yet.'); return k; };
-export async function container(id, { caption, trial, auto, coverMs }) {
-  const p = { media_type: 'REELS', upload_type: 'resumable', caption, thumb_offset: String(coverMs || 0) };
+// with `video` (a public link) Instagram fetches the file itself; without it, `send` uploads it
+export async function container(id, { caption, trial, auto, coverMs, video, cover }) {
+  const p = { media_type: 'REELS', caption, ...(video ? { video_url: video } : { upload_type: 'resumable' }), ...(cover ? { cover_url: cover } : { thumb_offset: String(coverMs || 0) }) };
   if (trial) p.trial_params = JSON.stringify({ graduation_strategy: auto ? 'SS_PERFORMANCE' : 'MANUAL' }); else p.share_to_feed = 'true';
   const j = await call(await need(), `${id}/media`, p, 'POST');
   if (!/^\d+$/.test(j.id || '')) throw new Error('Instagram didn’t open an upload. Nothing was posted.');
   return j.id;
 }
-export async function send(cid, file, progress = () => {}) {
-  const key = await need(), size = fs.statSync(file).size, u = new URL(`${RUPLOAD}/${cid}`);
+async function sendOnce(key, cid, file, progress) {
+  const size = fs.statSync(file).size, u = new URL(`${RUPLOAD}/${cid}`);
   const text = await new Promise((ok, no) => {
     const lost = () => no(new Error('The upload was interrupted. Nothing was posted, so you can try again.'));
-    const q = (u.protocol === 'http:' ? http : https).request(u, { method: 'POST', headers: { authorization: `OAuth ${key}`, offset: '0', file_size: String(size), 'content-length': size, 'content-type': 'application/octet-stream' } }, (r) => { let s = ''; r.on('data', (d) => (s += d)); r.on('end', () => ok(s)); r.on('error', lost); });
+    const q = (u.protocol === 'http:' ? http : https).request(u, { method: 'POST', headers: { authorization: `OAuth ${key}`, offset: '0', file_size: String(size), 'content-length': size, 'content-type': 'application/octet-stream' } }, (r) => { let s = ''; r.on('data', (d) => (s += d)); r.on('end', () => { ok(s); q.destroy(); }); r.on('error', lost); });
     q.setTimeout(180e3, () => q.destroy(new Error('timeout'))); q.on('error', lost);
-    let n = 0; const f = fs.createReadStream(file, { highWaterMark: 1 << 18 }); f.on('data', (d) => progress((n += d.length) / size)); f.on('error', (e) => q.destroy(e)); f.pipe(q);
+    let n = 0; const f = fs.createReadStream(file, { highWaterMark: 1 << 18 }); f.on('data', (d) => progress((n += d.length) / size)); f.on('error', (e) => q.destroy(e)); q.on('close', () => f.destroy()); f.pipe(q);
   });
   let j = {}; try { j = JSON.parse(text); } catch {}
-  if (!j.success) throw new Error(`Instagram didn’t take the file. Nothing was posted. ${String(j.debug_info?.message || '').split(key).join('…').slice(0, 200)}`.trim());
+  return j.success ? null : String(j.debug_info?.message || text || 'no answer').split(key).join('…').slice(0, 300);
+}
+// Instagram prepares the video while it is being sent and gives up waiting after about 35 seconds, so anything over about 40
+// seconds long can get "Request processing failed" and then sit at IN_PROGRESS for good, although the whole file arrived.
+// Sending it again to the same upload often makes it FINISHED, not always: on 1 Jan 2027 a 43 s reel got through every time,
+// 59 s and 83 s ones were sometimes refused four times running. The dependable way is `video_url`, which needs a public link.
+export async function send(cid, file, progress = () => {}, again = () => {}) {
+  const key = await need(); let why;
+  for (let i = 0; i < 4; i++) {
+    if (i) { await new Promise((r) => setTimeout(r, +(process.env.REELDESK_BEAT || 3000))); if ((await status(cid).catch(() => ({}))).status_code === 'FINISHED') return; again(); }
+    why = await sendOnce(key, cid, file, progress);
+    if (!why) return;
+    console.log(`upload ${cid}, try ${i + 1}: ${why}`);
+    if (!/Request processing failed|not in the status to upload/i.test(why)) break;
+  }
+  if ((await status(cid).catch(() => ({}))).status_code === 'FINISHED') return;
+  throw new Error(`Instagram didn’t take the file. Nothing was posted. It said: ${why}`);
 }
 export const status = async (cid) => call(await need(), cid, { fields: 'status_code,status' });
 export const publish = async (id, cid) => (await call(await need(), `${id}/media_publish`, { creation_id: cid }, 'POST')).id;

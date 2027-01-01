@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import * as desk from './lib.mjs';
 import * as ig from './ig.mjs';
 import * as post from './post.mjs';
+import { canShare } from './share.mjs';
 
 const PORT = +(process.env.REELDESK_PORT || 4747), HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
 const page = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'index.html'));
@@ -20,7 +21,7 @@ async function checkInstagram() {
   for (const [name, id] of Object.entries(desk.state.instagram || {})) n += desk.fromInstagram(ig.match(await ig.posts(id, desk.state.instagramChecked && new Date(desk.state.instagramChecked - 7 * 864e5)), desk.view().videos.filter((v) => v.account === name)));
   return n;
 }
-const view = () => ({ ...desk.view(), posting: post.job });
+const view = () => ({ ...desk.view(), posting: post.job, canShare: canShare() });
 const json = (res, code, o) => { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };
 const body = (req) => new Promise((ok, no) => { let s = ''; req.on('data', (c) => { s += c; if (s.length > 1e5) { no(new Error('Too long.')); req.destroy(); } }); req.on('end', () => { try { ok(JSON.parse(s || '{}')); } catch { no(new Error('Bad request.')); } }); });
 function file(req, res, f, type) {

@@ -8,8 +8,8 @@ Instagram, and has no dependencies.
   **Run it again after changing anything here**: the app runs a copy, so it works on every branch.
 - `node studio/server.mjs --scan` picks up new videos and refreshes the reminder without opening the page. Run it after
   delivering a reel.
-- `node studio/test.mjs` checks the rules (old prices, YouTube words, every real caption); `test-ig.mjs` and `test-post.mjs`
-  check Instagram against a pretend one.
+- `node studio/test.mjs` checks the rules (old prices, YouTube words, every real caption); `test-ig.mjs`, `test-post.mjs`
+  and `test-post.mjs link` check Instagram against a pretend one.
 
 How it works: a video is a folder `out/<name>_out/` holding an mp4, `cover.png` and `captions.txt`. Marks are kept in
 `~/Library/Application Support/ReelDesk/state.json`, with a copy per day in `backups/`. `seed.json` is the hand-made match
@@ -26,7 +26,10 @@ configuration "Reel Desk posting" with `instagram_basic`, `instagram_content_pub
 - `ig.mjs` talks to Instagram; `post.mjs` decides. It posts one video at a time, looks for the same caption on the account
   first, and writes down the moment before publishing: if the answer gets lost it asks Instagram what happened and never
   publishes again by itself.
-- Not possible through the API: Instagram's own music, pinning a comment, and our `cover.png` (Meta only takes a cover from a
-  public web address, so the cover is a frame of the video; change it in the app afterwards).
+- Instagram fetches the video and `cover.png` (as a JPEG) from a temporary public link (`share.mjs`): `cloudflared` (Homebrew,
+  no account) opens a random trycloudflare.com address onto a tiny server that answers two secret paths and nothing else, and
+  closes it once Instagram is done. Uploading directly instead is only a fallback: Instagram gives up on a direct upload after
+  about 35 seconds of processing, so reels over about 40 seconds often fail that way.
+- Not possible through the API: Instagram's own music and pinning a comment.
 
-Next steps: @crimes.lenore, a public home for covers, one-click YouTube once Google has audited the API project.
+Next steps: @crimes.lenore, one-click YouTube once Google has audited the API project.

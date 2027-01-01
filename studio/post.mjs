@@ -8,6 +8,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import * as desk from './lib.mjs';
 import * as ig from './ig.mjs';
+import * as share from './share.mjs';
 
 const run = promisify(execFile), BEAT = +(process.env.REELDESK_BEAT || 15e3), sleep = (n = 1) => new Promise((r) => setTimeout(r, BEAT * n));
 export let job = null;                                  // what the page shows: { id, title, step, pct, error, done, url }
@@ -57,7 +58,7 @@ async function settle(p) {
 }
 async function recent(acc, caption, since) { const k = ig.opening(caption); return k.length < 20 ? null : (await ig.posts(acc, since)).find((p) => ig.opening(p.caption) === k); }
 
-export function start({ id, kind, auto, caption, coverMs }) {
+export function start({ id, kind, auto, caption, coverMs, ownCover }) {
   if (busy()) throw new Error('Another video is being posted. Wait for it to finish.');
   const v = desk.find(id), s = mine(id); if (!v || !s) throw new Error('That video is no longer in out/.');
   const acc = desk.state.instagram?.[s.account];
@@ -65,9 +66,11 @@ export function start({ id, kind, auto, caption, coverMs }) {
   if (!['main', 'trial'].includes(kind)) throw new Error('Choose a normal reel or a trial reel.');
   if (!['todo', 'ask'].includes(s.ig.state)) throw new Error('This one is already marked as posted, or as never to be posted.');
   caption = String(caption || '').trim(); const bad = checkCaption(caption); if (bad) throw new Error(bad);
+  if (ownCover && !v.cover) throw new Error('There’s no cover file for this one. Use a frame from the video.');
+  if (ownCover && !share.canShare()) throw new Error('Sending your own cover needs cloudflared. Use a frame from the video.');
   coverMs = Math.max(0, Math.round(+coverMs || 0));
   const j = job = { id, title: v.title, account: s.account, kind, step: 'check', pct: 0, error: null, done: false, url: null };
-  return go(j, v, s, acc, { caption, trial: kind === 'trial', auto: !!auto, coverMs }).catch((e) => { j.error = e.message; });
+  return go(j, v, s, acc, { caption, trial: kind === 'trial', auto: !!auto, coverMs, ownCover: !!ownCover }).catch((e) => { j.error = e.message; });
 }
 
 async function go(j, v, s, acc, o) {
@@ -79,18 +82,26 @@ async function go(j, v, s, acc, o) {
   }
   const list = await ig.posts(acc), same = ig.opening(o.caption).length >= 20 && list.find((p) => [ig.opening(o.caption), ig.opening(v.caption)].includes(ig.opening(p.caption)));
   if (same) { desk.fromInstagram([{ id: v.id, url: same.permalink, when: same.timestamp }], false); throw new Error('This one is already on your Instagram, so I didn’t post it again. I’ve marked it as posted.'); }
-  const ready = await fit(v.file);
-  let cid;
-  try { j.step = 'upload'; cid = await ig.container(acc, o); await ig.send(cid, ready.file, (x) => (j.pct = x)); }
-  finally { if (ready.temp) fs.rmSync(ready.file, { force: true }); }
-  j.step = 'process';
-  for (let i = 0; ; i++) {
-    await sleep(i < 4 ? 1 : 2);
-    const st = await ig.status(cid).catch((e) => { if (e.lost) return {}; throw e; });
-    if (st.status_code === 'FINISHED') break;
-    if (['ERROR', 'EXPIRED'].includes(st.status_code)) throw new Error(`Instagram couldn’t use this video. Nothing was posted. ${st.status || ''}`.trim());
-    if (i > 24) throw new Error('Instagram is taking too long to get this video ready. Nothing was posted. Try again later.');
-  }
+  const ready = await fit(v.file), own = o.ownCover ? path.join(desk.HOME, 'tmp', `cover-${process.pid}-${Date.now()}.jpg`) : null;
+  let cid, link = null;
+  try {
+    if (own) await run('ffmpeg', ['-v', 'error', '-y', '-i', v.cover, '-frames:v', '1', '-pix_fmt', 'yuvj420p', '-q:v', '2', own]);
+    if (share.canShare()) {
+      j.step = 'link';
+      link = await share.open({ 'reel.mp4': [ready.file, 'video/mp4'], ...(own ? { 'cover.jpg': [own, 'image/jpeg'] } : {}) }).catch((e) => { console.log('link: ' + e.message); return null; });
+      if (!link && own) throw new Error('I couldn’t open the temporary link that your cover needs. Nothing was posted. Try again, or use a frame from the video.');
+    }
+    if (link) { j.step = 'fetch'; cid = await ig.container(acc, { ...o, video: link.urls['reel.mp4'], cover: link.urls['cover.jpg'] }); }
+    else { j.step = 'upload'; cid = await ig.container(acc, o); await ig.send(cid, ready.file, (x) => (j.pct = x), () => { j.step = 'again'; j.pct = 0; }); j.step = 'process'; }
+    const size = fs.statSync(ready.file).size, until = Date.now() + 80 * BEAT;      // 20 minutes
+    for (let i = 0; ; i++) {
+      for (let k = 0; k < 10; k++) { await sleep((i < 4 ? 1 : 2) / 10); if (link && j.step === 'fetch') { j.pct = Math.min(1, link.fetched('reel.mp4') / size); if (j.pct === 1) j.step = 'process'; } }
+      const st = await ig.status(cid).catch((e) => { if (e.lost) return {}; throw e; });
+      if (st.status_code === 'FINISHED') break;
+      if (['ERROR', 'EXPIRED'].includes(st.status_code)) throw new Error(`Instagram couldn’t use this video. Nothing was posted. ${st.status || ''}`.trim());
+      if (Date.now() > until) throw new Error('Instagram is taking too long to get this video ready. Nothing was posted. Try again later.');
+    }
+  } finally { link?.close(); if (ready.temp) fs.rmSync(ready.file, { force: true }); if (own) fs.rmSync(own, { force: true }); }
   j.step = 'publish';
   // you may have marked it by hand while it was uploading
   if (!['todo', 'ask'].includes(mine(v.id).ig.state)) throw new Error('You marked this as posted while it was uploading, so I stopped. Nothing was posted.');
