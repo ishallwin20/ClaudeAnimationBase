@@ -88,7 +88,8 @@ let prevEnd = 0;
 for (const L of S.lines) {
   const o = { ...D0, ...L }, text = L.tts || spoken(L.caps.join(' '));
   const h = createHash('sha1').update(JSON.stringify([text, o.speaker, o.model, o.lang, o.pace, o.temperature])).digest('hex').slice(0, 8);
-  const raw = `assets/vo/${name}/${L.id}-${h}.raw.wav`, wav = `assets/vo/${name}/${L.id}.wav`;
+  const raw = L.take || `assets/vo/${name}/${L.id}-${h}.raw.wav`,   // take: a wav kept by hand (a trimmed take), used as it is
+     wav = `assets/vo/${name}/${L.id}.wav`;
   if (!existsSync(raw)) { process.stdout.write(`tts ${L.id}… `); await tts(text, o, raw); console.log('ok'); }
   applyFx(raw, o.fx, wav);
   // timing: the speech segments of the dry take (the fx tails would blur the pauses), placed at t

@@ -240,6 +240,8 @@ First used on `reel/bhramari-bees`. `SARVAM_API_KEY` is in `.env`. The same rule
   speaker's error lists every valid one.
 - **Two lines every voiced 3D / Blender script carries** (owner, 31 Dec 2026): **"Watch till the end"**, right after the hook is answered (about 6–9 s in, never before the question) and tied to a true promise from the story ("And the last stop isn't hers. Watch till the end."), and
   **"Follow me for more ..."**, spoken over the end card and worded for the reel ("for more stories like this", "for more such analysis"), with `Follow @therishikatha` popping on the word. Write them into the script from the start; the first costs about 3 s.
+- **Keep a take by hand:** `"take": "assets/vo/<file>.wav"` on a line of the script uses that wav (a trimmed or older take) instead of
+  recording the line again. Keep the file outside `assets/vo/<name>/`, where unused takes are cleared.
 - **The script** is `tools/<name>_vo.json`: `{ name, defaults: { speaker, lang, pace }, lines: [{ id, t | gap, caps: [chunks], speaker, pace, fx, y, size, hold }] }`.
   The captions ARE the script: each line's `caps` are its karaoke chunks (with `*names*` and `|` breaks), and the
   voice reads them with the emphasis capitals lower-cased (a voice spells an all-caps word out: "BEE" came back as
