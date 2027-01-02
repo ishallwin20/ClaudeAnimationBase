@@ -42,7 +42,7 @@ STATUS (2 Jan): frame 0 and the hook "You're INSIDE the pillar" approved by the 
 
 ## Look
 - Dark slate inside, gold for the Lord, red for the king's hall, the boy's yellow the only soft colour. Lens 27 mm, eye 1.2 m.
-- Prahlad: `blender/rk/prahlad.py` (new; sculpted, can smile, blink and turn). King: `King` in `blender/rk/hiranya.py`; the stone and the hall: `blender/rk/pillar_hall.py`, on the one-headed `rk/dashanan.py`.
+- Prahlad: `blender/rk/prahlad.py` (new; sculpted, can smile, blink and turn). King: `King` in `blender/rk/hiranya.py`, on the one-headed `rk/dashanan.py`. The stone and the hall: `blender/rk/pillar_hall.py`.
 
 ## Running it
 1. `blender -b --factory-startup -P blender/narasimha.py -- --shot=<name> --frames=0:<end> --pct=75 --spp=12 --out=out/nara_bl/<name>_plates` (two Blenders at a time; 2-4 s a frame; `--nomb` in the calm shots: motion blur poses everybody twice and is only seen in `strike`, `wake`, `grip`, `burst`). Stills: `--stills=0,2 --pct=30 --spp=8`.
