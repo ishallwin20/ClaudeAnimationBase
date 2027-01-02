@@ -50,6 +50,10 @@ for what makes a 3D reel land (one hero subject, bright readable light, fewer an
 | `blender/rk/horse.py` | `Horse`: a white porcelain horse with a gold mane that comes alive (Poly Haven's CC0 statue, given bones and skinned in numpy): poses `REAR`, `CROUCH`, `FLY`, `REACH`, `STAND`, `BOW`, mixed with `blend`; `put(loc, yaw, pose, lift, aura=, mid=)`. First used in reel/horse-prayer |
 | `blender/rk/akshara.py` | **letters as things**: `Letters` (Devanagari syllables as raised gold, from `tools/aksharas.py`), `Board` (8 x 4 squares with a syllable on each), `Rings`, `Tiles`, `Threads` (light that lands, marks a square, arcs), `Page` (a verse hung in the air); `Hall` (a Dravida hall by lamplight with rearing stone horses, a kolam, a gopuram at dusk in the door), `Sanctum` (the padukas on a lotus seat), `palm_leaves` + `stylus` |
 | `blender/rk/hand.py` | **one acting hand in close-up** (the teenager GLB's, in metres): `Hand(paste=('Ring',))` with a red kalava, a cotton sleeve and paste painted on the fingertips you name; `pose()`, `put('Ring', point)` lands that fingertip exactly on a point, `frozen()` for a crowd of hands |
+| `blender/rk/prahlad.py` | `Prahlad`: a small prince of five on `sculpt.py` with living skin and hair (curls, a topknot, a Vaishnava mark, a yellow dhoti); `.head.expr(...)`, `.head.blink(t)`, `.pray()` joins his hands |
+| `blender/rk/hiranya.py` | `King`: Hiranyakashipu on the titan rig (one head, a tall gold crown, a khadga); `stand(at, yaw, scale, t, draw=, hit=, target=, step=, guard=, sink=)` winds up, strikes a point, walks, guards, sinks |
+| `blender/rk/narasimha.py` | **being Narasimha**: `Arms` (two forearms with moon-white hair, gold cuffs, claws that fold away with `claw=`), `Look` (a first-person camera aimed at a point), `shadow_shape` (his maned, four-armed shadow), `Shards` (flying stone that lands and stays) |
+| `blender/rk/pillar_hall.py` | `inside()` (the hollow of a pillar with a crack to look through and gold veins that spread), `halves()` (the pillar torn in two), `hall()` (a dark pillared hall at dusk) with `leaves(k)` for its doors and `lamps(f)` for its six lamps |
 | `tools/aksharas.py` | shapes Devanagari syllables with HarfBuzz into clean outlines (JSON) for `Letters`: Blender's own text object breaks conjuncts |
 | `src/cine_plates.js` | the overlay side: `plates(dir, lastT)` (each frame waits for its plate), `drawPlate`, `plateImage(t)` (covers), `trackAt(k, t)`, `band`, `fadeWin`, `srcTag`, `pin3d`, `bigWord`, `plateFlash` |
 | `tools/bl_tl.mjs` | `node tools/bl_tl.mjs <name>` → `out/<name>_bl/tl.json`, the reel's timeline (from `<name>_vo.js` + `<name>_tl.js`) for the Blender script |
@@ -474,3 +478,13 @@ First used by `blender/cern.py`, one flight in six connected worlds. The reel's 
 - **`--track`** writes screen positions and camera speed per frame for the 2D layer (rings round the six, a smear on the rushes). Run it again after any camera change.
 - Bare hands need `grip` in the pose (the curl of the fingers in `yagna.Tailor`), or they hold weapons with open palms.
 
+## Inside the pillar: Narasimha's own eyes (reel/narasimha-pillar)
+`rk/narasimha.py`, `rk/prahlad.py`, `rk/hiranya.py`, `rk/pillar_hall.py`; scene `blender/narasimha.py`, look sheets `blender/nara_look.py` (the boy) and `nara_arms_look.py` (on `reel/narasimha-pillar`).
+- **Never show his face.** The viewer is the Lord, so he exists only as hands, a shadow and other people's fear. The kill is a cut to black.
+- **Claws must read before the fur does.** Short, fine hair (`hairs`, `fur=`), claws rooted at the nail and lit from the side. With long hair they vanish and the arm looks like a broom.
+- **A blessing hand from above** reads as one finger if it points at the lens: lay the fingers across the curls, use `fur=.55`, fold the claws (`claw=.1`), and lift the unused arm out of frame (an unposed arm hangs in the view).
+- **A shadow on a door is its own shape.** `shadow_shape` is a flat cut-out seen only by the lamp: a big mane, no ears (ears make a teddy bear), four arms with spread fingers.
+- **A fist that hits the lens side:** aim at a point the arm can reach, walk the king closer, lean him in and push the camera to meet it.
+- **Cracks:** fine and uneven, growing out from the blow (`inside.grow`). An even net of cracks looks like a texture.
+- **Speed:** `--nomb` for calm shots (motion blur poses everybody twice), blur only for the blow and the burst. `--part=0/2` and `--part=1/2` split a shot between two Blenders; two at once is the limit on 16 GB.
+- **Comparing two renders:** the same script differs from itself by about .25 of 255 on average (hair and volume sampling). Measure that noise before calling a change visible.
