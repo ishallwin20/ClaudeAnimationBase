@@ -1,0 +1,19 @@
+{
+ "name": "chakra",
+ "defaults": { "speaker": "girish_en_devotional", "lang": "en-IN", "pace": 1.15 },
+ "lines": [
+  { "id": "hook", "t": 0.1, "caps": ["*ABHIMANYU* knew how to | enter the *CHAKRAVYUHA.*", "But *NOT* how to get *OUT.*", "And he *TOLD* them."], "tts": "अभिमन्यु knew how to enter the चक्रव्यूह. But not how to get out. And he told them." },
+  { "id": "wheel", "gap": 0.45, "caps": ["Day thirteen | of the *MAHABHARATA* war.", "*DRONA* turns a whole army | into a *WHEEL.*", "Watch till *THE END,*", "and tell me | *who failed him.*"], "tts": "Day thirteen of the महाभारत war. द्रोण turns a whole army into a wheel. Watch till the end, and tell me who failed him." },
+  { "id": "four", "gap": 0.5, "caps": ["Only *FOUR* men | could break it.", "That morning, | just *ONE* was there.", "He was *SIXTEEN.*"], "tts": "Only four men could break it. That morning, just one of them was there. He was sixteen." },
+  { "id": "told", "gap": 0.55, "caps": ["He says: | I can break *IN.*", "But if there's danger, | I can't come *OUT.*", "They tell him: *GO.*", "We'll be *right behind you.*"], "tts": "He says: I can break in. But if there's danger, I can't come out. They tell him: go. We'll be right behind you." },
+  { "id": "in", "gap": 0.7, "caps": ["And he breaks *IN.*"], "tts": "And he breaks in." },
+  { "id": "shut", "gap": 1.3, "caps": ["They rush in | after him.", "But one man | *SHUTS* the gap.", "*JAYADRATHA.*", "He has a boon | from *SHIVA.*", "And he holds *ALL* | of them back."], "tts": "They rush in after him. But one man shuts the gap. जयद्रथ. He has a boon from शिव. And he holds all of them back." },
+  { "id": "alone", "gap": 0.7, "caps": ["So now | he's *ALONE.*", "Ring after ring.", "So fast, all they can see | is his *BOW,*", "bent into a *CIRCLE.*"], "tts": "So now, he's alone. Ring after ring. So fast, all they can see is his bow, bent into a circle." },
+  { "id": "proud", "gap": 0.5, "caps": ["Even *DRONA* smiles.", "I see no difference, | he says,", "between this boy | and *ARJUNA.*"], "tts": "Even द्रोण smiles. I see no difference, he says, between this boy and अर्जुन." },
+  { "id": "how", "gap": 0.6, "caps": ["Then *KARNA* asks: | how do we stop him?", "And Drona *TELLS* them.", "Take away his *BOW.*"], "tts": "Then कर्ण asks: how do we stop him? And द्रोण tells them. Take away his bow." },
+  { "id": "six", "gap": 0.6, "caps": ["*SIX* great warriors.", "*ONE* boy.", "They cut his *BOW.*", "He picks up a *SWORD.*", "They cut the *SWORD.*", "So he lifts | a chariot *WHEEL.*"], "tts": "Six great warriors. One boy. They cut his bow. He picks up a sword. They cut the sword. So he lifts, a chariot wheel." },
+  { "id": "sky", "gap": 3.0, "caps": ["When he falls, | voices cry out | from the *SKY:*", "one boy, | against *SIX.*", "This was *NOT* right."], "tts": "When he falls, voices cry out from the sky: one boy, against six. This was not right.", "pace": 1.05 },
+  { "id": "ask", "gap": 0.9, "caps": ["So who *FAILED* him?", "The *SIX* | who surrounded him?", "Or the *ELDERS* | who sent him in?"], "tts": "So who failed him? The six who surrounded him? Or the elders, who sent him in?" },
+  { "id": "follow", "gap": 1.2, "caps": ["Follow me for more stories | from the Mahabharata."], "tts": "Follow me, for more stories from the महाभारत." }
+ ]
+}

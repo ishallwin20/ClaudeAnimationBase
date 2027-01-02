@@ -1,6 +1,4 @@
-// config.js: project settings.
-//   duration: the video's length in seconds.
-//   bpm:      the rhythm that bounces, dances and pulse() follow. Clawd always moves to some beat; if the video has music,
-//             set this to the song's tempo, and set offset to the time in seconds of its first downbeat.
-//   w, h:     canvas size in pixels (default 1920×1080). This project is a 9:16 Instagram reel.
-const PROJECT = { duration: 11, bpm: 120, offset: 0, w: 1080, h: 1920 };
+// config.js: project settings for the Chakravyuha reel (ad 169): Blender plates under the Cinematic 2D layer.
+const PROJECT = { duration: 81.0, w: 1080, h: 1920, audio: 'assets/chakra_mix.wav',
+  fonts: ['700 54px Cinzel', '700 58px Cinzel', '700 62px Cinzel', '700 64px Cinzel', '700 70px Cinzel', 'italic 32px Marcellus',
+    '700 52px Poppins', '700 50px Poppins', '700 42px Poppins', '700 36px Poppins', '500 34px Poppins', '500 30px Poppins'] };
