@@ -69,7 +69,7 @@ class Tailor:
             s = b.pos(sd + 'Arm'); sg = -1 if sd == 'Right' else 1; w = s + V(q[sd[0]]); fi = pa = None
             if q.get('nm'): c = (b.pos('RightArm') + b.pos('LeftArm')) / 2; w = c + V((sg * q.get('gap', .028), q[sd[0]][1], q[sd[0]][2])); fi, pa = (0, -.25, 1), (-sg, 0, 0)
             if q.get('pt') and sd == 'Right': fi, pa = V(q['R']), (0, 0, -1)
-            po = q.get('pole', (.6, .30, -.45)); b.arm(sd, w, s + V((sg * po[0], po[1], po[2])), fi, pa, curl=(.05, 1.3, 1.35, 1.35) if q.get('pt') and sd == 'Right' else .06 if q.get('nm') else .35)
+            po = q.get('pole', (.6, .30, -.45)); b.arm(sd, w, s + V((sg * po[0], po[1], po[2])), fi, pa, curl=(.05, 1.3, 1.35, 1.35) if q.get('pt') and sd == 'Right' else .06 if q.get('nm') else q.get('grip', .35))
         for sd in ('Right', 'Left'):
             sg = -1 if sd == 'Right' else 1; u = b.pos(sd + 'UpLeg'); pole = u + (V((0, -1.2, .1)) if not q.get('kn') else V((sg * .25, -.7, -1.)) if q['kn'] == 1 else V((sg * 1.2, -.5, .1))); b.leg(sd, V(q['a' + sd[0]]), pole)
         b.apply(); bpy.context.view_layer.update(); H = b.pos('Head'); hp = b.pos('Hips'); kn = [b.pos(s + 'Leg') for s in ('Right', 'Left')]; an = [b.pos(s + 'Foot') for s in ('Right', 'Left')]; hq = (b.pos('HeadTop_End') - H).normalized(); m = self.cloth[cloth]

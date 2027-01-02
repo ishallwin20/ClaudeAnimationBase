@@ -463,3 +463,14 @@ First used by `blender/cern.py`, one flight in six connected worlds. The reel's 
 - **Speed:** 18 samples look the same as 28 here; ~1.3 s a frame. Set `shadow_pool_size` to '1024' when Blender says "Shadow buffer full".
 - **Sound:** single-pass `loudnorm` lifts silences and flattens booms. `tools/cern_sfx.mjs` measures, then uses one fixed gain and a limiter.
 - **The poster** is the same scene in another state (`--cover=out.png`): the collision stands behind him, because in front its tracks bury him.
+
+## An army of thousands, and the men who lead it (ad 169, Chakravyuha)
+`rk/vyuha.py` + `rk/vyuha_cast.py`; scene `blender/chakra.py`, cast built by `blender/chakra_protos.py` (on `ad/169-books-chakravyuha`).
+- **The army is one point cloud.** `build_protos(path)` saves every unit (spearman, archer, banner, horse, elephant, chariot; red Kauravas, blue and ivory Pandavas) as frozen moments of its walk, in a rich and a cheap mesh. `Army.put(P, yaw, unit, phase, cam, near=…)` sets 12,500 of them from numpy every frame. After changing a unit's look, build the protos again (~15 s).
+- **`Wheel`** is the formation: rings and curved spokes that turn together, with a mouth. `at(ang, walked, open_)` takes one opening for all rings or one per ring, so each can burst and close on its own beat.
+- **Named warriors:** `Actor(W, pal, name).put(pose, kit, t, wind, gust)`, looks in `CAST` (abhi, drona, karna, jaya, bhima, yudh, kripa, ashwa, krita, briha). `keys_pose(rows, t)` acts them. `Ratha` is the hero's four-horse chariot, `WarCar` + `Pairs` everybody else's, `Arrows` a sky of them, `Dust` the haze.
+- **Speed:** the army's shadows cost half a frame. `near=28` (rich meshes only within 28 m), `ee.shadow_resolution_scale = .5` and 20 samples took a 1080×1920 frame from 4.4 s to about 1.6 s with no loss we could see. Pose a figure again only when his pose changes (`lazy()`).
+- **Preview the motion** before the full render: `--step=3 --pct=30 --spp=5` to another folder, then tile it. It showed faces hidden by a bow, a wheel or an umbrella that single stills had missed.
+- **`--track`** writes screen positions and camera speed per frame for the 2D layer (rings round the six, a smear on the rushes). Run it again after any camera change.
+- Bare hands need `grip` in the pose (the curl of the fingers in `yagna.Tailor`), or they hold weapons with open palms.
+
